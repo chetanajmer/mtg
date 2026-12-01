@@ -44,6 +44,14 @@
       <a href="{{ $ordersUrl }}" class="{{ request()->is('orders') || request()->is('track-order*') ? 'active' : '' }}">Track your Order</a>
     </nav>
     <div class="mh-account">
+      {{-- Product search: opens a field under the button (home.js focuses it; outside click or Esc closes it) --}}
+      <details class="mh-search-menu">
+        <summary class="mh-account-link" aria-label="Search products"><i class="bi bi-search"></i> Search</summary>
+        <form class="mh-search-panel" action="{{ route('home.search') }}" method="get" role="search">
+          <input type="search" name="q" placeholder="Search gifts, e.g. bottles, notebooks..." aria-label="Search products" maxlength="100" value="{{ request()->routeIs('home.search') ? request('q') : '' }}">
+          <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+        </form>
+      </details>
       <a href="{{ session()->has('userid') ? route('corporate.portal') : route('corporate.login') }}" class="mh-account-link"><i class="bi bi-person"></i> Account</a>
       <a href="{{ route('cart.index') }}" class="mh-account-link mh-cart"><i class="bi bi-cart3"></i> Cart <span class="mh-cart-count" id="cartCount">{{ $cartItemCount ?? 0 }}</span></a>
       <a href="https://wa.me/{{ $whatsappDigits }}" target="_blank" rel="noopener" class="mh-whatsapp"><i class="bi bi-whatsapp"></i> {{ $whatsapp }}</a>

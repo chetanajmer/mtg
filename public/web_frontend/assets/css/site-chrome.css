@@ -32,6 +32,16 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-account-link { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #15171a; white-space: nowrap; }
 .mh-account-link i { font-size: 19px; }
 .mh-account-link:hover { text-decoration: underline; text-underline-offset: 6px; }
+/* Header search: a "Search" button like Account; the field opens under it */
+.mh-search-menu { position: relative; }
+.mh-search-menu > summary { list-style: none; cursor: pointer; }
+.mh-search-menu > summary::-webkit-details-marker { display: none; }
+.mh-search-menu[open] > summary { text-decoration: underline; text-underline-offset: 6px; }
+.mh-search-panel { position: absolute; top: calc(100% + 14px); right: 0; z-index: 40; display: flex; align-items: center; gap: 6px; width: 360px; max-width: calc(100vw - 24px); padding: 5px 5px 5px 16px; background: #fff; border: 1.5px solid #f0d9a5; border-radius: 26px; box-shadow: 0 10px 28px rgba(60, 40, 10, .18); }
+.mh-search-panel input { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0; background: transparent; border: 0; outline: 0; font-family: inherit; font-size: 14.5px; color: #15171a; }
+.mh-search-panel button { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 36px; padding: 0; background: #c07f12; border: 0; border-radius: 18px; font-size: 15px; color: #fff; cursor: pointer; }
+.mh-search-panel button:hover { background: #a56c0c; }
+.mh-search-panel:focus-within { border-color: #c07f12; }
 .mh-cart { position: relative; }
 .mh-cart-count { position: absolute; top: -9px; left: 15px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #e0a02a; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; color: #fff; }
 .mh-whatsapp { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; background: #000; border-radius: 4px; color: #fff !important; font-size: 15px; font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
@@ -145,6 +155,9 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-account { gap: 14px; }
   .mh-account-link { font-size: 0; gap: 0; }
   .mh-account-link i { font-size: 22px; }
+  /* The search field spans the screen under the header; 16px text stops phones zooming in */
+  .mh-search-panel { position: fixed; top: auto; left: 12px; right: 12px; width: auto; max-width: none; margin-top: 12px; }
+  .mh-search-panel input { font-size: 16px; }
   .mh-whatsapp { height: 34px; padding: 0 10px; font-size: 13px; }
   .mh-logo { left: 12px; top: 37px; width: 76px; height: 92px; }
   .mh-logo img { width: 100%; }

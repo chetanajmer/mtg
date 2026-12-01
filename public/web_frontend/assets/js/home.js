@@ -19,10 +19,21 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Header menus close when something else is clicked
+  // Header menus (and the search field) close when something else is clicked
   document.addEventListener('click', function(event) {
-    document.querySelectorAll('.mh-menu[open], .mh-categories[open]').forEach(function(menu) {
+    document.querySelectorAll('.mh-menu[open], .mh-categories[open], .mh-search-menu[open]').forEach(function(menu) {
       if (!menu.contains(event.target)) { menu.open = false; }
+    });
+  });
+
+  // Header search: the cursor goes straight into the field; Esc closes it
+  document.querySelectorAll('.mh-search-menu').forEach(function(menu) {
+    const field = menu.querySelector('input');
+    menu.addEventListener('toggle', function() {
+      if (menu.open) { field.focus(); field.select(); }
+    });
+    menu.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
     });
   });
 
