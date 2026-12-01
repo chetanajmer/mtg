@@ -13,3 +13,8 @@ deployment:
     - /usr/bin/find $DEPLOYPATH -type d -exec chmod 755 {} \;
     - /usr/bin/find $DEPLOYPATH -type f -exec chmod 644 {} \;
     - /bin/chmod -R 775 $DEPLOYPATH/storage $DEPLOYPATH/bootstrap/cache
+    # Clear Laravel's compiled pages (same as "php artisan view:clear", no PHP path needed). rsync keeps
+    # the files' original dates, so a page compiled while a deploy was half-copied could otherwise stay
+    # stale or empty for good (that left /corporate/login blank on 1 Dec 2026). Laravel rebuilds them on
+    # the next visit; .gitignore in that folder is kept.
+    - /bin/rm -f $DEPLOYPATH/storage/framework/views/*.php
