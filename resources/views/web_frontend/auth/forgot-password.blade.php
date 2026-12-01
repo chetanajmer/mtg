@@ -6,7 +6,7 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/cart-auth.css') }}">
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/cart-auth.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/cart-auth.css')) }}">
 @endsection
 
 @section('content')
@@ -15,7 +15,7 @@
       <h2>Forgot <span class="auth-gold">Password?</span></h2>
       <p>Enter your email address and we'll send you a link to reset your password.</p>
       <div class="auth-side-img">
-        <img src="{{ asset('web_frontend/assets/images/product-main.jpg') }}" alt="More Than Giftz">
+        <img src="{{ asset('web_frontend/assets/images/auth-side.webp') }}" alt="More Than Giftz branded gift set: bottle, notebook, mug and gift box" width="1254" height="1254">
       </div>
     </div>
     <div class="auth-form-side">

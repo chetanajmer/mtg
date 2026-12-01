@@ -6,7 +6,7 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/cart-auth.css') }}">
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/cart-auth.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/cart-auth.css')) }}">
 @endsection
 
 @section('content')
@@ -151,7 +151,7 @@
       <h2>Welcome Back</h2>
       <p>Login to continue your corporate journey</p>
       <div class="auth-side-img">
-        <img src="{{ asset('web_frontend/assets/images/product-main.jpg') }}" alt="More Than Giftz">
+        <img src="{{ asset('web_frontend/assets/images/auth-side.webp') }}" alt="More Than Giftz branded gift set: bottle, notebook, mug and gift box" width="1254" height="1254">
       </div>
     </div>
     <div class="auth-form-side">
@@ -205,7 +205,7 @@
       <h2>Create Your <span class="auth-gold">Account</span></h2>
       <p>Register to unlock exclusive offers, save your favourite corporate gifts and explore more for your business needs.</p>
       <div class="auth-side-img">
-        <img src="{{ asset('web_frontend/assets/images/product-main.jpg') }}" alt="More Than Giftz">
+        <img src="{{ asset('web_frontend/assets/images/auth-side.webp') }}" alt="More Than Giftz branded gift set: bottle, notebook, mug and gift box" width="1254" height="1254">
       </div>
     </div>
     <div class="auth-form-side">
