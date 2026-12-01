@@ -11,11 +11,17 @@
     <div class="mh-results-head">
     <form class="mh-search mh-results-search" action="{{ route('home.search') }}" method="get" role="search">
       <i class="bi bi-search"></i>
-      <input type="search" name="q" value="{{ $query }}" placeholder="Search corporate gifts..." aria-label="Search corporate gifts" maxlength="100">
+      <input type="search" name="q" value="{{ $query }}" placeholder="Search corporate gifts..." aria-label="Search corporate gifts" maxlength="100" required>
       <button type="submit" class="mh-search-go" aria-label="Search"><i class="bi bi-arrow-right"></i></button>
     </form>
+    @php
+      // An empty search (no words, no product list) asks what to look for instead of reporting "nothing matched"
+      $emptySearch = $query === '' && $products->total() === 0;
+    @endphp
     <h1>{{ $heading }}</h1>
-    <p class="mh-results-count">{{ $products->total() }} {{ $products->total() === 1 ? 'product' : 'products' }}</p>
+    @unless($emptySearch)
+      <p class="mh-results-count">{{ $products->total() }} {{ $products->total() === 1 ? 'product' : 'products' }}</p>
+    @endunless
     </div>
     @if($products->count())
       <div class="mh-results-grid">
@@ -31,11 +37,24 @@
       @endif
     @else
       <div class="mh-no-results">
-        <i class="bi bi-search"></i>
-        <h2>Nothing matched that search</h2>
-        <p>Try a simpler word like "bottle" or "notebook", or let us help you choose.</p>
-        <a href="{{ route('planner.index') }}">Open the Budget Planner</a>
-        <a href="{{ url('contactus') }}">Talk to our team</a>
+        <span class="mh-no-results-icon"><i class="bi bi-search"></i></span>
+        @if($emptySearch)
+          <h2>What are you looking for?</h2>
+          <p>Type a product, occasion or material in the search above, or start with one of these.</p>
+        @else
+          <h2>No gifts matched &ldquo;{{ $query }}&rdquo;</h2>
+          <p>Check the spelling or try a simpler word. You could also start with one of these.</p>
+        @endif
+        <div class="mh-no-results-picks" aria-label="Popular searches">
+          <span>Popular searches</span>
+          @foreach(['Bottles' => 'bottle', 'Notebooks' => 'notebook', 'Mugs' => 'mug', 'Pens' => 'pen', 'Bags' => 'bag', 'Power banks' => 'power bank'] as $label => $word)
+            <a href="{{ route('home.search', ['q' => $word]) }}">{{ $label }}</a>
+          @endforeach
+        </div>
+        <div class="mh-no-results-actions">
+          <a href="{{ route('planner.index') }}" class="primary"><i class="bi bi-magic"></i> Plan with the Budget Planner</a>
+          <a href="{{ url('contactus') }}"><i class="bi bi-chat-dots"></i> Talk to our team</a>
+        </div>
       </div>
     @endif
   </section>

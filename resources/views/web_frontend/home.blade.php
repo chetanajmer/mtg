@@ -15,7 +15,7 @@
       <p>Discover, compare and find the perfect corporate gifts with AI</p>
       <form class="mh-search" action="{{ route('home.search') }}" method="get" role="search">
         <span class="mh-search-ai">Ai<i class="bi bi-stars"></i></span>
-        <input type="search" id="homeSearch" name="q" placeholder="Ask anything related to Gifts..." aria-label="Ask anything related to gifts" maxlength="100">
+        <input type="search" id="homeSearch" name="q" placeholder="Ask anything related to Gifts..." aria-label="Ask anything related to gifts" maxlength="100" required>
         <button type="button" class="mh-search-tool" id="voiceSearch" aria-label="Search by voice"><i class="bi bi-mic"></i></button>
         <button type="button" class="mh-search-tool" data-soon="Searching with a picture arrives with our AI search." aria-label="Search with a picture"><i class="bi bi-image"></i></button>
         <button type="submit" class="mh-search-go" aria-label="Search"><i class="bi bi-search"></i></button>

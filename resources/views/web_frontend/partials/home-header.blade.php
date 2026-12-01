@@ -48,7 +48,7 @@
       <details class="mh-search-menu">
         <summary class="mh-account-link" aria-label="Search products"><i class="bi bi-search"></i> Search</summary>
         <form class="mh-search-panel" action="{{ route('home.search') }}" method="get" role="search">
-          <input type="search" name="q" placeholder="Search gifts, e.g. bottles, notebooks..." aria-label="Search products" maxlength="100" value="{{ request()->routeIs('home.search') ? request('q') : '' }}">
+          <input type="search" name="q" placeholder="Search gifts, e.g. bottles, notebooks..." aria-label="Search products" maxlength="100" required value="{{ request()->routeIs('home.search') ? request('q') : '' }}">
           <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
         </form>
       </details>
