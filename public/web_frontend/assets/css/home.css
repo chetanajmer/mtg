@@ -84,6 +84,13 @@
 .mh-product-blank { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #f6f3ee; border-radius: 4px; font-size: 28px; color: #b9b2a6; }
 .mh-product-name { display: -webkit-box; min-height: 32px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: #15171a; }
 .mh-product-name:hover { color: #9a6b16; }
+/* The whole card opens the product: the name link stretches over the card (the save button stays on top) */
+.mh-product-name::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.mh-product { transition: box-shadow .15s; }
+.mh-product:hover, body.mtg-boxed .mh-results .mh-product:hover { box-shadow: 0 6px 18px rgba(30, 20, 5, .12); }
+.mh-product:hover .mh-product-name { color: #9a6b16; }
+.mh-product:has(.mh-product-name:focus-visible) { outline: 2px solid #c07f12; outline-offset: 2px; }
+.mh-product-name:focus-visible { outline: none; }
 .mh-product-sku { margin-top: 2px; font-size: 11.5px; color: #6a6e75; }
 .mh-product-price { margin-top: 3px; font-size: 14px; font-weight: 800; color: #15171a; }
 .mh-product-foot { display: flex; align-items: center; justify-content: space-between; min-height: 20px; margin-top: auto; padding-top: 3px; }
@@ -159,7 +166,11 @@
 
 /* Search results */
 .mh-results { min-height: 420px; padding: 28px 4% 40px; }
-.mh-results-search { max-width: 640px; margin-bottom: 24px; padding-left: 16px; box-shadow: none; }
+/* Results page search: same look as the header's search field */
+.mh-results-search { max-width: 640px; margin-bottom: 24px; padding: 0 6px 0 18px; box-shadow: none; }
+.mh-results-search input { font-size: 15px; }
+.mh-results-search .mh-search-go { width: 44px; font-size: 15px; }
+.mh-results-search:focus-within { border-color: #c07f12; box-shadow: 0 0 0 3px rgba(192, 127, 18, .12); }
 .mh-results h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; }
 .mh-results-count { margin: 2px 0 18px; font-size: 14px; color: #6a6e75; }
 /* Desktop: heading on the left, search on the right, so the search never sits under the logo box

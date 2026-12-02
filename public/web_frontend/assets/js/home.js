@@ -26,9 +26,19 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Header search: the cursor goes straight into the field; Esc closes it
+  // Header search: the cursor goes straight into the field; Esc closes it.
+  // On the search results page the page already has a search field, so the button jumps to that instead.
+  const pageSearch = document.querySelector('#resultsSearch input');
   document.querySelectorAll('.mh-search-menu').forEach(function(menu) {
     const field = menu.querySelector('input');
+    if (pageSearch) {
+      menu.querySelector('summary').addEventListener('click', function(event) {
+        event.preventDefault();
+        pageSearch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        pageSearch.focus({ preventScroll: true });
+        pageSearch.select();
+      });
+    }
     menu.addEventListener('toggle', function() {
       if (menu.open) { field.focus(); field.select(); }
     });

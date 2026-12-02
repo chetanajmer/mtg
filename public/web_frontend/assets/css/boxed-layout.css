@@ -64,7 +64,7 @@ body.mtg-boxed .mtg-page :is(section, article, aside, .card, .panel, .stat, .her
    Buttons, fields, pills, chips, badges, icons, dots and step markers keep their own shape. */
 body.mtg-boxed .mtg-page :is(article, section, aside, li, form, details, table, fieldset, .opl-row, .rp-download-grid > a, .asset-logo, .asset-doc,
   [class*="card"], [class*="panel"], [class*="box"], [class*="-row"], [class*="item"], [class*="empty"], [class*="tile"],
-  [class*="preview"], [class*="summary"], [class*="toolbar"], [class*="filter"], [class*="gallery"], [class*="quantity"], [class*="modal-content"]):not([class*="btn"]):not([class*="icon"]):not([class*="pill"]):not([class*="badge"]):not([class*="chip"]):not([class*="dot"]):not([class*="avatar"]):not([class*="tag"]):not([class*="check"]):not([class*="step"]):not([class*="swatch"]):not(input):not(button):not(select):not(textarea) {
+  [class*="preview"], [class*="summary"], [class*="toolbar"], [class*="filter"], [class*="gallery"], [class*="quantity"], [class*="modal-content"]):not([class*="btn"]):not([class*="icon"]):not([class*="pill"]):not([class*="badge"]):not([class*="chip"]):not([class*="dot"]):not([class*="avatar"]):not([class*="tag"]):not([class*="check"]):not([class*="step"]):not([class*="swatch"]):not(input):not(button):not(select):not(textarea):not(.mh-search) {
   border-radius: 0 !important;
 }
 
