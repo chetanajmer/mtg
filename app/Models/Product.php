@@ -99,4 +99,44 @@ class Product extends Model
         return (float) ($this->price ?? 0);
     }
 
+    /**
+     * The product's printing / branding techniques. Stored either as a JSON list or as "A,B,C".
+     */
+    public function brandingOptionList()
+    {
+        $value = (string) $this->branding_options;
+        $list = json_decode($value, true);
+        if (!is_array($list)) {
+            $list = explode(',', $value);
+        }
+
+        return array_values(array_unique(array_filter(array_map(function ($option) {
+            return is_string($option) ? trim($option) : '';
+        }, $list), 'strlen')));
+    }
+
+    /**
+     * The product's colours as [hex => name]; a colour missing from the Colors list is named by its hex code.
+     */
+    public function colorList()
+    {
+        $codes = json_decode((string) $this->colors, true);
+        $codes = is_array($codes) ? array_filter($codes, function ($code) {
+            return is_string($code) && preg_match('/^#[0-9a-f]{3,8}$/i', $code);
+        }) : [];
+        if (!$codes) {
+            return [];
+        }
+
+        $names = \Illuminate\Support\Facades\DB::table('colors')->pluck('name', 'code')
+            ->mapWithKeys(function ($name, $code) { return [strtolower($code) => $name]; });
+
+        $list = [];
+        foreach ($codes as $code) {
+            $list[strtolower($code)] = $names[strtolower($code)] ?? strtoupper($code);
+        }
+
+        return $list;
+    }
+
 }

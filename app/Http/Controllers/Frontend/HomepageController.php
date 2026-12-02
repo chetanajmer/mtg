@@ -464,8 +464,22 @@ class HomepageController extends Controller
 		if($orders->isEmpty()) {
 			abort(404);
 		}
-		return view('backend.orders.orderdetail',compact('orders'));
+		// The quote's details box and logo from the cart page, when the order came from one
+		$enquiry = \App\Models\Enquiry::where('orderid', $id)->first();
+		return view('backend.orders.orderdetail',compact('orders', 'enquiry'));
 
+	}
+
+	/**
+	 * Download the logo a customer attached to their quote (private storage, staff only).
+	 */
+	public function quoteLogo($id)
+	{
+		$enquiry = \App\Models\Enquiry::where('orderid', $id)->whereNotNull('logo_path')->firstOrFail();
+		if (!\Illuminate\Support\Facades\Storage::exists($enquiry->logo_path)) {
+			abort(404);
+		}
+		return \Illuminate\Support\Facades\Storage::download($enquiry->logo_path, $enquiry->logo_name ?: basename($enquiry->logo_path));
 	}
 
 	public function cart_order(Request $request)

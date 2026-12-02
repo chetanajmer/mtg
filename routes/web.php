@@ -733,6 +733,7 @@ Route::any('send_abandoned_mail', [OrderController::class, 'send_abandoned_mail'
 Route::any('printinvoice/{slug}', [HomepageController::class, 'printinvoice']);
 Route::any('deleteorder/{slug}', [HomepageController::class, 'deleteorder']);
 Route::any('orderdetails/{id}', [HomepageController::class, 'orderdetails']);
+Route::get('admin/orders/quote-logo/{id}', [HomepageController::class, 'quoteLogo'])->name('orders.quote-logo')->where('id', '[0-9]+');
 Route::any('update_orderstatus', [HomepageController::class, 'update_orderstatus'])->name('update_orderstatus');
 
 /*Flipbook*/

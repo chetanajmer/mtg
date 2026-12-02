@@ -30,6 +30,24 @@
                                 </div>
                             </div>
 
+                            @if($enquiry && ($enquiry->vat_no || $enquiry->event_name || $enquiry->event_date || $enquiry->delivery_date || $enquiry->attn || $enquiry->logo_path))
+                                <h5 class="text-muted text-uppercase">Quote details</h5>
+                                <table class="table table-bordered" style="margin-bottom: 20px;">
+                                    @foreach([
+                                        'VAT no.' => $enquiry->vat_no,
+                                        'Event / Exhibition' => $enquiry->event_name,
+                                        'Event / Exhibition date' => $enquiry->event_date ? \Carbon\Carbon::parse($enquiry->event_date)->format('d M Y') : null,
+                                        'Expected delivery' => $enquiry->delivery_date ? \Carbon\Carbon::parse($enquiry->delivery_date)->format('d M Y') : null,
+                                        'Attn' => $enquiry->attn,
+                                    ] as $label => $value)
+                                        @if($value)<tr><th style="width: 220px;">{{ $label }}</th><td>{{ $value }}</td></tr>@endif
+                                    @endforeach
+                                    @if($enquiry->logo_path)
+                                        <tr><th>Logo</th><td><a href="{{ route('orders.quote-logo', $enquiry->orderid) }}"><i class="fa fa-download"></i> {{ $enquiry->logo_name ?: 'Download logo' }}</a></td></tr>
+                                    @endif
+                                </table>
+                            @endif
+
                             @include('backend.orders.partials.order_items')
 
                             @if($order->additional_info)

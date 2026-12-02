@@ -17,7 +17,12 @@
                 $itemsTotal += $line;
             @endphp
             <tr>
-                <td>{{ $row->name }}</td>
+                <td>
+                    {{ $row->name }}
+                    @if($row->color || $row->printing_technique || $row->sample_requested)
+                        <br><small class="text-muted">{{ collect([$row->color ? 'Colour: ' . $row->color : null, $row->printing_technique ? 'Printing: ' . $row->printing_technique : null, $row->sample_requested ? 'Sample requested' : null])->filter()->implode(' · ') }}</small>
+                    @endif
+                </td>
                 <td>{{ $row->modelno ?: '-' }}</td>
                 <td class="text-right">{{ $row->quantity }}</td>
                 <td class="text-right">{{ $row->price !== null ? number_format($row->price, 2) : '-' }}</td>

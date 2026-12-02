@@ -8,7 +8,7 @@
   </tr>
   @foreach($items as $item)
   <tr>
-    <td style="padding:9px 8px;border-bottom:1px solid #efe7da;">{{ $item->name }}</td>
+    <td style="padding:9px 8px;border-bottom:1px solid #efe7da;">{{ $item->name }}@if($item->color_name || $item->printing_technique || $item->sample_requested)<br><span style="color:#6a6e75;font-size:12px;">{{ collect([$item->color_name ? 'Colour: ' . $item->color_name : null, $item->printing_technique ? 'Printing: ' . $item->printing_technique : null, $item->sample_requested ? 'Sample requested' : null])->filter()->implode(' · ') }}</span>@endif</td>
     <td style="padding:9px 8px;border-bottom:1px solid #efe7da;color:#6a6e75;">{{ $item->modelno ?: '-' }}</td>
     <td align="right" style="padding:9px 8px;border-bottom:1px solid #efe7da;">{{ $item->quantity }}</td>
     <td align="right" style="padding:9px 8px;border-bottom:1px solid #efe7da;">{{ $item->price > 0 ? number_format($item->price, 2) : 'To be confirmed' }}</td>

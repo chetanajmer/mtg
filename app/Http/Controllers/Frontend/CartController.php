@@ -51,17 +51,16 @@ class CartController extends Controller
 
         foreach ($items as $item) {
             $product = $products->get($item->product_id);
-            // The product's own main image (thumbnail / image1 / bulk image / MidOcean URL), or null if it has none
+            if ($product) {
+                $price = $product->priceForQuantity($item->quantity);
+                if ((float) $item->price !== $price) {
+                    $item->price = $price;
+                    $item->save();
+                }
+            }
+            // The product's own main image (thumbnail / image1 / bulk image / MidOcean URL), or null if it has none.
+            // Set after the save above: it is for display only and has no column.
             $item->image_url = $product ? $product->imageUrl() : null;
-            if (!$product) {
-                continue;
-            }
-
-            $price = $product->priceForQuantity($item->quantity);
-            if ((float) $item->price !== $price) {
-                $item->price = $price;
-                $item->save();
-            }
         }
 
         return $items;
@@ -84,6 +83,14 @@ class CartController extends Controller
         });
         $tax = round($subtotal * $this->taxRate(), 2);
         $total = $subtotal + $tax;
+
+        // The colours and printing techniques each line can pick from
+        $products = Product::whereIn('id', $items->pluck('product_id'))->get()->keyBy('id');
+        foreach ($items as $item) {
+            $product = $products->get($item->product_id);
+            $item->color_options = $product ? $product->colorList() : [];
+            $item->technique_options = $product ? $product->brandingOptionList() : [];
+        }
 
         return view('web_frontend.cart', compact('items', 'user', 'subtotal', 'tax', 'total'));
     }
@@ -194,8 +201,12 @@ class CartController extends Controller
 
     public function updateItem(Request $request, $id)
     {
+        // Any one of these can be changed on its own: quantity, colour, printing technique or sample request
         $request->validate([
-            'quantity' => 'required|integer|min:1',
+            'quantity' => 'sometimes|required|integer|min:1',
+            'color' => 'sometimes|nullable|string|max:100',
+            'printing_technique' => 'sometimes|nullable|string|max:191',
+            'sample_requested' => 'sometimes|boolean',
         ]);
 
         $item = $this->cartQuery()->where('id', $id)->first();
@@ -204,12 +215,26 @@ class CartController extends Controller
             return response()->json(['success' => false, 'message' => 'Item not found'], 404);
         }
 
-        $item->quantity = (int) $request->quantity;
         $product = Product::find($item->product_id);
-        if ($product) {
-            // Never less than the product's minimum order quantity
-            $item->quantity = max($item->quantity, $product->minOrderQuantity());
-            $item->price = $product->priceForQuantity($item->quantity);
+        if ($request->has('quantity')) {
+            $item->quantity = (int) $request->quantity;
+            if ($product) {
+                // Never less than the product's minimum order quantity
+                $item->quantity = max($item->quantity, $product->minOrderQuantity());
+                $item->price = $product->priceForQuantity($item->quantity);
+            }
+        }
+        // Only a colour / technique the product actually offers is kept
+        if ($request->has('color')) {
+            $color = strtolower((string) $request->color);
+            $item->color = $product && array_key_exists($color, $product->colorList()) ? $color : null;
+        }
+        if ($request->has('printing_technique')) {
+            $technique = (string) $request->printing_technique;
+            $item->printing_technique = $product && in_array($technique, $product->brandingOptionList(), true) ? $technique : null;
+        }
+        if ($request->has('sample_requested')) {
+            $item->sample_requested = $request->boolean('sample_requested');
         }
         $item->save();
 
@@ -235,6 +260,26 @@ class CartController extends Controller
         if (!session()->has('userid')) {
             return redirect()->route('cart.index');
         }
+
+        // The quote's details box and logo. Errors go in their own bag so they don't open the login popup.
+        $details = $request->validateWithBag('quote', [
+            'company' => 'nullable|string|max:191',
+            'address' => 'nullable|string|max:255',
+            'country_city' => 'nullable|string|max:191',
+            'vat_no' => 'nullable|string|max:100',
+            'event_name' => 'nullable|string|max:191',
+            'event_date' => 'nullable|date',
+            'delivery_date' => 'nullable|date|after_or_equal:today',
+            'attn' => 'nullable|string|max:191',
+            'logo' => ['nullable', 'file', 'max:20480', function ($attribute, $file, $fail) {
+                if (!in_array(strtolower($file->getClientOriginalExtension()), ['pdf', 'eps', 'ai'], true)) {
+                    $fail('The logo must be a PDF, EPS or AI file.');
+                }
+            }],
+        ], [
+            'delivery_date.after_or_equal' => 'The expected delivery date can\'t be in the past.',
+            'logo.max' => 'The logo file must be 20 MB or smaller.',
+        ]);
 
         $items = $this->refreshPrices($this->cartQuery()->orderBy('id')->get());
 
@@ -262,8 +307,12 @@ class CartController extends Controller
         $total = $subtotal + $tax;
 
         $customerName = trim(($user->fname ?? '') . ' ' . ($user->lname ?? '')) ?: 'Customer';
+        // What the customer typed in the details box, else what their account has
+        $company = ($details['company'] ?? null) ?: ($user->company ?? '');
+        $address = ($details['address'] ?? null) ?: ($user->address ?? null);
+        $countryCity = ($details['country_city'] ?? null) ?: (trim(implode(', ', array_filter([$user->city ?? null, $user->country ?? null]))) ?: null);
 
-        $enquiry = DB::transaction(function () use ($request, $items, $user, $customerName, $subtotal, $tax, $total) {
+        $enquiry = DB::transaction(function () use ($request, $details, $items, $user, $customerName, $company, $address, $countryCity, $subtotal, $tax, $total) {
             $orderid = \App\Models\Order::nextOrderNumber();
 
             $enquiry = new Enquiry();
@@ -271,7 +320,20 @@ class CartController extends Controller
             $enquiry->name = $customerName;
             $enquiry->email = $user->email ?? '';
             $enquiry->phone = $user->mobile ?? '';
-            $enquiry->company = $user->company ?? '';
+            $enquiry->company = $company;
+            $enquiry->address = $address;
+            $enquiry->country_city = $countryCity;
+            $enquiry->vat_no = $details['vat_no'] ?? null;
+            $enquiry->event_name = $details['event_name'] ?? null;
+            $enquiry->event_date = $details['event_date'] ?? null;
+            $enquiry->delivery_date = $details['delivery_date'] ?? null;
+            $enquiry->attn = $details['attn'] ?? null;
+            if ($request->hasFile('logo')) {
+                // Kept in private storage (storage/app/quote_logos); staff download it from the order page
+                $logo = $request->file('logo');
+                $enquiry->logo_name = mb_substr($logo->getClientOriginalName(), 0, 191);
+                $enquiry->logo_path = $logo->storeAs('quote_logos', $orderid . '-' . \Illuminate\Support\Str::random(10) . '.' . strtolower($logo->getClientOriginalExtension()));
+            }
             $enquiry->message = $request->message ?? 'Enquiry for cart items';
             $enquiry->subtotal = $subtotal;
             $enquiry->tax = $tax;
@@ -291,6 +353,8 @@ class CartController extends Controller
             $products = Product::whereIn('id', $items->pluck('product_id'))->get()->keyBy('id');
             foreach ($items as $item) {
                 $product = $products->get($item->product_id);
+                // The colour by name, for staff and the emails
+                $item->color_name = $item->color ? (($product ? $product->colorList() : [])[$item->color] ?? strtoupper($item->color)) : null;
                 $order = new Cartorder();
                 $order->orderid = $orderid;
                 $order->userid = $user->id ?? null;
@@ -307,7 +371,12 @@ class CartController extends Controller
                 $order->customer_name = $customerName;
                 $order->customer_email = $user->email ?? null;
                 $order->customer_phone = $user->mobile ?? null;
-                $order->customer_company = $user->company ?? null;
+                $order->customer_company = $company ?: null;
+                $order->customer_address = $address;
+                $order->customer_city = $countryCity;
+                $order->color = $item->color_name;
+                $order->printing_technique = $item->printing_technique;
+                $order->sample_requested = (bool) $item->sample_requested;
                 $order->additional_info = $request->message;
                 $order->save();
             }
