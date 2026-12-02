@@ -72,8 +72,10 @@
   @if($newArrivals->count())
   <section class="mh-section mh-arrivals">
     <div class="mh-arrivals-head">
-      <h2>New Arrivals</h2>
-      <span class="mh-pill">Just In</span>
+      <div>
+        <span class="mh-kicker">Just In</span>
+        <h2>New Arrivals</h2>
+      </div>
       <a href="{{ route('home.search', ['new' => 1]) }}" class="mh-view-all">View All New Arrivals <i class="bi bi-arrow-right"></i></a>
     </div>
     <div class="mh-carousel">
@@ -107,20 +109,13 @@
   @endif
 
   <section class="mh-why">
+    <span class="mh-kicker">More Than Giftz</span>
     <h2 class="mh-title">Why Choose Us</h2>
-    <p class="mh-why-sub">More Than Giftz — A Trusted Partner for Your Corporate Gifting Needs</p>
+    <p class="mh-why-sub">A trusted partner for your corporate gifting needs</p>
     <div class="mh-why-grid">
-      <div class="mh-why-col">
-        @foreach(config('home_page.why_left') as $item)
-          <div class="mh-why-item"><span><i class="bi {{ $item['icon'] }}"></i></span><div><strong>{{ $item['title'] }}</strong><p>{{ $item['text'] }}</p></div></div>
-        @endforeach
-      </div>
-      <img class="mh-why-gift" src="{{ asset('web_frontend/assets/images/home/why-gift.jpg') }}" alt="A black gift box tied with a gold ribbon" loading="lazy">
-      <div class="mh-why-col">
-        @foreach(config('home_page.why_right') as $item)
-          <div class="mh-why-item"><span><i class="bi {{ $item['icon'] }}"></i></span><div><strong>{{ $item['title'] }}</strong><p>{{ $item['text'] }}</p></div></div>
-        @endforeach
-      </div>
+      @foreach(array_merge(config('home_page.why_left'), config('home_page.why_right')) as $item)
+        <div class="mh-why-item"><span><i class="bi {{ $item['icon'] }}"></i></span><strong>{{ $item['title'] }}</strong><p>{{ $item['text'] }}</p></div>
+      @endforeach
     </div>
   </section>
 
