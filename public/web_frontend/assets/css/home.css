@@ -17,15 +17,15 @@
   .dashboard-wrapper { min-height: 730px; }
 }
 
-/* Hero */
-.mh-hero { position: relative; aspect-ratio: 1024 / 328; min-height: 260px; overflow: hidden; background: #f4dfcd url('../images/home/hero-banner.jpg') center 52% / cover no-repeat; }
+/* Hero (client's design, 2 Dec 2026): dimmed picture, white text, a dark see-through search bar */
+.mh-hero { position: relative; aspect-ratio: 3 / 1; min-height: 300px; overflow: hidden; background: #3a3b3d url('../images/home/hero-office.webp') center 60% / cover no-repeat; }
+.mh-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 20, 22, .42) 0%, rgba(20, 20, 22, .36) 55%, rgba(20, 20, 22, .68) 100%); }
 
-.mh-hero-center { position: absolute; top: 11%; left: 20%; right: 22.3%; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.mh-eyebrow { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; font-size: 11.5px; letter-spacing: 2px; color: #33363b; white-space: nowrap; }
-.mh-eyebrow::before, .mh-eyebrow::after { content: ''; width: 38px; height: 1px; background: #c98a1b; }
-.mh-hero h1 { margin: 0 0 3px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(30px, 3.6vw, 52px); font-weight: 700; line-height: 1.15; color: #15171a; }
-.mh-hero h1 em { font-style: normal; color: #c07f12; }
-.mh-hero-center > p { margin: 0 0 15px; font-size: clamp(14px, 1.45vw, 18px); color: #2b2d31; }
+.mh-hero-center { position: absolute; top: 13%; left: 12.5%; right: 12.5%; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mh-eyebrow { margin-bottom: 6px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(10px, .85vw, 12.5px); font-weight: 600; letter-spacing: 2px; color: #fff; white-space: nowrap; }
+.mh-hero h1 { margin: 0 0 clamp(10px, 1.5vw, 22px); font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 2.95vw, 44px); font-weight: 700; line-height: 1.15; color: #fff; }
+.mh-hero h1 em { font-style: normal; }
+.mh-hero-center > p { margin: 0 0 clamp(14px, 2.2vw, 30px); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(13px, 1.2vw, 17px); color: #fff; }
 .mh-search { display: flex; align-items: center; gap: 8px; width: 100%; height: 50px; padding: 0 7px 0 8px; background: #fff; border: 1.5px solid #f0d9a5; border-radius: 26px; box-shadow: 0 0 18px rgba(232, 180, 80, .55); }
 .mh-search-ai { display: flex; align-items: center; justify-content: center; flex: none; height: 36px; padding: 0 9px 0 11px; background: linear-gradient(180deg, #fff8e8, #f6e3ba); border-radius: 18px; font-size: 19px; font-weight: 800; color: #15171a; }
 .mh-search-ai i { font-size: 11px; color: #c07f12; }
@@ -36,17 +36,33 @@
 .mh-search-go { display: flex; align-items: center; justify-content: center; flex: none; width: 62px; height: 36px; padding: 0; background: #c07f12; border: 0; border-radius: 18px; font-size: 16px; color: #fff; cursor: pointer; }
 .mh-search-go:hover { background: #a56c0c; }
 .mh-search:focus-within { border-color: #c07f12; }
-.mh-hints { position: absolute; left: 10.2%; right: 11.6%; top: 77%; z-index: 3; display: grid; grid-template-columns: repeat(4, auto); align-items: center; justify-content: space-between; min-height: 34px; padding: 0 1.8%; background: #fff; border-radius: 17px; box-shadow: 0 4px 14px rgba(120, 85, 20, .13); font-size: clamp(10.5px, 1vw, 12.5px); color: #15171a; }
-.mh-hints a, .mh-hints button { display: flex; align-items: center; gap: 9px; padding: 3px 0; background: none; border: 0; font-size: inherit; color: #15171a; cursor: pointer; white-space: nowrap; }
-.mh-hints a:hover, .mh-hints button:hover { color: #9a6b16; }
-.mh-hints i { font-size: 1.4em; }
+/* The hero's own search bar (the header and results searches keep the light style above) */
+.mh-hero .mh-search { height: clamp(44px, 3.6vw, 52px); padding: 0 10px 0 12px; gap: 12px; background: rgba(28, 28, 30, .72); border: 1px solid rgba(255, 255, 255, .14); box-shadow: none; }
+.mh-hero .mh-search:focus-within { border-color: rgba(255, 255, 255, .6); }
+.mh-hero .mh-search-ai { height: 30px; padding: 0 7px 0 9px; background: #fff; border-radius: 5px; font-size: 21px; color: #15171a; }
+.mh-hero .mh-search-ai i { color: #15171a; }
+.mh-hero .mh-search input { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(14px, 1.1vw, 16px); color: #fff; }
+.mh-hero .mh-search input::placeholder { color: rgba(255, 255, 255, .72); }
+.mh-hero .mh-search-tool { color: #fff; }
+.mh-hero .mh-search-tool:hover { background: rgba(255, 255, 255, .14); }
+.mh-hero .mh-search-go { width: 50px; height: 30px; margin-left: 14px; background: #fff; border-radius: 15px; font-size: 19px; color: #15171a; }
+.mh-hero .mh-search-go:hover { background: #e9e9e9; }
 
-/* Shortcuts */
-.mh-shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px 3.8% 0; background: linear-gradient(180deg, #6d6e70, #5e5f61); border-radius: 6px; }
-.mh-shortcuts a, .mh-shortcuts button { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 38px; padding: 4px 8px; background: none; border: 0; font-size: 12.5px; font-weight: 600; color: #fff; cursor: pointer; }
-.mh-shortcuts > :not(:last-child)::after { content: ''; position: absolute; top: 9px; bottom: 9px; right: 0; width: 1px; background: rgba(255, 255, 255, .55); }
-.mh-shortcuts i { font-size: 21px; }
-.mh-shortcuts a:hover, .mh-shortcuts button:hover { color: #f4cf86; }
+/* Four hints along the bottom: icon over its name, thin white lines between */
+.mh-hints { position: absolute; left: 10%; right: 10%; bottom: 5%; z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; font-size: clamp(11px, 1vw, 14px); color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.mh-hints a, .mh-hints button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 4px 8px; background: none; border: 0; font-size: inherit; color: #fff; cursor: pointer; text-align: center; }
+.mh-hints > :not(:last-child)::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: rgba(255, 255, 255, .85); }
+.mh-hints a:hover, .mh-hints button:hover { color: #f4cf86; }
+.mh-hints i { font-size: 2.1em; line-height: 1; }
+
+/* Shortcuts: black round icons, each name curved over its circle, thin grey lines between */
+.mh-shortcuts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 22px 3% 18px; background: #fff; }
+.mh-shortcuts a { position: relative; display: flex; justify-content: center; color: #15171a; text-decoration: none; }
+.mh-shortcuts > :not(:last-child)::after { content: ''; position: absolute; top: 24%; bottom: 14%; right: 0; width: 1.5px; background: #8a8a8a; }
+.mh-shortcuts svg { width: 120px; height: 120px; overflow: visible; }
+.mh-shortcuts text { font-family: 'Playfair Display', Georgia, serif; font-size: 15.5px; font-weight: 700; fill: currentColor; }
+.mh-shortcut-icon { position: absolute; left: 50%; top: 72px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; background: #000; border-radius: 50%; color: #fff; font-size: 26px; transition: background .2s; }
+.mh-shortcuts a:hover .mh-shortcut-icon { background: #c07f12; }
 
 /* Categories */
 .mh-section { padding: 22px 2.8% 0; }
@@ -202,7 +218,7 @@
 .mh-no-results-actions a.primary { border-color: #c07f12; background: #c07f12; color: #fff; }
 .mh-no-results-actions a.primary:hover { border-color: #a56c0c; background: #a56c0c; }
 
-.mh-search-go:focus-visible, .mh-search-tool:focus-visible, .mh-hints a:focus-visible, .mh-hints button:focus-visible, .mh-shortcuts a:focus-visible, .mh-shortcuts button:focus-visible, .mh-arrow:focus-visible, .mh-footer-news button:focus-visible { outline: 2px solid #c07f12; outline-offset: 2px; }
+.mh-search-go:focus-visible, .mh-search-tool:focus-visible, .mh-hints a:focus-visible, .mh-hints button:focus-visible, .mh-shortcuts a:focus-visible, .mh-arrow:focus-visible, .mh-footer-news button:focus-visible { outline: 2px solid #c07f12; outline-offset: 2px; }
 
 @media (max-width: 1320px) {
 }
@@ -214,8 +230,11 @@
   .mh-categories-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mh-track { grid-auto-columns: calc((100% - 42px) / 4); }
   .mh-results-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mh-hints { grid-template-columns: repeat(2, auto); left: 22%; right: 24%; top: auto; bottom: 8px; padding: 4px 16px; border-radius: 14px; }
-  .mh-hero { aspect-ratio: auto; min-height: 340px; }
+  .mh-hero { aspect-ratio: auto; min-height: 380px; }
+  .mh-hero-center { left: 6%; right: 6%; }
+  .mh-hints { left: 4%; right: 4%; }
+  .mh-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 6px; }
+  .mh-shortcuts > :nth-child(3)::after { display: none; }
 }
 
 @media (max-width: 991px) {
@@ -239,10 +258,15 @@
   .mh-search input { font-size: 14px; padding: 0 3px; }
   .mh-search-tool { width: 30px; height: 30px; font-size: 16px; }
   .mh-search-go { width: 42px; height: 32px; }
-  .mh-hints { position: relative; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin-top: 14px; padding: 8px 14px; font-size: 13px; }
-  .mh-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 12px 16px 0; }
-  .mh-shortcuts a, .mh-shortcuts button { min-height: 46px; gap: 8px; font-size: 12px; }
-  .mh-shortcuts > :nth-child(2)::after { display: none; }
+  .mh-hero-center > p { margin-bottom: 18px; }
+  .mh-hero .mh-search { padding: 0 6px; gap: 4px; }
+  .mh-hero .mh-search-ai { height: 28px; font-size: 16px; }
+  .mh-hero .mh-search-go { width: 42px; margin-left: 4px; }
+  .mh-hints { position: relative; left: 0; right: 0; bottom: 0; z-index: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; margin-top: 22px; font-size: 12px; }
+  .mh-hints > :nth-child(2)::after { display: none; }
+  .mh-shortcuts { padding: 14px 8px 10px; }
+  .mh-shortcuts svg { width: 104px; height: 104px; }
+  .mh-shortcut-icon { top: 62px; width: 50px; height: 50px; font-size: 22px; }
   .mh-section { padding: 20px 16px 0; }
   .mh-categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mh-arrivals-head { flex-wrap: wrap; padding: 0; }

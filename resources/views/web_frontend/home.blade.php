@@ -22,18 +22,31 @@
       </form>
     </div>
     <div class="mh-hints">
-      <button type="button" data-focus-search><i class="bi bi-globe"></i> Search in any Language</button>
+      <button type="button" data-focus-search><i class="bi bi-translate"></i> Search in any Language</button>
       <button type="button" data-soon="Searching with a picture arrives with our AI search."><i class="bi bi-camera"></i> Search with Product Pics</button>
-      <a href="{{ route('planner.index') }}"><i class="bi bi-cash-coin"></i> Search with your Budget</a>
-      <a href="{{ $ordersUrl }}"><i class="bi bi-box-seam"></i> Track your Order with Invoice no.</a>
+      <a href="{{ route('planner.index') }}"><i class="bi bi-coin"></i> Search with your Budget</a>
+      <a href="{{ $ordersUrl }}"><i class="bi bi-boxes"></i> Track your Order with Invoice no.</a>
     </div>
   </section>
 
+  {{-- Round icons with their name curved over the top (client's design, 2 Dec 2026) --}}
   <nav class="mh-shortcuts" aria-label="Shortcuts">
-    <a href="{{ route('corporate.portal') }}"><i class="bi bi-person-gear"></i> Customer Portal</a>
-    <a href="/annual-corporate-membership"><i class="bi bi-person-vcard"></i> Annual Membership Contract</a>
-    <a href="{{ route('planner.index') }}"><i class="bi bi-coin"></i> Budget Planner</a>
-    <button type="button" data-soon="Compare Products is coming soon."><i class="bi bi-sliders"></i> Compare Products</button>
+    @foreach([
+      ['Customer Portal', route('corporate.portal'), 'bi-person-gear'],
+      ['Annual Membership', '/annual-corporate-membership', 'bi-person-vcard'],
+      ['Budget Planner', route('planner.index'), 'bi-database'],
+      ['Compare Products', route('compare.products'), 'bi-boxes'],
+      ['Order Tracking', route('track.form'), 'bi-box-seam'],
+      ['Product Like', route('collections.all'), 'bi-box2-heart'],
+    ] as [$label, $url, $icon])
+      <a href="{{ $url }}" aria-label="{{ $label }}">
+        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <path id="mhArc{{ $loop->index }}" d="M 13 72 A 47 47 0 0 1 107 72" fill="none"/>
+          <text><textPath href="#mhArc{{ $loop->index }}" startOffset="50%" text-anchor="middle">{{ $label }}</textPath></text>
+        </svg>
+        <span class="mh-shortcut-icon"><i class="bi {{ $icon }}"></i></span>
+      </a>
+    @endforeach
   </nav>
 
   <section class="mh-section">
