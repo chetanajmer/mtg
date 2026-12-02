@@ -13,7 +13,7 @@
       <span class="mh-eyebrow">CORPORATE GIFTING SOLUTIONS</span>
       <h1>Where should we <em>begin?</em></h1>
       <p>Discover, compare and find the perfect corporate gifts with AI</p>
-      <form class="mh-search" action="{{ route('home.search') }}" method="get" role="search">
+      <form class="mh-search" action="{{ route('home.search') }}" method="get" role="search" data-assistant="{{ route('assistant.ask') }}">
         <span class="mh-search-ai">Ai<i class="bi bi-stars"></i></span>
         <input type="search" id="homeSearch" name="q" placeholder="Ask anything related to Gifts..." aria-label="Ask anything related to gifts" maxlength="100" required>
         <button type="button" class="mh-search-tool" id="voiceSearch" aria-label="Search by voice"><i class="bi bi-mic"></i></button>
@@ -137,5 +137,26 @@
   </section>
 
   <div class="mh-toast" id="homeToast" role="status" hidden></div>
+
+  {{-- AI shopping assistant: opens when the hero search is used (shop-assistant.js) --}}
+  <div class="mh-ai" id="shopAssistant" role="dialog" aria-modal="true" aria-labelledby="shopAssistantTitle" hidden>
+    <div class="mh-ai-box">
+      <div class="mh-ai-head">
+        <h2 id="shopAssistantTitle"><span class="mh-ai-badge">Ai<i class="bi bi-stars"></i></span> Gift Assistant</h2>
+        <button type="button" class="mh-ai-new" id="shopAssistantNew"><i class="bi bi-plus-lg"></i> New chat</button>
+        <button type="button" class="mh-ai-close" id="shopAssistantClose" aria-label="Close the assistant"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="mh-ai-log" id="shopAssistantLog" aria-live="polite"></div>
+      <form class="mh-ai-form" id="shopAssistantForm">
+        <input type="text" id="shopAssistantInput" maxlength="500" placeholder="Ask a follow-up question..." aria-label="Ask the gift assistant" autocomplete="off" required>
+        <button type="submit" aria-label="Send"><i class="bi bi-arrow-up"></i></button>
+      </form>
+      <p class="mh-ai-note">Answers are AI-generated and can be wrong. Prices and stock are confirmed in your quotation.</p>
+    </div>
+  </div>
 </main>
+@endsection
+
+@section('scripts')
+<script src="{{ asset('web_frontend/assets/js/shop-assistant.js') }}?v={{ filemtime(public_path('web_frontend/assets/js/shop-assistant.js')) }}"></script>
 @endsection

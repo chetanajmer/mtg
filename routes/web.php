@@ -85,6 +85,8 @@ Route::any('404', [HomepageController::class, 'fileerror'])->name('fileerror');
 
 Route::any('/', [HomepageController::class, 'index']);
 Route::get('/search', [HomepageController::class, 'search'])->name('home.search');
+// The homepage's AI shopping assistant (config/shop_assistant.php)
+Route::post('/assistant/ask', [App\Http\Controllers\Frontend\ShopAssistantController::class, 'ask'])->name('assistant.ask')->middleware('throttle:15,1');
 Route::get('product/{slug}', [HomepageController::class, 'webProduct'])->name('web.product');
 Route::any('product/{product_slug}/{slug}', [HomepageController::class, 'variationproduct'])->name('variationproduct');
 Route::any('variant_price', [HomepageController::class, 'variant_price'])->name('variant_price');
