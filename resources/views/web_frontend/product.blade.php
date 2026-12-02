@@ -274,7 +274,7 @@
                 <div class="option-label">Quantity</div>
                 <div class="quantity-box">
                   <button id="qtyMinus" type="button" class="qty-btn" disabled>−</button>
-                  <input id="quantity" type="text" value="{{ $moq }}" class="qty-input" readonly tabindex="-1" aria-label="Quantity" style="cursor: default;">
+                  <input id="quantity" type="text" value="{{ $moq }}" class="qty-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Quantity, minimum {{ $moq }}">
                   <button id="qtyPlus" type="button" class="qty-btn">+</button>
                 </div>
               </div>
@@ -672,6 +672,16 @@ document.addEventListener('DOMContentLoaded', function() {
     if (qtyMinus && qtyPlus && quantityInput) {
         qtyMinus.addEventListener('click', function() { setQty(currentQty() - 1); });
         qtyPlus.addEventListener('click', function() { setQty(currentQty() + 1); });
+        // Typing a quantity: digits only, the total follows as you type, and anything below the MOQ becomes the MOQ when you leave the box
+        quantityInput.addEventListener('input', function() {
+            const digits = quantityInput.value.replace(/[^0-9]/g, '');
+            if (digits !== quantityInput.value) { quantityInput.value = digits; }
+            refreshTotal();
+        });
+        quantityInput.addEventListener('change', function() { setQty(currentQty()); });
+        quantityInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') { e.preventDefault(); quantityInput.blur(); }
+        });
         refreshTotal();
     }
 

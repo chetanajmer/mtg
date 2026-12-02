@@ -92,34 +92,16 @@
               <h3>@if($item->product_url)<a href="{{ $item->product_url }}">{{ $item->name }}</a>@else{{ $item->name }}@endif</h3>
               <span class="qc-sku">SKU: {{ $item->modelno ?? 'N/A' }}</span>
               <p class="qc-blurb">Premium quality corporate gift item with custom branding options available.</p>
-              <div class="qc-opts">
+              {{-- What the customer chose on the product page (shown, not editable here) --}}
+              <dl class="qc-opts">
                 @if(count($item->color_options))
-                <label class="qc-opt"><span>Product Color :</span>
-                  <select data-field="color" aria-label="Product colour for {{ $item->name }}">
-                    <option value="">Select</option>
-                    @foreach($item->color_options as $code => $colorName)
-                      <option value="{{ $code }}" @if($item->color === $code) selected @endif>{{ $colorName }}</option>
-                    @endforeach
-                  </select>
-                </label>
+                <div class="qc-opt"><dt>Product Color :</dt><dd>{{ $item->color ? ucfirst($item->color_options[$item->color] ?? strtoupper($item->color)) : 'Not chosen' }}</dd></div>
                 @endif
-                @if(count($item->technique_options))
-                <label class="qc-opt"><span>Printing Technique :</span>
-                  <select data-field="printing_technique" aria-label="Printing technique for {{ $item->name }}">
-                    <option value="">Select</option>
-                    @foreach($item->technique_options as $technique)
-                      <option value="{{ $technique }}" @if($item->printing_technique === $technique) selected @endif>{{ $technique }}</option>
-                    @endforeach
-                  </select>
-                </label>
+                @if($item->has_techniques)
+                <div class="qc-opt"><dt>Printing Technique :</dt><dd>{{ $item->printing_technique ?: 'Not chosen' }}</dd></div>
                 @endif
-                <label class="qc-opt"><span>Request for Sample :</span>
-                  <select data-field="sample_requested" aria-label="Request a sample of {{ $item->name }}">
-                    <option value="0">No</option>
-                    <option value="1" @if($item->sample_requested) selected @endif>Yes</option>
-                  </select>
-                </label>
-              </div>
+                <div class="qc-opt"><dt>Request for Sample :</dt><dd>{{ $item->sample_requested ? 'Yes' : 'No' }}</dd></div>
+              </dl>
             </div>
           </div>
           <div class="qc-cell qc-qty" data-label="Quantity">
@@ -408,19 +390,6 @@ function clearCart() {
     headers: { 'X-CSRF-TOKEN': csrfToken }
   }).then(() => location.reload());
 }
-
-// A line's colour, printing technique or sample request is saved as soon as it is picked
-document.querySelectorAll('.qc-row[data-item] select[data-field]').forEach(function (select) {
-  select.addEventListener('change', function () {
-    const body = {};
-    body[select.dataset.field] = select.value;
-    fetch('/cart/item/' + select.closest('.qc-row').dataset.item, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' },
-      body: JSON.stringify(body)
-    });
-  });
-});
 
 // The details box is kept in this browser, so changing a quantity (which reloads) or logging in doesn't lose it
 const quoteForm = document.getElementById('quoteForm');

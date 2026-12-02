@@ -90,8 +90,9 @@ class CartController extends Controller
             $product = $products->get($item->product_id);
             // Its product page, while the product is still online
             $item->product_url = $product && $product->is_active === 'online' ? route('web.product', $product->slug) : null;
+            // Colour names for the choices shown on the line; the techniques only decide whether that line shows
             $item->color_options = $product ? $product->colorList() : [];
-            $item->technique_options = $product ? $product->brandingOptionList() : [];
+            $item->has_techniques = $product && count($product->brandingOptionList()) > 0;
         }
 
         return view('web_frontend.cart', compact('items', 'user', 'subtotal', 'tax', 'total'));
@@ -232,12 +233,8 @@ class CartController extends Controller
 
     public function updateItem(Request $request, $id)
     {
-        // Any one of these can be changed on its own: quantity, colour, printing technique or sample request
         $request->validate([
-            'quantity' => 'sometimes|required|integer|min:1',
-            'color' => 'sometimes|nullable|string|max:100',
-            'printing_technique' => 'sometimes|nullable|string|max:191',
-            'sample_requested' => 'sometimes|boolean',
+            'quantity' => 'required|integer|min:1',
         ]);
 
         $item = $this->cartQuery()->where('id', $id)->first();
@@ -246,16 +243,13 @@ class CartController extends Controller
             return response()->json(['success' => false, 'message' => 'Item not found'], 404);
         }
 
+        $item->quantity = (int) $request->quantity;
         $product = Product::find($item->product_id);
-        if ($request->has('quantity')) {
-            $item->quantity = (int) $request->quantity;
-            if ($product) {
-                // Never less than the product's minimum order quantity
-                $item->quantity = max($item->quantity, $product->minOrderQuantity());
-                $item->price = $product->priceForQuantity($item->quantity);
-            }
+        if ($product) {
+            // Never less than the product's minimum order quantity
+            $item->quantity = max($item->quantity, $product->minOrderQuantity());
+            $item->price = $product->priceForQuantity($item->quantity);
         }
-        $this->applyOptions($item, $product, $request);
         $item->save();
 
         return response()->json(['success' => true, 'price' => (float) $item->price, 'quantity' => (int) $item->quantity]);
