@@ -49,13 +49,27 @@
     @endforeach
   </nav>
 
-  <section class="mh-section">
-    <h2 class="mh-title">Search by Category</h2>
-    <div class="mh-categories-grid">
+  {{-- Every category; on larger screens the row slides sideways as the page scrolls down (home.js) --}}
+  @if(count($categoryCards))
+  <section class="mh-cats" id="homeCategories" aria-label="Search by Category">
+    <div class="mh-cats-sticky">
+      <div class="mh-cats-head">
+        <div>
+          <span class="mh-kicker">{{ count($categoryCards) }} Categories</span>
+          <h2>Search by Category</h2>
+        </div>
+        <div class="mh-cats-progress" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="mh-cats-viewport">
+        <div class="mh-cats-track">
       @foreach($categoryCards as $card)
       <article class="mh-cat">
         <a href="{{ $card['url'] }}" class="mh-cat-top">
-          <img src="{{ $card['image'] }}" alt="" loading="lazy">
+          @if($card['image'])
+            <img src="{{ $card['image'] }}" alt="" loading="lazy">
+          @else
+            <span class="mh-cat-blank" aria-hidden="true"><i class="bi bi-gift"></i></span>
+          @endif
           <h3 class="mh-cat-title">{{ $card['title'] }}</h3>
         </a>
         <ul>
@@ -66,8 +80,11 @@
         <a href="{{ $card['url'] }}" class="mh-cat-all">View All <i class="bi bi-chevron-right"></i></a>
       </article>
       @endforeach
+        </div>
+      </div>
     </div>
   </section>
+  @endif
 
   @if($newArrivals->count())
   <section class="mh-section mh-arrivals">

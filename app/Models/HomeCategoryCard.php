@@ -38,32 +38,40 @@ class HomeCategoryCard extends Model
     }
 
     /**
-     * The cards the homepage shows: switched on, with a category that is online. Each card's links are
-     * the chosen subcategories that are still online, or, if none were chosen, the category's first four.
-     * @return array of ['title', 'image', 'url', 'links' => [['label', 'url']]]
+     * Every online category, for the homepage's Search by Category slider. Categories with a card come first
+     * in the cards' order and use the card's picture, title and links; a card switched off hides its category.
+     * The rest follow in the Categories order, with no picture (the page shows a plain panel) and their first
+     * four subcategories. Links are the chosen subcategories that are still online, else the first four.
+     * @return array of ['title', 'image' (or null), 'url', 'links' => [['label', 'url']]]
      */
     public static function forHome()
     {
-        $cards = self::where('is_active', true)->ordered()
-            ->whereHas('category', function ($q) { $q->where('is_active', 'online'); })
-            ->with('category')->get();
-        $subcategories = Subcategory::where('is_active', 'online')->whereIn('catid', $cards->pluck('category_id')->all())
+        $categories = Category::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['id', 'catname', 'slug']);
+        $cards = self::ordered()->get()->keyBy('category_id');
+        $subcategories = Subcategory::where('is_active', 'online')->whereIn('catid', $categories->pluck('id')->all())
             ->orderBy('ranking')->orderBy('id')->get(['id', 'catid', 'catname', 'slug'])->groupBy('catid');
 
-        return $cards->map(function ($card) use ($subcategories) {
-            $own = $subcategories->get($card->category_id, collect());
-            $chosen = array_map('intval', $card->subcategory_ids ?: []);
-            $links = $chosen
-                ? $own->whereIn('id', $chosen)->sortBy(function ($sub) use ($chosen) { return array_search($sub->id, $chosen); })
-                : $own;
-            return [
-                'title' => $card->title ?: $card->category->catname,
-                'image' => $card->imageUrl(),
-                'url' => url('category/' . $card->category->slug),
-                'links' => $links->take(self::MAX_LINKS)->map(function ($sub) {
-                    return ['label' => $sub->catname, 'url' => url('subcategory/' . $sub->slug)];
-                })->values()->all(),
-            ];
-        })->all();
+        $withCard = $categories->filter(function ($category) use ($cards) { return $cards->has($category->id); })
+            ->sortBy(function ($category) use ($cards) { return [$cards[$category->id]->ranking, $cards[$category->id]->id]; });
+        $without = $categories->reject(function ($category) use ($cards) { return $cards->has($category->id); });
+
+        return $withCard->concat($without)
+            ->reject(function ($category) use ($cards) { return $cards->has($category->id) && !$cards[$category->id]->is_active; })
+            ->map(function ($category) use ($cards, $subcategories) {
+                $card = $cards->get($category->id);
+                $own = $subcategories->get($category->id, collect());
+                $chosen = $card ? array_map('intval', $card->subcategory_ids ?: []) : [];
+                $links = $chosen
+                    ? $own->whereIn('id', $chosen)->sortBy(function ($sub) use ($chosen) { return array_search($sub->id, $chosen); })
+                    : $own;
+                return [
+                    'title' => ($card ? $card->title : null) ?: $category->catname,
+                    'image' => $card ? $card->imageUrl() : null,
+                    'url' => url('category/' . $category->slug),
+                    'links' => $links->take(self::MAX_LINKS)->map(function ($sub) {
+                        return ['label' => $sub->catname, 'url' => url('subcategory/' . $sub->slug)];
+                    })->values()->all(),
+                ];
+            })->values()->all();
     }
 }

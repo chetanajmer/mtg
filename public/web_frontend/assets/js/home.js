@@ -262,6 +262,63 @@ document.addEventListener('DOMContentLoaded', function() {
     requestAnimationFrame(frame);
   }
 
+  // Search by Category: on larger screens the section stays in view while scrolling down moves the row of
+  // categories sideways, start to end. On phones (or with reduced motion) the row is swiped instead.
+  const cats = document.getElementById('homeCategories');
+  if (cats) {
+    const catsTrack = cats.querySelector('.mh-cats-track');
+    const catsViewport = cats.querySelector('.mh-cats-viewport');
+    const catsBar = cats.querySelector('.mh-cats-progress span');
+    const scrolly = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+    let distance = 0;
+    let ticking = false;
+
+    function catsUpdate() {
+      ticking = false;
+      if (!cats.classList.contains('is-scrolly')) {
+        const max = catsViewport.scrollWidth - catsViewport.clientWidth;
+        catsBar.style.transform = 'scaleX(' + (max > 0 ? catsViewport.scrollLeft / max : 0) + ')';
+        return;
+      }
+      const progress = distance > 0 ? Math.min(1, Math.max(0, -cats.getBoundingClientRect().top / distance)) : 0;
+      catsTrack.style.transform = 'translateX(' + (-progress * distance) + 'px)';
+      catsBar.style.transform = 'scaleX(' + progress + ')';
+    }
+
+    function catsQueue() {
+      if (!ticking) { ticking = true; requestAnimationFrame(catsUpdate); }
+    }
+
+    function catsLayout() {
+      cats.classList.toggle('is-scrolly', scrolly.matches);
+      catsTrack.style.transform = '';
+      cats.style.height = '';
+      if (scrolly.matches) {
+        // The section is as tall as the screen plus the sideways distance, so scrolling through it moves the row end to end
+        distance = Math.max(0, catsTrack.scrollWidth - catsViewport.clientWidth);
+        cats.style.height = (window.innerHeight + distance) + 'px';
+      }
+      catsUpdate();
+    }
+
+    // A keyboard user tabbing to a card off to the side: scroll the page to where that card is in view
+    catsTrack.addEventListener('focusin', function(e) {
+      if (!cats.classList.contains('is-scrolly') || distance <= 0) { return; }
+      const card = e.target.closest('.mh-cat');
+      if (!card) { return; }
+      const progress = Math.min(1, Math.max(0, (card.offsetLeft - catsViewport.clientWidth / 2 + card.offsetWidth / 2) / distance));
+      const top = cats.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top + progress * distance);
+    });
+
+    window.addEventListener('scroll', catsQueue, { passive: true });
+    catsViewport.addEventListener('scroll', catsQueue, { passive: true });
+    window.addEventListener('resize', catsLayout);
+    window.addEventListener('load', catsLayout); // pictures loaded: widths are final
+    if (scrolly.addEventListener) { scrolly.addEventListener('change', catsLayout); }
+    catsLayout();
+  }
+
   // Our Brands and Our Clientele: each row of logos moves in a never-ending loop
   document.querySelectorAll('.mh-logo-row').forEach(function(row) {
     const logos = Array.from(row.children);

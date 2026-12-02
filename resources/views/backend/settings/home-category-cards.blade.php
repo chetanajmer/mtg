@@ -18,7 +18,7 @@ window.location.href = "{{url('/admin')}}";</script>
                             <div class="col-sm-12">
                                 <h4 class="page-title">Home Category Cards</h4>
                                 <ol class="breadcrumb">
-                                    <li>The cards under Search by Category on the homepage, also listed in the footer's Categories column. Six fit in one row.</li>
+                                    <li>Every online category shows in the homepage's Search by Category slider. Add a card here to give a category its picture, title and links; categories without a card follow after these, on a plain grey panel. Untick "On website" to hide a category from the slider.</li>
                                 </ol>
                             </div>
                         </div>
@@ -63,7 +63,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                 </div>
                                 <div class="col-sm-12" style="margin-top: 12px;">
                                     <button type="submit" class="btn btn-info waves-effect waves-light">Add card</button>
-                                    <span class="hcc-note" style="margin-left: 10px;">Square picture, JPG, PNG or WEBP, up to 2 MB. 520 × 520 matches the current cards.</span>
+                                    <span class="hcc-note" style="margin-left: 10px;">Square picture, JPG, PNG or WEBP, up to 2 MB. 800 × 800 looks sharp in the slider.</span>
                                 </div>
                             </form>
                         </div>
