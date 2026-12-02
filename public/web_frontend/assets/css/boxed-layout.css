@@ -93,7 +93,8 @@ body.mtg-boxed .dashboard-wrapper .rp-range { margin: 0; padding: 0 4px; }
 
 /* ---------- Product, cart, track order, order details, quote sent ---------- */
 body.mtg-boxed .mtg-page > .container-fluid { padding-left: 0; padding-right: 0; }
-body.mtg-boxed .mtg-page > .container-fluid:has(> .breadcrumb-row) { padding: 0 16px; }
+/* The breadcrumb strip runs edge to edge (no grey either side); the text stays where it was */
+body.mtg-boxed .mtg-page > .container-fluid:has(> .breadcrumb-row) { width: auto; margin-left: calc(-1 * var(--mb-edge)); margin-right: calc(-1 * var(--mb-edge)); padding: 0 calc(16px + var(--mb-edge)); }
 body.mtg-boxed .product-section, body.mtg-boxed .cart-section, body.mtg-boxed .ot, body.mtg-boxed .op, body.mtg-boxed .es-section { padding-top: 0; padding-bottom: 0; }
 body.mtg-boxed .product-section > .row, body.mtg-boxed .cart-section > .row { --bs-gutter-x: var(--mb-gap); --bs-gutter-y: var(--mb-gap); margin: 0; }
 body.mtg-boxed .product-section > .row > [class*="col-"], body.mtg-boxed .cart-section > .row > [class*="col-"] { padding-left: 0; padding-right: 0; }
