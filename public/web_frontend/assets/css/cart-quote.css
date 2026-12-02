@@ -151,3 +151,8 @@
   .qc-summary { padding: 16px 20px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Product picture and name open the product page */
+.qc-info h3 a { color: inherit; text-decoration: none; }
+.qc-info h3 a:hover { text-decoration: underline; }
+a.qc-img:hover img { opacity: .85; }

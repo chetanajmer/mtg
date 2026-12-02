@@ -561,6 +561,14 @@ input {
   background: #fff;
 }
 
+/* Request a Sample switched on: it goes into the quote with Add to Quote */
+.sample-button.selected,
+.sample-button.selected:hover {
+  border-color: #15171a;
+  background: #15171a;
+  color: #fff;
+}
+
 .quote-button i,
 .sample-button i {
   margin-right: 8px;

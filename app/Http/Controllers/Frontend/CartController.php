@@ -88,6 +88,8 @@ class CartController extends Controller
         $products = Product::whereIn('id', $items->pluck('product_id'))->get()->keyBy('id');
         foreach ($items as $item) {
             $product = $products->get($item->product_id);
+            // Its product page, while the product is still online
+            $item->product_url = $product && $product->is_active === 'online' ? route('web.product', $product->slug) : null;
             $item->color_options = $product ? $product->colorList() : [];
             $item->technique_options = $product ? $product->brandingOptionList() : [];
         }
@@ -97,9 +99,13 @@ class CartController extends Controller
 
     public function addItem(Request $request)
     {
+        // The colour, printing technique and sample request picked on the product page are optional
         $request->validate([
             'product_id' => 'required|exists:products,id',
             'quantity' => 'nullable|integer|min:1',
+            'color' => 'sometimes|nullable|string|max:100',
+            'printing_technique' => 'sometimes|nullable|string|max:191',
+            'sample_requested' => 'sometimes|boolean',
         ]);
 
         $product = Product::find($request->product_id);
@@ -107,20 +113,26 @@ class CartController extends Controller
             return response()->json(['success' => false, 'message' => 'This product is no longer available.'], 422);
         }
 
-        // Adding the same product again doesn't add it twice; the quantity is changed on the quote cart page
-        if ($this->cartQuery()->where('product_id', $product->id)->exists()) {
+        // Adding the same product again doesn't add it twice; the quantity is changed on the quote cart page.
+        // The choices just made on the product page replace the line's earlier ones.
+        $existing = $this->cartQuery()->where('product_id', $product->id)->first();
+        if ($existing) {
+            $this->applyOptions($existing, $product, $request);
+            $existing->save();
             $lines = $this->lineCount();
             return response()->json([
                 'success' => false,
                 'already' => true,
-                'message' => 'This product is already in your quote.',
+                'message' => 'This product is already in your quote. Your choices have been updated.',
                 'cart_url' => route('cart.index'),
                 'count' => $lines,
                 'items' => $lines,
             ]);
         }
 
-        $this->addProductToCart($product, $request->quantity);
+        $item = $this->addProductToCart($product, $request->quantity);
+        $this->applyOptions($item, $product, $request);
+        $item->save();
 
         // Both are the number of lines, which is what the header cart badge shows
         $lines = $this->lineCount();
@@ -199,6 +211,25 @@ class CartController extends Controller
         return $item;
     }
 
+    /**
+     * Sets the colour, printing technique and sample request sent in the request (only the ones sent).
+     * Only a colour / technique the product actually offers is kept. Does not save.
+     */
+    private function applyOptions(CartItem $item, $product, Request $request)
+    {
+        if ($request->has('color')) {
+            $color = strtolower((string) $request->color);
+            $item->color = $product && array_key_exists($color, $product->colorList()) ? $color : null;
+        }
+        if ($request->has('printing_technique')) {
+            $technique = (string) $request->printing_technique;
+            $item->printing_technique = $product && in_array($technique, $product->brandingOptionList(), true) ? $technique : null;
+        }
+        if ($request->has('sample_requested')) {
+            $item->sample_requested = $request->boolean('sample_requested');
+        }
+    }
+
     public function updateItem(Request $request, $id)
     {
         // Any one of these can be changed on its own: quantity, colour, printing technique or sample request
@@ -224,18 +255,7 @@ class CartController extends Controller
                 $item->price = $product->priceForQuantity($item->quantity);
             }
         }
-        // Only a colour / technique the product actually offers is kept
-        if ($request->has('color')) {
-            $color = strtolower((string) $request->color);
-            $item->color = $product && array_key_exists($color, $product->colorList()) ? $color : null;
-        }
-        if ($request->has('printing_technique')) {
-            $technique = (string) $request->printing_technique;
-            $item->printing_technique = $product && in_array($technique, $product->brandingOptionList(), true) ? $technique : null;
-        }
-        if ($request->has('sample_requested')) {
-            $item->sample_requested = $request->boolean('sample_requested');
-        }
+        $this->applyOptions($item, $product, $request);
         $item->save();
 
         return response()->json(['success' => true, 'price' => (float) $item->price, 'quantity' => (int) $item->quantity]);

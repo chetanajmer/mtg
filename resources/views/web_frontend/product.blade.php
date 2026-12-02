@@ -235,44 +235,32 @@
             @endif
             @endif
 
-            @if($product->colors)
-            @php
-              $colors = json_decode($product->colors, true);
-              $colors = is_array($colors) ? $colors : [];
-              $allColors = \App\Models\Color::all()->keyBy('code');
-            @endphp
+            {{-- The colour and branding picked here go into the quote with Add to Quote (same lists as the cart's dropdowns) --}}
+            @php $colors = $product->colorList(); @endphp
             @if(count($colors) > 0)
             <div class="option-section">
-              <div class="option-label">Color: <span id="selectedColor">Select Color</span></div>
+              <div class="option-label">Color: <span id="selectedColor">{{ ucfirst(reset($colors)) }}</span></div>
               <div class="color-options">
-                @foreach($colors as $index => $color)
-                @php
-                  $colorName = isset($allColors[$color]) ? ucfirst($allColors[$color]->name) : 'Color ' . ($index + 1);
-                @endphp
-                <button class="color-swatch {{ $index == 0 ? 'selected' : '' }}" data-color="{{ $colorName }}" style="--swatch:{{ $color }}" aria-label="{{ $colorName }}"></button>
+                @foreach($colors as $code => $colorName)
+                <button type="button" class="color-swatch {{ $loop->first ? 'selected' : '' }}" data-color="{{ ucfirst($colorName) }}" data-code="{{ $code }}" style="--swatch:{{ $code }}" aria-label="{{ ucfirst($colorName) }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}"></button>
                 @endforeach
               </div>
             </div>
             @endif
-            @endif
 
-            @if($product->branding_options)
-            @php
-              $brandingOpts = explode(',', $product->branding_options);
-            @endphp
+            @php $brandingOpts = $product->brandingOptionList(); @endphp
             @if(count($brandingOpts) > 0)
             <div class="option-section branding-section">
               <div class="option-label">Branding Options</div>
               <div class="branding-options">
-                @foreach($brandingOpts as $index => $option)
-                <button class="branding-option {{ $index == 0 ? 'selected' : '' }}">
-                  <i class="bi bi-{{ $index == 0 ? 'check-circle' : 'circle' }}"></i>
-                  <span>{{ trim($option) }}</span>
+                @foreach($brandingOpts as $option)
+                <button type="button" class="branding-option {{ $loop->first ? 'selected' : '' }}" data-technique="{{ $option }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
+                  <i class="bi bi-{{ $loop->first ? 'check-circle' : 'circle' }}"></i>
+                  <span>{{ $option }}</span>
                 </button>
                 @endforeach
               </div>
             </div>
-            @endif
             @endif
 
             @php
@@ -298,7 +286,7 @@
 
             <div class="product-buttons">
               <button type="button" class="btn btn-dark quote-button" id="addToQuoteBtn"><i class="bi bi-cart3"></i> Add to Quote</button>
-              <button class="btn sample-button"><i class="bi bi-gift"></i> Request a Sample</button>
+              <button type="button" class="btn sample-button" id="sampleToggle" aria-pressed="false"><i class="bi bi-gift"></i> <span>Request a Sample</span></button>
               <button type="button" class="btn sample-button mh-save-product-btn" data-save-collection="{{ $product->id }}" data-quantity="{{ $moq }}" data-name="{{ $product->name }}"><i class="bi bi-bookmark"></i> Save to Collection</button>
             </div>
           </div>
@@ -590,8 +578,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     colorSwatches.forEach(swatch => {
         swatch.addEventListener('click', function() {
-            colorSwatches.forEach(s => s.classList.remove('selected'));
+            colorSwatches.forEach(s => { s.classList.remove('selected'); s.setAttribute('aria-pressed', 'false'); });
             this.classList.add('selected');
+            this.setAttribute('aria-pressed', 'true');
             const colorName = this.getAttribute('data-color');
             if (selectedColorSpan && colorName) {
                 selectedColorSpan.textContent = colorName;
@@ -605,14 +594,39 @@ document.addEventListener('DOMContentLoaded', function() {
         option.addEventListener('click', function() {
             brandingOptions.forEach(o => {
                 o.classList.remove('selected');
+                o.setAttribute('aria-pressed', 'false');
                 const icon = o.querySelector('i');
                 if(icon) icon.className = 'bi bi-circle';
             });
             this.classList.add('selected');
+            this.setAttribute('aria-pressed', 'true');
             const icon = this.querySelector('i');
             if(icon) icon.className = 'bi bi-check-circle';
         });
     });
+
+    // Request a Sample: an on/off choice that goes into the quote with Add to Quote
+    const sampleToggle = document.getElementById('sampleToggle');
+    if (sampleToggle) {
+        sampleToggle.addEventListener('click', function() {
+            const on = this.getAttribute('aria-pressed') !== 'true';
+            this.setAttribute('aria-pressed', on ? 'true' : 'false');
+            this.classList.toggle('selected', on);
+            this.querySelector('i').className = on ? 'bi bi-check-circle-fill' : 'bi bi-gift';
+            this.querySelector('span').textContent = on ? 'Sample Requested' : 'Request a Sample';
+        });
+    }
+
+    // What the customer picked on this page, for the quote
+    function chosenOptions() {
+        const options = {};
+        const color = document.querySelector('.color-swatch.selected');
+        const technique = document.querySelector('.branding-option.selected');
+        if (color) { options.color = color.dataset.code; }
+        if (technique) { options.printing_technique = technique.dataset.technique; }
+        if (sampleToggle) { options.sample_requested = sampleToggle.getAttribute('aria-pressed') === 'true'; }
+        return options;
+    }
 
     // Quantity controls (+ / - buttons only): never below the MOQ, with a live total
     const qtyMinus = document.getElementById('qtyMinus');
@@ -674,7 +688,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
-                body: JSON.stringify({ product_id: {{ $product->id }}, quantity: currentQty() })
+                body: JSON.stringify(Object.assign({ product_id: {{ $product->id }}, quantity: currentQty() }, chosenOptions()))
             })
             .then(function (response) { return response.json(); })
             .then(function (data) {

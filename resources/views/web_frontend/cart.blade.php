@@ -77,14 +77,19 @@
         @foreach($items as $item)
         <div class="qc-row" data-item="{{ $item->id }}">
           <div class="qc-cell qc-desc">
+            {{-- Picture and name open the product page --}}
+            @if($item->product_url)
+            <a href="{{ $item->product_url }}" class="qc-img" tabindex="-1" aria-hidden="true">
+            @else
             <div class="qc-img">
+            @endif
               @if($item->image_url)
-                <img src="{{ $item->image_url }}" alt="{{ $item->name }}" onerror="this.remove()">
+                <img src="{{ $item->image_url }}" alt="" onerror="this.remove()">
               @endif
               <i class="bi bi-gift" aria-hidden="true"></i>
-            </div>
+            @if($item->product_url)</a>@else</div>@endif
             <div class="qc-info">
-              <h3>{{ $item->name }}</h3>
+              <h3>@if($item->product_url)<a href="{{ $item->product_url }}">{{ $item->name }}</a>@else{{ $item->name }}@endif</h3>
               <span class="qc-sku">SKU: {{ $item->modelno ?? 'N/A' }}</span>
               <p class="qc-blurb">Premium quality corporate gift item with custom branding options available.</p>
               <div class="qc-opts">
