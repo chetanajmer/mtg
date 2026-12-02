@@ -124,6 +124,13 @@ document.addEventListener('DOMContentLoaded', function() {
       body: JSON.stringify({ question: question, new: fresh })
     })
       .then(function(response) {
+        if (response.status === 401) {
+          // The assistant is for logged-in customers: log in, then come back to the homepage
+          return response.json().then(function(data) {
+            window.location.href = data.login_url + '?redirect=' + encodeURIComponent('/');
+            return new Promise(function() {}); // leaving the page
+          });
+        }
         if (!response.ok) { throw new Error('HTTP ' + response.status); }
         return response.json();
       })

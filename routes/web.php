@@ -86,7 +86,7 @@ Route::any('404', [HomepageController::class, 'fileerror'])->name('fileerror');
 Route::any('/', [HomepageController::class, 'index']);
 Route::get('/search', [HomepageController::class, 'search'])->name('home.search');
 // The homepage's AI shopping assistant (config/shop_assistant.php)
-Route::post('/assistant/ask', [App\Http\Controllers\Frontend\ShopAssistantController::class, 'ask'])->name('assistant.ask')->middleware('throttle:15,1');
+Route::post('/assistant/ask', [App\Http\Controllers\Frontend\ShopAssistantController::class, 'ask'])->name('assistant.ask')->middleware('throttle:15,1')->middleware('corporate.auth');
 Route::get('product/{slug}', [HomepageController::class, 'webProduct'])->name('web.product');
 Route::any('product/{product_slug}/{slug}', [HomepageController::class, 'variationproduct'])->name('variationproduct');
 Route::any('variant_price', [HomepageController::class, 'variant_price'])->name('variant_price');
@@ -279,13 +279,13 @@ Route::get('/track-order', [CustomerOrderController::class, 'trackForm'])->name(
 Route::post('/track-order', [CustomerOrderController::class, 'trackLookup'])->name('track.lookup')->middleware('throttle:order-lookup');
 Route::get('/track-order/{orderid}', [CustomerOrderController::class, 'trackShow'])->name('track.show')->where('orderid', '[0-9]+');
 Route::get('/annual-corporate-membership', [MembershipPageController::class, 'show'])->name('membership.page');
-Route::get('/corporate-gifting-budget-planner', [GiftPlannerController::class, 'index'])->name('planner.index');
-Route::post('/corporate-gifting-budget-planner/recommend', [GiftPlannerController::class, 'recommend'])->name('planner.recommend')->middleware('throttle:planner-recommend');
-Route::post('/corporate-gifting-budget-planner/image', [GiftPlannerController::class, 'image'])->name('planner.image')->middleware('throttle:planner-image');
+Route::get('/corporate-gifting-budget-planner', [GiftPlannerController::class, 'index'])->name('planner.index')->middleware('corporate.auth');
+Route::post('/corporate-gifting-budget-planner/recommend', [GiftPlannerController::class, 'recommend'])->name('planner.recommend')->middleware('throttle:planner-recommend')->middleware('corporate.auth');
+Route::post('/corporate-gifting-budget-planner/image', [GiftPlannerController::class, 'image'])->name('planner.image')->middleware('throttle:planner-image')->middleware('corporate.auth');
 // The customer's logo and brand assets for the bundle pictures
-Route::post('/corporate-gifting-budget-planner/brand', [GiftPlannerController::class, 'brandStore'])->name('planner.brand.store')->middleware('throttle:20,1');
-Route::post('/corporate-gifting-budget-planner/brand/remove', [GiftPlannerController::class, 'brandRemove'])->name('planner.brand.remove')->middleware('throttle:20,1');
-Route::get('/corporate-gifting-budget-planner/brand/{id}', [GiftPlannerController::class, 'brandShow'])->name('planner.brand.show')->where('id', 'logo|asset-[0-9a-f]{12}');
+Route::post('/corporate-gifting-budget-planner/brand', [GiftPlannerController::class, 'brandStore'])->name('planner.brand.store')->middleware('throttle:20,1')->middleware('corporate.auth');
+Route::post('/corporate-gifting-budget-planner/brand/remove', [GiftPlannerController::class, 'brandRemove'])->name('planner.brand.remove')->middleware('throttle:20,1')->middleware('corporate.auth');
+Route::get('/corporate-gifting-budget-planner/brand/{id}', [GiftPlannerController::class, 'brandShow'])->name('planner.brand.show')->where('id', 'logo|asset-[0-9a-f]{12}')->middleware('corporate.auth');
 Route::any('/store/resetpassword', [UsersController::class, 'resetpassword']);
 Route::post('/store/doresetpassword', [UsersController::class, 'doresetpassword'])->name('doresetpassword')->middleware('throttle:5,1');
 
