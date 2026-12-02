@@ -1,14 +1,18 @@
-    // A tier's percentage and price stay in step: the customer pays that percentage of the Cost Price
+    // A tier's margin and price stay in step: selling price per piece = Cost Price + margin % of the Cost Price
     function tierCostPrice(){
         return parseFloat($('input[name="price"]').val()) || 0;
+    }
+
+    function tierPriceFromMargin(cost, margin){
+        return (cost * (1 + margin / 100)).toFixed(2);
     }
 
     function tierPricesFromPercent(){
         var cost = tierCostPrice();
         $('.tier-row').each(function(){
-            var percent = parseFloat($(this).find('.tier-percent').val()) || 0;
-            if(cost > 0 && percent > 0){
-                $(this).find('input[name="tier_price[]"]').val((cost * percent / 100).toFixed(2)).trigger('change');
+            var margin = parseFloat($(this).find('.tier-percent').val());
+            if(cost > 0 && !isNaN(margin) && margin >= 0){
+                $(this).find('input[name="tier_price[]"]').val(tierPriceFromMargin(cost, margin)).trigger('change');
             }
         });
     }
@@ -16,15 +20,15 @@
     function tierPercentFromPrice($row){
         var cost = tierCostPrice();
         var price = parseFloat($row.find('input[name="tier_price[]"]').val()) || 0;
-        $row.find('.tier-percent').val(cost > 0 && price > 0 ? +(price / cost * 100).toFixed(2) : '');
+        $row.find('.tier-percent').val(cost > 0 && price > 0 ? +((price / cost - 1) * 100).toFixed(2) : '');
     }
 
     $(document).on('input', '.tier-percent', function(){
         var $row = $(this).closest('.tier-row');
-        var percent = parseFloat($(this).val()) || 0;
+        var margin = parseFloat($(this).val());
         var cost = tierCostPrice();
-        if(cost > 0 && percent > 0){
-            $row.find('input[name="tier_price[]"]').val((cost * percent / 100).toFixed(2)).trigger('change');
+        if(cost > 0 && !isNaN(margin) && margin >= 0){
+            $row.find('input[name="tier_price[]"]').val(tierPriceFromMargin(cost, margin)).trigger('change');
         }
     });
 

@@ -70,7 +70,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
 
 
-                        			<p class="text-muted">The customer pays this percentage of the product's Cost Price, so larger quantities need a lower percentage (e.g. 50-99 at 85%). Add Product fills in tier prices from this list. To change products that already exist, use Apply to products below.</p>
+                        			<p class="text-muted">Selling price per piece = Cost Price + this margin (e.g. Cost 100 at 25% sells for 125), so larger quantities need a lower margin. Add Product fills in tier prices from this list. To change products that already exist, use Apply to products below.</p>
                         			<div class="table-responsive">
 
                                         <table class="table table-actions-bar">
@@ -83,7 +83,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                     <th>Max Qty</th>
 
-                                                    <th>% of Cost Price</th>
+                                                    <th>Margin</th>
 
                                                     <th style="min-width: 80px;">Action</th>
 
@@ -206,9 +206,9 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                             <div class="form-group">
 
-                                                                <label for="percentage" class="control-label">% of Cost Price</label>
+                                                                <label for="percentage" class="control-label">Margin % on Cost Price</label>
 
-                                                                <input type="number" id="percentage" class="form-control" placeholder="Percentage" step="0.01" min="0">
+                                                                <input type="number" id="percentage" class="form-control" placeholder="e.g : 25" step="0.01" min="0">
 
                                                             </div>
 
@@ -290,9 +290,9 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                             <div class="form-group">
 
-                                                                <label for="percentage" class="control-label">% of Cost Price</label>
+                                                                <label for="percentage" class="control-label">Margin % on Cost Price</label>
 
-                                                                <input type="number" id="updatepercentage" class="form-control" placeholder="Percentage" step="0.01" min="0">
+                                                                <input type="number" id="updatepercentage" class="form-control" placeholder="e.g : 25" step="0.01" min="0">
 
                                                             </div>
 

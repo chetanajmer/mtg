@@ -1063,7 +1063,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                 <div class="col-md-2">Max Qty</div>
 
-                                                <div class="col-md-2">% of Cost</div>
+                                                <div class="col-md-2">Margin %</div>
 
                                                 <div class="col-md-2">Price / Piece</div>
 
@@ -1085,7 +1085,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                         <div class="col-md-2"><input type="number" min="1" name="tier_max[]" class="form-control tier-input" value="{{$tier->max_qty}}" placeholder="Unlimited"></div>
 
-                                                        <div class="col-md-2"><input type="number" step="0.01" min="0.01" class="form-control tier-percent" placeholder="%" aria-label="Percent of Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control tier-input" value="{{$tier->price}}" placeholder="e.g : 45">@if($tier->price <= 0)<small class="text-danger">Needs a price above 0</small>@endif</div>
+                                                        <div class="col-md-2"><input type="number" step="0.01" min="0" class="form-control tier-percent" placeholder="%" aria-label="Margin % on Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control tier-input" value="{{$tier->price}}" placeholder="e.g : 45">@if($tier->price <= 0)<small class="text-danger">Needs a price above 0</small>@endif</div>
 
                                                         <div class="col-md-2 tier-savings" style="padding-top:8px;">-</div>
 
@@ -1101,7 +1101,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                             <a href="javascript:void(0);" id="add_tier_row" class="btn btn-purple btn-sm waves-effect waves-light">Add Tier</a>
 
-                                            <p style="color:blue;margin-top:10px;">Leave Max Qty blank on the last tier so it covers every larger order. Tiers must follow on from each other, with no gaps or overlaps. Type a % of Cost Price or a price, and the other fills in. Savings % is compared with the first tier.</p>
+                                            <p style="color:blue;margin-top:10px;">Leave Max Qty blank on the last tier so it covers every larger order. Tiers must follow on from each other, with no gaps or overlaps. Type a margin % or a price, and the other fills in (price = Cost Price + margin). Savings % is compared with the first tier.</p>
 
                                         </div>
 
@@ -3164,7 +3164,7 @@ function delete_variation_image($value)
         row.next('.spec-row').after(row);
     });
 
-    var tierRowHtml = '<div class="row tier-row" style="margin-bottom:10px;"><div class="col-md-2"><input type="number" min="1" name="tier_min[]" class="form-control tier-input" placeholder="e.g : 50"></div><div class="col-md-2"><input type="number" min="1" name="tier_max[]" class="form-control tier-input" placeholder="Unlimited"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" class="form-control tier-percent" placeholder="%" aria-label="Percent of Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control tier-input" placeholder="e.g : 45"></div><div class="col-md-2 tier-savings" style="padding-top:8px;">-</div><div class="col-md-2"><a href="javascript:void(0);" class="tier-remove btn btn-danger btn-sm" title="Remove">X</a></div></div>';
+    var tierRowHtml = '<div class="row tier-row" style="margin-bottom:10px;"><div class="col-md-2"><input type="number" min="1" name="tier_min[]" class="form-control tier-input" placeholder="e.g : 50"></div><div class="col-md-2"><input type="number" min="1" name="tier_max[]" class="form-control tier-input" placeholder="Unlimited"></div><div class="col-md-2"><input type="number" step="0.01" min="0" class="form-control tier-percent" placeholder="%" aria-label="Margin % on Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control tier-input" placeholder="e.g : 45"></div><div class="col-md-2 tier-savings" style="padding-top:8px;">-</div><div class="col-md-2"><a href="javascript:void(0);" class="tier-remove btn btn-danger btn-sm" title="Remove">X</a></div></div>';
 
     // Savings are measured against the first tier, the same as on the product page
     function tierBasePrice(){

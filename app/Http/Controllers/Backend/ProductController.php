@@ -2893,7 +2893,7 @@ class ProductController extends Controller
         }
         if((float)$request->percentage<=0)
         {
-            return 'The percentage must be above 0.';
+            return 'The margin must be above 0.';
         }
         return null;
     }
@@ -2925,7 +2925,7 @@ class ProductController extends Controller
             }
             if($next->percentage>$row->percentage)
             {
-                return 'the percentage goes up at '.$next->min_qty.' pcs. A larger quantity must not cost more per piece.';
+                return 'the margin goes up at '.$next->min_qty.' pcs. A larger quantity must not cost more per piece.';
             }
         }
         return null;
@@ -2957,7 +2957,8 @@ class ProductController extends Controller
                 foreach($rows as $row)
                 {
                     $max=$row->id==$last?null:$row->max_qty;
-                    $price=round($product->price*$row->percentage/100,2);
+                    // Selling price per piece = Cost Price + the tier's margin % of it
+                    $price=round($product->price*(1+$row->percentage/100),2);
                     if(($max && $max<$moq) || $price<=0)
                     {
                         continue;
