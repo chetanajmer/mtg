@@ -174,4 +174,6 @@ body.mtg-boxed .membership-wrapper > .hero:first-of-type {
 }
 @media (max-width: 767px) {
   body.mtg-boxed { --mb-edge: 8px; }
+  /* Sections drop Bootstrap's px-4 side padding on phones, so boxes use the screen width (only the 8px page edge remains) */
+  body.mtg-boxed .mtg-page > .container-fluid:not(:has(> .breadcrumb-row)) { padding-left: 0 !important; padding-right: 0 !important; }
 }

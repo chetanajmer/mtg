@@ -532,6 +532,7 @@ input {
 
 
 .minimum-text {
+  display: block; /* the per-piece line and the minimum order are separate lines */
   color: #89919d;
   font-size: 14px;
   padding-bottom: 9px;
@@ -933,8 +934,32 @@ input {
     white-space: nowrap;
   }
 
+  /* Square picture that shows the whole product, and one swipeable row of thumbnails */
   .gallery-main {
-    height: 390px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #f4f4f4;
+  }
+
+  .gallery-main > img {
+    object-fit: contain;
+  }
+
+  .thumbnail-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .thumbnail-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thumb {
+    flex: 0 0 64px;
+    height: 64px;
+    scroll-snap-align: start;
   }
 
   .product-info h1 {
@@ -950,9 +975,20 @@ input {
     border-right: 0;
   }
 
-  .branding-options,
   .product-buttons {
     grid-template-columns: 1fr;
+  }
+
+  /* Branding methods as compact two-per-row choices */
+  .branding-options {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .branding-option {
+    height: 42px;
+    padding: 0 8px;
+    font-size: 12px;
+    text-align: center;
   }
 
   .quantity-pricing-container {
@@ -963,6 +999,7 @@ input {
 
   .pricing-wrapper {
     width: 100%;
+    margin-top: 0;
   }
 
   .minimum-text {
