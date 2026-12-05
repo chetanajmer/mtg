@@ -68,10 +68,55 @@ body.mtg-boxed .mtg-page :is(article, section, aside, li, form, details, table, 
   border-radius: 0 !important;
 }
 
-/* ---------- Home page: hero, shortcuts, categories, new arrivals, brands and why-us are each a box ---------- */
+/* ---------- Home page (5 Dec): headings sit on the grey; the things under them are the white boxes ---------- */
 body.mtg-boxed #homePage { display: flex; flex-direction: column; gap: var(--mb-gap); }
 body.mtg-boxed #homePage > * { margin-top: 0; margin-bottom: 0; }
-body.mtg-boxed .mh-logos { background: var(--mb-box); }
+body.mtg-boxed #homePage .mh-cats, body.mtg-boxed #homePage .mh-arrivals,
+body.mtg-boxed #homePage .mh-logos, body.mtg-boxed #homePage .mh-why { background: transparent; }
+
+/* Shortcuts: each one a box */
+body.mtg-boxed .mh-shortcuts { gap: var(--mb-gap); padding: 0; background: transparent; }
+body.mtg-boxed .mh-shortcuts a { padding: 14px 0 12px; background: var(--mb-box); }
+body.mtg-boxed .mh-shortcuts > a::after { display: none; }
+
+/* Search by Category: heading on grey, each category card a box */
+body.mtg-boxed .mh-cats-sticky { padding: 24px 0 0; }
+body.mtg-boxed .mh-cats.is-scrolly .mh-cats-sticky { padding: 24px 0; }
+body.mtg-boxed .mh-cats-head { margin: 0 4px 16px; }
+body.mtg-boxed .mh-cats-viewport { padding: 0; }
+body.mtg-boxed .mh-cats-track { gap: var(--mb-gap); padding: 0; }
+body.mtg-boxed .mh-cat { background: var(--mb-box); border: 0; }
+
+/* New arrivals: heading and arrows on grey, each product a box */
+body.mtg-boxed .mh-arrivals { padding: 24px 0 0; }
+body.mtg-boxed .mh-arrivals-head { margin: 0 4px 16px; }
+body.mtg-boxed .mh-track { gap: var(--mb-gap); grid-auto-columns: calc((100% - 4 * var(--mb-gap)) / 5); padding: 0; }
+body.mtg-boxed .mh-arrivals .mh-product { background: var(--mb-box); border: 0; }
+body.mtg-boxed .mh-arrivals .mh-product-image { background: var(--mb-box); }
+body.mtg-boxed .mh-dots { margin-top: 16px; }
+
+/* Our Brands / Our Clientele: titles on grey, each row of logos a box */
+body.mtg-boxed .mh-logos { gap: var(--mb-gap); padding: 24px 0 0; }
+body.mtg-boxed .mh-logos > div, body.mtg-boxed .mh-logos > div:first-child, body.mtg-boxed .mh-logos > div:last-child { padding: 0; border-right: 0; }
+body.mtg-boxed .mh-logo-row { margin-top: 16px; padding: 22px 0; background: var(--mb-box); }
+
+/* Why choose us: heading on grey, each point a box */
+body.mtg-boxed .mh-why { padding: 24px 0 0; }
+body.mtg-boxed .mh-why-grid { gap: var(--mb-gap); margin-top: 20px; border: 0; }
+body.mtg-boxed .mh-why-item { background: var(--mb-box); border: 0; }
+body.mtg-boxed .mh-why-item:hover { background: #fafafa; }
+
+@media (max-width: 991px) {
+  body.mtg-boxed .mh-track { grid-auto-columns: calc((100% - 3 * var(--mb-gap)) / 4); }
+  body.mtg-boxed .mh-shortcuts { row-gap: var(--mb-gap); }
+}
+@media (max-width: 767px) {
+  body.mtg-boxed .mh-cats-sticky { padding: 20px 0 0; }
+  body.mtg-boxed .mh-arrivals, body.mtg-boxed .mh-logos, body.mtg-boxed .mh-why { padding: 20px 0 0; }
+  body.mtg-boxed .mh-track { grid-auto-columns: 68%; }
+  body.mtg-boxed .mh-shortcuts a { padding: 10px 0 8px; }
+  body.mtg-boxed .mh-why-grid { margin-top: 16px; }
+}
 
 /* ---------- Customer portal ---------- */
 body.mtg-boxed .dashboard-wrapper { display: flex; align-items: stretch; gap: var(--mb-gap); margin: 0; padding: 0; }
