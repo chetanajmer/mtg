@@ -376,6 +376,12 @@
   width: 100%;
 }
 
+/* Site theme (boxed layout): grey page, 12px around, the picture panel and the form each a box, 8px apart */
+body:has(> .auth-fullpage) { background: #efefef; }
+.auth-fullpage { gap: 8px; padding: 12px; background: #efefef; box-sizing: border-box; }
+.auth-fullpage .auth-side { overflow: hidden; }
+.auth-fullpage .auth-form-side { background: #fff; }
+
 .auth-fullpage .auth-side {
   padding: 64px 54px 0;
 }

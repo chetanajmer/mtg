@@ -1,4 +1,4 @@
-/* Boxed layout for every page except the home page (client's design, 19 Nov):
+/* Boxed layout for every page, the home page included since 5 Dec (client's design, 19 Nov):
    grey page, 12px around the content, every section in a white box with square corners and no border,
    8px between boxes. Pages get body.mtg-boxed and their content sits in .mtg-page (layouts app, home, frontapp).
    Rules start with body.mtg-boxed so they win over each page's own stylesheet. */
@@ -67,6 +67,11 @@ body.mtg-boxed .mtg-page :is(article, section, aside, li, form, details, table, 
   [class*="preview"], [class*="summary"], [class*="toolbar"], [class*="filter"], [class*="gallery"], [class*="quantity"], [class*="modal-content"]):not([class*="btn"]):not([class*="icon"]):not([class*="pill"]):not([class*="badge"]):not([class*="chip"]):not([class*="dot"]):not([class*="avatar"]):not([class*="tag"]):not([class*="check"]):not([class*="step"]):not([class*="swatch"]):not(input):not(button):not(select):not(textarea):not(.mh-search) {
   border-radius: 0 !important;
 }
+
+/* ---------- Home page: hero, shortcuts, categories, new arrivals, brands and why-us are each a box ---------- */
+body.mtg-boxed #homePage { display: flex; flex-direction: column; gap: var(--mb-gap); }
+body.mtg-boxed #homePage > * { margin-top: 0; margin-bottom: 0; }
+body.mtg-boxed .mh-logos { background: var(--mb-box); }
 
 /* ---------- Customer portal ---------- */
 body.mtg-boxed .dashboard-wrapper { display: flex; align-items: stretch; gap: var(--mb-gap); margin: 0; padding: 0; }
