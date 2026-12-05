@@ -88,6 +88,7 @@ Route::get('/search', [HomepageController::class, 'search'])->name('home.search'
 // The homepage's AI shopping assistant (config/shop_assistant.php)
 Route::post('/assistant/ask', [App\Http\Controllers\Frontend\ShopAssistantController::class, 'ask'])->name('assistant.ask')->middleware('throttle:15,1')->middleware('corporate.auth');
 Route::get('product/{slug}', [HomepageController::class, 'webProduct'])->name('web.product');
+Route::post('product/{id}/like', [App\Http\Controllers\Frontend\ProductLikeController::class, 'toggle'])->name('web.product.like')->where('id', '[0-9]+')->middleware('throttle:30,1');
 Route::any('product/{product_slug}/{slug}', [HomepageController::class, 'variationproduct'])->name('variationproduct');
 Route::any('variant_price', [HomepageController::class, 'variant_price'])->name('variant_price');
 Route::get('compare-products', [HomepageController::class, 'compareProducts'])->name('compare.products');

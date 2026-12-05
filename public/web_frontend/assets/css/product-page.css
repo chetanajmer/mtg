@@ -1,0 +1,43 @@
+/* Product page, client's design of 5 Dec: boxes edge to edge, like / share / save on the image,
+   3 thumbnails, video button, Request a Sample link and a full-width Add to Quote, details table. */
+
+/* Boxes run edge to edge (Bootstrap's px-4 / px-xl-5 use !important) */
+body.mtg-boxed .mtg-page > .product-section,
+body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* Like, share, save */
+.gallery-actions { position: absolute; z-index: 3; top: 12px; right: 12px; display: flex; gap: 8px; }
+.gallery-action { min-width: 38px; height: 38px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 19px; background: #fff; color: #17191d; font-size: 16px; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); cursor: pointer; transition: color .15s; }
+.gallery-action span { font-size: 13px; font-weight: 700; }
+.gallery-action:hover, .like-button.liked { color: #c62839; }
+.gallery-action:focus-visible { outline: 2px solid #9a6b16; outline-offset: 2px; }
+.gallery-action:disabled { opacity: .7; }
+
+/* Three thumbnails across; more scroll sideways */
+.product-gallery .thumbnail-row { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 16px) / 3); gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+.product-gallery .thumb { height: 104px; }
+
+.video-button { margin-top: 12px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #15171a; color: #15171a; font-size: 13px; font-weight: 600; text-decoration: none; transition: background .15s, color .15s; }
+.video-button:hover { background: #15171a; color: #fff; }
+.video-button i { font-size: 17px; }
+
+/* Request a Sample: a link that switches on, then Add to Quote across the box */
+.sample-link { margin-top: 16px; padding: 0; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: #9a6b16; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sample-link i { font-size: 16px; }
+.sample-link.selected { color: #176b2b; }
+.sample-link:focus-visible { outline: 2px solid #9a6b16; outline-offset: 3px; }
+.quote-button-full { width: 100%; height: 46px; margin-top: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+/* Product Details: label / value table */
+.product-facts { flex: 0 0 auto; width: min(560px, 50%); margin-right: 30px; border-collapse: collapse; font-size: 13px; }
+.product-facts th, .product-facts td { padding: 10px 14px; border: 1px solid #e2e5e8; vertical-align: top; }
+.product-facts th { width: 42%; background: #f7f7f8; color: #4e5661; font-weight: 600; }
+.product-facts td { color: #15171a; }
+.product-facts-group th { width: auto; background: #fff; color: #15171a; font-size: 14px; font-weight: 800; }
+
+@media (max-width: 767px) {
+  .detail-panel.active:has(.product-facts) { flex-direction: column; gap: 16px; }
+  .product-facts { width: 100%; margin-right: 0; }
+  .product-gallery .thumb { height: 80px; }
+}
+#details .details-copy { flex: 1 1 auto; width: auto; padding-right: 0; }

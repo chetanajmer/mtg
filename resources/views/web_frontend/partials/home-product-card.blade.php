@@ -5,6 +5,9 @@
   $image = $product->imageUrl();
 @endphp
 <article class="mh-product">
+  @if(($mostLikedCount ?? 0) > 0 && $product->likes_count == $mostLikedCount)
+  <span class="mh-liked"><i class="bi bi-heart-fill" aria-hidden="true"></i> Most Liked</span>
+  @endif
   <button type="button" class="mh-save" data-save-collection="{{ $product->id }}" data-quantity="{{ $moq }}" data-name="{{ $product->name }}" aria-label="Save {{ $product->name }} to a collection" title="Save to Collection"><i class="bi bi-bookmark"></i></button>
   <a href="{{ route('web.product', $product->slug) }}" class="mh-product-image">
     @if($image)

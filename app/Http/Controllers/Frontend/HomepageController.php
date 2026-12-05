@@ -106,10 +106,11 @@ class HomepageController extends Controller
 			}
 		}
 
-		$products=$products->orderByDesc('id')->paginate(20)->withQueryString();
+		$mostLikedCount=(int)(clone $products)->max('likes_count');
+		$products=$products->orderByDesc('likes_count')->orderByDesc('id')->paginate(20)->withQueryString();
 		$heading=$list ? $lists[$list] : ($newOnly ? 'New Arrivals' : ($query==='' ? 'Search our gifts' : 'Results for "'.$query.'"'));
 
-		return view('web_frontend.search-results',compact('products','query','heading'));
+		return view('web_frontend.search-results',compact('products','query','heading','mostLikedCount'));
 	}
 
 	public function product($slug)
@@ -132,7 +133,11 @@ class HomepageController extends Controller
 			? \DB::table('product_tier_prices')->where('product_id',$product->id)->where('price','>',0)->orderBy('min_qty')->orderBy('id')->get()
 				->filter(function($tier) use ($moq) { return !$tier->max_qty || $tier->max_qty>=$moq; })->values()
 			: collect();
-		return view('web_frontend.product',compact('product','tier_prices'));
+		$liked=ProductLikeController::likedByCurrent($product);
+		// "Most Liked" when no product in its category has more likes
+		$mostLiked=$product->likes_count>0 && !Product::where('is_active','online')->where('category',$product->category)->where('likes_count','>',$product->likes_count)->exists();
+		$brandName=$product->brand ? Brand::where('id',$product->brand)->value('brandname') : null;
+		return view('web_frontend.product',compact('product','tier_prices','liked','mostLiked','brandName'));
 	}
 
 	public function compareProducts()

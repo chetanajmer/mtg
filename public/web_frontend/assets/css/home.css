@@ -384,3 +384,5 @@
 @media (prefers-reduced-motion: reduce) {
   .mh-cat { transition: none; }
 }
+/* Most Liked label (search results: products with the most likes) */
+.mh-liked { position: absolute; top: 8px; left: 9px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 12px; background: #fff; color: #c62839; font-size: 10.5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }

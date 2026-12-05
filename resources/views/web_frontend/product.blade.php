@@ -6,6 +6,10 @@
   <meta name="keywords" content="{{ $product->metakey ?? '' }}">
 @endsection
 
+@section('styles')
+  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/product-page.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/product-page.css')) }}">
+@endsection
+
 @section('content')
     <!-- BREADCRUMB -->
     <div class="container-fluid px-4 px-xl-5">
@@ -24,9 +28,19 @@
         <div class="col-xl-4 col-lg-5">
           <div class="product-gallery">
             <div class="gallery-main">
-              @if($product->featured == 'online' || $product->most_selling == 'online')
+              @if($mostLiked)
+              <span class="best-seller"><i class="bi bi-heart-fill"></i> Most Liked</span>
+              @elseif($product->featured == 'online' || $product->most_selling == 'online')
               <span class="best-seller"><i class="bi bi-star-fill"></i> Bestseller</span>
               @endif
+              <div class="gallery-actions">
+                <button type="button" class="gallery-action like-button {{ $liked ? 'liked' : '' }}" id="likeButton" data-url="{{ route('web.product.like', $product->id) }}" aria-pressed="{{ $liked ? 'true' : 'false' }}" aria-label="Like {{ $product->name }}" title="Like">
+                  <i class="bi {{ $liked ? 'bi-heart-fill' : 'bi-heart' }}" aria-hidden="true"></i>
+                  <span id="likeCount">{{ $product->likes_count }}</span>
+                </button>
+                <button type="button" class="gallery-action" id="shareButton" aria-label="Share this product" title="Share"><i class="bi bi-send" aria-hidden="true"></i></button>
+                <button type="button" class="gallery-action" data-save-collection="{{ $product->id }}" data-quantity="{{ max(1, (int) $product->min_order_quantity) }}" data-name="{{ $product->name }}" aria-label="Save {{ $product->name }} to a collection" title="Save to Collection"><i class="bi bi-bookmark" aria-hidden="true"></i></button>
+              </div>
               <button class="gallery-arrow arrow-left" data-gallery="prev" aria-label="Previous image">
                 <i class="bi bi-chevron-left"></i>
               </button>
@@ -183,6 +197,10 @@
               </button>
               @endforeach
             </div>
+
+            @if($product->video)
+            <a class="video-button" href="{{ \Illuminate\Support\Str::startsWith($product->video, 'http') ? $product->video : asset('upload/product/video/' . rawurlencode($product->video)) }}" target="_blank" rel="noopener"><i class="bi bi-play-circle" aria-hidden="true"></i> View Product Video</a>
+            @endif
           </div>
         </div>
 
@@ -213,10 +231,6 @@
               <span>({{ $product->review_count ?? 0 }} reviews)</span>
             </div>
             @endif
-
-            <p class="product-description">
-              {!! $product->shortdescription ?? '' !!}
-            </p>
 
             @if($product->specifications)
             @php
@@ -284,11 +298,8 @@
                 <span class="minimum-text">Minimum order quantity: {{ $moq }} {{ $moqUnit }}</span>              </div>
             </div>
 
-            <div class="product-buttons">
-              <button type="button" class="btn btn-dark quote-button" id="addToQuoteBtn"><i class="bi bi-cart3"></i> Add to Quote</button>
-              <button type="button" class="btn sample-button" id="sampleToggle" aria-pressed="false"><i class="bi bi-gift"></i> <span>Request a Sample</span></button>
-              <button type="button" class="btn sample-button mh-save-product-btn" data-save-collection="{{ $product->id }}" data-quantity="{{ $moq }}" data-name="{{ $product->name }}"><i class="bi bi-bookmark"></i> Save to Collection</button>
-            </div>
+            <button type="button" class="sample-link" id="sampleToggle" aria-pressed="false"><i class="bi bi-gift"></i> <span>Request a Sample</span></button>
+            <button type="button" class="btn btn-dark quote-button quote-button-full" id="addToQuoteBtn"><i class="bi bi-cart3"></i> Add to Quote</button>
           </div>
         </div>
 
@@ -339,15 +350,6 @@
             </div>
             @endif
 
-            <div class="custom-quantity">
-              <div class="custom-quantity-icon"><i class="bi bi-coin"></i></div>
-              <div>
-                <strong>Need a custom quantity?</strong>
-                <p>Get a personalized quote for larger volumes.</p>
-              </div>
-              <a href="{{ route('custom-order.create', ['product' => $product->name]) }}">Request a Quote <i class="bi bi-arrow-right"></i></a>
-            </div>
-
             <div class="benefit-grid">
               <div class="benefit"><i class="bi bi-bounding-box-circles"></i><span>Free Customization<small>(Logo / Message)</small></span></div>
               <div class="benefit"><i class="bi bi-box-seam"></i><span>Bulk Order Discounts</span></div>
@@ -375,27 +377,53 @@
 
         <div class="details-content">
           <div class="detail-panel active" id="details">
-            <div class="details-copy">
-              {!! $product->description ?? '' !!}
-            </div>
-
-            @if($product->specifications)
             @php
-              $allSpecs = json_decode($product->specifications, true);
-              $allSpecs = is_array($allSpecs) ? $allSpecs : [];
+              $specList = json_decode((string) $product->specifications, true);
+              $specList = is_array($specList) ? $specList : [];
+              // A specification whose name contains one of these words
+              $specValue = function (array $words) use ($specList) {
+                foreach ($specList as $spec) {
+                  foreach ($words as $word) {
+                    if (stripos($spec['name'] ?? '', $word) !== false && trim(strip_tags($spec['value'] ?? '')) !== '') {
+                      return trim(strip_tags($spec['value']));
+                    }
+                  }
+                }
+                return null;
+              };
+              $cartonSize = implode(' x ', array_filter([$product->packaging_length, $product->packaging_width, $product->packaging_height], 'strlen'));
+              $productRows = array_filter([
+                'Brand' => $brandName,
+                'Product Dimensions' => $specValue(['Dimension', 'Size']) ?: $product->unit_size,
+                'Country of Origin' => $product->country_origin,
+              ]);
+              $packingRows = array_filter([
+                'HS Code' => $specValue(['HS Code', 'HS code', 'HSCode']),
+                'Qty per Carton' => $product->no_of_pack,
+                'Carton Dimensions' => $cartonSize,
+                'Carton Volume' => $product->packaging_cbm,
+                'Carton Gross Weight' => $product->packaging_weight,
+              ]);
             @endphp
-            @if(count($allSpecs) > 0)
-            <div class="key-features">
-              <h3>Key Features</h3>
-              <div class="feature-columns">
-                <ul>
-                  @foreach($allSpecs as $spec)
-                  <li><strong>{{ $spec['name'] ?? '' }}:</strong> {{ $spec['value'] ?? '' }}</li>
-                  @endforeach
-                </ul>
-              </div>
-            </div>
+            @if($productRows || $packingRows)
+            <table class="product-facts">
+              <tbody>
+                @foreach($productRows as $label => $value)
+                <tr><th>{{ $label }}</th><td>{{ $value }}</td></tr>
+                @endforeach
+                @if($packingRows)
+                <tr class="product-facts-group"><th colspan="2">Packing</th></tr>
+                @foreach($packingRows as $label => $value)
+                <tr><th>{{ $label }}</th><td>{{ $value }}</td></tr>
+                @endforeach
+                @endif
+              </tbody>
+            </table>
             @endif
+            @if(trim(strip_tags((string) $product->description)) !== '')
+            <div class="details-copy">
+              {!! $product->description !!}
+            </div>
             @endif
           </div>
 
@@ -545,6 +573,45 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
+
+    // Like: one per customer or browser; the count updates in place
+    const likeButton = document.getElementById('likeButton');
+    if (likeButton) {
+        likeButton.addEventListener('click', function() {
+            likeButton.disabled = true;
+            fetch(likeButton.dataset.url, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                }
+            })
+            .then(function (response) { if (!response.ok) { throw new Error(); } return response.json(); })
+            .then(function (data) {
+                likeButton.classList.toggle('liked', data.liked);
+                likeButton.setAttribute('aria-pressed', data.liked ? 'true' : 'false');
+                likeButton.querySelector('i').className = 'bi ' + (data.liked ? 'bi-heart-fill' : 'bi-heart');
+                document.getElementById('likeCount').textContent = data.count;
+            })
+            .catch(function () { showQuoteMessage('Could not save your like. Please try again.', 'error'); })
+            .finally(function () { likeButton.disabled = false; });
+        });
+    }
+
+    // Share: the phone's share sheet where there is one, otherwise copy the link
+    const shareButton = document.getElementById('shareButton');
+    if (shareButton) {
+        shareButton.addEventListener('click', function() {
+            const data = { title: @json($product->name), url: window.location.href };
+            if (navigator.share) {
+                navigator.share(data).catch(function () {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(data.url)
+                    .then(function () { showQuoteMessage('Link copied', 'ok'); })
+                    .catch(function () { showQuoteMessage('Could not copy the link', 'error'); });
+            }
+        });
+    }
 
     // Tabs functionality
     const tabs = document.querySelectorAll('.detail-tab');

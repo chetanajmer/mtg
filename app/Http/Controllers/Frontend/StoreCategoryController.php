@@ -39,8 +39,8 @@ class StoreCategoryController extends Controller
         if ($currentSubcategory) {
             $query->where('subcategory', $currentSubcategory->id);
         }
-        // Popular: best sellers first, then the admin's ranking, then the latest
-        $all = $query->orderByRaw("most_selling='online' desc")->orderByRaw('ranking IS NULL, ranking')->orderByDesc('id')->get();
+        // Popular: most liked first, then best sellers, then the admin's ranking, then the latest
+        $all = $query->orderByDesc('likes_count')->orderByRaw("most_selling='online' desc")->orderByRaw('ranking IS NULL, ranking')->orderByDesc('id')->get();
 
         // The filters the admin has switched on for this category, in their order
         $groups = FilterSetting::ordered()->get()->filter(function ($setting) use ($category) {
@@ -104,6 +104,7 @@ class StoreCategoryController extends Controller
             'sorts' => $sorts,
             'view' => $view,
             'pageLinks' => $this->pageLinks($products),
+            'mostLikedCount' => (int) $listed->max('likes_count'),
         ]);
     }
 
