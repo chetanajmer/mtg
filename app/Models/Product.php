@@ -100,6 +100,64 @@ class Product extends Model
     }
 
     /**
+     * Product Details tab: the supplier's details table inside the description (Product, Packing ...),
+     * read into ['groups' => [['title' => 'Packing', 'rows' => [[label, value], ...]], ...], 'text' => the rest of the description as HTML].
+     * Without a table: no groups and the whole description as the text.
+     */
+    public function detailsFromDescription()
+    {
+        $html = (string) $this->description;
+        if (stripos($html, '<table') === false || !class_exists(\DOMDocument::class)) {
+            return ['groups' => [], 'text' => $html];
+        }
+
+        $dom = new \DOMDocument();
+        libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="utf-8"?><div id="mtg-root">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        libxml_clear_errors();
+
+        $clean = function ($node) {
+            return trim(preg_replace('/\s+/u', ' ', $node->textContent));
+        };
+        $groups = [];
+        $tables = [];
+        foreach ($dom->getElementsByTagName('table') as $table) {
+            $tables[] = $table;
+            foreach ($table->getElementsByTagName('tr') as $tr) {
+                $cells = [];
+                foreach ($tr->childNodes as $cell) {
+                    if (in_array(strtolower($cell->nodeName), ['td', 'th'], true)) {
+                        $cells[] = $clean($cell);
+                    }
+                }
+                $cells = array_values(array_filter($cells, 'strlen'));
+                if (count($cells) === 1) {
+                    $groups[] = ['title' => $cells[0], 'rows' => []];
+                } elseif (count($cells) >= 2) {
+                    if (!$groups) {
+                        $groups[] = ['title' => '', 'rows' => []];
+                    }
+                    $groups[count($groups) - 1]['rows'][] = [$cells[0], implode(' ', array_slice($cells, 1))];
+                }
+            }
+        }
+        $groups = array_values(array_filter($groups, function ($group) { return $group['rows']; }));
+        if (!$groups) {
+            return ['groups' => [], 'text' => $html];
+        }
+
+        // What's left of the description once the tables are taken out
+        foreach ($tables as $table) {
+            $table->parentNode->removeChild($table);
+        }
+        $text = '';
+        foreach ($dom->getElementById('mtg-root')->childNodes as $child) {
+            $text .= $dom->saveHTML($child);
+        }
+        return ['groups' => $groups, 'text' => trim(strip_tags($text)) === '' ? '' : $text];
+    }
+
+    /**
      * The product's printing / branding techniques. Stored either as a JSON list or as "A,B,C".
      */
     public function brandingOptionList()

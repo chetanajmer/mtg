@@ -378,6 +378,8 @@
         <div class="details-content">
           <div class="detail-panel active" id="details">
             @php
+              // The supplier's details table in the description, when there is one; otherwise the product's own fields
+              $described = $product->detailsFromDescription();
               $specList = json_decode((string) $product->specifications, true);
               $specList = is_array($specList) ? $specList : [];
               // A specification whose name contains one of these words
@@ -392,12 +394,12 @@
                 return null;
               };
               $cartonSize = implode(' x ', array_filter([$product->packaging_length, $product->packaging_width, $product->packaging_height], 'strlen'));
-              $productRows = array_filter([
+              $productRows = $described['groups'] ? [] : array_filter([
                 'Brand' => $brandName,
                 'Product Dimensions' => $specValue(['Dimension', 'Size']) ?: $product->unit_size,
                 'Country of Origin' => $product->country_origin,
               ]);
-              $packingRows = array_filter([
+              $packingRows = $described['groups'] ? [] : array_filter([
                 'HS Code' => $specValue(['HS Code', 'HS code', 'HSCode']),
                 'Qty per Carton' => $product->no_of_pack,
                 'Carton Dimensions' => $cartonSize,
@@ -419,10 +421,23 @@
                 @endif
               </tbody>
             </table>
+            @elseif($described['groups'])
+            <table class="product-facts">
+              <tbody>
+                @foreach($described['groups'] as $group)
+                @if($group['title'] !== '')
+                <tr class="product-facts-group"><th colspan="2">{{ $group['title'] }}</th></tr>
+                @endif
+                @foreach($group['rows'] as $row)
+                <tr><th>{{ $row[0] }}</th><td>{{ $row[1] }}</td></tr>
+                @endforeach
+                @endforeach
+              </tbody>
+            </table>
             @endif
-            @if(trim(strip_tags((string) $product->description)) !== '')
+            @if(trim(strip_tags($described['text'])) !== '')
             <div class="details-copy">
-              {!! $product->description !!}
+              {!! $described['text'] !!}
             </div>
             @endif
           </div>
@@ -569,6 +584,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 thumb.classList.remove('active');
                 if (index === currentImageIndex) {
                     thumb.classList.add('active');
+                    // Thumbnails past the third are scrolled into view
+                    thumb.scrollIntoView({ block: 'nearest', inline: 'nearest' });
                 }
             });
         });

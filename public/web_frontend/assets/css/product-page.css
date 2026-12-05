@@ -13,9 +13,15 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 .gallery-action:focus-visible { outline: 2px solid #9a6b16; outline-offset: 2px; }
 .gallery-action:disabled { opacity: .7; }
 
-/* Three thumbnails across; more scroll sideways */
-.product-gallery .thumbnail-row { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 16px) / 3); gap: 8px; overflow-x: auto; scrollbar-width: thin; }
-.product-gallery .thumb { height: 104px; }
+/* The whole picture shows, square, on white (product photos come on white; cover cut them off) */
+.product-gallery .gallery-main { height: auto; aspect-ratio: 1 / 1; background: #fff; border: 1px solid #eceef1; }
+.product-gallery .gallery-main > img { object-fit: contain; padding: 24px; }
+
+/* Three thumbnails across; more scroll sideways (the arrows also step through them), no scrollbar */
+.product-gallery .thumbnail-row { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 16px) / 3); gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+.product-gallery .thumbnail-row::-webkit-scrollbar { display: none; }
+.product-gallery .thumb { height: auto; aspect-ratio: 1 / 1; background: #fff; }
+.product-gallery .thumb img { object-fit: contain; padding: 6px; }
 
 .video-button { margin-top: 12px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #15171a; color: #15171a; font-size: 13px; font-weight: 600; text-decoration: none; transition: background .15s, color .15s; }
 .video-button:hover { background: #15171a; color: #fff; }
@@ -29,7 +35,7 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 .quote-button-full { width: 100%; height: 46px; margin-top: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
 
 /* Product Details: label / value table */
-.product-facts { flex: 0 0 auto; width: min(560px, 50%); margin-right: 30px; border-collapse: collapse; font-size: 13px; }
+.product-facts { flex: 0 0 auto; width: min(760px, 60%); margin-right: 30px; border-collapse: collapse; font-size: 13px; }
 .product-facts th, .product-facts td { padding: 10px 14px; border: 1px solid #e2e5e8; vertical-align: top; }
 .product-facts th { width: 42%; background: #f7f7f8; color: #4e5661; font-weight: 600; }
 .product-facts td { color: #15171a; }
