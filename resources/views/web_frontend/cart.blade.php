@@ -8,6 +8,7 @@
 @section('styles')
 <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/cart-auth.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/cart-auth.css')) }}">
 <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/cart-quote.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/cart-quote.css')) }}">
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/quote-print.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/quote-print.css')) }}">
 @endsection
 
 @section('content')
@@ -165,7 +166,7 @@
             @else
               <button type="button" class="qc-btn qc-btn-dark" onclick="openAuthModal('login')"><i class="bi bi-send" aria-hidden="true"></i> Send Quote</button>
             @endif
-            <button type="button" class="qc-btn qc-btn-dark" onclick="window.print()"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Generate PDF</button>
+            <button type="button" class="qc-btn qc-btn-dark" onclick="printQuote()"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Generate PDF</button>
             <a href="{{ url('/') }}" class="qc-btn qc-btn-line"><i class="bi bi-arrow-left" aria-hidden="true"></i> Continue Shopping</a>
           </div>
 
@@ -187,6 +188,9 @@
       </div>
     @endif
   </form>
+  @if($items->count() > 0)
+    @include('web_frontend.partials.quote-print')
+  @endif
 </section>
 
 <!-- Empty Cart Toaster -->
@@ -358,6 +362,27 @@
 @section('scripts')
 <script>
 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+
+// Generate PDF: the quotation gets the details typed into the form, then the browser's print / Save as PDF opens
+function fillQuotePrint() {
+  const form = document.getElementById('quoteForm');
+  document.querySelectorAll('#quotePrint [data-qp]').forEach(function (cell) {
+    const field = form && form.elements[cell.dataset.qp];
+    let value = field ? field.value.trim() : '';
+    if (value && field.type === 'date') {
+      const parts = value.split('-');
+      value = parts[2] + '/' + parts[1] + '/' + parts[0];
+    }
+    cell.textContent = value || '-';
+  });
+}
+
+function printQuote() {
+  fillQuotePrint();
+  window.print();
+}
+
+window.addEventListener('beforeprint', fillQuotePrint);
 
 function changeQuantity(itemId, delta, current) {
   const newQty = parseInt(current) + delta;

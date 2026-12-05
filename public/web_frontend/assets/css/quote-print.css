@@ -1,0 +1,49 @@
+/* The quotation printed by Generate PDF (resources/views/web_frontend/partials/quote-print.blade.php). Only shows when printing. */
+.qp { display: none; }
+
+@media print {
+  /* No margin, so the browser leaves out its date / address header and footer; the quotation has its own spacing */
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff !important; }
+  .qc > *:not(.qp) { display: none !important; }
+  .qp { display: block !important; padding: 12mm 13mm 10mm; color: #1d1f23; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; }
+  .qp * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .qp h2 { margin: 0 0 6px; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; color: #9a6b16; }
+
+  .qp-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 12px; border-bottom: 2px solid #15171a; }
+  .qp-logo { width: 34mm; height: auto; display: block; }
+  .qp-company { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 9pt; color: #555b63; }
+  .qp-company h1 { margin: 0 0 6px; font-size: 22pt; letter-spacing: .12em; color: #15171a; }
+  .qp-company strong { font-size: 10.5pt; color: #15171a; }
+
+  .qp-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin: 14px 0 16px; }
+  .qp-parties dl { display: grid; grid-template-columns: 34mm 1fr; gap: 3px 8px; margin: 0; font-size: 9.5pt; }
+  .qp-parties dt { color: #6a6e75; }
+  .qp-parties dd { margin: 0; font-weight: 600; min-height: 1em; }
+
+  .qp-items { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .qp-items thead { display: table-header-group; }
+  .qp-items th { padding: 7px 8px; background: #15171a; color: #fff; font-weight: 700; text-align: left; }
+  .qp-items th:nth-child(n+3) { text-align: right; }
+  .qp-items td { padding: 8px; border-bottom: 1px solid #e2e5e8; vertical-align: top; }
+  .qp-items tr { break-inside: avoid; }
+  .qp-n { width: 7mm; color: #6a6e75; }
+  .qp-img { width: 20mm; }
+  .qp-img img { width: 18mm; height: 18mm; object-fit: contain; display: block; }
+  .qp-desc strong { display: block; margin-bottom: 2px; }
+  .qp-desc span { display: block; font-size: 8.5pt; color: #555b63; }
+  .qp-num { text-align: right; white-space: nowrap; }
+
+  .qp-bottom { display: grid; grid-template-columns: 1fr 68mm; gap: 10mm; margin-top: 14px; break-inside: avoid; }
+  .qp-terms { font-size: 8.5pt; color: #444a52; }
+  .qp-terms ul { margin: 0 0 10px; padding-left: 15px; }
+  .qp-terms li { margin-bottom: 2px; }
+  .qp-totals { width: 100%; border-collapse: collapse; align-self: start; font-size: 10pt; }
+  .qp-totals th { padding: 5px 8px; text-align: left; font-weight: 400; color: #555b63; }
+  .qp-totals td { padding: 5px 8px; text-align: right; }
+  .qp-totals tr { border-bottom: 1px solid #e2e5e8; }
+  .qp-grand th, .qp-grand td { padding: 9px 8px; background: #15171a; color: #fff; font-size: 12pt; font-weight: 800; }
+
+  .qp-foot span { white-space: nowrap; }
+  .qp-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 8px; border-top: 1px solid #d5d8dc; font-size: 8pt; color: #6a6e75; break-inside: avoid; }
+}
