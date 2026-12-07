@@ -21,6 +21,10 @@
 .cp-highlights li:first-child { border-radius: 6px 0 0 6px; }
 .cp-highlights li:last-child { border-right: 0; border-radius: 0 6px 6px 0; }
 .cp-highlights i { font-size: 18px; line-height: 1; }
+/* Search results: the same band with the search box instead of a banner */
+.cp-hero-search { min-height: 0; padding: 22px 2.2%; }
+.cp-hero-search h1 { margin: 2px 0 14px; font-size: clamp(28px, 2.4vw, 40px); }
+.cp-hero-search .mh-results-search { max-width: 640px; margin: 0; }
 
 /* Filters and products */
 .cp-body { display: grid; grid-template-columns: minmax(220px, 22.4%) minmax(0, 1fr); gap: 32px; align-items: start; padding: 22px 2.2% 34px; }
