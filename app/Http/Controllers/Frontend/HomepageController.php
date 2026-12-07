@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Services\ProductListing;
 use App\Models\Slider;
 use App\Models\Categorybanner;
 use App\Models\Header_setting;
@@ -107,13 +106,11 @@ class HomepageController extends Controller
 			}
 		}
 
-		// Popular first, as on the category pages; filters, sorting and pages as there too
-		$all=$products->orderByDesc('likes_count')->orderByRaw("most_selling='online' desc")->orderByDesc('id')->get();
+		$mostLikedCount=(int)(clone $products)->max('likes_count');
+		$products=$products->orderByDesc('likes_count')->orderByDesc('id')->paginate(20)->withQueryString();
 		$heading=$list ? $lists[$list] : ($newOnly ? 'New Arrivals' : ($query==='' ? 'Search our gifts' : 'Results for "'.$query.'"'));
-		// What the filters keep in the address: the search words or the product list
-		$keep=array_filter(['q'=>$query,'list'=>$list,'new'=>$newOnly ? 1 : null],function($value){ return $value!==null && $value!==''; });
 
-		return view('web_frontend.search-results',compact('query','heading','keep')+app(ProductListing::class)->build($request,$all));
+		return view('web_frontend.search-results',compact('products','query','heading','mostLikedCount'));
 	}
 
 	public function product($slug)
