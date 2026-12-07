@@ -59,8 +59,8 @@
         @foreach($items as $item)
         <div class="es-item">
           <div class="es-item-img">
-            @if(!empty($item['image']))
-              <img src="{{ asset('upload/product/' . rawurlencode($item['image'])) }}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'), {className: 'bi bi-image'}))">
+            @if(!empty($item['image_url']))
+              <img src="{{ $item['image_url'] }}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'), {className: 'bi bi-image'}))">
             @else
               <i class="bi bi-image"></i>
             @endif

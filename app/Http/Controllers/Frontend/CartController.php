@@ -354,6 +354,7 @@ class CartController extends Controller
             $enquiry->total = $total;
             $enquiry->cart_items = $items->map(function ($item) {
                 return [
+                    'product_id' => $item->product_id,
                     'name' => $item->name,
                     'modelno' => $item->modelno,
                     'quantity' => $item->quantity,
@@ -455,6 +456,14 @@ class CartController extends Controller
         }
 
         $items = collect(json_decode($enquiry->cart_items, true) ?: []);
+        // Each item's picture as the product cards find it (thumbnail first); older enquiries have no product id, so by model no.
+        $products = Product::whereIn('id', $items->pluck('product_id')->filter())->get()->keyBy('id');
+        $byModel = Product::whereIn('modelno', $items->whereNull('product_id')->pluck('modelno')->filter())->get()->keyBy('modelno');
+        $items = $items->map(function ($item) use ($products, $byModel) {
+            $product = !empty($item['product_id']) ? $products->get($item['product_id']) : $byModel->get($item['modelno'] ?? null);
+            $item['image_url'] = $product ? $product->imageUrl() : null;
+            return $item;
+        });
         $totalItems = $items->count();
         $totalQuantity = $items->sum('quantity');
 
