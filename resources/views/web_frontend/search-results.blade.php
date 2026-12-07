@@ -3,6 +3,7 @@
 @section('title', ($query !== '' ? $query . ' | ' : '') . 'Search | More Than Giftz')
 @section('meta')
   <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/category.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/category.css')) }}">
 @endsection
 
 @section('content')
@@ -16,17 +17,50 @@
     </form>
     @php
       // An empty search (no words, no product list) asks what to look for instead of reporting "nothing matched"
-      $emptySearch = $query === '' && $products->total() === 0;
+      $emptySearch = $query === '' && !$keep;
+      $anyFilter = (bool) array_filter($chosen);
+      // A filter is worth showing when it can narrow the results, or is already in use
+      $shownFilters = array_filter($filters, function ($filter, $key) use ($chosen) {
+          return count($filter[1]) > 1 || $chosen[$key];
+      }, ARRAY_FILTER_USE_BOTH);
     @endphp
     <h1>{{ $heading }}</h1>
     @unless($emptySearch)
       <p class="mh-results-count">{{ $products->total() }} {{ $products->total() === 1 ? 'product' : 'products' }}</p>
     @endunless
     </div>
+    @if($shownFilters)
+      {{-- Filters made from what this search found; any change reloads the results (script below) --}}
+      <form class="sr-filters" id="searchFilters" action="{{ route('home.search') }}" method="get" aria-label="Filter the results">
+        @foreach($keep as $name => $value)<input type="hidden" name="{{ $name }}" value="{{ $value }}">@endforeach
+        @foreach($shownFilters as $key => [$label, $options, $multiple])
+          <details class="sr-filter {{ $chosen[$key] ? 'is-on' : '' }}">
+            <summary>{{ $label }}@if($chosen[$key])<span class="sr-filter-count">{{ count($chosen[$key]) }}</span>@endif <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+            <div class="sr-filter-menu">
+              @unless($multiple)
+                <label><input type="radio" name="{{ $key }}" value="" @unless($chosen[$key]) checked @endunless> Any {{ strtolower($label) }}</label>
+              @endunless
+              @foreach($options as $value => [$name, $count])
+                <label>
+                  <input type="{{ $multiple ? 'checkbox' : 'radio' }}" name="{{ $key }}{{ $multiple ? '[]' : '' }}" value="{{ $value }}" @if(in_array((string) $value, $chosen[$key], true)) checked @endif>
+                  @if($key === 'color')<span class="cp-swatch" style="background: {{ $value }}"></span>@endif
+                  <span>{{ $name }}</span> <small>{{ $count }}</small>
+                </label>
+              @endforeach
+            </div>
+          </details>
+        @endforeach
+        @if($anyFilter)
+          <a class="sr-filters-clear" href="{{ route('home.search', $keep) }}">Clear filters</a>
+        @endif
+        <noscript><button type="submit">Apply</button></noscript>
+      </form>
+    @endif
     @if($products->count())
-      <div class="mh-results-grid">
+      {{-- The same product cards as the category pages --}}
+      <div class="cp-grid sr-grid">
         @foreach($products as $product)
-          @include('web_frontend.partials.home-product-card', ['product' => $product])
+          @include('web_frontend.partials.category-product-card')
         @endforeach
       </div>
       @if($products->hasPages())
@@ -35,6 +69,15 @@
         @if($products->nextPageUrl())<a href="{{ $products->nextPageUrl() }}">Next <i class="bi bi-arrow-right"></i></a>@endif
       </div>
       @endif
+    @elseif($anyFilter)
+      <div class="mh-no-results">
+        <span class="mh-no-results-icon"><i class="bi bi-funnel"></i></span>
+        <h2>No products match these filters</h2>
+        <p>Try removing a filter to see more of what this search found.</p>
+        <div class="mh-no-results-actions">
+          <a href="{{ route('home.search', $keep) }}" class="primary">Clear filters</a>
+        </div>
+      </div>
     @else
       <div class="mh-no-results">
         <span class="mh-no-results-icon"><i class="bi bi-search"></i></span>
@@ -60,4 +103,31 @@
   </section>
   <div class="mh-toast" id="homeToast" role="status" hidden></div>
 </main>
+@endsection
+
+@section('scripts')
+<script>
+  (function () {
+    var form = document.getElementById('searchFilters');
+    if (!form) { return; }
+    form.addEventListener('change', function () {
+      // Leaves "Any price" out of the address
+      form.querySelectorAll('input[type="radio"][value=""]').forEach(function (radio) { radio.disabled = true; });
+      form.submit();
+    });
+    // One menu open at a time; a click elsewhere closes it
+    form.querySelectorAll('details').forEach(function (menu) {
+      menu.addEventListener('toggle', function () {
+        if (menu.open) {
+          form.querySelectorAll('details[open]').forEach(function (other) { if (other !== menu) { other.open = false; } });
+        }
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (!form.contains(event.target)) {
+        form.querySelectorAll('details[open]').forEach(function (menu) { menu.open = false; });
+      }
+    });
+  })();
+</script>
 @endsection

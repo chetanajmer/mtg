@@ -106,11 +106,17 @@ class HomepageController extends Controller
 			}
 		}
 
-		$mostLikedCount=(int)(clone $products)->max('likes_count');
-		$products=$products->orderByDesc('likes_count')->orderByDesc('id')->paginate(20)->withQueryString();
+		// Every match, then the search filters (category, price, brand, colour) on top
+		$all=$products->orderByDesc('likes_count')->orderByDesc('id')->get();
+		['filters'=>$filters,'chosen'=>$chosen,'listed'=>$listed]=app(\App\Services\SearchFilters::class)->apply($request,$all);
+		$mostLikedCount=(int)$listed->max('likes_count');
+		$page=\Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
+		$products=new \Illuminate\Pagination\LengthAwarePaginator($listed->forPage($page,24)->values(),$listed->count(),24,$page,['path'=>$request->url(),'query'=>$request->query()]);
 		$heading=$list ? $lists[$list] : ($newOnly ? 'New Arrivals' : ($query==='' ? 'Search our gifts' : 'Results for "'.$query.'"'));
+		// What the filters keep in the address: the search words or the product list
+		$keep=array_filter(['q'=>$query,'list'=>$list,'new'=>$newOnly ? 1 : null],function($value){ return $value!==null && $value!==''; });
 
-		return view('web_frontend.search-results',compact('products','query','heading','mostLikedCount'));
+		return view('web_frontend.search-results',compact('products','query','heading','mostLikedCount','filters','chosen','keep'));
 	}
 
 	public function product($slug)

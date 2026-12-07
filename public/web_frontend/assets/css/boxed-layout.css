@@ -182,6 +182,7 @@ body.mtg-boxed .cp-grid-list .cp-card-image { background: var(--mb-box); }
 body.mtg-boxed .mh-results .mh-product { padding: 14px 14px 12px; box-shadow: none; }
 body.mtg-boxed .cp-pages, body.mtg-boxed .mh-pagination { margin: 0; padding: 12px 16px; background: var(--mb-box); }
 body.mtg-boxed .cp-empty, body.mtg-boxed .mh-no-results { background: var(--mb-box); }
+body.mtg-boxed .sr-filters { margin: 0; padding: 12px 16px; background: var(--mb-box); }
 
 /* ---------- Budget Planner, Compare Gifts, Annual Contract ---------- */
 body.mtg-boxed .bp { display: flex; flex-direction: column; gap: var(--mb-gap); }
