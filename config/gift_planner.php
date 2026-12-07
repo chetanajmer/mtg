@@ -70,7 +70,7 @@ return [
         'base_url' => env('OPENROUTER_BASE_URL', 'https://openrouter.ai/api/v1'),
         'key' => env('OPENROUTER_API_KEY'),
         'text_model' => env('OPENROUTER_TEXT_MODEL'),
-        // Any model from OpenRouter's image endpoint (/images), e.g. black-forest-labs/flux-3-image-klein
+        // Any model from OpenRouter's image endpoint (/images), e.g. openai/gpt-5.4-image-2
         'image_model' => env('OPENROUTER_IMAGE_MODEL'),
         'text_timeout' => 20,
         'image_timeout' => 90,
