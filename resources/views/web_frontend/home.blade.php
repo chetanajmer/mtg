@@ -129,9 +129,17 @@
     <span class="mh-kicker">More Than Giftz</span>
     <h2 class="mh-title">Why Choose Us</h2>
     <p class="mh-why-sub">A trusted partner for your corporate gifting needs</p>
+    {{-- Three points either side of the picture (images/home/why-gift.jpg: replace that file to change it) --}}
     <div class="mh-why-grid">
-      @foreach(array_merge(config('home_page.why_left'), config('home_page.why_right')) as $item)
-        <div class="mh-why-item"><span><i class="bi {{ $item['icon'] }}"></i></span><strong>{{ $item['title'] }}</strong><p>{{ $item['text'] }}</p></div>
+      @foreach(['why_left', 'why_right'] as $side)
+        <div class="mh-why-col">
+          @foreach(config('home_page.' . $side) as $item)
+            <div class="mh-why-item"><span><i class="bi {{ $item['icon'] }}"></i></span><div><strong>{{ $item['title'] }}</strong><p>{{ $item['text'] }}</p></div></div>
+          @endforeach
+        </div>
+        @if($side === 'why_left')
+          <div class="mh-why-picture"><img src="{{ asset('web_frontend/assets/images/home/why-gift.jpg') }}?v={{ filemtime(public_path('web_frontend/assets/images/home/why-gift.jpg')) }}" alt="Corporate gifts from More Than Giftz" loading="lazy"></div>
+        @endif
       @endforeach
     </div>
   </section>

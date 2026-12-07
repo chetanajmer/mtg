@@ -103,7 +103,8 @@ body.mtg-boxed .mh-logo-row { margin-top: 16px; padding: 22px 0; background: var
 /* Why choose us: heading on grey, each point a box */
 body.mtg-boxed .mh-why { padding: 24px 0 0; }
 body.mtg-boxed .mh-why-grid { gap: var(--mb-gap); margin-top: 20px; border: 0; }
-body.mtg-boxed .mh-why-item { background: var(--mb-box); border: 0; }
+body.mtg-boxed .mh-why-col { gap: var(--mb-gap); }
+body.mtg-boxed .mh-why-item, body.mtg-boxed .mh-why-picture { background: var(--mb-box); border: 0; }
 body.mtg-boxed .mh-why-item:hover { background: #fafafa; }
 
 @media (max-width: 991px) {

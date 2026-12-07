@@ -167,15 +167,18 @@
 .mh-logo-row img { display: block; width: 100%; height: 38px; transform: translateX(var(--shift)); padding: 0 18px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: .7; transition: opacity .2s, filter .2s; }
 .mh-logo-row img:hover { filter: none; opacity: 1; }
 
-/* Why choose us: six points in a grid, black round icons like the shortcuts under the hero */
+/* Why choose us: three points either side of a picture, black round icons like the shortcuts under the hero */
 .mh-why { padding: 72px 6% 80px; background: #fff; text-align: center; }
 .mh-why-sub { margin: 10px 0 0; font-size: 15px; color: #6a6e75; }
-.mh-why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid #e6e6e6; border-left: 1px solid #e6e6e6; }
-.mh-why-item { display: flex; flex-direction: column; align-items: center; padding: 36px 30px 34px; border-right: 1px solid #e6e6e6; border-bottom: 1px solid #e6e6e6; transition: background .2s; }
+.mh-why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; margin-top: 48px; text-align: left; }
+.mh-why-col { display: flex; flex-direction: column; gap: 14px; }
+.mh-why-item { display: flex; flex: 1; align-items: center; gap: 18px; padding: 24px 22px; border: 1px solid #e6e6e6; transition: background .2s; }
 .mh-why-item:hover { background: #fafafa; }
-.mh-why-item > span { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; margin-bottom: 18px; background: #000; border-radius: 50%; font-size: 24px; color: #fff; }
-.mh-why-item strong { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 700; color: #15171a; }
-.mh-why-item p { max-width: 280px; margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #5d6168; }
+.mh-why-item > span { display: flex; align-items: center; justify-content: center; flex: none; width: 54px; height: 54px; background: #000; border-radius: 50%; font-size: 22px; color: #fff; }
+.mh-why-item strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; color: #15171a; }
+.mh-why-item p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #5d6168; }
+.mh-why-picture { overflow: hidden; background: #fff; border: 1px solid #e6e6e6; }
+.mh-why-picture img { display: block; width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
 
 /* Footer */
 
@@ -326,6 +329,8 @@
 
 @media (max-width: 991px) {
   .mh-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mh-why-picture { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: min(100%, 420px); }
+  .mh-why-picture img { height: auto; min-height: 0; aspect-ratio: 1 / 1; }
   .mh-logos { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .mh-logos > div:first-child { padding: 0; border-right: 0; }
   .mh-logos > div:last-child { padding: 0; }
@@ -374,7 +379,7 @@
   .mh-logo-row img { height: 32px; padding: 0 12px; }
   .mh-why { padding: 48px 16px 52px; }
   .mh-why-grid { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
-  .mh-why-item { padding: 28px 20px; }
+  .mh-why-item { padding: 20px 18px; }
   .mh-results { padding: 20px 16px 30px; }
   .mh-no-results { padding: 36px 16px 40px; }
   .mh-no-results h2 { font-size: 21px; }
