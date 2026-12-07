@@ -38,7 +38,7 @@ body.mtg-boxed .product-section .pricing-card, body.mtg-boxed .details-card,
 /* Track order, order details, cart, quote sent */
 body.mtg-boxed .ot-card, body.mtg-boxed .op-card,
 body.mtg-boxed .cart-section .cart-header, body.mtg-boxed .cart-item, body.mtg-boxed .empty-cart, body.mtg-boxed .order-summary,
-body.mtg-boxed .es-card, body.mtg-boxed .es-bottom,
+body.mtg-boxed .es-card, body.mtg-boxed .es-steps-card, body.mtg-boxed .es-help-card,
 /* Customer portal: sidebar parts, page header, panels and cards */
 body.mtg-boxed .dashboard-wrapper .company, body.mtg-boxed .dashboard-wrapper .sidebar nav, body.mtg-boxed .dashboard-wrapper .help,
 body.mtg-boxed .dashboard-wrapper .content > .hero,
@@ -163,7 +163,7 @@ body.mtg-boxed .op-head { margin-bottom: var(--mb-gap); }
 body.mtg-boxed .op > * + * { margin-top: var(--mb-gap); }
 body.mtg-boxed .es-section { display: flex; flex-direction: column; gap: var(--mb-gap); }
 body.mtg-boxed .es-section > * { margin: 0; }
-body.mtg-boxed .es-bottom { padding: 16px; }
+body.mtg-boxed .es-bottom { gap: var(--mb-gap); }
 
 /* ---------- Category pages and search ---------- */
 body.mtg-boxed .cp-page { display: flex; flex-direction: column; gap: var(--mb-gap); }

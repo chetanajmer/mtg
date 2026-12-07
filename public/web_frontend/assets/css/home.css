@@ -309,6 +309,9 @@
 .mh-no-results-actions a.primary { border-color: #c07f12; background: #c07f12; color: #fff; }
 .mh-no-results-actions a.primary:hover { border-color: #a56c0c; background: #a56c0c; }
 /* Search filters: a row of dropdowns above the results */
+/* Search results span the full width: five cards a row on wide screens, so they're not oversized */
+@media (min-width: 1200px) { .sr-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1600px) { .sr-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .sr-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
 .sr-filter { position: relative; }
 .sr-filter summary { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid #dcdde0; border-radius: 19px; background: #fff; font-size: 14px; font-weight: 700; color: #15171a; cursor: pointer; list-style: none; }

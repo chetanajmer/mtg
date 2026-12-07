@@ -402,7 +402,10 @@ class CartController extends Controller
         });
 
         $this->cartQuery()->delete();
-        $this->sendQuoteEmails($enquiry, $items);
+        // Emails go out after the thank-you page is sent, so a slow or failing mail server can't stop it showing
+        app()->terminating(function () use ($enquiry, $items) {
+            $this->sendQuoteEmails($enquiry, $items);
+        });
 
         // Only this browser may open the confirmation page
         $request->session()->push('my_enquiries', $enquiry->id);

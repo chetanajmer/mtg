@@ -18,6 +18,53 @@ class Product extends Model
         public $timestamps=false;
 
     /**
+     * The words to search for in what was typed. Plurals become singular, so "bottles" also finds
+     * products that only say "bottle" (the LIKE match still finds "bottles" from "bottle").
+     */
+    public static function searchWords($text)
+    {
+        $words = array_filter(explode(' ', trim(preg_replace('/\s+/u', ' ', mb_substr((string) $text, 0, 100)))));
+
+        return array_values(array_map(function ($word) {
+            if (mb_strlen($word) <= 3 || !preg_match('/s$/iu', $word) || preg_match('/ss$/iu', $word)) {
+                return $word;
+            }
+            if (preg_match('/ies$/iu', $word)) {
+                return mb_substr($word, 0, -3); // accessories -> accessor(y)
+            }
+            if (preg_match('/(x|ch|sh|ss)es$/iu', $word)) {
+                return mb_substr($word, 0, -2); // boxes -> box, glasses -> glass
+            }
+            return mb_substr($word, 0, -1); // bottles -> bottle
+        }, $words));
+    }
+
+    /**
+     * Products with every word (or any word) in the name, code or tags, and with $withDescription
+     * also in the short description. The description often names other things ("a side pocket for
+     * your water bottle" on a backpack), so searches use it only when nothing else matches.
+     */
+    public function scopeMatchingWords($query, array $words, $withDescription, $everyWord = true)
+    {
+        $columns = ['name', 'modelno', 'ai_tags', 'occasion_tags', 'preferences'];
+        if ($withDescription) {
+            $columns[] = 'shortdescription';
+        }
+
+        return $query->where(function ($all) use ($words, $columns, $everyWord) {
+            foreach ($words as $word) {
+                $like = '%' . addcslashes($word, '%_\\') . '%';
+                $match = function ($q) use ($columns, $like) {
+                    foreach ($columns as $column) {
+                        $q->orWhere($column, 'like', $like);
+                    }
+                };
+                $everyWord ? $all->where($match) : $all->orWhere($match);
+            }
+        });
+    }
+
+    /**
      * Unit price for a given order quantity. When tier pricing is enabled,
      * uses the matching quantity slab (product_tier_prices); otherwise the
      * sale price when it is lower, otherwise the normal price. This matches

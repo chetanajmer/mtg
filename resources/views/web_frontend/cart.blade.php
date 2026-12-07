@@ -14,10 +14,10 @@
 @section('content')
 <!-- BREADCRUMB -->
 <div class="container-fluid px-4 px-xl-5">
-  <div class="breadcrumb-row">
-    <span>Home</span><i class="bi bi-chevron-right"></i>
-    <span>Cart</span>
-  </div>
+  <nav class="breadcrumb-row" aria-label="Breadcrumb">
+    <a href="{{ url('/') }}">Home</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+    <span aria-current="page">Cart</span>
+  </nav>
 </div>
 
 <!-- QUOTATION CART -->

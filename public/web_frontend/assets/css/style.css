@@ -179,16 +179,33 @@ input {
 }
 
 .breadcrumb-row {
-  height: 50px;
+  min-height: 50px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 4px 12px;
   color: #8b94a2;
   font-size: 13px;
 }
 
 .breadcrumb-row i {
   font-size: 11px;
+}
+
+/* Every step but the current page links back */
+.breadcrumb-row a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb-row a:hover {
+  color: #9a6b16;
+  text-decoration: underline;
+}
+
+.breadcrumb-row [aria-current] {
+  font-weight: 700;
+  color: #15171a;
 }
 
 .product-section {
@@ -930,6 +947,7 @@ input {
   }
 
   .breadcrumb-row {
+    flex-wrap: nowrap;
     overflow-x: auto;
     white-space: nowrap;
   }

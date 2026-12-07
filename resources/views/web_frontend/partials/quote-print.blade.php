@@ -52,7 +52,14 @@
           <strong>{{ $item->name }}</strong>
           <span>SKU: {{ $item->modelno ?? 'N/A' }}</span>
           @if(count($item->color_options))
-          <span>Colour: {{ $item->color ? ucfirst($item->color_options[$item->color] ?? strtoupper($item->color)) : 'Not chosen' }}</span>
+          {{-- The chosen colour as a swatch; the name stays for screen readers --}}
+          <span class="qp-color">Colour:
+            @if($item->color && preg_match('/^#[0-9a-f]{3,8}$/i', $item->color))
+              <i class="qp-swatch" style="background: {{ $item->color }}" title="{{ ucfirst($item->color_options[$item->color] ?? strtoupper($item->color)) }}" role="img" aria-label="{{ ucfirst($item->color_options[$item->color] ?? strtoupper($item->color)) }}"></i>
+            @else
+              Not chosen
+            @endif
+          </span>
           @endif
           @if($item->has_techniques)
           <span>Printing Technique: {{ $item->printing_technique ?: 'Not chosen' }}</span>

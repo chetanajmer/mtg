@@ -11,13 +11,24 @@
 @endsection
 
 @section('content')
-    <!-- BREADCRUMB -->
+    <!-- BREADCRUMB: Home > category > subcategory > product, each linked to its page -->
+    @php
+      $crumbCategory = \App\Models\Category::where('id', $product->category)->where('is_active', 'online')->first();
+      $crumbSub = $crumbCategory && $product->subcategory
+        ? \App\Models\Subcategory::where('id', $product->subcategory)->where('catid', $crumbCategory->id)->where('is_active', 'online')->first()
+        : null;
+    @endphp
     <div class="container-fluid px-4 px-xl-5">
-      <div class="breadcrumb-row">
-        <span>Home</span><i class="bi bi-chevron-right"></i>
-        <span>Product</span><i class="bi bi-chevron-right"></i>
-        <span>{{ $product->name }}</span>
-      </div>
+      <nav class="breadcrumb-row" aria-label="Breadcrumb">
+        <a href="{{ url('/') }}">Home</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        @if($crumbCategory)
+          <a href="{{ url('category/' . $crumbCategory->slug) }}">{{ $crumbCategory->catname }}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        @endif
+        @if($crumbSub)
+          <a href="{{ url('category/' . $crumbCategory->slug) }}?sub={{ urlencode($crumbSub->slug) }}">{{ $crumbSub->catname }}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        @endif
+        <span aria-current="page">{{ $product->name }}</span>
+      </nav>
     </div>
 
     <!-- PRODUCT AREA -->

@@ -86,14 +86,16 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-pay-bank span { display: flex; flex-direction: column; font-size: 13px; font-weight: 800; line-height: 1; letter-spacing: .4px; }
 .mh-pay-bank small { font-size: 7.5px; letter-spacing: 1px; }
 
-.mh-footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 34px; border-bottom: 2px solid #fff; }
-.mh-footer-col h4 { margin-bottom: 14px; font-size: 20px; }
+/* The right side sits close together; the newsletter drops to the bottom so it lines up with the payment row on the left */
+.mh-footer-side { display: flex; flex-direction: column; }
+.mh-footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 20px; border-bottom: 2px solid #fff; }
+.mh-footer-col h4 { margin-bottom: 10px; font-size: 20px; }
 .mh-footer-col a { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 300; line-height: 1.35; }
-.mh-footer-contact { margin: 34px 0 0; padding: 0 0 0 18px; list-style: none; }
-.mh-footer-contact li { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; font-size: 17.5px; font-weight: 300; }
+.mh-footer-contact { margin: 20px 0 0; padding: 0 0 0 18px; list-style: none; }
+.mh-footer-contact li { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; font-size: 17.5px; font-weight: 300; }
 .mh-footer-contact li > i { width: 28px; font-size: 23px; text-align: center; }
 .mh-footer-wa { font-size: 18px; }
-.mh-footer-news { margin-top: 44px; }
+.mh-footer-news { margin-top: auto; padding-top: 20px; }
 .mh-footer-news h4 { margin-bottom: 14px; font-size: 20px; }
 .mh-footer-news form { display: flex; height: 50px; overflow: hidden; background: #fff; border: 1px solid #fff; border-radius: 4px; }
 .mh-footer-news input { flex: 1 1 auto; min-width: 0; padding: 0 16px; background: #fff; border: 0; outline: 0; font-family: inherit; font-size: 15.5px; font-weight: 300; color: #15171a; }

@@ -7,7 +7,7 @@
   @if($mostLikedCount > 0 && $product->likes_count == $mostLikedCount)
   <span class="cp-liked"><i class="bi bi-heart-fill" aria-hidden="true"></i> Most Liked</span>
   @endif
-  <button type="button" class="cp-heart" data-save-collection="{{ $product->id }}" data-saved-icon="bi bi-heart-fill" data-quantity="{{ $moq }}" data-name="{{ $product->name }}" aria-label="Save {{ $product->name }} to a collection" title="Save to a collection"><i class="bi bi-heart" aria-hidden="true"></i></button>
+  <button type="button" class="cp-heart" data-save-collection="{{ $product->id }}" data-quantity="{{ $moq }}" data-name="{{ $product->name }}" aria-label="Save {{ $product->name }} to a collection" title="Save to a collection"><i class="bi bi-bookmark" aria-hidden="true"></i></button>
   <a class="cp-card-image" href="{{ route('web.product', $product->slug) }}" aria-label="{{ $product->name }}">
     @if($image)
       <img src="{{ $image }}" alt="{{ $product->name }}" loading="lazy">

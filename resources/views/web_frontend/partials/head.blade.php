@@ -9,7 +9,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/style.css') }}">
+  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/style.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/style.css')) }}">
   <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/wishlist.css') }}">
   <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/membership.css') }}">
   <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/corporate-gifting-planner.css') }}">

@@ -174,29 +174,17 @@ PROMPT;
         return ['error' => 'Unknown tool'];
     }
 
-    /** Same matching as the site search (every word somewhere), falling back to any word. */
+    /** Same matching as the site search (every word, name and tags before descriptions), falling back to any word. */
     private function searchProducts($query, $min, $max)
     {
-        $words = array_slice(array_filter(explode(' ', trim(preg_replace('/\s+/u', ' ', mb_substr($query, 0, 100))))), 0, 6);
+        $words = array_slice(Product::searchWords($query), 0, 6);
         if (!$words) {
             return ['products' => []];
         }
         $price = "(CASE WHEN base_price>0 THEN base_price WHEN sprice>0 AND sprice<CAST(price AS DECIMAL(12,2)) THEN sprice ELSE CAST(price AS DECIMAL(12,2)) END)";
-        $columns = ['name', 'modelno', 'ai_tags', 'occasion_tags', 'preferences', 'shortdescription'];
 
-        $find = function ($everyWord) use ($words, $columns, $price, $min, $max) {
-            $products = Product::where('is_active', 'online');
-            $products->where(function ($all) use ($words, $columns, $everyWord) {
-                foreach ($words as $word) {
-                    $like = '%' . addcslashes($word, '%_\\') . '%';
-                    $match = function ($q) use ($columns, $like) {
-                        foreach ($columns as $column) {
-                            $q->orWhere($column, 'like', $like);
-                        }
-                    };
-                    $everyWord ? $all->where($match) : $all->orWhere($match);
-                }
-            });
+        $find = function ($everyWord, $withDescription) use ($words, $price, $min, $max) {
+            $products = Product::where('is_active', 'online')->matchingWords($words, $withDescription, $everyWord);
             if (is_numeric($min)) {
                 $products->whereRaw("$price >= ?", [(float) $min]);
             }
@@ -206,9 +194,12 @@ PROMPT;
             return $products->orderByDesc('id')->limit(8)->get();
         };
 
-        $products = $find(true);
+        $products = $find(true, false);
+        if ($products->isEmpty()) {
+            $products = $find(true, true);
+        }
         if ($products->isEmpty() && count($words) > 1) {
-            $products = $find(false);
+            $products = $find(false, false);
         }
 
         return ['products' => $products->map(function (Product $product) {

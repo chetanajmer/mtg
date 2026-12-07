@@ -102,7 +102,10 @@ class CustomOrderController extends Controller
             return [$enquiry, $rows];
         });
 
-        $cart->sendQuoteEmails($enquiry, $rows);
+        // Emails go out after the thank-you page is sent, so a slow or failing mail server can't stop it showing
+        app()->terminating(function () use ($cart, $enquiry, $rows) {
+            $cart->sendQuoteEmails($enquiry, $rows);
+        });
         $request->session()->push('my_enquiries', $enquiry->id);
 
         return redirect()->route('enquiry.success', $enquiry->id);

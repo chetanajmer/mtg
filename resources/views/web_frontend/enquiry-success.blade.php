@@ -6,7 +6,7 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/enquiry-success.css') }}">
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/enquiry-success.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/enquiry-success.css')) }}">
 @endsection
 
 @section('content')
@@ -16,23 +16,24 @@
 
 <!-- BREADCRUMB -->
 <div class="container-fluid px-4 px-xl-5">
-  <div class="breadcrumb-row">
-    <span>Home</span><i class="bi bi-chevron-right"></i>
-    <span>Enquiry Cart</span><i class="bi bi-chevron-right"></i>
-    <span>Order Success</span>
-  </div>
+  <nav class="breadcrumb-row" aria-label="Breadcrumb">
+    <a href="{{ url('/') }}">Home</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+    <a href="{{ route('cart.index') }}">Cart</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+    <span aria-current="page">Quote Sent</span>
+  </nav>
 </div>
 
 <section class="container-fluid px-4 px-xl-5 es-section">
   <div class="es-card">
     <!-- LEFT IMAGE -->
     <div class="es-hero">
-      <img src="{{ asset('web_frontend/assets/images/Thoughtful-Gifts.png') }}" alt="More Than Giftz">
+      <img src="{{ asset('web_frontend/assets/images/home/why-gift.jpg') }}" alt="">
     </div>
 
     <!-- CENTER MESSAGE -->
     <div class="es-message">
-      <div class="es-check"><i class="bi bi-check-lg"></i></div>
+      <div class="es-check"><i class="bi bi-check-lg" aria-hidden="true"></i></div>
+      <span class="es-eyebrow">Quote request sent</span>
       <h1>Thank You!</h1>
       <p class="es-sub">Your enquiry has been submitted successfully.</p>
       <p class="es-desc">We have received your product details and our team will get back to you with a customized quotation soon.</p>
@@ -52,14 +53,14 @@
     <aside class="es-summary">
       <div class="es-summary-head">
         <h3>Enquiry Summary</h3>
-        <a href="#">View Enquiry Details <i class="bi bi-arrow-right"></i></a>
+        <a href="{{ route('customer.orders.show', $enquiry->orderid) }}">View Enquiry Details <i class="bi bi-arrow-right"></i></a>
       </div>
       <div class="es-summary-items">
         @foreach($items as $item)
         <div class="es-item">
           <div class="es-item-img">
             @if(!empty($item['image']))
-              <img src="{{ asset('upload/product/' . $item['image']) }}" alt="{{ $item['name'] }}">
+              <img src="{{ asset('upload/product/' . rawurlencode($item['image'])) }}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'), {className: 'bi bi-image'}))">
             @else
               <i class="bi bi-image"></i>
             @endif
@@ -118,15 +119,15 @@
         <strong>Need Help?</strong>
       </div>
       <p>Feel free to contact our support team for any questions.</p>
-      <a href="tel:+971557863450" class="es-btn-gold"><i class="bi bi-telephone"></i> Call / WhatsApp</a>
-      <a href="mailto:support@morethangiftz.com" class="es-btn-outline"><i class="bi bi-envelope"></i> Email Us</a>
+      <a href="https://wa.me/{{ preg_replace('/\D/', '', config('company.whatsapp')) }}" target="_blank" rel="noopener" class="es-btn-dark"><i class="bi bi-whatsapp"></i> Call / WhatsApp</a>
+      <a href="mailto:{{ config('company.enquiry_email') }}" class="es-btn-outline"><i class="bi bi-envelope"></i> Email Us</a>
     </div>
   </div>
 
   <!-- ACTION BUTTONS -->
   <div class="es-actions">
-    <a href="/" class="es-btn-gold es-btn-lg">Continue Shopping <i class="bi bi-arrow-right"></i></a>
-    <a href="{{ route('corporate.portal') }}" class="es-btn-outline es-btn-lg"><i class="bi bi-file-text"></i> View My Enquiries</a>
+    <a href="{{ url('/') }}" class="es-btn-dark es-btn-lg">Continue Shopping <i class="bi bi-arrow-right"></i></a>
+    <a href="{{ url('orders') }}" class="es-btn-outline es-btn-lg"><i class="bi bi-file-text"></i> View My Enquiries</a>
   </div>
 </section>
 @endsection

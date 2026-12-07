@@ -76,7 +76,6 @@ class HomepageController extends Controller
 		if($list)
 		{
 			if($list==='best-sellers') { $products->where('most_selling','online'); }
-			if($list==='new') { $products->where('newarrival','online'); }
 			if($list==='sale') { $products->where('sale','online'); }
 			if($list==='under-10') { $products->whereRaw("$price<=10"); }
 			if($list==='10-50') { $products->whereRaw("$price>10 AND $price<=50"); }
@@ -88,26 +87,21 @@ class HomepageController extends Controller
 		}
 		else
 		{
-			// Every word must appear somewhere
-			$words=array_filter(explode(' ',$query));
+			// Every word must appear in the name, code or tags; the short description counts only when nothing matches there
+			$words=Product::searchWords($query);
 			if(!$words)
 			{
 				$products->whereRaw('1=0');
 			}
-			foreach($words as $word)
+			else
 			{
-				$like='%'.addcslashes($word,'%_\\').'%';
-				$products->where(function($q) use ($like) {
-					foreach(['name','modelno','ai_tags','occasion_tags','preferences','shortdescription'] as $column)
-					{
-						$q->orWhere($column,'like',$like);
-					}
-				});
+				$products->matchingWords($words,!(clone $products)->matchingWords($words,false)->exists());
 			}
 		}
 
 		// Every match, then the search filters (category, price, brand, colour) on top
-		$all=$products->orderByDesc('likes_count')->orderByDesc('id')->get();
+		// New Arrivals: the same products as the home page row (flagged ones first, then the latest), as few are flagged
+		$all=($list==='new' || $newOnly) ? $this->newArrivals() : $products->orderByDesc('likes_count')->orderByDesc('id')->get();
 		['filters'=>$filters,'chosen'=>$chosen,'listed'=>$listed]=app(\App\Services\SearchFilters::class)->apply($request,$all);
 		$mostLikedCount=(int)$listed->max('likes_count');
 		$page=\Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();

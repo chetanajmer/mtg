@@ -33,6 +33,8 @@
   .qp-desc strong { display: block; margin-bottom: 2px; }
   .qp-desc span { display: block; font-size: 8.5pt; color: #555b63; }
   .qp-num { text-align: right; white-space: nowrap; }
+  .qp-desc .qp-color { display: flex; align-items: center; gap: 5px; }
+  .qp-swatch { display: inline-block; width: 11px; height: 11px; border: 1px solid #b8bcc2; border-radius: 50%; }
 
   .qp-bottom { display: grid; grid-template-columns: 1fr 68mm; gap: 10mm; margin-top: 14px; break-inside: avoid; }
   .qp-terms { font-size: 8.5pt; color: #444a52; }

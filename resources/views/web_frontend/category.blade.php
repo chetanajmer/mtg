@@ -29,7 +29,7 @@
       <nav class="cp-crumbs" aria-label="Breadcrumb">
         <a href="{{ url('/') }}"><i class="bi bi-house-door" aria-hidden="true"></i> Home</a>
         <i class="bi bi-chevron-right" aria-hidden="true"></i>
-        <span>Categories</span>
+        <a href="{{ url('/') }}#homeCategories">Categories</a>
         <i class="bi bi-chevron-right" aria-hidden="true"></i>
         @if($currentSubcategory)
           <a href="{{ url('category/' . $category->slug) }}">{{ $category->catname }}</a>

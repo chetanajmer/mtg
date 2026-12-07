@@ -41,19 +41,29 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #2e9e4f;
+  background: #15171a;
   color: #fff;
   font-size: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 18px;
-  box-shadow: 0 0 0 8px rgba(46, 158, 79, 0.15);
+  box-shadow: 0 0 0 8px #f3e7d3;
+}
+
+.es-eyebrow {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9a6b16;
 }
 
 .es-message h1 {
-  font-size: 32px;
-  font-weight: 800;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 38px;
+  font-weight: 700;
   color: #111;
   margin: 0 0 6px;
 }
@@ -92,7 +102,7 @@
 
 .es-chip i {
   font-size: 20px;
-  color: #b28c46;
+  color: #9a6b16;
 }
 
 .es-chip small {
@@ -123,7 +133,8 @@
 }
 
 .es-summary-head h3 {
-  font-size: 16px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
   font-weight: 700;
   color: #1a1a1a;
   margin: 0;
@@ -131,8 +142,8 @@
 
 .es-summary-head a {
   font-size: 11.5px;
-  color: #b28c46;
-  border: 1px solid #e8d9bd;
+  color: #9a6b16;
+  border: 1px solid #15171a;
   border-radius: 6px;
   padding: 4px 8px;
   text-decoration: none;
@@ -140,7 +151,8 @@
 }
 
 .es-summary-head a:hover {
-  background: #fdf6ea;
+  color: #fff;
+  background: #15171a;
 }
 
 .es-summary-items {
@@ -244,7 +256,8 @@
 }
 
 .es-steps-card h2 {
-  font-size: 19px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
   font-weight: 700;
   color: #1a1a1a;
   margin: 0 0 22px;
@@ -266,7 +279,7 @@
   margin: 0 auto 12px;
   border-radius: 50%;
   background: #f7efe0;
-  color: #b28c46;
+  color: #9a6b16;
   font-size: 22px;
   display: flex;
   align-items: center;
@@ -306,11 +319,12 @@
 
 .es-help-head i {
   font-size: 24px;
-  color: #b28c46;
+  color: #9a6b16;
 }
 
 .es-help-head strong {
-  font-size: 16px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
   color: #1a1a1a;
 }
 
@@ -321,41 +335,41 @@
 }
 
 /* Buttons */
-.es-btn-gold,
+.es-btn-dark,
 .es-btn-outline {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   height: 46px;
-  border-radius: 9px;
+  border-radius: 6px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   transition: all 0.2s;
 }
 
-.es-btn-gold {
-  background: #b28c46;
+.es-btn-dark {
+  background: #15171a;
   color: #fff;
-  border: 1px solid #b28c46;
+  border: 1px solid #15171a;
   margin-bottom: 10px;
 }
 
-.es-btn-gold:hover {
-  background: #9c7938;
+.es-btn-dark:hover {
+  background: #2b2d31;
   color: #fff;
 }
 
 .es-btn-outline {
   background: #fff;
   color: #1a1a1a;
-  border: 1px solid #d8d8d8;
+  border: 1px solid #15171a;
 }
 
 .es-btn-outline:hover {
-  border-color: #b28c46;
-  color: #b28c46;
+  border-color: #9a6b16;
+  color: #9a6b16;
 }
 
 .es-actions {
@@ -364,6 +378,8 @@
   gap: 16px;
   margin-top: 28px;
 }
+
+.es-actions .es-btn-dark { margin-bottom: 0; }
 
 .es-btn-lg {
   padding: 0 34px;
