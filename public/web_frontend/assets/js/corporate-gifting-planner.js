@@ -340,6 +340,43 @@ document.addEventListener('DOMContentLoaded', function() {
     return parts.join(' ');
   }
 
+  // Why no bundle fits these choices, and what to change
+  function showNoBundleReason(why, perPerson, occasionLabel) {
+    const title = document.getElementById('plannerEmptyTitle');
+    const text = document.getElementById('plannerEmptyText');
+    const tips = document.getElementById('plannerEmptyTips');
+    const who = current.people + (current.people === 1 ? ' person' : ' people');
+    const list = [];
+    // A per-person budget in the way the customer typed theirs
+    const asTyped = function(amount) {
+      return current.budget_type === 'total' ? money(amount * current.people) + ' in total' : money(amount) + ' per person';
+    };
+    tips.replaceChildren();
+    if (why && why.reason === 'no_gifts') {
+      title.textContent = 'No ' + occasionLabel + ' gifts within this budget yet';
+      text.textContent = 'None of our ' + occasionLabel + ' gifts cost ' + money(perPerson) + ' or less per person for ' + who + '.'
+        + (why.cheapestPerPerson ? ' Gifts for ' + occasionLabel + ' start at ' + money(why.cheapestPerPerson) + ' per person.' : '');
+      list.push(why.cheapestPerPerson ? 'Raise your budget to at least ' + asTyped(why.cheapestPerPerson) : 'Try a higher budget',
+        'Try a different occasion', 'Or tell us what you need and our team will put a bundle together for you');
+    } else if (why && why.reason === 'below_budget') {
+      const narrowed = why.narrowedBy.length ? ' and ' + why.narrowedBy.join(', ') : '';
+      title.textContent = 'Our bundles don\'t reach this budget yet';
+      text.textContent = 'The gifts that fit ' + occasionLabel + narrowed + ' add up to at most ' + money(why.bestPerPerson)
+        + ' per person, but a bundle for your ' + money(perPerson) + ' per person budget should cost at least ' + money(why.leastPerPerson) + '.';
+      list.push('Lower your budget to ' + asTyped(why.budgetThatFits) + ' or less');
+      if (why.narrowedBy.length) {
+        list.push('Remove the ' + why.narrowedBy.join(', ') + ' preference' + (why.narrowedBy.length > 1 ? 's' : '') + ' to see more gifts');
+      }
+      list.push('Choose Individual Gifts to pick single gifts within your budget', 'Or tell us what you need and our team will put a bundle together for you');
+    }
+    list.forEach(function(line) {
+      const li = document.createElement('li');
+      li.textContent = line;
+      tips.appendChild(li);
+    });
+    tips.hidden = !list.length;
+  }
+
   function load(nextRound) {
     const occasion = document.querySelector('.bp-occasion.active');
     const occasionLabel = occasion.querySelector('.bp-occasion-label').textContent;
@@ -374,6 +411,9 @@ document.addEventListener('DOMContentLoaded', function() {
       grid.replaceChildren();
       result.bundles.forEach(function(bundle) { grid.appendChild(bundleCard(bundle)); });
       empty.hidden = !bundles || result.bundles.length > 0;
+      if (!empty.hidden) {
+        showNoBundleReason(result.noBundleReason, result.perPerson, occasionLabel);
+      }
       productsGrid.replaceChildren();
       result.products.forEach(function(item) { productsGrid.appendChild(productCard(item)); });
       document.getElementById('productsEmpty').hidden = bundles || result.products.length > 0;

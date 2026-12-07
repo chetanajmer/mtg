@@ -126,6 +126,8 @@
 .bp-empty h3 { margin: 10px 0 6px; font-family: inherit; font-size: 19px; font-weight: 800; }
 .bp-empty p { margin: 0 0 16px; font-size: 14px; color: #5d6168; }
 .bp-empty .bp-btn { height: 40px; padding: 0 22px; }
+.bp-empty-tips { display: inline-block; margin: 0 0 18px; padding-left: 18px; text-align: left; font-size: 14px; color: #2b2e33; }
+.bp-empty-tips li { margin: 4px 0; }
 /* Before the customer asks: example bundles */
 .bp-welcome { padding: 6px 0 4px; }
 .bp-welcome-head { max-width: 640px; margin: 0 auto 18px; text-align: center; }

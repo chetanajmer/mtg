@@ -137,8 +137,9 @@
       <div class="bp-grid" id="bundlesGrid" aria-live="polite"></div>
       <div class="bp-empty" id="plannerEmpty" hidden>
         <i class="bi bi-search"></i>
-        <h3>No ready-made bundle fits these choices yet</h3>
-        <p>Try a higher budget or a different number of people, choose Individual Gifts, or tell us what you need and our team will put a bundle together for you.</p>
+        <h3 id="plannerEmptyTitle">No ready-made bundle fits these choices yet</h3>
+        <p id="plannerEmptyText">Try a higher budget or a different number of people, choose Individual Gifts, or tell us what you need and our team will put a bundle together for you.</p>
+        <ul class="bp-empty-tips" id="plannerEmptyTips" hidden></ul>
         <a href="{{ url('contactus') }}" class="bp-btn">Talk to our team</a>
       </div>
     </div>

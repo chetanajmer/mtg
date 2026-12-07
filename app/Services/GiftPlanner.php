@@ -49,6 +49,7 @@ class GiftPlanner
         }
         // With preferences chosen, only gifts that match at least one of them (all gifts only when none match)
         $matching = array_values(array_filter($all, function ($candidate) { return (bool) $candidate['matched']; }));
+        $before = count($all);
         if ($matching) {
             $all = $matching;
         }
@@ -78,6 +79,36 @@ class GiftPlanner
             'unmatchedPreferences' => $unmatched,
             'aiWritten' => (bool) $chosen,
             'plan' => $chosen ? $plan : null, // the accepted choice, for saving
+            'noBundleReason' => $bundles ? null : $this->noBundleReason($candidates, $perPerson, $preferences && $matching && count($matching) < $before ? array_column($preferences, 'label') : [], $occasion, $people),
+        ];
+    }
+
+    /**
+     * Why no bundle fits, so the page can say what to change:
+     * no gift within the budget (with the cheapest one's price, if there is one at any price),
+     * or the dearest set of gifts still below the least a bundle should cost
+     * (with the budget at which one would fit, and the preferences that narrowed the gifts).
+     */
+    private function noBundleReason($candidates, $perPerson, array $narrowedBy, $occasion, $people)
+    {
+        if (!$candidates) {
+            // At a budget of the cheapest gift's price, that gift alone is a bundle
+            $costs = array_column($this->candidates($occasion, $people, INF, []), 'cost');
+            return ['reason' => 'no_gifts', 'cheapestPerPerson' => $costs ? ceil(min($costs)) : null];
+        }
+        $best = 0;
+        foreach ($this->combinations($candidates, max(array_column(config('gift_planner.tiers'), 'items'))) as $set) {
+            if ($set['total'] <= $perPerson) {
+                $best = max($best, $set['total']);
+            }
+        }
+        return [
+            'reason' => 'below_budget',
+            'bestPerPerson' => round($best, 2),
+            'leastPerPerson' => round($perPerson * config('gift_planner.bundle_min_share'), 2),
+            // At this budget per person the dearest set reaches the least a bundle should cost
+            'budgetThatFits' => floor($best / config('gift_planner.bundle_min_share')),
+            'narrowedBy' => $narrowedBy,
         ];
     }
 
