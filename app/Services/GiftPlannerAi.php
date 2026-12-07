@@ -80,8 +80,12 @@ class GiftPlannerAi
         $message = $this->chat(config('gift_planner.ai.text_model'), $prompt, ['response_format' => ['type' => 'json_object']], config('gift_planner.ai.text_timeout'));
         $content = is_string($message['content'] ?? null) ? $message['content'] : '';
         $content = trim(preg_replace('/^```(?:json)?|```$/m', '', $content));
-        $rows = json_decode($content, true)['bundles'] ?? null;
+        // Asked for {"bundles": [...]}; some models answer with just the list
+        $decoded = json_decode($content, true);
+        $rows = is_array($decoded) && array_key_exists('bundles', $decoded) ? $decoded['bundles']
+            : (is_array($decoded) && array_keys($decoded) === range(0, count($decoded) - 1) ? $decoded : null);
         if (!is_array($rows) || !$rows) {
+            Log::warning('Budget planner AI: reply has no bundles: ' . mb_substr($content, 0, 300));
             // Don't make every customer wait on an outage, and try again soon
             Cache::put('planner_text_outage', true, now()->addMinutes(5));
             return null;
@@ -92,6 +96,7 @@ class GiftPlannerAi
             $name = trim(strip_tags((string) ($row['name'] ?? '')));
             $description = trim(strip_tags((string) ($row['description'] ?? '')));
             if ($name === '' || $description === '' || mb_strlen($name) > 60 || mb_strlen($description) > 140 || preg_match('/\b(AED|free|discount)\b|\d+\s*%/i', $name . ' ' . $description)) {
+                Log::warning('Budget planner AI: bundle name or description refused: ' . mb_substr(json_encode($row, JSON_UNESCAPED_UNICODE), 0, 300));
                 Cache::put('planner_text_outage', true, now()->addMinutes(5));
                 return null;
             }
