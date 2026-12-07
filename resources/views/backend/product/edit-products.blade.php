@@ -3247,6 +3247,17 @@ function delete_variation_image($value)
     });
 
     $(document).on('change', 'input[name="tier_pricing_enabled"]', function(){
+        // Tiers saved while tier pricing was off may be from before 2 Dec, when the % was the share of the
+        // Cost Price the customer paid, so they sit below the Cost Price (a negative margin). Turning tier
+        // pricing on starts those from the default margins instead, as for a product with no tiers.
+        var cost = tierCostPrice();
+        if($(this).is(':checked') && cost > 0){
+            var stale = $('#tier_rows .tier-row').filter(function(){
+                var price = parseFloat($(this).find('input[name="tier_price[]"]').val());
+                return !isNaN(price) && price < cost;
+            });
+            if(stale.length){ $('#tier_rows').empty(); }
+        }
         toggleTierBody();
     });
 

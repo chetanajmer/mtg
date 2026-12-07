@@ -3074,6 +3074,11 @@ class ProductController extends Controller
         {
             return null;
         }
+        // Tier margins are worked out from the Cost Price, so it must be set
+        if((float)$request->price<=0)
+        {
+            return 'Tier pricing: enter a Cost Price above 0 before turning on tier pricing. Nothing was saved.';
+        }
 
         $tiers=array();
         foreach((array)$request->tier_min as $i=>$min)

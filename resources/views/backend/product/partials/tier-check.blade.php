@@ -38,6 +38,41 @@
 
     $('input[name="price"]').on('input change', tierPricesFromPercent);
 
+    // Margins come from the Cost Price, so tier pricing can't be turned on without one. Bound on the box
+    // itself, so it runs before the page's own toggle handler and stops it.
+    $('input[name="tier_pricing_enabled"]').on('change', function(e){
+        if(!this.checked || tierCostPrice() > 0){ return; }
+        e.stopPropagation();
+        var box = this;
+        setTimeout(function(){
+            alert('Enter a Cost Price first. Tier margins are worked out from the Cost Price.');
+            // Switch it back off through Switchery's button, so the switch looks off too
+            var knob = $(box).next('.switchery')[0];
+            if(knob){ knob.click(); } else { box.checked = false; }
+            $('input[name="price"]').trigger('focus');
+        });
+    });
+
+    // A mouse wheel over a focused number box changes its value; the page scrolls instead
+    $(document).on('wheel', '#choice_form input[type="number"]', function(){
+        if(this === document.activeElement){ this.blur(); }
+    });
+
+    // Changing a Cost Price that was already set needs a confirmation (it changes every tier price too)
+    var savedCostPrice = $('input[name="price"]').val();
+    $('input[name="price"]').on('change', function(){
+        var now = $(this).val();
+        if(savedCostPrice === '' || parseFloat(savedCostPrice) <= 0 || parseFloat(now) === parseFloat(savedCostPrice)){
+            savedCostPrice = now;
+            return;
+        }
+        if(confirm('Change the Cost Price from ' + savedCostPrice + ' to ' + (now === '' ? '(empty)' : now) + '?\n\nTier prices worked out from margins change with it.')){
+            savedCostPrice = now;
+        } else {
+            $(this).val(savedCostPrice).trigger('input');
+        }
+    });
+
     $('.tier-row').each(function(){
         if(parseFloat($(this).find('input[name="tier_price[]"]').val()) > 0){ tierPercentFromPrice($(this)); }
     });
