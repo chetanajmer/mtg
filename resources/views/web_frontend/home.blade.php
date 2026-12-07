@@ -56,7 +56,7 @@
       <div class="mh-cats-head">
         <div>
           <span class="mh-kicker">{{ count($categoryCards) }} Categories</span>
-          <h2>Search by Category</h2>
+          <h2 class="mh-title">Search by Category</h2>
         </div>
         <div class="mh-cats-progress" aria-hidden="true"><span></span></div>
       </div>
@@ -91,7 +91,7 @@
     <div class="mh-arrivals-head">
       <div>
         <span class="mh-kicker">Just In</span>
-        <h2>New Arrivals</h2>
+        <h2 class="mh-title">New Arrivals</h2>
       </div>
       <a href="{{ route('home.search', ['new' => 1]) }}" class="mh-view-all">View All New Arrivals <i class="bi bi-arrow-right"></i></a>
     </div>
