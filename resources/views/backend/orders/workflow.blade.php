@@ -7,7 +7,7 @@
     $data = (array) $current->data;
     $openBefore = $order->stepStates->filter(function ($s) use ($selected) { return $s->step < $selected && $s->state !== 'done'; });
     $blocked = $openBefore->isNotEmpty();
-    $daysInStep = $order->step_started_at ? $order->step_started_at->diffInDays(now()) : 0;
+    $daysInStep = $order->step_started_at ? (int) $order->step_started_at->diffInDays(now()) : 0;
     $stepEvents = $order->events->where('step', $selected);
     $showAll = request('timeline') === 'all';
     $timeline = $showAll ? $order->events : $stepEvents;

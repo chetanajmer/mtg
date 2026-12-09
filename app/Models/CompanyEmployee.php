@@ -23,7 +23,7 @@ class CompanyEmployee extends Model
             if ($date->lt($from->copy()->startOfDay())) {
                 $date->addYear();
             }
-            if ($date->diffInDays($from->copy()->startOfDay()) <= $days) {
+            if (abs((int) $date->diffInDays($from->copy()->startOfDay())) <= $days) {
                 $found[] = ['type' => $label, 'date' => $date, 'years' => $field === 'joined_on' ? $date->year - $this->$field->year : null];
             }
         }

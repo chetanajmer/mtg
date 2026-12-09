@@ -13,8 +13,8 @@ use Illuminate\Support\Facades\Redirect;
 use Session;
 use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
-use AkkiIo\LaravelGoogleAnalytics\Facades\LaravelGoogleAnalytics;
-use AkkiIo\LaravelGoogleAnalytics\Period;
+use App\Services\GoogleAnalytics as LaravelGoogleAnalytics;
+use Spatie\Analytics\Period;
 
 class AdminController extends Controller
 {

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use Carbon\Carbon;
-use AkkiIo\LaravelGoogleAnalytics\Facades\LaravelGoogleAnalytics;
-use AkkiIo\LaravelGoogleAnalytics\Period;
+use App\Services\GoogleAnalytics as LaravelGoogleAnalytics;
+use Spatie\Analytics\Period;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 

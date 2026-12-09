@@ -22,8 +22,8 @@ use App\Models\Storeuser;
 use Mail;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
-use AkkiIo\LaravelGoogleAnalytics\Facades\LaravelGoogleAnalytics;
-use AkkiIo\LaravelGoogleAnalytics\Period;
+use App\Services\GoogleAnalytics as LaravelGoogleAnalytics;
+use Spatie\Analytics\Period;
 
 class GeneralSettings extends Controller
 {

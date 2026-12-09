@@ -266,16 +266,16 @@ class HomepageController extends Controller
 	{
 		// print_r($_POST);die;
 		$id=$request->id;
-		$quantity=$request->quantity;
+		$quantity=(int) $request->quantity;
 
 		$quantity--;
 		$sessionid=session()->get('sessionid');
 
-		// $productdata=Product::where('modelno',$modelno)->where('is_active',"online")->first();	
-		
+		// $productdata=Product::where('modelno',$modelno)->where('is_active',"online")->first();
+
 		// echo $quantity;die;
 
-		if($quantity==0)
+		if($quantity<=0)
 		{
 			return $msg="Quantity Cannot be 0 !";
 		}
