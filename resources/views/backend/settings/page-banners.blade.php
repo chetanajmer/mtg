@@ -13,6 +13,9 @@ window.location.href = "{{url('/admin')}}";</script>
   .pb-pages small { color: inherit; opacity: .75; }
   .pb-note { color: #6b7280; font-size: 12px; }
   .pb-thumb { display: block; width: 260px; max-width: 100%; aspect-ratio: 1920 / 250; object-fit: cover; border-radius: 4px; background: #f3f4f6; }
+  .pb-mthumb { display: block; width: 120px; max-width: 100%; height: auto; border-radius: 4px; background: #f3f4f6; margin-bottom: 6px; }
+  .pb-none { display: block; color: #9ca3af; font-size: 12px; margin-bottom: 6px; }
+  .pb-remove { display: block; margin-top: 4px; font-size: 12px; font-weight: normal; color: #6b7280; }
 </style>
             <div class="content-page">
                 <div class="content">
@@ -43,18 +46,24 @@ window.location.href = "{{url('/admin')}}";</script>
 
                         <div class="card-box">
                             <h4 class="m-t-0 m-b-15">{{ $pages[$page]['label'] }}</h4>
-                            @if($page !== 'default' && $banners->where('is_active', true)->isEmpty())
+                            @if($page === 'home-categories')
+                                <p class="pb-note">Shown on the <b>home page</b> between the category product sections (Categories list &gt; Home Section). The 1st banner goes after the 1st section and the 2nd after the 2nd, in a new order on every visit. With none switched on, no banner is shown.</p>
+                            @elseif($page !== 'default' && $banners->where('is_active', true)->isEmpty())
                                 <p class="pb-note">No banners switched on here, so this page shows the Default banners (or no strip if there are none).</p>
                             @endif
 
                             <form method="post" action="{{ route('page-banners.store') }}" enctype="multipart/form-data" class="row m-b-20">
                                 @csrf
                                 <input type="hidden" name="page" value="{{ $page }}">
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <label for="pbImages" class="control-label">Banner pictures (you can choose several)</label>
                                     <input type="file" id="pbImages" name="images[]" class="form-control" accept=".jpg,.jpeg,.png,.webp" multiple required>
                                 </div>
-                                <div class="col-sm-3">
+                                <div class="col-sm-2">
+                                    <label for="pbMobile" class="control-label">Mobile banner (optional)</label>
+                                    <input type="file" id="pbMobile" name="mobile_image" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                                </div>
+                                <div class="col-sm-2">
                                     <label for="pbAlt" class="control-label">Description (optional)</label>
                                     <input type="text" id="pbAlt" name="alt" class="form-control" maxlength="150" placeholder="e.g. Branded bottles in five colours">
                                 </div>
@@ -67,7 +76,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                     <button type="submit" class="btn btn-info waves-effect waves-light">Add banners</button>
                                 </div>
                             </form>
-                            <p class="pb-note">JPG, PNG or WEBP, up to 4 MB each. Best size {{ config('page_banners.recommended_size') }}: a wide strip. On phones the middle of the picture is shown, so keep the main subject away from the far edges.</p>
+                            <p class="pb-note">JPG, PNG or WEBP, up to 4 MB each. Best size {{ config('page_banners.recommended_size') }}: a wide strip. <b>Mobile banner:</b> best size {{ config('page_banners.recommended_mobile_size') }}. Phones show it as a 3:1 strip across the screen; a taller picture is trimmed equally at the top and bottom. Without a mobile banner, phones show the middle of the wide picture, so keep the main subject away from the far edges.</p>
 
                             <div class="table-responsive">
                                 <table class="table table-actions-bar">
@@ -75,6 +84,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                         <tr>
                                             <th style="width:280px;">Banner</th>
                                             <th>Description and link</th>
+                                            <th style="width:170px;">Mobile banner</th>
                                             <th style="width:200px;">Replace picture</th>
                                             <th style="width:90px;">Position</th>
                                             <th style="width:90px;">On website</th>
@@ -89,6 +99,17 @@ window.location.href = "{{url('/admin')}}";</script>
                                             <td>
                                                 <input form="{{ $form }}" type="text" name="alt" class="form-control input-sm" maxlength="150" value="{{ $banner->alt }}" placeholder="Description" aria-label="Description">
                                                 <input form="{{ $form }}" type="text" name="link" class="form-control input-sm" style="margin-top:6px;" maxlength="255" value="{{ $banner->link }}" placeholder="Link (optional)" aria-label="Link">
+                                            </td>
+                                            <td>
+                                                @if($banner->mobileImageUrl())
+                                                    <a href="{{ $banner->mobileImageUrl() }}" target="_blank" rel="noopener"><img class="pb-mthumb" src="{{ $banner->mobileImageUrl() }}" alt=""></a>
+                                                @else
+                                                    <span class="pb-none">None: phones show the wide banner</span>
+                                                @endif
+                                                <input form="{{ $form }}" type="file" name="mobile_image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" aria-label="{{ $banner->mobile_image ? 'Replace the mobile banner' : 'Add a mobile banner' }}">
+                                                @if($banner->mobile_image)
+                                                    <label class="pb-remove"><input form="{{ $form }}" type="checkbox" name="remove_mobile_image" value="1"> Remove mobile banner</label>
+                                                @endif
                                             </td>
                                             <td><input form="{{ $form }}" type="file" name="image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" aria-label="Replace the picture"></td>
                                             <td><input form="{{ $form }}" type="number" name="ranking" class="form-control input-sm" min="0" max="9999" required value="{{ $banner->ranking }}" aria-label="Position"></td>
@@ -105,7 +126,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                             </td>
                                         </tr>
                                         @empty
-                                        <tr><td colspan="6" style="text-align:center;">No banners for this page yet.</td></tr>
+                                        <tr><td colspan="7" style="text-align:center;">No banners for this page yet.</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>

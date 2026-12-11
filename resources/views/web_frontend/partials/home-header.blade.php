@@ -73,7 +73,7 @@
         </div>
       </details>
       @foreach(config('home_page.nav_left') as $link)
-        <a href="{{ url($link['url']) }}" class="{{ request()->fullUrlIs(url($link['url'])) ? 'active' : '' }}">{{ $link['label'] }}</a>
+        <a href="{{ url($link['url']) }}" class="{{ request()->fullUrlIs(url($link['url'])) ? 'active' : '' }}{{ !empty($link['button']) ? ' mh-nav-button' : '' }}">@if(!empty($link['icon']))<i class="bi {{ $link['icon'] }}" aria-hidden="true"></i> @endif{{ $link['label'] }}</a>
       @endforeach
     </div>
     <div class="mh-nav-side mh-nav-right">

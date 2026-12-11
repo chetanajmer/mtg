@@ -24,6 +24,10 @@ class PageBannerController extends Controller
         'image.image' => 'The banner must be a picture.',
         'image.mimes' => 'The banner must be a JPG, PNG or WEBP file.',
         'image.max' => 'The banner must be 4 MB or smaller.',
+        'mobile_image.image' => 'The mobile banner must be a picture.',
+        'mobile_image.mimes' => 'The mobile banner must be a JPG, PNG or WEBP file.',
+        'mobile_image.max' => 'The mobile banner must be 4 MB or smaller.',
+        'mobile_image.uploaded' => 'The mobile banner could not be uploaded. It must be 4 MB or smaller.',
         'link.regex' => 'The link must start with / (a page on this site) or https://.',
     ];
 
@@ -47,15 +51,21 @@ class PageBannerController extends Controller
             'page' => ['required', Rule::in(array_keys(config('page_banners.pages')))],
             'images' => 'required|array|max:20',
             'images.*' => 'required|' . self::IMAGE_RULE,
+            'mobile_image' => 'nullable|' . self::IMAGE_RULE,
             'alt' => 'nullable|string|max:150',
             'link' => ['nullable', 'string', 'max:255', 'regex:#^(/|https://)#'],
         ], self::MESSAGES);
+
+        if ($request->hasFile('mobile_image') && count($request->file('images')) > 1) {
+            return back()->withInput()->withErrors(['mobile_image' => 'Add a mobile banner together with one banner at a time, or add it later in the list below.']);
+        }
 
         $next = (int) PageBanner::where('page', $data['page'])->max('ranking');
         foreach ($request->file('images') as $file) {
             PageBanner::create([
                 'page' => $data['page'],
                 'image' => $this->saveImage($file),
+                'mobile_image' => $request->hasFile('mobile_image') ? $this->saveImage($request->file('mobile_image')) : null,
                 'alt' => trim((string) ($data['alt'] ?? '')) ?: null,
                 'link' => $data['link'] ?? null,
                 'is_active' => true,
@@ -77,11 +87,20 @@ class PageBannerController extends Controller
             'ranking' => 'required|integer|min:0|max:9999',
             'is_active' => 'nullable|boolean',
             'image' => 'nullable|' . self::IMAGE_RULE,
+            'mobile_image' => 'nullable|' . self::IMAGE_RULE,
+            'remove_mobile_image' => 'nullable|boolean',
         ], self::MESSAGES);
 
         if ($request->hasFile('image')) {
             $banner->deleteUploadedImage();
             $banner->image = $this->saveImage($request->file('image'));
+        }
+        if ($request->hasFile('mobile_image')) {
+            $banner->deleteMobileImage();
+            $banner->mobile_image = $this->saveImage($request->file('mobile_image'));
+        } elseif ($request->boolean('remove_mobile_image')) {
+            $banner->deleteMobileImage();
+            $banner->mobile_image = null;
         }
         $banner->alt = trim((string) ($data['alt'] ?? '')) ?: null;
         $banner->link = $data['link'] ?? null;
@@ -96,6 +115,7 @@ class PageBannerController extends Controller
     {
         $banner = PageBanner::findOrFail($id);
         $banner->deleteUploadedImage();
+        $banner->deleteMobileImage();
         $banner->delete();
 
         return redirect()->route('page-banners.index', ['page' => $banner->page])->with('success', 'Banner removed.');

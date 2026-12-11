@@ -5,7 +5,7 @@
   $lines = $design['lines'] ?? [$category->catname];
   $from = $products->firstItem() ?: 0;
   $to = $products->lastItem() ?: 0;
-  $anyFilter = $budget !== '' || array_filter($chosen);
+  $anyFilter = $budget !== '' || array_filter($chosen) || $search !== '';
   $plainUrl = url('category/' . $category->slug) . ($currentSubcategory ? '?sub=' . urlencode($currentSubcategory->slug) : '');
   $viewUrl = function ($mode) {
       return request()->fullUrlWithQuery(['view' => $mode === 'grid' ? null : $mode, 'page' => null]);
@@ -44,11 +44,18 @@
       </h1>
       <p>{{ $design['intro'] }}</p>
     </div>
-    <ul class="cp-highlights">
-      @foreach($design['highlights'] as $highlight)
-        <li><i class="bi {{ $highlight[0] }}" aria-hidden="true"></i> {{ $highlight[1] }}</li>
-      @endforeach
-    </ul>
+    <div class="cp-hero-bar">
+    @include('web_frontend.partials.shop-tools', ['class' => 'cp-highlights'])
+    {{-- Searches this category; part of the filters form so the chosen filters, sort and subcategory stay --}}
+    <div class="cp-search" role="search">
+      <input type="search" name="q" value="{{ $search }}" form="categoryFilters" placeholder="Search in {{ $pageTitle }}" aria-label="Search in {{ $pageTitle }}" maxlength="100">
+      <button type="submit" form="categoryFilters" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+    </div>
+    </div>
+    @php $imageError = $errors->first('photo') ?: session('image_search_error') ?: session('error'); @endphp
+    @if($imageError)
+      <p class="cp-image-error" role="alert">{{ $imageError }}</p>
+    @endif
   </section>
 
   <div class="cp-body {{ $groups->isEmpty() ? 'cp-body-full' : '' }}">
@@ -119,7 +126,11 @@
         </div>
       @else
         <div class="cp-empty">
-          @if($anyFilter)
+          @if($search !== '' && !($budget !== '' || array_filter($chosen)))
+            <h2>No products match &ldquo;{{ $search }}&rdquo;</h2>
+            <p>Check the spelling or try a simpler word, or tell us what you have in mind and we'll find it for you.</p>
+            <a class="cp-btn" href="{{ $plainUrl }}">Show all products</a>
+          @elseif($anyFilter)
             <h2>No products match these filters</h2>
             <p>Try removing a filter, or tell us what you have in mind and we'll find it for you.</p>
             <a class="cp-btn" href="{{ $plainUrl }}">Clear filters</a>
@@ -155,14 +166,21 @@
 <script>
   (function () {
     var form = document.getElementById('categoryFilters');
-    document.querySelectorAll('[form="categoryFilters"]').forEach(function (field) {
+    // Leaves the defaults (and an empty search) out of the address
+    function tidy() {
+      document.querySelectorAll('input[name="budget"][form="categoryFilters"]').forEach(function (radio) {
+        radio.disabled = radio.value === '';
+      });
+      var sort = document.querySelector('select[name="sort"][form="categoryFilters"]');
+      if (sort) { sort.disabled = sort.value === 'popular'; }
+      var search = document.querySelector('input[name="q"][form="categoryFilters"]');
+      if (search) { search.disabled = search.value.trim() === ''; }
+    }
+    // The search box sends on Enter or its button, not on every change
+    form.addEventListener('submit', tidy);
+    document.querySelectorAll('[form="categoryFilters"]:not([name="q"]):not(button)').forEach(function (field) {
       field.addEventListener('change', function () {
-        // Leaves the defaults out of the address
-        document.querySelectorAll('input[name="budget"][form="categoryFilters"]').forEach(function (radio) {
-          radio.disabled = radio.value === '';
-        });
-        var sort = document.querySelector('select[name="sort"][form="categoryFilters"]');
-        sort.disabled = sort.value === 'popular';
+        tidy();
         form.submit();
       });
     });

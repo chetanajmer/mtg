@@ -164,21 +164,21 @@ $email=session()->get('admin_email');
                   </td>
 
                   <td style="text-align:center;">
-                    <input type="checkbox" id="newarrival" class="newarrival" name="newarrival"  value="{{$items->slug}}" @if($items->newarrival=="on") checked="" @endif data-plugin="switchery" data-color="#f05050" data-size="small"/>
+                    <input type="checkbox" id="newarrival" class="newarrival" name="newarrival"  value="{{$items->slug}}" @if($items->newarrival=="online") checked="" @endif data-plugin="switchery" data-color="#f05050" data-size="small"/>
                   </td>
 
                   <td style="text-align:center;">
                     <!--  <input type="checkbox" checked data-plugin="switchery" data-color="#1E539C" data-size="small"/> -->
-                    <input type="checkbox" id="sale" class="sale" name="sale"  value="{{$items->slug}}" @if($items->sale=="on") checked="" @endif data-plugin="switchery" data-color="#1E539C" data-size="small"/>
+                    <input type="checkbox" id="sale" class="sale" name="sale"  value="{{$items->slug}}" @if($items->sale=="online") checked="" @endif data-plugin="switchery" data-color="#1E539C" data-size="small"/>
                   </td>
 
                   <td style="text-align:center;">
-                    <input type="checkbox" id="most_selling" class="most_selling" name="most_selling"  value="{{$items->slug}}" @if($items->most_selling=="on") checked="" @endif data-plugin="switchery" data-color="#1E539C" data-size="small"/>
+                    <input type="checkbox" id="most_selling" class="most_selling" name="most_selling"  value="{{$items->slug}}" @if($items->most_selling=="online") checked="" @endif data-plugin="switchery" data-color="#1E539C" data-size="small"/>
                   </td>
 
                   <td style="text-align:center;">
                   <a href="{{url('edit-products/'.$items->slug.'/'.$pageid)}}"  class="table-action-btn"><i class="md md-edit"></i></a>
-                  <a href="{{url('deletemyproduct/'.$items->slug)}}" class="table-action-btn"><i class="md md-close"></i></a>
+                  <a href="javascript:void(0)" class="table-action-btn" title="Delete product" onclick="if (confirm('Delete this product? This cannot be undone.')) deleteSupplierProduct(@js($items->slug), this)"><i class="md md-close"></i></a>
                   </td>
                   <!--   <td style="text-align:center;">
                   <a href="#"  target="_blank">View Products</a>
@@ -213,12 +213,12 @@ $(document).on('change', '.newarrival', function() {
   //alert(my_id);
   if(this.checked) 
   {
-    var status="on";  
+    var status="online";  
     //alert("Checked");
   }
   else
   {
-    var status="off";
+    var status="offline";
     ///alert("UnChecked");
   } 
   $.ajax({
@@ -240,12 +240,12 @@ $(document).on('change', '.sale', function() {
   //alert(my_id);
   if(this.checked) 
   {
-    var status="on";  
+    var status="online";  
     //alert("Checked");
   }
   else
   {
-    var status="off";
+    var status="offline";
     ///alert("UnChecked");
   } 
   $.ajax({
@@ -266,12 +266,12 @@ $(document).on('change', '.most_selling', function() {
   //alert(my_id);
   if(this.checked) 
   {
-    var status="on";  
+    var status="online";  
     //alert("Checked");
   }
   else
   {
-    var status="off";
+    var status="offline";
     ///alert("UnChecked");
   } 
 $.ajax({
@@ -313,6 +313,24 @@ $.ajax({
     } 
   });
 });
+</script>
+
+<script>
+// Delete from Supplier Products: ask first, delete, then reload this same page (same supplier filter and page number),
+// where the "Product deleted" toast shows
+function deleteSupplierProduct(slug, el) {
+  el.style.pointerEvents = 'none';
+  $.ajax({
+    url: "{{ route('deletemyproduct') }}",
+    method: "POST",
+    data: {"_token": "{{ csrf_token() }}", "slug": slug, "stay": 1},
+    success: function () { location.reload(); },
+    error: function () {
+      el.style.pointerEvents = '';
+      $.Notification.notify('error', 'top right', 'Error ', "The product could not be deleted. Please try again.");
+    }
+  });
+}
 </script>
 
 @endpush

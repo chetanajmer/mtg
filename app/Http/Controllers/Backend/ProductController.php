@@ -686,7 +686,7 @@ class ProductController extends Controller
 
         // echo"<pre>"; print_r($_POST);die;
 
-        if($error=$this->invalidTierPrices($request))
+        if($error=$this->invalidTierPrices($request) ?: $this->invalidVideo($request))
         {
             return Redirect::back()->withInput()->with('error',$error);
         }
@@ -744,7 +744,7 @@ class ProductController extends Controller
 
           'price' => $request->price,
 
-          'base_price' => $request->base_price,
+          // Base Price is no longer on the form; a product's existing Base Price is kept
 
           'sprice' => $request->sprice,
 
@@ -1208,26 +1208,35 @@ class ProductController extends Controller
 
         } 
 
-        // product video
-        if($request->hasFile('video_file'))
-        {
-          $old_video=DB::table('products')->where('slug',$slug)->value('video');
+        // product video: a new file, a new link, or "Remove video" (checked already by invalidVideo)
+        $old_video=DB::table('products')->where('slug',$slug)->value('video');
+        $deleteOldVideoFile=function() use ($old_video) {
           if(!empty($old_video) && strpos($old_video,'http')!==0)
           {
-            $video_path="upload/product/video/".$old_video;
+            $video_path=public_path('upload/product/video/'.basename($old_video));
             if(is_file($video_path))
             {
-              unlink($video_path);
+              @unlink($video_path);
             }
           }
+        };
+        if($request->hasFile('video_file'))
+        {
+          $deleteOldVideoFile();
           $videoFile=$request->file('video_file');
-          $videoName=rand(11111,99999).'.'.$videoFile->getClientOriginalExtension();
+          $videoName=time().'-'.rand(11111,99999).'.'.strtolower($videoFile->getClientOriginalExtension());
           $videoFile->move(public_path('upload/product/video/'),$videoName);
           DB::table('products')->where('slug',$slug)->update(['video'=>$videoName]);
         }
-        elseif(!empty($request->video))
+        elseif($request->boolean('remove_video'))
         {
-          DB::table('products')->where('slug',$slug)->update(['video'=>$request->video]);
+          $deleteOldVideoFile();
+          DB::table('products')->where('slug',$slug)->update(['video'=>null]);
+        }
+        elseif(!empty($request->video) && trim($request->video)!==$old_video)
+        {
+          $deleteOldVideoFile();
+          DB::table('products')->where('slug',$slug)->update(['video'=>trim($request->video)]);
         }
 
         // Bulk Images
@@ -1795,7 +1804,15 @@ class ProductController extends Controller
 
       }
 
-        DB::table('products')->where('slug',$slug)->delete();
+        $deleted = DB::table('products')->where('slug',$slug)->delete();
+
+      // Supplier Products page: it reloads itself and shows this message as a toast
+      if ($request->boolean('stay')) {
+        $deleted
+          ? session()->flash('success', 'Product deleted successfully!')
+          : session()->flash('error', 'Product not found, it may already be deleted.');
+        return response()->json(['success' => (bool) $deleted]);
+      }
 
        
       $category=Category::get();
@@ -1857,6 +1874,13 @@ class ProductController extends Controller
 
 
 
+    // Product switches (Active, New Arrival, Sale, Most Selling, Featured) are stored as "online" / "offline", which the
+    // website reads; an old page that still sends "on" / "off" is turned into the same words.
+    private static function switchValue($status)
+    {
+        return in_array($status, ['online', 'on', '1', 1, true], true) ? 'online' : 'offline';
+    }
+
     public function newarrival(Request $request)
 
     {
@@ -1865,7 +1889,7 @@ class ProductController extends Controller
 
          $parent_id = $request->my_id;
 
-         $mystatus=$request->status;
+         $mystatus=self::switchValue($request->status);
 
         //$catid=(int)$parent_id;
 
@@ -1896,7 +1920,7 @@ class ProductController extends Controller
 
          $parent_id = $request->my_id;
 
-         $mystatus=$request->status;
+         $mystatus=self::switchValue($request->status);
 
         //$catid=(int)$parent_id;
 
@@ -1927,7 +1951,7 @@ class ProductController extends Controller
 
          $parent_id = $request->my_id;
 
-         $mystatus=$request->status;
+         $mystatus=self::switchValue($request->status);
 
         //$catid=(int)$parent_id;
 
@@ -1959,7 +1983,7 @@ class ProductController extends Controller
 
          $parent_id = $request->my_id;
 
-         $mystatus=$request->status;
+         $mystatus=self::switchValue($request->status);
 
         //$catid=(int)$parent_id;
 
@@ -1991,7 +2015,7 @@ class ProductController extends Controller
 
          $parent_id = $request->my_id;
 
-         $mystatus=$request->status;
+         $mystatus=self::switchValue($request->status);
 
      
 
@@ -3063,6 +3087,33 @@ class ProductController extends Controller
         return $names;
     }
 
+    // Product video: an uploaded file must be a video (MP4, WebM, MOV or M4V) of 25 MB at most,
+    // and a pasted address must be a web link. Message when it isn't, else null.
+    const VIDEO_MAX_MB = 25;
+
+    private function invalidVideo($request)
+    {
+        if ($request->hasFile('video_file') || !empty($_FILES['video_file']['name'])) {
+            $file = $request->file('video_file');
+            if (!$file || !$file->isValid()) {
+                return 'The product video could not be uploaded. It must be ' . self::VIDEO_MAX_MB . ' MB or smaller.';
+            }
+            if (!in_array(strtolower($file->getClientOriginalExtension()), ['mp4', 'webm', 'mov', 'm4v'], true)
+                || strpos((string) $file->getMimeType(), 'video/') !== 0) {
+                return 'The product video must be an MP4, WebM, MOV or M4V file.';
+            }
+            if ($file->getSize() > self::VIDEO_MAX_MB * 1024 * 1024) {
+                return 'The product video must be ' . self::VIDEO_MAX_MB . ' MB or smaller.';
+            }
+        }
+        $url = trim((string) $request->video);
+        if ($url !== '' && !preg_match('#^https?://#i', $url)) {
+            return 'The video URL must start with http:// or https:// (e.g. a YouTube link).';
+        }
+
+        return null;
+    }
+
     /**
      * Message when tier pricing is on and the tiers can't price every quantity
      * correctly, else null. resources/views/backend/product/partials/tier-check
@@ -3195,7 +3246,7 @@ class ProductController extends Controller
     {
        // echo "<pre>";print_r($_POST);die;
 
-       if($error=$this->invalidTierPrices($request))
+       if($error=$this->invalidTierPrices($request) ?: $this->invalidVideo($request))
        {
            return Redirect::back()->withInput()->with('error',$error);
        }
@@ -3294,7 +3345,7 @@ class ProductController extends Controller
 
        $product->price=$request->price;
 
-       $product->base_price=$request->base_price;
+       // Base Price is no longer on the form (new products have none)
 
        $product->sprice=$request->sprice;
 
@@ -3607,13 +3658,13 @@ class ProductController extends Controller
         if($request->hasFile('video_file'))
         {
           $videoFile=$request->file('video_file');
-          $videoName=rand(11111,99999).'.'.$videoFile->getClientOriginalExtension();
+          $videoName=time().'-'.rand(11111,99999).'.'.strtolower($videoFile->getClientOriginalExtension());
           $videoFile->move(public_path('upload/product/video/'),$videoName);
           $product->video=$videoName;
         }
         elseif(!empty($request->video))
         {
-          $product->video=$request->video;
+          $product->video=trim($request->video);
         }
 
         // Bulk Images
@@ -3639,7 +3690,7 @@ class ProductController extends Controller
 
         if(!empty($request->branding_options))
         {
-           $product->branding_options=$request->branding_options;
+           $product->branding_options=is_array($request->branding_options) ? implode(',', $request->branding_options) : $request->branding_options;
         }
 
         $product_color=$request->product_colors;

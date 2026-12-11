@@ -65,11 +65,13 @@
       @foreach($categoryCards as $card)
       <article class="mh-cat">
         <a href="{{ $card['url'] }}" class="mh-cat-top">
+          <span class="mh-cat-media">
           @if($card['image'])
-            <img src="{{ $card['image'] }}" alt="" loading="lazy">
+            <img src="{{ $card['image'] }}" alt="{{ $card['title'] }}" loading="lazy">
           @else
-            <span class="mh-cat-blank" aria-hidden="true"><i class="bi bi-gift"></i></span>
+            <span class="mh-cat-blank" aria-hidden="true"><i class="bi bi-gift"></i><span>MoreThanGiftz</span></span>
           @endif
+          </span>
           <h3 class="mh-cat-title">{{ $card['title'] }}</h3>
         </a>
         <ul>
@@ -107,6 +109,46 @@
     <div class="mh-dots" id="arrivalsDots"></div>
   </section>
   @endif
+
+  {{-- Products switched to Featured in the admin (Products list); hidden when none are --}}
+  @if($featuredProducts->count())
+  <section class="mh-section mh-arrivals mh-featured">
+    <div class="mh-arrivals-head">
+      <div>
+        <span class="mh-kicker">Handpicked</span>
+        <h2 class="mh-title">Featured Products</h2>
+      </div>
+      <a href="{{ route('home.search', ['list' => 'featured']) }}" class="mh-view-all">View All Featured Products <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="mh-carousel">
+      <button type="button" class="mh-arrow mh-arrow-prev" id="featuredPrev" aria-label="Previous products"><i class="bi bi-chevron-left"></i></button>
+      <div class="mh-track" id="featuredTrack" aria-label="Featured products">
+        @foreach($featuredProducts as $product)
+          @include('web_frontend.partials.home-product-card', ['product' => $product])
+        @endforeach
+      </div>
+      <button type="button" class="mh-arrow mh-arrow-next" id="featuredNext" aria-label="Next products"><i class="bi bi-chevron-right"></i></button>
+    </div>
+    <div class="mh-dots" id="featuredDots"></div>
+  </section>
+  @endif
+
+  {{-- Up to 3 category product sections (admin: Categories list > Home Section), with a banner after the 1st and
+       the 2nd when there are banners (admin: Banners > Page Banners > Home: Banner between category sections) --}}
+  @foreach($categorySections as $i => $section)
+    @include('web_frontend.partials.home-category-section', ['section' => $section, 'n' => $i + 1])
+    @if(!$loop->last && ($banner = $categoryBanners->get($i)))
+      {{-- Lined up with the product cards of the sections above and below it --}}
+      <div class="mh-catsec-banner{{ $banner->link ? ' has-link' : '' }}">
+        @if($banner->link)<a href="{{ $banner->link }}" aria-label="{{ $banner->alt ?: 'View offer' }}">@endif
+          <picture>
+            @if($banner->mobileImageUrl())<source media="(max-width: 767px)" srcset="{{ $banner->mobileImageUrl() }}">@endif
+            <img src="{{ $banner->imageUrl() }}" alt="{{ $banner->alt ?: '' }}" loading="lazy">
+          </picture>
+        @if($banner->link)</a>@endif
+      </div>
+    @endif
+  @endforeach
 
   @if($homeLogos->count())
   <section class="mh-logos {{ $homeLogos->count() === 1 ? 'mh-logos-single' : '' }}">

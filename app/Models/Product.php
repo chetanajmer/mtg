@@ -233,15 +233,73 @@ class Product extends Model
             return [];
         }
 
-        $names = \Illuminate\Support\Facades\DB::table('colors')->pluck('name', 'code')
-            ->mapWithKeys(function ($name, $code) { return [strtolower($code) => $name]; });
-
         $list = [];
         foreach ($codes as $code) {
-            $list[strtolower($code)] = $names[strtolower($code)] ?? strtoupper($code);
+            $list[strtolower($code)] = self::colorName($code);
         }
 
         return $list;
+    }
+
+    // Common colour names, used for a code that is not in the admin's Colors list
+    private const COLOR_NAMES = [
+        'Black' => '#000000', 'Charcoal' => '#36454f', 'Dark Grey' => '#555555', 'Grey' => '#9a9a9a', 'Light Grey' => '#d3d3d3',
+        'Silver' => '#c0c0c0', 'White' => '#ffffff', 'Off White' => '#f5f1e6', 'Beige' => '#e8d9b5', 'Cream' => '#fffdd0',
+        'Natural' => '#d5bda3', 'Brown' => '#6b4226', 'Dark Brown' => '#3e2415', 'Tan' => '#c19a6b', 'Gold' => '#c78113',
+        'Mustard' => '#d4a017', 'Yellow' => '#ffd700', 'Orange' => '#f28c28', 'Red' => '#d32f2f', 'Maroon' => '#800000',
+        'Burgundy' => '#800020', 'Pink' => '#f06ea9', 'Light Pink' => '#f8c8dc', 'Purple' => '#800080', 'Lavender' => '#b57edc',
+        'Navy Blue' => '#1f2a55', 'Blue' => '#1e5bc6', 'Royal Blue' => '#4169e1', 'Sky Blue' => '#87ceeb', 'Light Blue' => '#add8e6',
+        'Teal' => '#008080', 'Turquoise' => '#40e0d0', 'Dark Green' => '#1f4d3a', 'Green' => '#2e8b57', 'Olive' => '#6b8e23',
+        'Light Green' => '#8dc63f', 'Lime' => '#bfff00', 'Mint' => '#98ff98',
+    ];
+
+    /**
+     * Name of a colour code: the name in the admin's Colors list (/color), else the nearest common colour name,
+     * so customers never see a bare code like #244D40.
+     */
+    public static function colorName($code)
+    {
+        static $listed = null;
+        if ($listed === null) {
+            $listed = [];
+            foreach (\Illuminate\Support\Facades\DB::table('colors')->get(['name', 'code']) as $row) {
+                if (trim((string) $row->name) !== '' && $row->code) {
+                    $listed[strtolower($row->code)] = trim($row->name);
+                }
+            }
+        }
+        $code = strtolower(trim((string) $code));
+        if (isset($listed[$code])) {
+            return $listed[$code];
+        }
+        if (!preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})([0-9a-f]{2})?$/', $code, $m)) {
+            return strtoupper($code);
+        }
+        if (isset($m[2]) && $m[2] === '00') {
+            return 'Transparent';
+        }
+        $rgb = function ($hex) {
+            $hex = ltrim($hex, '#');
+            if (strlen($hex) === 3) {
+                $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+            }
+            return [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+        };
+        [$r, $g, $b] = $rgb($m[1]);
+        $best = null;
+        $bestDistance = INF;
+        foreach (self::COLOR_NAMES as $name => $hex) {
+            [$r2, $g2, $b2] = $rgb($hex);
+            // Weighted distance: closer to how the eye judges colours than plain RGB
+            $mean = ($r + $r2) / 2;
+            $distance = (2 + $mean / 256) * ($r - $r2) ** 2 + 4 * ($g - $g2) ** 2 + (2 + (255 - $mean) / 256) * ($b - $b2) ** 2;
+            if ($distance < $bestDistance) {
+                $bestDistance = $distance;
+                $best = $name;
+            }
+        }
+
+        return $best;
     }
 
 }

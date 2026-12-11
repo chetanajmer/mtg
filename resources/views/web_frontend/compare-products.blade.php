@@ -67,6 +67,8 @@
 .compare-body .pimg{position:relative;display:grid;place-items:center;flex:none;width:98px;height:158px;background:#f1f2f3;border-radius:5px;overflow:hidden}
 .compare-body .pimg img{width:100%;height:100%;object-fit:cover}
 .compare-body a.pimg{text-decoration:none;cursor:pointer}
+.compare-body .cmp-noimg{color:#b9a27a;font-size:16px;line-height:1}
+.compare-body .pimg .cmp-noimg{font-size:38px}
 .compare-body .pi{min-width:0}
 .compare-body .pi h3{margin-bottom:6px;font-size:16.5px;font-weight:800;line-height:1.25}
 .compare-body .pi h3 a.plink{color:inherit;text-decoration:none}
@@ -262,7 +264,13 @@
 </div>
 
 <script>
-const COMPARE_PLACEHOLDER_IMG = @json(asset('web_frontend/assets/images/product-main.jpg'));
+// No picture (or it fails to load): a gift icon, the same as the cart shows
+const COMPARE_NO_IMG = '<i class="bi bi-gift cmp-noimg" aria-hidden="true"></i>';
+function compareImg(product) {
+    return product.thumbnail
+        ? `<img src="${escapeHtml(product.thumbnail)}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null;this.outerHTML=COMPARE_NO_IMG;">`
+        : COMPARE_NO_IMG;
+}
 const MAX_PRODUCTS = 3;
 let selectedProductIds = @json($selectedProducts ? $selectedProducts->keys()->toArray() : []);
 let selectedQuantity = 500;
@@ -310,7 +318,7 @@ function renderProductList() {
         <div class="opt ${selectedProductIds.includes(product.id) ? 'on' : ''}" data-id="${product.id}">
             <span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
             <span class="thumb">
-                ${product.thumbnail ? `<img src="${escapeHtml(product.thumbnail)}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null;this.src=COMPARE_PLACEHOLDER_IMG;">` : '<i class="t-b"></i>'}
+                ${compareImg(product)}
             </span>
             <span style="flex:1;font-size:13px;color:#333;">${escapeHtml(product.name)}</span>
         </div>
@@ -402,7 +410,7 @@ function renderComparisonCards() {
             <div class="card empty-cmp">
                 <div class="ec-icon"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.500 2.500 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.500a2.500 2.500 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div>
                 <h3>No products selected yet</h3>
-                <p>Pick up to 3 gifts from the list on the left to compare their features, bulk prices and savings side by side.</p>
+                <p>Pick up to 3 gifts from the product list to compare their features, bulk prices and savings side by side.</p>
                 <ol class="ec-steps">
                     <li><span>1</span>Search or tick a product</li>
                     <li><span>2</span>Compare prices by quantity</li>
@@ -439,7 +447,7 @@ function renderComparisonCards() {
             <button class="rm" onclick="removeProduct(${productId})"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Remove</button>
             <div class="pt">
                 <a class="pimg" href="${escapeHtml(product.url || '#')}" title="View ${escapeHtml(product.name)}">
-                    ${product.thumbnail ? `<img src="${escapeHtml(product.thumbnail)}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null;this.src=COMPARE_PLACEHOLDER_IMG;">` : '<div class="bottle"></div>'}
+                    ${compareImg(product)}
                 </a>
                 <div class="pi">
                     <h3><a class="plink" href="${escapeHtml(product.url || '#')}">${escapeHtml(product.name)}</a></h3>

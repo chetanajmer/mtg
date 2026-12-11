@@ -43,7 +43,7 @@ class CompareController extends Controller
                 return [
                     'id' => $product->id,
                     'name' => $product->name,
-                    'thumbnail' => $product->imageUrl() ?: asset('web_frontend/assets/images/product-main.jpg'),
+                    'thumbnail' => $product->imageUrl(), // null: the page shows a gift icon, as the cart does
                     'url' => route('web.product', $product->slug),
                     'description' => $product->shortdescription ?? $product->description ?? '',
                     'specification' => $product->specification ?? '',
@@ -139,7 +139,7 @@ class CompareController extends Controller
             $productDetails[$productId] = [
                 'id' => $product->id,
                 'name' => $product->name,
-                'thumbnail' => $product->imageUrl() ?: asset('web_frontend/assets/images/product-main.jpg'),
+                'thumbnail' => $product->imageUrl(), // null: the page shows a gift icon, as the cart does
                 'url' => route('web.product', $product->slug),
                 'description' => $product->shortdescription ?? $product->description ?? '',
                 'specification' => $product->specification ?? '',

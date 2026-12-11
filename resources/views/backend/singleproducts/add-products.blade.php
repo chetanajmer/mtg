@@ -14,7 +14,7 @@
 
   $color=\App\Models\Color::all();
 
-  $branding_options=\App\Models\Branding_option::get();
+  $branding_options=\App\Models\Branding_option::orderBy('name')->get();
 
   $occasion_masters=\App\Models\Occasion::orderBy('name')->get();
 
@@ -134,7 +134,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                   <div class="row">
 
-                    <div class="col-lg-4" style="padding-left:15px;padding-right: 15px">
+                    <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
 
                       <div class="form-group m-b-20" >
 
@@ -174,7 +174,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                     </div> -->
 
-                    <div class="col-lg-4 " style="padding-left:15px;padding-right: 15px">
+                    <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
 
                       <div class="form-group m-b-20" >
 
@@ -190,7 +190,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                     </div>
 
-                    <div class="col-lg-4" style="padding-left:15px;padding-right: 15px">
+                    <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
 
                       <div class="form-group m-b-20" >
 
@@ -200,6 +200,18 @@ window.location.href = "{{url('/admin')}}";</script>
 
                        </div>
 
+                    </div>
+                    <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
+                      <div class="form-group m-b-20" >
+                        <label>Brands</label>
+                        {{-- Names come from Branding Options (/branding-options); a product can have several --}}
+                        <select name="branding_options[]" class="form-control select2" id="branding_options_select" multiple="" data-placeholder="Select Brands">
+                          @foreach($branding_options as $bo)
+                            @continue(trim((string) $bo->name) === '')
+                            <option value="{{ $bo->name }}" @if(in_array($bo->name, (array) old('branding_options', []), true)) selected @endif>{{ $bo->name }}</option>
+                          @endforeach
+                        </select>
+                      </div>
                     </div>
 
                   </div>
@@ -282,20 +294,6 @@ window.location.href = "{{url('/admin')}}";</script>
                     </div>
                   </div>
 
-                  <div class="form-group m-b-20" >
-                    <label>Branding Options</label>
-                    <div id="branding-options-container" style="display: flex; flex-wrap: wrap; gap: 10px;">
-                      @foreach($branding_options as $bo)
-                      <div class="branding-option-card" data-value="{{ $bo->name }}" style="border: 1px solid #d8dde3; border-radius: 5px; padding: 12px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; background: #fff; transition: all 0.2s;">
-                        <div class="branding-option-icon" style="width: 20px; height: 20px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">
-                          <i class="fa fa-check" style="display: none; color: #fff; font-size: 12px;"></i>
-                        </div>
-                        <span style="font-size: 13px; color: #333;">{{ $bo->name }}</span>
-                      </div>
-                      @endforeach
-                    </div>
-                    <input type="hidden" name="branding_options" id="branding_options_hidden" value="">
-                  </div>
 
                   <div class="form-group m-b-20" >
                     <label>Exhibition Events</label>
@@ -487,7 +485,8 @@ window.location.href = "{{url('/admin')}}";</script>
 
                   <label>Upload Video File</label>
 
-                  <input type="file" name="video_file" accept="video/*">
+                  <input type="file" name="video_file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v">
+                                            <p class="text-muted m-b-0">MP4, WebM or MOV, up to 25 MB. Customers see a play icon on the product pictures.</p>
 
                   <p style="color:blue">If both are provided, the uploaded file will be used.</p>
 
@@ -673,14 +672,6 @@ window.location.href = "{{url('/admin')}}";</script>
                     <label>Cost Price <span class="text-danger">*</span></label>
 
                     <input type="number"  name="price" class="form-control" value="" required>
-
-                  </div>
-
-                  <div class="form-group m-b-20">
-
-                    <label>Base Price</label>
-
-                    <input type="number"  name="base_price" class="form-control" value="" placeholder="Enter base price">
 
                   </div>
 

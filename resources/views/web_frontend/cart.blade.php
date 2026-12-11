@@ -115,7 +115,7 @@
           <div class="qc-cell qc-unit" data-label="Unit Price">AED {{ number_format($item->price, 2) }}</div>
           <div class="qc-cell qc-total" data-label="Total Price">AED {{ number_format($item->price * $item->quantity, 2) }}</div>
           <div class="qc-cell qc-del">
-            <button type="button" class="qc-delete" onclick="removeItem({{ $item->id }})" aria-label="Remove {{ $item->name }}"><i class="bi bi-trash3"></i></button>
+            <button type="button" class="qc-delete" onclick="removeItem({{ $item->id }}, @js($item->name))" aria-label="Remove {{ $item->name }}"><i class="bi bi-trash3"></i></button>
           </div>
         </div>
         @endforeach
@@ -401,19 +401,26 @@ function setQuantity(itemId, quantity) {
   }).then(() => location.reload());
 }
 
-function removeItem(itemId) {
-  fetch('/cart/item/' + itemId, {
-    method: 'DELETE',
-    headers: { 'X-CSRF-TOKEN': csrfToken }
-  }).then(() => location.reload());
+function removeItem(itemId, name) {
+  mtgConfirm((name ? '"' + name + '"' : 'This product') + ' will be removed from your quote.', { title: 'Remove this product?', ok: 'Remove', danger: true })
+    .then(function (yes) {
+      if (!yes) return;
+      fetch('/cart/item/' + itemId, {
+        method: 'DELETE',
+        headers: { 'X-CSRF-TOKEN': csrfToken }
+      }).then(() => location.reload());
+    });
 }
 
 function clearCart() {
-  if (!confirm('Are you sure you want to clear your cart?')) return;
-  fetch('/cart/clear', {
-    method: 'DELETE',
-    headers: { 'X-CSRF-TOKEN': csrfToken }
-  }).then(() => location.reload());
+  mtgConfirm('All products will be removed from your quote. This cannot be undone.', { title: 'Clear your cart?', ok: 'Clear cart', danger: true })
+    .then(function (yes) {
+      if (!yes) return;
+      fetch('/cart/clear', {
+        method: 'DELETE',
+        headers: { 'X-CSRF-TOKEN': csrfToken }
+      }).then(() => location.reload());
+    });
 }
 
 // The details box is kept in this browser, so changing a quantity (which reloads) or logging in doesn't lose it

@@ -535,8 +535,13 @@
 }
 
 @media (max-width: 767.98px) {
+  /* Two cards a row on phones, so eight branding options don't make a very long page */
   .assets-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .asset-preview {
+    height: 120px;
   }
   .asset-actions {
     flex-direction: column;

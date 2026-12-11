@@ -117,7 +117,8 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                         @endif
 
-                                                         <input type="file" id="files1" name="image1" class=""  ><br>
+                                                         <input type="file" id="files1" name="image1" class=""  >
+                                                         <small class="text-muted" style="display:block;margin:10px 0 16px;">Recommended size: <b>1920 x 720 px</b> (landscape) &middot; JPG, PNG or WebP</small><br>
 
 
                                                           <label>Mobile Slider</label>  
@@ -133,6 +134,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                         @endif
 
                                                          <input type="file" id="files2" name="mob_image1" class=""  >
+                                                         <small class="text-muted" style="display:block;margin:10px 0 16px;">Recommended size: <b>800 x 1000 px</b> (portrait, 4:5) &middot; JPG, PNG or WebP</small>
 
 
                                                     </div>

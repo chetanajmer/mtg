@@ -27,6 +27,8 @@
 
 @include('web_frontend.partials.welcome-modal')
 
+@include('web_frontend.partials.event-popup')
+
 </body>
 
 </html>

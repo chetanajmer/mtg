@@ -148,14 +148,14 @@ window.location.href = "{{url('/admin')}}";</script>
                                                     <div class="card-box">
 
                                                     <h5 class="text-muted text-uppercase m-t-0 "><b>Category Thumbnail Image</b></h5>
-                                                    <p>Image Size Should be 650px X 650px</p> 
+                                                    <p>Image size must be exactly <b>520 x 520 px</b> (JPG, PNG or WEBP, up to 5 MB)</p>@error('thumbs')<p class="text-danger cat-size-error">{{ $message }}</p>@enderror 
                                                    
 
                                                     <div class="row">
                                                         <div class="col-xs-12">
                                                             <img id="imagepreview" class="img-rounded" src="assets/images/upload.png" alt="your image" style="max-width:100px; max-height:100px;margin-bottom: 20px;display: inline-block;">
 
-                                                         <input type="file" id="thumbs" name="thumbs" class=""  >
+                                                         <input type="file" id="thumbs" name="thumbs" class="" accept="image/jpeg,image/png,image/webp" data-size="520x520" data-label="Category Thumbnail Image">
                                                         </div>
                                                     </div>
 
@@ -163,11 +163,11 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                  <div class="card-box">
                                                     <h5 class="text-muted text-uppercase m-t-0 "><b>Category Banner </b></h5>
-                                                    <p>Image Size Should be 1920px X 500px</p> 
+                                                    <p>Image size must be exactly <b>1920 x 300 px</b> (JPG, PNG or WEBP, up to 5 MB)</p>@error('bannerimage')<p class="text-danger cat-size-error">{{ $message }}</p>@enderror 
 
                                                        <img id="imagepreview1" class="img-rounded" src="assets/images/upload.png" alt="your image" style="max-width:100px; max-height:100px; margin-bottom: 20px; display: inline-block;">
 
-                                                        <input type="file" id="files1" name="bannerimage" class=""  >
+                                                        <input type="file" id="files1" name="bannerimage" class="" accept="image/jpeg,image/png,image/webp" data-size="1920x300" data-label="Category Banner">
                                                 </div>  
 
 
@@ -869,5 +869,6 @@ canvas.toBlob(function(blob)
 </script>
 @endpush
 
+@include('backend.category.partials.picture-size-check')
 @endsection
 

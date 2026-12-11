@@ -334,3 +334,9 @@
   width: auto;
   margin: 0;
 }
+
+/* Phones: the page title box only as tall as its text, and long values (an email) wrap instead of running off the card */
+@media (max-width: 767px) {
+  .content > .hero { min-height: 0 !important; padding-top: 22px; padding-bottom: 22px; }
+  .addresses-section span { overflow-wrap: anywhere; }
+}

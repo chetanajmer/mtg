@@ -49,9 +49,37 @@ class HomepageController extends Controller
 
 		$newArrivals=$this->newArrivals()->take(config('home_page.new_arrivals_count'));
 
+		// Products switched to Featured in the admin (Products list), newest first, leaving out any without a picture or price
+		$featuredProducts=Product::where('is_active','online')->where('featured','online')->orderByRaw('ranking IS NULL, ranking')->orderByDesc('id')->get()
+			->filter(function($product) { return $product->imageUrl() && $product->priceForQuantity($product->minOrderQuantity())>0; })
+			->take(config('home_page.featured_products_count',12))->values();
+
 		$homeLogos=HomeLogo::where('is_active',true)->ordered()->get()->groupBy('type');
 
-		return view('web_frontend.home',compact('categoryCards','newArrivals','homeLogos'));
+		$categorySections=$this->categorySections();
+		// Banners between those sections (admin: Banners > Page Banners > "Home: Banner between category sections"),
+		// in a new order on every visit: the first goes after the 1st section, the second after the 2nd
+		$categoryBanners=\App\Models\PageBanner::where('page','home-categories')->where('is_active',true)->get()->shuffle()->values();
+
+		return view('web_frontend.home',compact('categoryCards','newArrivals','featuredProducts','homeLogos','categorySections','categoryBanners'));
+	}
+
+	/**
+	 * Product sections for the categories switched on under "Home Section" in the admin (Categories list, at most 3):
+	 * the category and its latest products with a picture and a price.
+	 */
+	private function categorySections()
+	{
+		return \App\Models\Category::where('is_active','online')->where('home_section','online')
+			->orderByRaw('ranking IS NULL, ranking')->orderBy('id')->take(3)->get()
+			->map(function($category) {
+				$products=Product::where('is_active','online')->where('category',$category->id)
+					->orderByRaw("newarrival='online' desc")->orderByDesc('id')->take(40)->get()
+					->filter(function($product) { return $product->imageUrl() && $product->priceForQuantity($product->minOrderQuantity())>0; })
+					->take(12)->values();
+				return (object) ['category'=>$category,'products'=>$products];
+			})
+			->filter(function($section) { return $section->products->count()>0; })->values();
 	}
 
 	/**
@@ -63,23 +91,91 @@ class HomepageController extends Controller
 			->filter(function($product) { return $product->imageUrl() && $product->priceForQuantity($product->minOrderQuantity())>0; })->values();
 	}
 
+	// Price lists: these categories come first, in this order, then the rest
+	private const MIX_FIRST=['technology-and-accessories','drinkware-and-kitchenware','office-stationery-and-writing'];
+
+	// A new shuffle each time page 1 is opened; later pages (and filters) reuse it so nothing repeats between pages
+	private function mixSeed(Request $request,$list)
+	{
+		$key='search_mix_seed.'.$list;
+		if(!$request->has('page') || !session()->has($key)) {
+			session()->put($key,random_int(1,PHP_INT_MAX));
+		}
+		return (int)session()->get($key);
+	}
+
+	// New arrivals first, then the rest. Within each, the categories take turns
+	// (Gadgets, Drinkware, Stationery, then the others) so one type never fills the page
+	private function mixedOrder($products,$seed)
+	{
+		$first=\App\Models\Category::whereIn('slug',self::MIX_FIRST)->pluck('id','slug');
+		$firstIds=collect(self::MIX_FIRST)->map(function($slug) use ($first) { return (string)($first[$slug] ?? ''); })->filter()->values()->all();
+		[$new,$old]=$products->partition(function($product) { return $product->newarrival==='online'; });
+
+		$mix=function($group) use ($seed,$firstIds) {
+			$buckets=$group->groupBy(function($product) { return (string)$product->category; })
+				->map(function($items) use ($seed) { return $items->shuffle($seed)->values(); });
+			$order=collect($firstIds)->filter(function($id) use ($buckets) { return $buckets->has($id); })
+				->merge($buckets->keys()->reject(function($id) use ($firstIds) { return in_array((string)$id,$firstIds,true); })->shuffle($seed))
+				->values();
+			$out=collect();
+			for($round=0;$out->count()<$group->count();$round++) {
+				foreach($order as $id) {
+					if(isset($buckets[$id][$round])) { $out->push($buckets[$id][$round]); }
+				}
+			}
+			return $out;
+		};
+
+		return $mix($new)->merge($mix($old))->values();
+	}
+
+	// Search with Product Image: finds the closest products to the photo, then shows them on the search page
+	public function imageSearch(Request $request,\App\Services\ImageMatch $match)
+	{
+		$request->validate(
+			['photo'=>'required|image|mimes:jpg,jpeg,png,webp|max:8192'],
+			['photo.required'=>'Please choose a photo of the product.','photo.image'=>'Please choose a photo (JPG, PNG or WEBP).','photo.mimes'=>'Please choose a photo (JPG, PNG or WEBP).','photo.max'=>'The photo must be 8 MB or smaller.']
+		);
+		$ids=$match->closest($request->file('photo')->getRealPath())->pluck('id')->all();
+		if(!$ids) {
+			return back()->with('image_search_error','We could not read that photo. Please try another picture.');
+		}
+		session()->put('image_search_ids',$ids);
+		return redirect()->route('home.search',['image'=>1]);
+	}
+
 	public function search(Request $request)
 	{
 		$query=trim(preg_replace('/\s+/u',' ',mb_substr((string)$request->query('q',''),0,100)));
 		$newOnly=$request->boolean('new') && $query==='';
 		// Header product lists (config/home_page.php nav): flags set per product in the admin, or the price per piece
-		$lists=['all'=>'All Products','best-sellers'=>'Best Sellers','new'=>'New Arrivals','sale'=>'On Sale','under-10'=>'Under AED 10','10-50'=>'AED 10 to 50','above-50'=>'Above AED 50'];
+		$lists=['all'=>'All Products','best-sellers'=>'Best Sellers','new'=>'New Arrivals','sale'=>'On Sale','under-10'=>'Under AED 10','10-50'=>'AED 10 to 50','above-50'=>'Above AED 50','most-liked'=>'Most Liked Products','featured'=>'Featured Products'];
 		$list=array_key_exists($request->query('list'),$lists) && $query==='' ? $request->query('list') : null;
-		$price="(CASE WHEN base_price>0 THEN base_price WHEN sprice>0 AND sprice<CAST(price AS DECIMAL(12,2)) THEN sprice ELSE CAST(price AS DECIMAL(12,2)) END)";
+		// Search with Product Image: the products found for the uploaded photo, closest first (imageSearch below)
+		$imageIds=$request->query('image')==='1' && $query==='' ? session('image_search_ids') : null;
+		if(is_array($imageIds))
+		{
+			$found=Product::where('is_active','online')->whereIn('id',$imageIds)->get()->keyBy('id');
+			$all=collect($imageIds)->map(function($id) use ($found) { return $found[$id] ?? null; })->filter()->values();
+			['filters'=>$filters,'chosen'=>$chosen,'listed'=>$listed]=app(\App\Services\SearchFilters::class)->apply($request,$all);
+			$mostLikedCount=(int)$listed->max('likes_count');
+			$page=\Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
+			$products=new \Illuminate\Pagination\LengthAwarePaginator($listed->forPage($page,24)->values(),$listed->count(),24,$page,['path'=>$request->url(),'query'=>$request->query()]);
+			$heading='Products like your picture';
+			$keep=['image'=>1];
+			return view('web_frontend.search-results',compact('products','query','heading','mostLikedCount','filters','chosen','keep'));
+		}
+		// Price lists use the price the product card shows (the price per piece at the minimum order quantity), checked after loading below
+		$priceBands=['under-10'=>[0,10],'10-50'=>[10,50],'above-50'=>[50,null]];
 
 		$products=Product::where('is_active','online');
 		if($list)
 		{
 			if($list==='best-sellers') { $products->where('most_selling','online'); }
 			if($list==='sale') { $products->where('sale','online'); }
-			if($list==='under-10') { $products->whereRaw("$price<=10"); }
-			if($list==='10-50') { $products->whereRaw("$price>10 AND $price<=50"); }
-			if($list==='above-50') { $products->whereRaw("$price>50"); }
+			if($list==='most-liked') { $products->where('likes_count','>',0); }
+			if($list==='featured') { $products->where('featured','online'); }
 		}
 		elseif($newOnly)
 		{
@@ -102,6 +198,16 @@ class HomepageController extends Controller
 		// Every match, then the search filters (category, price, brand, colour) on top
 		// New Arrivals: the same products as the home page row (flagged ones first, then the latest), as few are flagged
 		$all=($list==='new' || $newOnly) ? $this->newArrivals() : $products->orderByDesc('likes_count')->orderByDesc('id')->get();
+		if(isset($priceBands[$list]))
+		{
+			// More than "from", up to and including "to": AED 10.00 is under 10, AED 50.00 is 10 to 50
+			[$from,$to]=$priceBands[$list];
+			$all=$all->filter(function($product) use ($from,$to) {
+				$shown=(float)$product->priceForQuantity($product->minOrderQuantity());
+				return $shown>$from && ($to===null || $shown<=$to);
+			})->values();
+			$all=$this->mixedOrder($all,$this->mixSeed($request,$list));
+		}
 		['filters'=>$filters,'chosen'=>$chosen,'listed'=>$listed]=app(\App\Services\SearchFilters::class)->apply($request,$all);
 		$mostLikedCount=(int)$listed->max('likes_count');
 		$page=\Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
@@ -136,8 +242,7 @@ class HomepageController extends Controller
 		$liked=ProductLikeController::likedByCurrent($product);
 		// "Most Liked" when no product in its category has more likes
 		$mostLiked=$product->likes_count>0 && !Product::where('is_active','online')->where('category',$product->category)->where('likes_count','>',$product->likes_count)->exists();
-		$brandName=$product->brand ? Brand::where('id',$product->brand)->value('brandname') : null;
-		return view('web_frontend.product',compact('product','tier_prices','liked','mostLiked','brandName'));
+		return view('web_frontend.product',compact('product','tier_prices','liked','mostLiked'));
 	}
 
 	public function compareProducts()

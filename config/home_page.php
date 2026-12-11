@@ -8,6 +8,8 @@ return [
     'nav_left' => [
         ['label' => 'Best Sellers', 'url' => 'search?list=best-sellers'],
         ['label' => 'New Arrival', 'url' => 'search?list=new'],
+        // The page lists the events from the admin (Product > Exhibition Events)
+        ['label' => 'Exhibition Events', 'url' => 'events'],
     ],
     'nav_right' => [
         ['label' => 'Under 1-10', 'url' => 'search?list=under-10'],
@@ -60,4 +62,7 @@ return [
     ],
 
     'new_arrivals_count' => 10,
+
+    // Featured Products row on the homepage: products switched to Featured in the admin Products list
+    'featured_products_count' => 12,
 ];

@@ -98,6 +98,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                         <img id="imagepreview1" class="img-rounded" src="assets/images/slide1.jpg" alt="your image" style="width:700px;margin-bottom: 20px; display: inline-block;">
 
                                                          <input type="file" id="files1" name="image1" class="" required >
+                                                         <small class="text-muted" style="display:block;margin:10px 0 16px;">Recommended size: <b>1920 x 720 px</b> (landscape) &middot; JPG, PNG or WebP</small>
                                                          <br>
 
                                                              <label>Mobile Slider</label> <br>
@@ -105,6 +106,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                         <img id="imagepreview2" class="img-rounded" src="assets/images/upload.png" alt="your image" style="width:100px;margin-bottom: 20px; display: inline-block;">
 
                                                          <input type="file" id="files2" name="mob_image1" class="" required >
+                                                         <small class="text-muted" style="display:block;margin:10px 0 16px;">Recommended size: <b>800 x 1000 px</b> (portrait, 4:5) &middot; JPG, PNG or WebP</small>
 
                                                     </div>
 

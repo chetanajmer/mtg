@@ -95,6 +95,8 @@ window.location.href = "{{url('/admin')}}";</script>
                                                     <th>Name / Product Count</th>
 
                                                     <th>Featured</th>
+
+                                                    <th title="Product section on the home page (at most 3)">Home Section <small class="text-muted">(max 3)</small></th>
                                                      <th>Active</th>
                                                      
                                                     <th>Ranking</th>
@@ -117,8 +119,9 @@ window.location.href = "{{url('/admin')}}";</script>
                                                   @endphp
                                                 <tr>
                                                     <td>
-                                                        @if(!empty($items->image1))
-                                                        <img  src="{{ URL::asset('upload/category/'.$items->image1) }}" class=" img-rounded" style="width:80px;"> 
+                                                        @php $catPicture=App\Models\Category::pictureUrl($items->id, $items->image1); @endphp
+                                                        @if($catPicture)
+                                                        <img  src="{{ $catPicture }}" class=" img-rounded" style="width:80px;"> 
                                                         @else
                                                         No Image Uploaded
                                                         @endif
@@ -131,6 +134,10 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                     <td>
                                                       <input type="checkbox" id="featured" class="featured" name="featured"  value="{{$items->slug}}" @if($items->featured=="online") checked="" @endif data-plugin="switchery" data-color="#81C868" data-size="small"/>    
+                                                    </td>
+
+                                                    <td>
+                                                      <input type="checkbox" class="home-section" value="{{$items->slug}}" @if(($items->home_section ?? '')=="online") checked="" @endif data-plugin="switchery" data-color="#c78113" data-size="small"/>
                                                     </td>
 
                                                     <td>
@@ -216,6 +223,49 @@ window.location.href = "{{url('/admin')}}";</script>
 
 
 @push('custom-scripts')
+
+<script>
+    // Home Section: a category's product carousel on the home page. At most 3 can be on; the server checks too.
+    $(document).on('change', '.home-section', function() {
+        var box = this;
+        var status = box.checked ? 'online' : 'offline';
+        if (box.checked && $('.home-section:checked').length > 3) {
+            alert('Only 3 categories can be shown on the home page. Switch one off first.');
+            setSwitch(box, false);
+            return;
+        }
+        $.ajax({
+            url: "{{ route('cathomesection') }}",
+            method: "POST",
+            data: {"_token": "{{ csrf_token() }}", "my_id": box.value, "status": status},
+            success: function (data) {
+                if (data && data.ok === false) {
+                    alert(data.message);
+                    setSwitch(box, false);
+                    return;
+                }
+                $.Notification.notify('success', 'top right', 'Success ', status === 'online' ? 'Shown on the home page' : 'Removed from the home page');
+            },
+            error: function () {
+                alert('Could not save. Please try again.');
+                setSwitch(box, !box.checked);
+            }
+        });
+    });
+
+    // Puts a Switchery switch back without firing another change
+    function setSwitch(box, on) {
+        box.checked = on;
+        var widget = box.nextElementSibling;
+        if (widget && widget.classList.contains('switchery')) {
+            widget.style.boxShadow = on ? 'rgb(199, 129, 19) 0px 0px 0px 11px inset' : 'rgb(223, 223, 223) 0px 0px 0px 0px inset';
+            widget.style.borderColor = on ? 'rgb(199, 129, 19)' : 'rgb(223, 223, 223)';
+            widget.style.backgroundColor = on ? 'rgb(199, 129, 19)' : 'rgb(255, 255, 255)';
+            var knob = widget.querySelector('small');
+            if (knob) { knob.style.left = on ? (widget.offsetWidth - knob.offsetWidth) + 'px' : '0px'; }
+        }
+    }
+</script>
 
 <script>
 

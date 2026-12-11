@@ -1,0 +1,175 @@
+@extends('web_frontend.layouts.app')
+
+@section('title', 'Exhibition Events | More Than Giftz')
+@section('meta')
+  <meta name="description" content="Meet More Than Giftz at exhibitions and trade shows. See our upcoming and past events.">
+@endsection
+
+@section('styles')
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/events.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/events.css')) }}">
+@endsection
+
+@php
+  $whatsappDigits = preg_replace('/\D/', '', (string) config('company.whatsapp'));
+  // Data for "Add to calendar" (an .ics file made in the browser)
+  $calendar = function ($event) {
+    $end = ($event->end_date ?: $event->start_date)->copy()->addDay();
+    return json_encode([
+      'name' => $event->name,
+      'start' => $event->start_date->format('Ymd'),
+      'end' => $end->format('Ymd'),
+    ]);
+  };
+  $featured = $current->first();
+  $others = $current->slice(1);
+@endphp
+
+@section('content')
+<main class="ev-page">
+
+  {{-- Hero --}}
+  <section class="ev-hero">
+    <div class="ev-hero-text">
+      <span class="ev-eyebrow"><i class="bi bi-calendar-event" aria-hidden="true"></i> Meet us in person</span>
+      <h1>Exhibition Events</h1>
+      <p>See our latest corporate gifts up close, try the branding options and talk to our team at the exhibitions and trade shows we take part in.</p>
+    </div>
+    <div class="ev-hero-stats">
+      <div><strong>{{ $current->where(fn ($e) => $e->status() === 'live')->count() }}</strong><span>On now</span></div>
+      <div><strong>{{ $current->where(fn ($e) => $e->status() === 'upcoming')->count() }}</strong><span>Upcoming</span></div>
+      <div><strong>{{ $past->count() }}</strong><span>Past events</span></div>
+    </div>
+  </section>
+
+  {{-- On now and upcoming --}}
+  <section class="ev-section" aria-labelledby="evUpcoming">
+    <div class="ev-head">
+      <h2 id="evUpcoming">Upcoming &amp; Ongoing</h2>
+      <span class="ev-head-line" aria-hidden="true"></span>
+    </div>
+
+    @if($featured)
+      <article class="ev-featured">
+        <div class="ev-featured-media">
+          @if($featured->imageUrl())
+            <img src="{{ $featured->imageUrl() }}" alt="{{ $featured->name }}">
+          @else
+            <div class="ev-placeholder"><i class="bi bi-calendar2-week" aria-hidden="true"></i></div>
+          @endif
+          <span class="ev-badge ev-badge-{{ $featured->status() }}">{{ $featured->whenLabel() }}</span>
+        </div>
+        <div class="ev-featured-body">
+          <span class="ev-kicker">{{ $featured->status() === 'live' ? 'Happening now' : 'Next event' }}</span>
+          <h3>{{ $featured->name }}</h3>
+          <p class="ev-date"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ $featured->dateRange() }}</p>
+          @if($featured->status() === 'upcoming')
+            <div class="ev-countdown" data-start="{{ $featured->start_date->format('Y-m-d') }}" aria-label="Time until the event starts">
+              <div><strong data-unit="days">{{ $featured->daysToStart() }}</strong><span>Days</span></div>
+              <div><strong data-unit="hours">00</strong><span>Hours</span></div>
+              <div><strong data-unit="minutes">00</strong><span>Minutes</span></div>
+            </div>
+          @else
+            <p class="ev-live-note"><span class="ev-dot" aria-hidden="true"></span> Visit us today — the event runs until {{ ($featured->end_date ?: $featured->start_date)->format('j M Y') }}.</p>
+          @endif
+          <div class="ev-actions">
+            @if($featured->start_date)
+              <button type="button" class="ev-btn ev-btn-dark" data-calendar='{{ $calendar($featured) }}'><i class="bi bi-calendar-plus" aria-hidden="true"></i> Add to calendar</button>
+            @endif
+            @if($whatsappDigits)
+              <a class="ev-btn ev-btn-light" href="https://wa.me/{{ $whatsappDigits }}?text={{ rawurlencode('Hello, I would like to meet your team at ' . $featured->name . '.') }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Book a meeting</a>
+            @endif
+          </div>
+        </div>
+      </article>
+
+      @if($others->count())
+        <div class="ev-grid">
+          @foreach($others as $event)
+            @include('web_frontend.partials.event-card', ['event' => $event, 'calendar' => $calendar])
+          @endforeach
+        </div>
+      @endif
+    @else
+      <div class="ev-empty">
+        <i class="bi bi-calendar-x" aria-hidden="true"></i>
+        <h3>No upcoming events right now</h3>
+        <p>New exhibitions are added here as soon as they are confirmed. Meanwhile, our team is happy to show you samples.</p>
+        <a class="ev-btn ev-btn-dark" href="{{ route('custom-order.create') }}">Request a Quote</a>
+      </div>
+    @endif
+  </section>
+
+  {{-- Past --}}
+  @if($past->count())
+    <section class="ev-section" aria-labelledby="evPast">
+      <div class="ev-head">
+        <h2 id="evPast">Past Events</h2>
+        <span class="ev-head-line" aria-hidden="true"></span>
+      </div>
+      <div class="ev-grid ev-grid-past">
+        @foreach($past as $event)
+          @include('web_frontend.partials.event-card', ['event' => $event, 'calendar' => null])
+        @endforeach
+      </div>
+    </section>
+  @endif
+
+  {{-- Call to action --}}
+  <section class="ev-cta">
+    <div>
+      <h2>Can't make it to an event?</h2>
+      <p>Tell us what you need and we will send ideas, prices and samples to your office.</p>
+    </div>
+    <div class="ev-actions">
+      <a class="ev-btn ev-btn-gold" href="{{ route('custom-order.create') }}">Request a Quote</a>
+      @if($whatsappDigits)
+        <a class="ev-btn ev-btn-outline" href="https://wa.me/{{ $whatsappDigits }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Chat with us</a>
+      @endif
+    </div>
+  </section>
+</main>
+@endsection
+
+@section('scripts')
+<script>
+(function () {
+    // Countdown to the next event (counts to midnight of its first day, site time)
+    var box = document.querySelector('.ev-countdown');
+    if (box) {
+        var start = new Date(box.dataset.start + 'T00:00:00');
+        var tick = function () {
+            var left = Math.max(0, start - new Date());
+            var units = { days: Math.floor(left / 864e5), hours: Math.floor(left / 36e5) % 24, minutes: Math.floor(left / 6e4) % 60 };
+            Object.keys(units).forEach(function (unit) {
+                box.querySelector('[data-unit="' + unit + '"]').textContent = String(units[unit]).padStart(2, '0');
+            });
+        };
+        tick();
+        setInterval(tick, 30000);
+    }
+
+    // Add to calendar: downloads a small .ics file the phone or computer calendar opens
+    document.querySelectorAll('[data-calendar]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var event = JSON.parse(button.dataset.calendar);
+            var clean = function (text) { return String(text).replace(/[\\,;]/g, '\\$&').replace(/\n/g, ' '); };
+            var ics = [
+                'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//More Than Giftz//Events//EN', 'BEGIN:VEVENT',
+                'UID:' + event.start + '-' + event.name.replace(/\W+/g, '') + '@morethangiftz',
+                'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+                'DTSTART;VALUE=DATE:' + event.start, 'DTEND;VALUE=DATE:' + event.end,
+                'SUMMARY:' + clean(event.name + ' - More Than Giftz'),
+                'URL:' + location.href,
+                'END:VEVENT', 'END:VCALENDAR'
+            ].join('\r\n');
+            var link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+            link.download = event.name.replace(/[^\w ]+/g, '').trim().replace(/\s+/g, '-') + '.ics';
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(function () { URL.revokeObjectURL(link.href); link.remove(); }, 500);
+        });
+    });
+})();
+</script>
+@endsection

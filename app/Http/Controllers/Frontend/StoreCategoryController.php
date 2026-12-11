@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Brand;
+use App\Models\Branding_option;
 use App\Models\Category;
 use App\Models\Color;
 use App\Models\FilterSetting;
@@ -15,6 +16,24 @@ use Illuminate\Pagination\LengthAwarePaginator;
 class StoreCategoryController extends Controller
 {
     private const PER_PAGE = 24;
+
+    // The Materials filter list. A product matches when its Material (or Cover)
+    // specification contains one of the words next to the name.
+    private const MATERIALS = [
+        'Recycled PET (rPET)' => ['rpet', 'recycled pet'],
+        'Bamboo' => ['bamboo'],
+        'Cork' => ['cork'],
+        'Wheatstraw' => ['wheatstraw', 'wheat straw'],
+        'Coffee' => ['coffee'],
+        'Recycled Paper' => ['recycled paper'],
+        'PU Leather' => ['pu leather'],
+        'Cactus Leather' => ['cactus leather'],
+        'Stainless Steel' => ['stainless steel'],
+        'Aluminium Steel' => ['aluminium', 'aluminum'],
+        'Milk Carton' => ['milk carton'],
+        'Seed Paper' => ['seed paper'],
+        'Recycled Cotton' => ['recycled cotton'],
+    ];
 
     private const SORTS = [
         'popular' => 'Popular',
@@ -38,6 +57,13 @@ class StoreCategoryController extends Controller
         $query = Product::where('is_active', 'online')->where('category', $category->id);
         if ($currentSubcategory) {
             $query->where('subcategory', $currentSubcategory->id);
+        }
+        // The search box beside the buttons under the banner: only this category's products with
+        // every word in the name, code or tags (or the short description when nothing matches there)
+        $search = is_string($request->query('q')) ? trim(preg_replace('/\s+/u', ' ', mb_substr($request->query('q'), 0, 100))) : '';
+        $words = Product::searchWords($search);
+        if ($words) {
+            $query->matchingWords($words, !(clone $query)->matchingWords($words, false)->exists());
         }
         // Popular: most liked first, then best sellers, then the admin's ranking, then the latest
         $all = $query->orderByDesc('likes_count')->orderByRaw("most_selling='online' desc")->orderByRaw('ranking IS NULL, ranking')->orderByDesc('id')->get();
@@ -100,6 +126,7 @@ class StoreCategoryController extends Controller
             'chosen' => $chosen,
             'budget' => $budget,
             'budgets' => $budgets,
+            'search' => $words ? $search : '',
             'sort' => $sort,
             'sorts' => $sorts,
             'view' => $view,
@@ -147,17 +174,17 @@ class StoreCategoryController extends Controller
     // What each filter can offer, taken from the products in this category. Each is value => label.
     private function filterOptions($products, $tags)
     {
-        $brandIds = $products->pluck('brand')->filter()->unique()->values();
-        $brands = Brand::whereIn('id', $brandIds)->where('is_active', 'online')->orderBy('brandname')->pluck('brandname', 'id')->all();
+        // Brands are the names on the Branding Options admin page (/branding-options); like materials, every one is offered
+        $brands = Branding_option::orderBy('name')->pluck('name')->map(function ($name) {
+            return trim((string) $name);
+        })->filter()->unique()->values()->all();
+        $brands = array_combine($brands, $brands);
 
-        $materials = [];
+        $materials = array_combine(array_keys(self::MATERIALS), array_keys(self::MATERIALS));
         $colors = [];
         $delivery = [];
         $sustainability = [];
         foreach ($products as $product) {
-            foreach ($this->materials($product) as $material) {
-                $materials[$material] = $material;
-            }
             foreach ($this->colors($product) as $color) {
                 $colors[$color] = $color;
             }
@@ -169,14 +196,10 @@ class StoreCategoryController extends Controller
                 $sustainability[$label] = $label;
             }
         }
-        // Colours show the names from the admin's colour list, or the code if it has none
-        $colorNames = Color::pluck('name', 'code')->mapWithKeys(function ($name, $code) {
-            return [strtolower($code) => $name];
-        });
+        // Colours show their names (Colors list, else the nearest common name), never a bare code
         foreach ($colors as $code => $label) {
-            $colors[$code] = $colorNames[strtolower($code)] ?? $code;
+            $colors[$code] = Product::colorName($code);
         }
-        ksort($materials);
         asort($colors);
         ksort($delivery);
         ksort($sustainability);
@@ -199,7 +222,7 @@ class StoreCategoryController extends Controller
 
     private function matches($product, $chosen, $band, $tags)
     {
-        if ($chosen['brand'] && !in_array((string) $product->brand, $chosen['brand'], true)) {
+        if ($chosen['brand'] && !array_intersect(array_map('strtolower', $product->brandingOptionList()), array_map('strtolower', $chosen['brand']))) {
             return false;
         }
         if ($chosen['material'] && !array_intersect($this->materials($product), $chosen['material'])) {
@@ -236,11 +259,22 @@ class StoreCategoryController extends Controller
         $specifications = json_decode((string) $product->specifications, true);
         foreach (is_array($specifications) ? $specifications : [] as $row) {
             if (is_array($row) && isset($row['name'], $row['value']) && in_array(strtolower((string) $row['name']), ['material', 'cover'], true) && trim((string) $row['value']) !== '') {
-                $found[] = trim((string) $row['value']);
+                $found[] = strtolower(trim((string) $row['value']));
             }
         }
 
-        return $found;
+        $text = implode(' | ', $found);
+        $labels = [];
+        foreach (self::MATERIALS as $label => $words) {
+            foreach ($words as $word) {
+                if ($text !== '' && str_contains($text, $word)) {
+                    $labels[] = $label;
+                    break;
+                }
+            }
+        }
+
+        return $labels;
     }
 
     private function colors($product)

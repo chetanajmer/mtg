@@ -82,11 +82,13 @@ document.addEventListener('DOMContentLoaded', function() {
   // desktop screen, fewer on smaller ones), looping back to the start. A card that
   // leaves on the left joins the end of the row, with copies added when too few
   // products would otherwise leave a gap.
-  const track = document.getElementById('arrivalsTrack');
-  if (track && track.children.length > 1) {
-    const prev = document.getElementById('arrivalsPrev');
-    const next = document.getElementById('arrivalsNext');
-    const dotsBox = document.getElementById('arrivalsDots');
+  // The same carousel runs New Arrivals and Featured Products.
+  function setupCarousel(name) {
+    const track = document.getElementById(name + 'Track');
+    if (!track || track.children.length < 2) { return; }
+    const prev = document.getElementById(name + 'Prev');
+    const next = document.getElementById(name + 'Next');
+    const dotsBox = document.getElementById(name + 'Dots');
     const carousel = track.closest('.mh-carousel');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const products = Array.from(track.children);
@@ -261,6 +263,10 @@ document.addEventListener('DOMContentLoaded', function() {
     measure();
     requestAnimationFrame(frame);
   }
+  setupCarousel('arrivals');
+  setupCarousel('featured');
+  // Category sections (partials/home-category-section)
+  document.querySelectorAll('[data-home-carousel]').forEach(function(el) { setupCarousel(el.dataset.homeCarousel); });
 
   // Search by Category: on larger screens the section stays in view while scrolling down moves the row of
   // categories sideways, start to end. On phones (or with reduced motion) the row is swiped instead.

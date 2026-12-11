@@ -144,7 +144,9 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-links { order: 2; width: 100%; padding: 10px 0 4px; overflow-x: auto; scrollbar-width: none; }
   .mh-links::-webkit-scrollbar { display: none; }
   .mh-logo { left: 16px; width: 104px; height: 120px; transform: none; }
-  .mh-nav { justify-content: flex-start; gap: 22px; min-height: 52px; padding: 0 16px 0 132px; overflow-x: auto; scrollbar-width: none; }
+  /* The white header is at least as tall as the logo, so the menu row starts below it and Categories sits at the left edge */
+  .mh-main { min-height: 128px; }
+  .mh-nav { justify-content: flex-start; gap: 22px; min-height: 52px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
   .mh-nav::-webkit-scrollbar { display: none; }
   .mh-categories { position: static; }
   .mh-categories-list { position: fixed; top: auto; left: 16px; right: 16px; width: auto; }
@@ -161,13 +163,16 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-search-panel { position: fixed; top: auto; left: 12px; right: 12px; width: auto; max-width: none; margin-top: 12px; }
   .mh-search-panel input { font-size: 16px; }
   /* WhatsApp as a round icon like the others; the number stays readable to screen readers */
-  .mh-whatsapp { justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 0; }
-  .mh-whatsapp i { font-size: 18px; }
+  /* gap and letter-spacing 0: the hidden number still counts as an item and its letter spacing kept some width, pushing the icon off centre */
+  .mh-whatsapp { flex: none; justify-content: center; gap: 0; width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 0; letter-spacing: 0; }
+  .mh-whatsapp i { display: block; font-size: 18px; line-height: 1; }
+  .mh-whatsapp i::before { display: block; vertical-align: 0; }
   /* The company links wrap onto a second line instead of running off the edge */
   .mh-links { flex-wrap: wrap; gap: 4px 16px; overflow: visible; font-size: 12.5px; }
   .mh-logo { left: 12px; top: 37px; width: 76px; height: 92px; }
   .mh-logo img { width: 100%; }
-  .mh-nav { padding: 0 12px 0 96px; font-size: 14px; }
+  .mh-main { min-height: 104px; }
+  .mh-nav { padding: 0 12px; font-size: 14px; }
   /* The product links scroll sideways: a fade at the right edge shows there is more */
   .mh-nav::after { content: ''; position: sticky; right: -12px; flex: 0 0 36px; align-self: stretch; margin-left: -36px; background: linear-gradient(to right, rgba(0, 0, 0, 0), #000); pointer-events: none; }
   .mh-categories summary { font-size: 17px; }

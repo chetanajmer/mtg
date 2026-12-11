@@ -165,6 +165,9 @@ figure figcaption {
           #wrapper.enlarged .left.side-menu #sidebar-menu ul > li:hover > a{background:#f4f8fb;color:#4a76fd;border-color:#4a76fd;}
         </style>
 
+        {{-- Styled modal instead of the browser's confirm()/alert() popups --}}
+        <script src="{{ asset('assets/js/admin-dialogs.js') }}?v={{ @filemtime(public_path('assets/js/admin-dialogs.js')) }}"></script>
+
         @stack('header-scripts')
     </head>
 

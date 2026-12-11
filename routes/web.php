@@ -85,6 +85,10 @@ Route::any('404', [HomepageController::class, 'fileerror'])->name('fileerror');
 
 Route::any('/', [HomepageController::class, 'index']);
 Route::get('/search', [HomepageController::class, 'search'])->name('home.search');
+// Search with Product Image (category pages): the closest products to an uploaded photo (app/Services/ImageMatch.php)
+Route::post('/search/image', [HomepageController::class, 'imageSearch'])->name('search.image')->middleware('throttle:20,1');
+// Public Exhibition Events page (the admin's list is at /exhibition-events)
+Route::get('/events', [App\Http\Controllers\Frontend\ExhibitionEventPageController::class, 'index'])->name('web.events');
 // The homepage's AI shopping assistant (config/shop_assistant.php)
 Route::post('/assistant/ask', [App\Http\Controllers\Frontend\ShopAssistantController::class, 'ask'])->name('assistant.ask')->middleware('throttle:15,1')->middleware('corporate.auth');
 Route::get('product/{slug}', [HomepageController::class, 'webProduct'])->name('web.product');
@@ -450,6 +454,7 @@ Route::any('updatecat', [CategoryController::class, 'updatecat'])->name('updatec
 Route::any('deletecategory/{id}', [CategoryController::class, 'deletecat']);
 Route::any('listcategory', [CategoryController::class, 'list']);
 Route::any('catfeatured', [CategoryController::class, 'catfeatured'])->name('catfeatured');
+Route::post('cathomesection', [CategoryController::class, 'cathomesection'])->name('cathomesection');
 Route::any('catactive', [CategoryController::class, 'catactive'])->name('catactive');
 Route::any('delete_category_thumbnail', [CategoryController::class, 'delete_category_thumbnail'])->name('delete_category_thumbnail');
 Route::any('delete_category_banner', [CategoryController::class, 'delete_category_banner'])->name('delete_category_banner');

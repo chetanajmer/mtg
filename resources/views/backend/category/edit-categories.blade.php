@@ -384,7 +384,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                     <h5 class="text-muted text-uppercase m-t-0"><b>Category Thumbnail Image</b></h5>
 
-                                                    <p>Image Size Should be 650px X 650px</p> 
+                                                    <p>Image size must be exactly <b>520 x 520 px</b> (JPG, PNG or WEBP, up to 5 MB)</p>@error('thumbs')<p class="text-danger cat-size-error">{{ $message }}</p>@enderror 
 
                                                    
 
@@ -404,7 +404,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                             <div style="position: relative;">
 
-                                                              <img src="{{ URL::asset('upload/category/'.$items->image1) }}" alt="your image" style="width:120px;margin-bottom: 20px;" class=" img-responsive img-thumbnail" id="item-img-output" style="max-width: 110px;max-height: 138px;" />
+                                                              <img src="{{ App\Models\Category::pictureUrl($items->id, $items->image1) ?: URL::asset('upload/category/'.$items->image1) }}" alt="your image" style="width:120px;margin-bottom: 20px;" class=" img-responsive img-thumbnail" id="item-img-output" style="max-width: 110px;max-height: 138px;" />
 
                                                                   <center> 
 
@@ -426,7 +426,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                 </div>
 
-                                                    <input type="file" id="thumbs" name="thumbs" class=""  >
+                                                    <input type="file" id="thumbs" name="thumbs" class="" accept="image/jpeg,image/png,image/webp" data-size="520x520" data-label="Category Thumbnail Image">
 
                                                         <input type="hidden" name="oldimage1" value="{{$items->image1}}">
 
@@ -457,7 +457,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                     <h5 class="text-muted text-uppercase m-t-0"><b>Category Banner</b></h5>
 
-                                                    <p>Image Size Should be 1920px X 500px</p>
+                                                    <p>Image size must be exactly <b>1920 x 300 px</b> (JPG, PNG or WEBP, up to 5 MB)</p>@error('bannerimage')<p class="text-danger cat-size-error">{{ $message }}</p>@enderror
 
 
 
@@ -491,7 +491,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                 </div>
 
-                                                    <input type="file" id="files1" name="bannerimage" class=""  >
+                                                    <input type="file" id="files1" name="bannerimage" class="" accept="image/jpeg,image/png,image/webp" data-size="1920x300" data-label="Category Banner">
 
                                                         <input type="hidden" name="oldbannerimage" value="{{$items->bannerimage}}">
 
@@ -1955,6 +1955,7 @@ function removefilter($id)
 
 
 
+@include('backend.category.partials.picture-size-check')
 @endsection
 
 

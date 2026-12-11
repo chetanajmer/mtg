@@ -217,6 +217,14 @@ body.mtg-boxed .compare-body .wrap > .hero:first-of-type,
 body.mtg-boxed .membership-wrapper > .hero:first-of-type {
   margin-top: calc(-1 * var(--mb-edge)) !important; margin-left: calc(-1 * var(--mb-edge)) !important; margin-right: calc(-1 * var(--mb-edge)) !important;
 }
+/* Every page with the page banner: the banner sits apart, with the same grey space above and below it as between sections,
+   so the page's first box no longer reaches up under it */
+body.mtg-boxed .mh-page-banner { margin-top: var(--mb-gap); }
+body.mtg-boxed .mh-page-banner + .mtg-page { padding-top: var(--mb-gap); }
+body.mtg-boxed .mh-page-banner + .mtg-page .cp-page > .cp-hero:first-of-type,
+body.mtg-boxed .mh-page-banner + .mtg-page .bp > .bp-hero:first-of-type,
+body.mtg-boxed .mh-page-banner + .mtg-page .compare-body .wrap > .hero:first-of-type,
+body.mtg-boxed .mh-page-banner + .mtg-page .membership-wrapper > .hero:first-of-type { margin-top: 0 !important; }
 
 /* ---------- Phones ---------- */
 @media (max-width: 991px) {
@@ -226,6 +234,8 @@ body.mtg-boxed .membership-wrapper > .hero:first-of-type {
 }
 @media (max-width: 767px) {
   body.mtg-boxed { --mb-edge: 8px; }
+  /* Phones: the page banner sits right under the menu bar (space only below it) */
+  body.mtg-boxed .mh-page-banner { margin-top: 0; }
   /* Sections drop Bootstrap's px-4 side padding on phones, so boxes use the screen width (only the 8px page edge remains) */
   body.mtg-boxed .mtg-page > .container-fluid:not(:has(> .breadcrumb-row)) { padding-left: 0 !important; padding-right: 0 !important; }
 }

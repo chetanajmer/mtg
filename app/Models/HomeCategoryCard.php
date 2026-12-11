@@ -38,6 +38,24 @@ class HomeCategoryCard extends Model
     }
 
     /**
+     * Picture for a category on the homepage: a picture uploaded on its Home Category Card first, then the
+     * category's own image (Categories > Edit), then the card's built-in default picture, else none.
+     */
+    public static function pictureFor($card, $category)
+    {
+        if ($card && $card->image && strpos($card->image, self::UPLOAD_FOLDER . '/') === 0 && is_file(public_path($card->image))) {
+            return $card->imageUrl();
+        }
+        if (!empty($category->image1) && is_file(public_path('upload/category/' . $category->image1))) {
+            return asset('upload/category/' . rawurlencode($category->image1));
+        }
+        if ($card && $card->image) {
+            return $card->imageUrl();
+        }
+        return null;
+    }
+
+    /**
      * Every online category, for the homepage's Search by Category slider. Categories with a card come first
      * in the cards' order and use the card's picture, title and links; a card switched off hides its category.
      * The rest follow in the Categories order, with no picture (the page shows a plain panel) and their first
@@ -46,7 +64,11 @@ class HomeCategoryCard extends Model
      */
     public static function forHome()
     {
-        $categories = Category::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['id', 'catname', 'slug']);
+        $categories = Category::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['id', 'catname', 'slug', 'image1', 'featured']);
+        // Categories switched to Featured in the admin (Categories list) are the ones shown; with none switched on, all are
+        if ($categories->contains('featured', 'online')) {
+            $categories = $categories->where('featured', 'online')->values();
+        }
         $cards = self::ordered()->get()->keyBy('category_id');
         $subcategories = Subcategory::where('is_active', 'online')->whereIn('catid', $categories->pluck('id')->all())
             ->orderBy('ranking')->orderBy('id')->get(['id', 'catid', 'catname', 'slug'])->groupBy('catid');
@@ -66,7 +88,7 @@ class HomeCategoryCard extends Model
                     : $own;
                 return [
                     'title' => ($card ? $card->title : null) ?: $category->catname,
-                    'image' => $card ? $card->imageUrl() : null,
+                    'image' => self::pictureFor($card, $category),
                     'url' => url('category/' . $category->slug),
                     'links' => $links->take(self::MAX_LINKS)->map(function ($sub) {
                         return ['label' => $sub->catname, 'url' => url('subcategory/' . $sub->slug)];

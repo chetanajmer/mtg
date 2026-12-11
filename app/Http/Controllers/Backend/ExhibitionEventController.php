@@ -13,7 +13,7 @@ class ExhibitionEventController extends Controller
     public function index(Request $request)
     {
 
-    		$items_array=ExhibitionEvent::paginate(10);
+    		$items_array=ExhibitionEvent::orderBy('id')->get();
     		return view('backend.product.exhibition_events',compact('items_array'));
     }
 

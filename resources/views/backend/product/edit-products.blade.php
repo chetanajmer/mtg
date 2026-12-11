@@ -16,7 +16,8 @@ $product=\App\Models\Product::all();
 
 $color=\App\Models\Color::all();
 
-$branding_options=\App\Models\Branding_option::get();
+$branding_options=\App\Models\Branding_option::orderBy('name')->get();
+$selected_branding=(new \App\Models\Product(['branding_options' => $items->branding_options]))->brandingOptionList();
 
 $occasion_masters=\App\Models\Occasion::orderBy('name')->get();
 
@@ -172,7 +173,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                         <div class="row">
 
-                                            <div class="col-lg-4" style="padding-left:15px;padding-right: 15px">
+                                            <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
 
                                                 <div class="form-group m-b-20" >
 
@@ -211,7 +212,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                             </div> -->
 
-                                            <div class="col-lg-4" style="padding-left:15px;padding-right: 15px">
+                                            <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
 
                                                 <div class="form-group m-b-20" >
 
@@ -229,7 +230,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                             </div>
 
-                                            <div class="col-lg-4" style="padding-left:15px;padding-right: 15px">
+                                            <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
 
                                                 <div class="form-group m-b-20" >
 
@@ -245,6 +246,18 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                 </div>
 
+                                            </div>
+                                            <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
+                                              <div class="form-group m-b-20" >
+                                                <label>Brands</label>
+                                                {{-- Names come from Branding Options (/branding-options); a product can have several --}}
+                                                <select name="branding_options[]" class="form-control select2" id="branding_options_select" multiple="" data-placeholder="Select Brands">
+                                                  @foreach($branding_options as $bo)
+                                                    @continue(trim((string) $bo->name) === '')
+                                                    <option value="{{ $bo->name }}" @if(in_array($bo->name, $selected_branding, true)) selected @endif>{{ $bo->name }}</option>
+                                                  @endforeach
+                                                </select>
+                                              </div>
                                             </div>
 
                                         <div class="row">
@@ -343,9 +356,15 @@ window.location.href = "{{url('/admin')}}";</script>
                                               @endforeach
                                             </div>
                                             <div class="color-swatch-container" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
-                                              @foreach($color as $val)
                                               @php
-                                                $isSelected = in_array($val->code, $product_color);
+                                                // Colours are compared without caring about upper/lower case (#D3D3D3 = #d3d3d3)
+                                                $product_color_lower = array_map('strtolower', array_map('strval', $product_color));
+                                                $listed_lower = $color->pluck('code')->filter()->map(fn ($c) => strtolower($c))->all();
+                                              @endphp
+                                              @foreach($color as $val)
+                                              @continue(empty($val->code))
+                                              @php
+                                                $isSelected = in_array(strtolower($val->code), $product_color_lower, true);
                                                 $borderStyle = $isSelected ? '3px solid #4a76fd' : '2px solid #ddd';
                                                 $boxShadow = $isSelected ? '0 0 8px rgba(74, 118, 253, 0.5)' : 'none';
                                               @endphp
@@ -361,29 +380,22 @@ window.location.href = "{{url('/admin')}}";</script>
                                                    @endif
                                               </div>
                                               @endforeach
-                                            </div>
-                                          </div>
-
-                                          <div class="form-group m-b-20" >
-                                            <label>Branding Options</label>
-                                            <div id="branding-options-container" style="display: flex; flex-wrap: wrap; gap: 10px;">
-                                              @php
-                                                $selected_branding = !empty($items->branding_options) ? explode(',', $items->branding_options) : array();
-                                              @endphp
-                                              @foreach($branding_options as $bo)
-                                              @php
-                                                $isSelected = in_array($bo->name, $selected_branding);
-                                              @endphp
-                                              <div class="branding-option-card @if($isSelected) selected @endif" data-value="{{ $bo->name }}" style="border: @if($isSelected) 2px solid #b27622 @else 1px solid #d8dde3 @endif; border-radius: 5px; padding: 12px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; background: #fff; transition: all 0.2s;">
-                                                <div class="branding-option-icon" style="width: 20px; height: 20px; border: 2px solid @if($isSelected) #b27622 @else #ccc @endif; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: @if($isSelected) #b27622 @else transparent @endif; transition: all 0.2s;">
-                                                  <i class="fa fa-check" style="display: @if($isSelected) block @else none @endif; color: #fff; font-size: 12px;"></i>
-                                                </div>
-                                                <span style="font-size: 13px; color: #333;">{{ $bo->name }}</span>
+                                              {{-- Colours this product has that are not in the Colors list (e.g. imported): shown so they can be clicked off --}}
+                                              @foreach($product_color as $pc)
+                                              @continue(in_array(strtolower($pc), $listed_lower, true))
+                                              <div class="color-swatch selected" data-color="{{ $pc }}" data-name="{{ \App\Models\Product::colorName($pc) }}"
+                                                   style="width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+                                                          background-color: {{ $pc }};
+                                                          border: 3px solid #4a76fd;
+                                                          box-shadow: 0 0 8px rgba(74, 118, 253, 0.5);
+                                                          transition: all 0.2s; position: relative; z-index: 1; pointer-events: auto;"
+                                                   title="{{ \App\Models\Product::colorName($pc) }} ({{ $pc }}) - not in the Colors list, click to remove">
+                                                   <div class="check-icon" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 20px; font-weight: bold; text-shadow: 0 0 3px rgba(0,0,0,0.5); pointer-events: none;">✓</div>
                                               </div>
                                               @endforeach
                                             </div>
-                                            <input type="hidden" name="branding_options" id="branding_options_hidden" value="{{ implode(',', $selected_branding) }}">
                                           </div>
+
 
                                           <div class="form-group m-b-20" >
                                             <label>Exhibition Events</label>
@@ -727,6 +739,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                             <a href="{{URL::asset('upload/product/video/'.$items->video)}}" target="_blank">{{$items->video}}</a>
                                           @endif
                                           </p>
+                                          <label style="font-weight: normal;"><input type="checkbox" name="remove_video" value="1"> Remove this video from the product</label>
                                         </div>
                                         @endif
 
@@ -744,7 +757,8 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                             <label>Upload Video File</label>
 
-                                            <input type="file" name="video_file" accept="video/*">
+                                            <input type="file" name="video_file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v">
+                                            <p class="text-muted m-b-0">MP4, WebM or MOV, up to 25 MB. Customers see a play icon on the product pictures.</p>
 
                                             <p style="color:blue">If both are provided, the uploaded file will be used.</p>
 
@@ -884,14 +898,6 @@ window.location.href = "{{url('/admin')}}";</script>
                                             <label>Cost Price <span class="text-danger">*</span></label>
 
                                                 <input type="number" required name="price" class="form-control" value="{{$items->price}}">
-
-                                        </div>
-
-                                        <div class="form-group m-b-20">
-
-                                            <label>Base Price</label>
-
-                                                <input type="number" name="base_price" class="form-control" value="{{$items->base_price ?? ''}}" placeholder="Enter base price">
 
                                         </div>
 
@@ -3319,8 +3325,10 @@ function delete_variation_image($value)
             $(this).css('box-shadow', 'none');
             $(this).find('.check-icon').remove();
 
-            // Remove hidden input for this color
-            $container.find('input[value="' + colorCode + '"]').remove();
+            // Remove hidden input for this color (upper/lower case alike)
+            $container.find('input.color-hidden-input').filter(function(){
+                return String($(this).val()).toLowerCase() === String(colorCode).toLowerCase();
+            }).remove();
         } else {
             // Select color
             $(this).addClass('selected');

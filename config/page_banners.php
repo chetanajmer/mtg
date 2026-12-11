@@ -5,9 +5,13 @@
 // A page with no banners of its own uses the Default banners; with none at all, no strip is shown.
 // 'paths' are matched with request()->is(), first match wins.
 return [
+    // Pages that never show the strip, whatever banners exist (category and subcategory pages)
+    'no_banner' => ['category/*', 'subcategory/*', 'listview/category/*', 'listview/subcategory/*'],
+
     'pages' => [
         'default' => ['label' => 'Default (pages without their own banners)', 'paths' => []],
-        'category' => ['label' => 'Category pages', 'paths' => ['category/*', 'subcategory/*']],
+        // Not a page strip: the banner between the category product sections on the home page (home.blade.php)
+        'home-categories' => ['label' => 'Home: Banner between category sections', 'paths' => []],
         'product' => ['label' => 'Product pages', 'paths' => ['product/*']],
         'search' => ['label' => 'Search results', 'paths' => ['search']],
         'compare' => ['label' => 'Compare Gifts', 'paths' => ['compare-products']],
@@ -31,4 +35,5 @@ return [
 
     // Shown to the admin: the strip is this shape on a desktop screen (1498 x 195 in the client's design)
     'recommended_size' => '1920 x 250 px',
+    'recommended_mobile_size' => '900 x 300 px', // optional picture for phones (3:1); a taller one is trimmed top and bottom
 ];

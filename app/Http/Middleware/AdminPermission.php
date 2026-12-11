@@ -32,7 +32,7 @@ class AdminPermission
         ],
         'category_status' => [
             'add-categories', 'edit-categories/*', 'addcategory', 'updatecat', 'deletecategory/*', 'listcategory',
-            'catfeatured', 'catactive', 'delete_category_*', 'transfer_category', 'dotransfer*',
+            'catfeatured', 'cathomesection', 'catactive', 'delete_category_*', 'transfer_category', 'dotransfer*',
             'add-subcategories', 'edit-subcategories/*', 'addsubcategory', 'updatesubcat', 'deletesubcat/*',
             'listsubcat', 'deletefilter', 'subcatactive', 'delete_subcategory_*',
             'add-childsubcategories', 'edit-childsubcategories/*', 'addchildsubcategory', 'updatechildsubcat',

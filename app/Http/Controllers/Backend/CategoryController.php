@@ -42,8 +42,32 @@ class CategoryController extends Controller
 		return view('backend.category.add-categories',compact('parentcategories'));
 	}
 
+  // Category pictures must be exactly these sizes (the category page banner is a 1920 x 300 strip)
+  const THUMB_SIZE = [520, 520];
+  const BANNER_SIZE = [1920, 300];
+
+  private function validatePictures(Request $request)
+  {
+    [$tw, $th] = self::THUMB_SIZE;
+    [$bw, $bh] = self::BANNER_SIZE;
+    $request->validate([
+      'thumbs' => "nullable|image|mimes:jpg,jpeg,png,webp|max:5120|dimensions:width=$tw,height=$th",
+      'bannerimage' => "nullable|image|mimes:jpg,jpeg,png,webp|max:5120|dimensions:width=$bw,height=$bh",
+    ], [
+      'thumbs.dimensions' => "Category Thumbnail Image must be exactly {$tw} x {$th} px.",
+      'bannerimage.dimensions' => "Category Banner must be exactly {$bw} x {$bh} px.",
+      'thumbs.image' => 'Category Thumbnail Image must be a picture (JPG, PNG or WEBP).',
+      'bannerimage.image' => 'Category Banner must be a picture (JPG, PNG or WEBP).',
+      'thumbs.mimes' => 'Category Thumbnail Image must be JPG, PNG or WEBP.',
+      'bannerimage.mimes' => 'Category Banner must be JPG, PNG or WEBP.',
+      'thumbs.max' => 'Category Thumbnail Image must be 5 MB or smaller.',
+      'bannerimage.max' => 'Category Banner must be 5 MB or smaller.',
+    ]);
+  }
+
 	public function add(Request $request)
 	{
+    $this->validatePictures($request);
 		$item=new Category;
 		$item->catname=$request->name;
 		$item->catdescription=$request->desc;
@@ -73,12 +97,11 @@ class CategoryController extends Controller
     $randomstr=Str::random(4);
     if(!empty($image1))
     {
-      $imageName1 = $randomstr.'-1'.'.'.$request->bannerimage->extension();  
+      $imageName1 = $randomstr.'-1'.'.'.$request->bannerimage->extension();
       $item->bannerimage=$imageName1;
-      $image_resize = Image::make($image1->getRealPath());              
-      $image_resize->resize(1920,500);
-      $image_resize->save(public_path('upload/category/' .$imageName1));
-    } 
+      // Already checked to be exactly 1920 x 300, so it is stored as uploaded
+      $image1->move(public_path('upload/category/'), $imageName1);
+    }
 
     
     $item->save();
@@ -96,6 +119,7 @@ class CategoryController extends Controller
 
   public function updatecat(Request $request)
   {
+    $this->validatePictures($request);
     $id=$request->get('id');
       DB::table('categories')
         ->where('id',$id)
@@ -137,18 +161,17 @@ class CategoryController extends Controller
     $randomstr=Str::random(4);
     if(!empty($image1))
     {
-      if(!empty($request->oldbannnerimage))
+      if(!empty($request->oldbannerimage))
       {
-        $image_path="upload/category/".$request->oldbannerimage;
+        $image_path=public_path("upload/category/".basename($request->oldbannerimage));
         if(is_file($image_path))
         {
           unlink($image_path);
-        } 
-      }  
-      $imageName1 = $randomstr.'-1'.'.'.$request->bannerimage->extension();  
-      $image_resize = Image::make($image1->getRealPath());              
-      $image_resize->resize(1920,500);
-      $image_resize->save(public_path('upload/category/' .$imageName1));
+        }
+      }
+      $imageName1 = $randomstr.'-1'.'.'.$request->bannerimage->extension();
+      // Already checked to be exactly 1920 x 300, so it is stored as uploaded
+      $image1->move(public_path('upload/category/'), $imageName1);
       DB::table('categories')
             ->where('slug',$slug)
             ->update(['bannerimage' => $imageName1]);
@@ -203,6 +226,27 @@ class CategoryController extends Controller
         ->update(['featured' => $mystatus]);
     $msg="updated";
     return $msg;    
+  }
+
+  // Most categories shown as product sections on the home page
+  const HOME_SECTIONS_MAX = 3;
+
+  // Home Section switch on the Categories list: at most HOME_SECTIONS_MAX may be on
+  public function cathomesection(Request $request)
+  {
+    $slug = (string) $request->my_id;
+    $on = $request->status === 'online';
+    $category = DB::table('categories')->where('slug', $slug)->first(['id', 'home_section']);
+    if (!$category) {
+      return response()->json(['ok' => false, 'message' => 'Category not found.']);
+    }
+    if ($on && $category->home_section !== 'online'
+        && DB::table('categories')->where('home_section', 'online')->count() >= self::HOME_SECTIONS_MAX) {
+      return response()->json(['ok' => false, 'message' => 'Only ' . self::HOME_SECTIONS_MAX . ' categories can be shown on the home page. Switch one off first.']);
+    }
+    DB::table('categories')->where('id', $category->id)->update(['home_section' => $on ? 'online' : 'offline']);
+
+    return response()->json(['ok' => true]);
   }
 
   public function catactive(Request $request)

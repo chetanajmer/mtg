@@ -9,7 +9,7 @@ class PageBanner extends Model
 {
     const UPLOAD_FOLDER = 'upload/page-banners';
 
-    protected $fillable = ['page', 'image', 'alt', 'link', 'is_active', 'ranking'];
+    protected $fillable = ['page', 'image', 'mobile_image', 'alt', 'link', 'is_active', 'ranking'];
 
     protected $casts = ['is_active' => 'boolean'];
 
@@ -23,10 +23,27 @@ class PageBanner extends Model
         return asset($this->image);
     }
 
+    /** The picture for phones, or null when the banner has none (phones then show the wide picture). */
+    public function mobileImageUrl()
+    {
+        return $this->mobile_image ? asset($this->mobile_image) : null;
+    }
+
     public function deleteUploadedImage()
     {
-        if (strpos($this->image, self::UPLOAD_FOLDER . '/') === 0 && is_file(public_path($this->image))) {
-            @unlink(public_path($this->image));
+        self::deleteFile($this->image);
+    }
+
+    public function deleteMobileImage()
+    {
+        self::deleteFile($this->mobile_image);
+    }
+
+    /** Deletes a picture, only if it is one the admin uploaded. */
+    private static function deleteFile($path)
+    {
+        if ($path && strpos($path, self::UPLOAD_FOLDER . '/') === 0 && is_file(public_path($path))) {
+            @unlink(public_path($path));
         }
     }
 
@@ -47,6 +64,10 @@ class PageBanner extends Model
      */
     public static function pick($request)
     {
+        $noBanner = config('page_banners.no_banner', []);
+        if ($noBanner && $request->is(...$noBanner)) {
+            return null;
+        }
         $page = self::pageFor($request);
         $banners = self::where('page', $page)->where('is_active', true)->get();
         if ($banners->isEmpty() && $page !== 'default') {

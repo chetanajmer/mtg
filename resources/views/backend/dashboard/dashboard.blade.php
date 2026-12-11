@@ -48,7 +48,7 @@ $total_online_visitor_count=DB::table(config('session.table'))
                 </ul>
               </div> -->
             <h4 class="page-title">Dashboard</h4>
-            <p class="text-muted page-title-alt" style="color: #fff !important ;">Welcome to {{$settings->site_name}} admin panel !</p>
+            <p class="text-muted page-title-alt" style="color: #6b7280 !important;">Welcome to {{$settings->site_name}} admin panel !</p>
         </div>
       </div>
       <div class="row">
@@ -103,7 +103,7 @@ $total_online_visitor_count=DB::table(config('session.table'))
       </div>
                     
       <h4 class="page-title">Google Analytics Data</h4>
-      <p class="text-muted page-title-alt" style="color: #fff !important ;">To better understand your customers. Actual data from your Google Analytics Account</p>
+      <p class="text-muted page-title-alt" style="color: #6b7280 !important;">To better understand your customers. Actual data from your Google Analytics Account</p>
       <div class="row">
          <div class="col-lg-12">
         <div class="card-box">

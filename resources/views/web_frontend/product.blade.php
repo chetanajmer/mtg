@@ -18,7 +18,8 @@
         ? \App\Models\Subcategory::where('id', $product->subcategory)->where('catid', $crumbCategory->id)->where('is_active', 'online')->first()
         : null;
     @endphp
-    <div class="container-fluid px-4 px-xl-5">
+    {{-- The breadcrumb on the left, the shortcut buttons (same as the category pages) on the right --}}
+    <div class="container-fluid px-4 px-xl-5 pd-crumb-bar">
       <nav class="breadcrumb-row" aria-label="Breadcrumb">
         <a href="{{ url('/') }}">Home</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
         @if($crumbCategory)
@@ -29,6 +30,11 @@
         @endif
         <span aria-current="page">{{ $product->name }}</span>
       </nav>
+      @include('web_frontend.partials.shop-tools')
+      @php $imageError = $errors->first('photo') ?: session('image_search_error'); @endphp
+      @if($imageError)
+        <p class="shop-tools-error" role="alert">{{ $imageError }}</p>
+      @endif
     </div>
 
     <!-- PRODUCT AREA -->
@@ -100,6 +106,33 @@
               <button class="gallery-arrow arrow-right" data-gallery="next" aria-label="Next image">
                 <i class="bi bi-chevron-right"></i>
               </button>
+              @php
+                // Product video (admin: Edit Product > Product Video): an uploaded file plays here, a YouTube or
+                // Vimeo link plays embedded, any other link opens in a new tab
+                $video = null;
+                $videoSource = trim((string) $product->video);
+                if ($videoSource !== '') {
+                  if (!preg_match('#^https?://#i', $videoSource)) {
+                    if (is_file(public_path('upload/product/video/' . basename($videoSource)))) {
+                      $video = ['kind' => 'file', 'url' => asset('upload/product/video/' . rawurlencode(basename($videoSource)))];
+                    }
+                  } elseif (preg_match('#(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})#', $videoSource, $m)) {
+                    $video = ['kind' => 'embed', 'url' => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&rel=0'];
+                  } elseif (preg_match('#vimeo\.com/(?:video/)?(\d+)#', $videoSource, $m)) {
+                    $video = ['kind' => 'embed', 'url' => 'https://player.vimeo.com/video/' . $m[1] . '?autoplay=1'];
+                  } elseif (preg_match('#\.(mp4|webm|mov|m4v)(\?.*)?$#i', $videoSource)) {
+                    $video = ['kind' => 'file', 'url' => $videoSource];
+                  } else {
+                    $video = ['kind' => 'link', 'url' => $videoSource];
+                  }
+                }
+              @endphp
+              @if($video)
+                {{-- Highlighted so customers notice there is a video --}}
+                <button type="button" class="pd-video-badge" data-video-open aria-label="Watch the product video">
+                  <span class="pd-video-badge-icon"><i class="bi bi-play-fill" aria-hidden="true"></i></span> Watch Video
+                </button>
+              @endif
             </div>
 
             <div class="thumbnail-row">
@@ -209,8 +242,15 @@
               @endforeach
             </div>
 
-            @if($product->video)
-            <a class="video-button" href="{{ \Illuminate\Support\Str::startsWith($product->video, 'http') ? $product->video : asset('upload/product/video/' . rawurlencode($product->video)) }}" target="_blank" rel="noopener"><i class="bi bi-play-circle" aria-hidden="true"></i> View Product Video</a>
+            @if($video)
+              {{-- The video player, opened by the Watch Video badge or the Video thumbnail (script below) --}}
+              <dialog class="pd-video-dialog" id="productVideo" data-kind="{{ $video['kind'] }}" data-url="{{ $video['url'] }}" aria-label="{{ $product->name }} video">
+                <div class="pd-video-head">
+                  <strong><i class="bi bi-play-circle" aria-hidden="true"></i> {{ $product->name }}</strong>
+                  <button type="button" class="pd-video-close" data-video-close aria-label="Close the video"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                </div>
+                <div class="pd-video-frame"></div>
+              </dialog>
             @endif
           </div>
         </div>
@@ -389,50 +429,17 @@
         <div class="details-content">
           <div class="detail-panel active" id="details">
             @php
-              // The supplier's details table in the description, when there is one; otherwise the product's own fields
+              // Only the product's description (admin: Description & Specs). A details table the supplier put
+              // inside the description is part of it and still shows, without a Brand / Supplier row.
               $described = $product->detailsFromDescription();
-              $specList = json_decode((string) $product->specifications, true);
-              $specList = is_array($specList) ? $specList : [];
-              // A specification whose name contains one of these words
-              $specValue = function (array $words) use ($specList) {
-                foreach ($specList as $spec) {
-                  foreach ($words as $word) {
-                    if (stripos($spec['name'] ?? '', $word) !== false && trim(strip_tags($spec['value'] ?? '')) !== '') {
-                      return trim(strip_tags($spec['value']));
-                    }
-                  }
-                }
-                return null;
-              };
-              $cartonSize = implode(' x ', array_filter([$product->packaging_length, $product->packaging_width, $product->packaging_height], 'strlen'));
-              $productRows = $described['groups'] ? [] : array_filter([
-                'Brand' => $brandName,
-                'Product Dimensions' => $specValue(['Dimension', 'Size']) ?: $product->unit_size,
-                'Country of Origin' => $product->country_origin,
-              ]);
-              $packingRows = $described['groups'] ? [] : array_filter([
-                'HS Code' => $specValue(['HS Code', 'HS code', 'HSCode']),
-                'Qty per Carton' => $product->no_of_pack,
-                'Carton Dimensions' => $cartonSize,
-                'Carton Volume' => $product->packaging_cbm,
-                'Carton Gross Weight' => $product->packaging_weight,
-              ]);
+              foreach ($described['groups'] as $g => $group) {
+                $described['groups'][$g]['rows'] = array_values(array_filter($group['rows'], function ($row) {
+                  return !in_array(strtolower(trim((string) $row[0])), ['brand', 'supplier'], true);
+                }));
+              }
+              $described['groups'] = array_values(array_filter($described['groups'], fn ($group) => $group['rows']));
             @endphp
-            @if($productRows || $packingRows)
-            <table class="product-facts">
-              <tbody>
-                @foreach($productRows as $label => $value)
-                <tr><th>{{ $label }}</th><td>{{ $value }}</td></tr>
-                @endforeach
-                @if($packingRows)
-                <tr class="product-facts-group"><th colspan="2">Packing</th></tr>
-                @foreach($packingRows as $label => $value)
-                <tr><th>{{ $label }}</th><td>{{ $value }}</td></tr>
-                @endforeach
-                @endif
-              </tbody>
-            </table>
-            @elseif($described['groups'])
+            @if($described['groups'])
             <table class="product-facts">
               <tbody>
                 @foreach($described['groups'] as $group)
@@ -832,5 +839,48 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(function () { note.remove(); }, link ? 4000 : 2500);
     }
 });
+</script>
+<script>
+// Product video: opens in a pop-up player; closing it stops the video
+(function () {
+    var dialog = document.getElementById('productVideo');
+    if (!dialog) { return; }
+    var frame = dialog.querySelector('.pd-video-frame');
+    var kind = dialog.dataset.kind;
+    var url = dialog.dataset.url;
+
+    function open() {
+        if (kind === 'link' || typeof dialog.showModal !== 'function') {
+            window.open(url, '_blank', 'noopener');
+            return;
+        }
+        if (kind === 'file') {
+            var video = document.createElement('video');
+            video.src = url;
+            video.controls = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            frame.appendChild(video);
+        } else {
+            var iframe = document.createElement('iframe');
+            iframe.src = url;
+            iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            iframe.allowFullscreen = true;
+            iframe.title = dialog.getAttribute('aria-label');
+            frame.appendChild(iframe);
+        }
+        dialog.showModal();
+    }
+
+    document.querySelectorAll('[data-video-open]').forEach(function (button) {
+        button.addEventListener('click', open);
+    });
+    dialog.querySelector('[data-video-close]').addEventListener('click', function () { dialog.close(); });
+    // A click on the dark area around the player closes it
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) { dialog.close(); }
+    });
+    dialog.addEventListener('close', function () { frame.innerHTML = ''; });
+})();
 </script>
 @endsection
