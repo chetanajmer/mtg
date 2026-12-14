@@ -23,12 +23,12 @@
       <nav class="breadcrumb-row" aria-label="Breadcrumb">
         <a href="{{ url('/') }}">Home</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
         @if($crumbCategory)
-          <a href="{{ url('category/' . $crumbCategory->slug) }}">{{ $crumbCategory->catname }}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+          <a href="{{ url('category/' . $crumbCategory->slug) }}" title="{{ $crumbCategory->catname }}">{{ $crumbCategory->catname }}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
         @endif
         @if($crumbSub)
-          <a href="{{ url('category/' . $crumbCategory->slug) }}?sub={{ urlencode($crumbSub->slug) }}">{{ $crumbSub->catname }}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+          <a href="{{ url('category/' . $crumbCategory->slug) }}?sub={{ urlencode($crumbSub->slug) }}" title="{{ $crumbSub->catname }}">{{ $crumbSub->catname }}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
         @endif
-        <span aria-current="page">{{ $product->name }}</span>
+        <span aria-current="page" title="{{ $product->name }}">{{ $product->name }}</span>
       </nav>
       @include('web_frontend.partials.shop-tools')
       @php $imageError = $errors->first('photo') ?: session('image_search_error'); @endphp
