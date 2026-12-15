@@ -162,8 +162,14 @@
   </section>
 
   <section class="bp-cta bp-wrap">
-    <a href="#plannerStart" class="bp-btn">Start Planning Your Gifts <i class="bi bi-arrow-right"></i></a>
-    <p><a href="{{ url('contactus') }}">Need help? Talk to our corporate gifting experts.</a></p>
+    <div class="bp-cta-text">
+      <h2>Ready to plan your gifts?</h2>
+      <p>Pick an occasion, your team size and budget, and get bundles in seconds.</p>
+    </div>
+    <div class="bp-cta-actions">
+      <a href="#plannerStart" class="bp-btn">Start Planning Your Gifts <i class="bi bi-arrow-right"></i></a>
+      <a href="{{ url('contactus') }}" class="bp-cta-help">Need help? Talk to our experts</a>
+    </div>
   </section>
 
   <div class="bp-modal" id="otherModal" role="dialog" aria-modal="true" aria-labelledby="otherTitle" hidden>
