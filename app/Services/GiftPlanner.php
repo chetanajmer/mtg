@@ -54,7 +54,14 @@ class GiftPlanner
             $all = $matching;
         }
 
-        $candidates = array_slice($all, 0, config('gift_planner.shortlist_size'));
+        // Bundles are built from the gifts priced best for this budget (near a third of it, as a bundle has 2 to 4),
+        // not the cheapest: many cheap gifts would otherwise fill the shortlist and keep every bundle far below budget
+        $target = $perPerson / 3;
+        $ranked = $all;
+        usort($ranked, function ($a, $b) use ($target) {
+            return $b['score'] <=> $a['score'] ?: abs($a['cost'] - $target) <=> abs($b['cost'] - $target);
+        });
+        $candidates = array_slice($ranked, 0, config('gift_planner.shortlist_size'));
         $images = config('gift_planner.bundle_images.' . $occasionKey, []);
         $bundles = $this->bundles($candidates, $perPerson, $occasion['name'], $images, $round);
         $chosen = null;
