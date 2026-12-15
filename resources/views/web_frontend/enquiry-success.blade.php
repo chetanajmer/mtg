@@ -80,6 +80,9 @@
       <div class="es-summary-totals">
         <div><span>Total Items</span><span>{{ $totalItems }}</span></div>
         <div><span>Total Quantity</span><span>{{ $totalQuantity }} pcs</span></div>
+        @if(!empty($enquiry->delivery_emirate))
+        <div><span>Delivery ({{ $enquiry->delivery_emirate }})</span><span>{{ (float) $enquiry->shipping > 0 ? 'AED ' . number_format($enquiry->shipping, 2) : 'Free' }}</span></div>
+        @endif
         <div class="es-grand"><span>Estimated Total</span><span>@if($enquiry->total > 0)AED {{ number_format($enquiry->total, 2) }}@else To be confirmed @endif</span></div>
       </div>
     </aside>

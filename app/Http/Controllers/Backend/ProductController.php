@@ -686,7 +686,7 @@ class ProductController extends Controller
 
         // echo"<pre>"; print_r($_POST);die;
 
-        if($error=$this->invalidTierPrices($request) ?: $this->invalidVideo($request))
+        if($error=$this->invalidTierPrices($request) ?: $this->invalidThumbnail($request) ?: $this->invalidVideo($request))
         {
             return Redirect::back()->withInput()->with('error',$error);
         }
@@ -3113,6 +3113,32 @@ class ProductController extends Controller
         return $chosen ? implode(',', $chosen) : null;
     }
 
+    /**
+     * Message when a chosen thumbnail did not arrive (it used to be skipped without a word)
+     */
+    private function invalidThumbnail($request)
+    {
+        if (empty($_FILES['thumbnailval']['name'])) {
+            return null;
+        }
+        $file = $request->file('thumbnailval');
+        if ($file && $file->isValid()) {
+            if (strpos((string) $file->getMimeType(), 'image/') !== 0) {
+                return 'The product thumbnail must be an image (JPG, PNG or WebP).';
+            }
+            return null;
+        }
+        $code = $file ? $file->getError() : ($_FILES['thumbnailval']['error'] ?? UPLOAD_ERR_NO_FILE);
+        if (in_array($code, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+            return 'The product thumbnail is too large. It must be ' . ini_get('upload_max_filesize') . 'B or smaller.';
+        }
+        if (in_array($code, [UPLOAD_ERR_CANT_WRITE, UPLOAD_ERR_NO_TMP_DIR], true)) {
+            \Log::error('Product thumbnail upload: the server could not write the file (error ' . $code . '), the disk may be full');
+            return 'The server could not save the thumbnail (its disk may be full). Please try again later.';
+        }
+        return 'The product thumbnail could not be uploaded. Please try again.';
+    }
+
     private function invalidVideo($request)
     {
         if ($request->hasFile('video_file') || !empty($_FILES['video_file']['name'])) {
@@ -3268,7 +3294,7 @@ class ProductController extends Controller
     {
        // echo "<pre>";print_r($_POST);die;
 
-       if($error=$this->invalidTierPrices($request) ?: $this->invalidVideo($request))
+       if($error=$this->invalidTierPrices($request) ?: $this->invalidThumbnail($request) ?: $this->invalidVideo($request))
        {
            return Redirect::back()->withInput()->with('error',$error);
        }

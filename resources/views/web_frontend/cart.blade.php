@@ -51,6 +51,13 @@
           <label class="qc-field"><span>Company Name :</span><input type="text" name="company" maxlength="191" value="{{ old('company', $user->company ?? '') }}"></label>
           <label class="qc-field"><span>Address :</span><input type="text" name="address" maxlength="255" value="{{ old('address', $user->address ?? '') }}"></label>
           <label class="qc-field"><span>Country / City :</span><input type="text" name="country_city" maxlength="191" value="{{ old('country_city', trim(implode(', ', array_filter([$user->city ?? null, $user->country ?? null])))) }}"></label>
+          {{-- Delivery is charged by emirate (Dubai free); the Shipping line and the total follow the choice --}}
+          <label class="qc-field"><span>Delivery Emirate :</span><select name="delivery_emirate" id="deliveryEmirate" required>
+            <option value="" @selected(!$emirate)>Choose emirate</option>
+            @foreach($deliveryCharges as $name => $charge)
+              <option value="{{ $name }}" data-charge="{{ $charge }}" @selected($emirate === $name)>{{ $name }} ({{ $charge > 0 ? 'AED ' . number_format($charge) : 'Free' }})</option>
+            @endforeach
+          </select></label>
           <label class="qc-field"><span>VAT no. :</span><input type="text" name="vat_no" maxlength="100" value="{{ old('vat_no') }}"></label>
         </div>
         <div class="qc-details-col">
@@ -107,9 +114,9 @@
           </div>
           <div class="qc-cell qc-qty" data-label="Quantity">
             <div class="qc-stepper">
-              <button type="button" class="qty-btn minus" aria-label="Fewer" onclick="changeQuantity({{ $item->id }}, -1, {{ $item->quantity }})">−</button>
+              <button type="button" class="qty-btn minus" aria-label="Fewer" onclick="changeQuantity({{ $item->id }}, -1)">−</button>
               <input type="number" class="qty-input" value="{{ $item->quantity }}" min="1" aria-label="Quantity of {{ $item->name }}" onchange="setQuantity({{ $item->id }}, this.value)">
-              <button type="button" class="qty-btn plus" aria-label="More" onclick="changeQuantity({{ $item->id }}, 1, {{ $item->quantity }})">+</button>
+              <button type="button" class="qty-btn plus" aria-label="More" onclick="changeQuantity({{ $item->id }}, 1)">+</button>
             </div>
           </div>
           <div class="qc-cell qc-unit" data-label="Unit Price">AED {{ number_format($item->price, 2) }}</div>
@@ -154,11 +161,11 @@
 
         <!-- Totals and actions -->
         <div class="qc-summary mb-box">
-          <div class="qc-sum-row"><span>Sub Total</span><span>AED {{ number_format($subtotal, 2) }}</span></div>
+          <div class="qc-sum-row"><span>Sub Total</span><span data-cart="subtotal">AED {{ number_format($subtotal, 2) }}</span></div>
           <div class="qc-sum-row"><span>Discount</span><span class="qc-free">Free</span></div>
-          <div class="qc-sum-row"><span>Shipping</span><span class="qc-free">Free</span></div>
-          <div class="qc-sum-row"><span>VAT {{ rtrim(rtrim(number_format(config('app.cart_tax_rate', 0.05) * 100, 2), '0'), '.') }}%</span><span>AED {{ number_format($tax, 2) }}</span></div>
-          <div class="qc-sum-total"><span>Total</span><strong>AED {{ number_format($total, 2) }}</strong></div>
+          <div class="qc-sum-row"><span>Shipping<small data-cart="emirate">{{ $emirate ? ' (' . $emirate . ')' : '' }}</small></span><span data-cart="shipping" class="{{ $emirate && $shipping <= 0 ? 'qc-free' : '' }}">{{ !$emirate ? 'Choose emirate' : ($shipping > 0 ? 'AED ' . number_format($shipping, 2) : 'Free') }}</span></div>
+          <div class="qc-sum-row"><span>VAT {{ rtrim(rtrim(number_format(config('app.cart_tax_rate', 0.05) * 100, 2), '0'), '.') }}%</span><span data-cart="tax">AED {{ number_format($tax, 2) }}</span></div>
+          <div class="qc-sum-total"><span>Total</span><strong data-cart="total">AED {{ number_format($total, 2) }}</strong></div>
 
           <div class="qc-actions">
             @if(session()->has('userid'))
@@ -384,21 +391,101 @@ function printQuote() {
 
 window.addEventListener('beforeprint', fillQuotePrint);
 
-function changeQuantity(itemId, delta, current) {
-  const newQty = parseInt(current) + delta;
+// Quantity: saved in the background; the line price and the totals update in place (no page reload)
+function aed(n) {
+  return 'AED ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Delivery charge by emirate: Shipping, VAT (on goods and delivery) and Total follow the choice
+const deliverySelect = document.getElementById('deliveryEmirate');
+const cartTaxRate = {{ (float) config('app.cart_tax_rate', 0.05) }};
+let cartSubtotal = {{ (float) $subtotal }};
+function renderTotals() {
+  const opt = deliverySelect && deliverySelect.selectedOptions[0];
+  const chosen = !!(opt && opt.value);
+  const shipping = chosen ? parseFloat(opt.dataset.charge) || 0 : 0;
+  const tax = Math.round((cartSubtotal + shipping) * cartTaxRate * 100) / 100;
+  const set = function (key, text) { const el = document.querySelector('[data-cart="' + key + '"]'); if (el) el.textContent = text; };
+  set('subtotal', aed(cartSubtotal));
+  set('tax', aed(tax));
+  set('total', aed(cartSubtotal + shipping + tax));
+  set('shipping', !chosen ? 'Choose emirate' : (shipping > 0 ? aed(shipping) : 'Free'));
+  set('emirate', chosen ? ' (' + opt.value + ')' : '');
+  const ship = document.querySelector('[data-cart="shipping"]');
+  if (ship) ship.classList.toggle('qc-free', chosen && shipping <= 0);
+}
+if (deliverySelect) deliverySelect.addEventListener('change', renderTotals);
+
+// Send Quote without an emirate: mark the field in red, bring it into view and say what is missing
+if (deliverySelect) {
+  const emirateField = deliverySelect.closest('.qc-field');
+  const emirateHint = document.createElement('small');
+  emirateHint.className = 'qc-field-hint';
+  emirateHint.id = 'deliveryEmirateHint';
+  emirateHint.textContent = 'Please choose the emirate for delivery.';
+  deliverySelect.addEventListener('invalid', function (e) {
+    e.preventDefault(); // our message instead of the browser bubble
+    emirateField.classList.remove('qc-field-error');
+    void emirateField.offsetWidth; // restart the shake on every try
+    emirateField.classList.add('qc-field-error');
+    if (!emirateHint.isConnected) emirateField.after(emirateHint);
+    deliverySelect.setAttribute('aria-invalid', 'true');
+    deliverySelect.setAttribute('aria-describedby', emirateHint.id);
+    emirateField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { deliverySelect.focus({ preventScroll: true }); }, 300);
+  });
+  deliverySelect.addEventListener('change', function () {
+    if (!deliverySelect.value) return;
+    emirateField.classList.remove('qc-field-error');
+    emirateHint.remove();
+    deliverySelect.removeAttribute('aria-invalid');
+  });
+}
+
+function changeQuantity(itemId, delta) {
+  const input = document.querySelector('.qc-row[data-item="' + itemId + '"] .qty-input');
+  const newQty = (parseInt(input && input.value) || 1) + delta;
   if (newQty < 1) return;
+  if (input) input.value = newQty;
   setQuantity(itemId, newQty);
 }
 
+const qtyTimers = {};
+const qtyRequests = {};
 function setQuantity(itemId, quantity) {
-  const qty = parseInt(quantity);
-  if (!qty || qty < 1) return;
+  const row = document.querySelector('.qc-row[data-item="' + itemId + '"]');
+  const input = row && row.querySelector('.qty-input');
+  let qty = parseInt(quantity);
+  if (!qty || qty < 1) { qty = 1; if (input) input.value = 1; }
 
-  fetch('/cart/item/' + itemId, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
-    body: JSON.stringify({ quantity: qty })
-  }).then(() => location.reload());
+  // Quick clicks on + or - send one request, a moment after the last click
+  clearTimeout(qtyTimers[itemId]);
+  qtyTimers[itemId] = setTimeout(function () {
+    const ticket = (qtyRequests[itemId] || 0) + 1;
+    qtyRequests[itemId] = ticket;
+    if (row) row.classList.add('is-saving');
+    fetch('/cart/item/' + itemId, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+      body: JSON.stringify({ quantity: qty, delivery_emirate: deliverySelect ? deliverySelect.value : '' })
+    })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
+      .then(function (data) {
+        if (qtyRequests[itemId] !== ticket || !data.success) return; // a newer change is on its way
+        if (row) {
+          // The minimum order quantity may have raised it
+          if (input && parseInt(input.value) !== data.quantity) input.value = data.quantity;
+          const unit = row.querySelector('.qc-unit');
+          const line = row.querySelector('.qc-total');
+          if (unit) unit.textContent = aed(data.price);
+          if (line) line.textContent = aed(data.line_total);
+        }
+        cartSubtotal = data.subtotal;
+        renderTotals();
+      })
+      .catch(function () { location.reload(); }) // something went wrong: show the saved state
+      .finally(function () { if (row && qtyRequests[itemId] === ticket) row.classList.remove('is-saving'); });
+  }, 350);
 }
 
 function removeItem(itemId, name) {
@@ -423,10 +510,10 @@ function clearCart() {
     });
 }
 
-// The details box is kept in this browser, so changing a quantity (which reloads) or logging in doesn't lose it
+// The details box is kept in this browser, so removing a product (which reloads) or logging in doesn't lose it
 const quoteForm = document.getElementById('quoteForm');
 const detailsKey = 'mtgQuoteDetails';
-const detailFields = quoteForm ? quoteForm.querySelectorAll('.qc-details input[name]') : [];
+const detailFields = quoteForm ? quoteForm.querySelectorAll('.qc-details input[name], .qc-details select[name]') : [];
 try {
   const saved = JSON.parse(localStorage.getItem(detailsKey) || '{}');
   @if(!$errors->quote->any())

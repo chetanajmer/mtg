@@ -163,3 +163,16 @@
 .qc-info h3 a { color: inherit; text-decoration: none; }
 .qc-info h3 a:hover { text-decoration: underline; }
 a.qc-img:hover img { opacity: .85; }
+
+/* Delivery emirate choice in the details box */
+.qc-field select { flex: 1; min-width: 0; padding: 3px 2px; border: 0; border-bottom: 1px dashed #cfcfcf; border-radius: 0; background: transparent; font-weight: 400; font-size: .9rem; color: #1f2328; cursor: pointer; }
+.qc-field select:focus { outline: none; border-bottom: 1px solid #1f2328; }
+.qc-sum-row small { font-weight: 400; color: #6a6e75; }
+
+/* Delivery emirate left empty on Send Quote */
+.qc-field.qc-field-error { background: #fdecec; border-radius: 6px; box-shadow: 0 0 0 2px #e03131; padding-left: 6px; padding-right: 6px; animation: qcShake .4s ease; }
+.qc-field.qc-field-error > span { color: #c92a2a; }
+.qc-field.qc-field-error select { border-bottom-color: #e03131; color: #c92a2a; }
+.qc-field-hint { display: block; margin: 2px 0 8px; color: #c92a2a; font-size: .8rem; font-weight: 600; }
+@keyframes qcShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .qc-field.qc-field-error { animation: none; } }

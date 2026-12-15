@@ -139,6 +139,20 @@ window.location.href = "{{url('/admin')}}";</script>
 
                         <div class="card-box" style="padding-bottom:0;margin-bottom:20px;">
 
+                          @if(Session::has('error'))
+                          {{-- Why the last Save did not go through, above the tabs so it can't be missed --}}
+                          @php
+                            $saveError = Session::get('error');
+                            $errorTab = \Illuminate\Support\Str::startsWith($saveError, 'Tier pricing') ? '#tab-pricing'
+                              : (\Illuminate\Support\Str::contains($saveError, ['thumbnail', 'video']) ? '#tab-media' : null);
+                          @endphp
+                          <div class="alert alert-danger" id="saveErrorBox" role="alert" style="font-size:14px;">
+                            <strong><i class="fa fa-exclamation-triangle"></i> Not saved:</strong> {{ $saveError }}
+                          </div>
+                          @if($errorTab)
+                          <script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { var a = document.querySelector('#productTabs a[href="{{ $errorTab }}"]'); if (a) a.click(); }, 50); });</script>
+                          @endif
+                          @endif
                           <ul class="nav nav-tabs navtab-bg nav-justified" id="productTabs">
 
                             <li class="active"><a href="#tab-basic" data-toggle="tab" aria-expanded="true"><span class="visible-xs"><i class="fa fa-info"></i></span><span class="hidden-xs">Basic Info</span></a></li>
@@ -1114,7 +1128,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                                                         <div class="col-md-2"><input type="number" min="1" name="tier_max[]" class="form-control tier-input" value="{{$tier->max_qty}}" placeholder="Unlimited"></div>
 
-                                                        <div class="col-md-2"><input type="number" step="0.01" min="0" class="form-control tier-percent" placeholder="%" aria-label="Margin % on Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control tier-input" value="{{$tier->price}}" placeholder="e.g : 45">@if($tier->price <= 0)<small class="text-danger">Needs a price above 0</small>@endif</div>
+                                                        <div class="col-md-2"><input type="number" step="0.01" class="form-control tier-percent" title="Below 0 means the price is under the Cost Price" placeholder="%" aria-label="Margin % on Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control tier-input" value="{{$tier->price}}" placeholder="e.g : 45">@if($tier->price <= 0)<small class="text-danger">Needs a price above 0</small>@endif</div>
 
                                                         <div class="col-md-2 tier-savings" style="padding-top:8px;">-</div>
 
@@ -3193,7 +3207,7 @@ function delete_variation_image($value)
         row.next('.spec-row').after(row);
     });
 
-    var tierRowHtml = '<div class="row tier-row" style="margin-bottom:10px;"><div class="col-md-2"><input type="number" min="1" name="tier_min[]" class="form-control tier-input" placeholder="e.g : 50"></div><div class="col-md-2"><input type="number" min="1" name="tier_max[]" class="form-control tier-input" placeholder="Unlimited"></div><div class="col-md-2"><input type="number" step="0.01" min="0" class="form-control tier-percent" placeholder="%" aria-label="Margin % on Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control tier-input" placeholder="e.g : 45"></div><div class="col-md-2 tier-savings" style="padding-top:8px;">-</div><div class="col-md-2"><a href="javascript:void(0);" class="tier-remove btn btn-danger btn-sm" title="Remove">X</a></div></div>';
+    var tierRowHtml = '<div class="row tier-row" style="margin-bottom:10px;"><div class="col-md-2"><input type="number" min="1" name="tier_min[]" class="form-control tier-input" placeholder="e.g : 50"></div><div class="col-md-2"><input type="number" min="1" name="tier_max[]" class="form-control tier-input" placeholder="Unlimited"></div><div class="col-md-2"><input type="number" step="0.01" class="form-control tier-percent" title="Below 0 means the price is under the Cost Price" placeholder="%" aria-label="Margin % on Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control tier-input" placeholder="e.g : 45"></div><div class="col-md-2 tier-savings" style="padding-top:8px;">-</div><div class="col-md-2"><a href="javascript:void(0);" class="tier-remove btn btn-danger btn-sm" title="Remove">X</a></div></div>';
 
     // Savings are measured against the first tier, the same as on the product page
     function tierBasePrice(){

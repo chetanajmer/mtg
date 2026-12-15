@@ -71,6 +71,53 @@ class CartController extends Controller
         return (float) config('app.cart_tax_rate', 0.05);
     }
 
+    /**
+     * Delivery charge (AED) per emirate. Dubai is free.
+     */
+    const DELIVERY_CHARGES = [
+        'Dubai' => 0,
+        'Sharjah' => 150,
+        'Ajman' => 150,
+        'Umm Al Quwain' => 200,
+        'Ras Al Khaimah' => 200,
+        'Abu Dhabi' => 350,
+        'Al Ain' => 350,
+        'Fujairah' => 350,
+    ];
+
+    /**
+     * The emirate the customer chose, else the one their account's city names (or null)
+     */
+    private function deliveryEmirate($chosen, $user = null)
+    {
+        if ($chosen !== null && array_key_exists($chosen, self::DELIVERY_CHARGES)) {
+            return $chosen;
+        }
+        $city = strtolower(trim((string) ($user->city ?? '')));
+        foreach (array_keys(self::DELIVERY_CHARGES) as $emirate) {
+            if ($city !== '' && str_contains($city, strtolower($emirate))) {
+                return $emirate;
+            }
+        }
+        return null;
+    }
+
+    private function shippingFor($emirate)
+    {
+        return (float) (self::DELIVERY_CHARGES[$emirate] ?? 0);
+    }
+
+    /**
+     * Sub total, delivery, VAT (on goods and delivery) and total
+     */
+    private function cartTotals($subtotal, $emirate)
+    {
+        $shipping = $this->shippingFor($emirate);
+        $tax = round(($subtotal + $shipping) * $this->taxRate(), 2);
+
+        return [round($subtotal, 2), $shipping, $tax, round($subtotal + $shipping + $tax, 2)];
+    }
+
     public function index(Request $request)
     {
         $items = $this->refreshPrices($this->cartQuery()->orderBy('id')->get());
@@ -81,8 +128,9 @@ class CartController extends Controller
         $subtotal = $items->sum(function ($item) {
             return $item->price * $item->quantity;
         });
-        $tax = round($subtotal * $this->taxRate(), 2);
-        $total = $subtotal + $tax;
+        $deliveryCharges = self::DELIVERY_CHARGES;
+        $emirate = $this->deliveryEmirate($request->old('delivery_emirate'), $user);
+        [$subtotal, $shipping, $tax, $total] = $this->cartTotals($subtotal, $emirate);
 
         // The colours and printing techniques each line can pick from
         $products = Product::whereIn('id', $items->pluck('product_id'))->get()->keyBy('id');
@@ -95,7 +143,7 @@ class CartController extends Controller
             $item->has_techniques = $product && count($product->brandingOptionList()) > 0;
         }
 
-        return view('web_frontend.cart', compact('items', 'user', 'subtotal', 'tax', 'total'));
+        return view('web_frontend.cart', compact('items', 'user', 'subtotal', 'shipping', 'tax', 'total', 'deliveryCharges', 'emirate'));
     }
 
     public function addItem(Request $request)
@@ -252,7 +300,22 @@ class CartController extends Controller
         }
         $item->save();
 
-        return response()->json(['success' => true, 'price' => (float) $item->price, 'quantity' => (int) $item->quantity]);
+        // New cart totals, so the page can update them without reloading
+        $subtotal = $this->cartQuery()->get()->sum(function ($line) {
+            return $line->price * $line->quantity;
+        });
+        [$subtotal, $shipping, $tax, $total] = $this->cartTotals($subtotal, $this->deliveryEmirate($request->delivery_emirate));
+
+        return response()->json([
+            'success' => true,
+            'price' => (float) $item->price,
+            'quantity' => (int) $item->quantity,
+            'line_total' => round($item->price * $item->quantity, 2),
+            'subtotal' => $subtotal,
+            'shipping' => $shipping,
+            'tax' => $tax,
+            'total' => $total,
+        ]);
     }
 
     public function removeItem($id)
@@ -280,6 +343,7 @@ class CartController extends Controller
             'company' => 'nullable|string|max:191',
             'address' => 'nullable|string|max:255',
             'country_city' => 'nullable|string|max:191',
+            'delivery_emirate' => ['required', \Illuminate\Validation\Rule::in(array_keys(self::DELIVERY_CHARGES))],
             'vat_no' => 'nullable|string|max:100',
             'event_name' => 'nullable|string|max:191',
             'event_date' => 'nullable|date',
@@ -293,6 +357,8 @@ class CartController extends Controller
         ], [
             'delivery_date.after_or_equal' => 'The expected delivery date can\'t be in the past.',
             'logo.max' => 'The logo file must be 20 MB or smaller.',
+            'delivery_emirate.required' => 'Please choose the emirate for delivery.',
+            'delivery_emirate.in' => 'Please choose the emirate for delivery.',
         ]);
 
         $items = $this->refreshPrices($this->cartQuery()->orderBy('id')->get());
@@ -317,8 +383,8 @@ class CartController extends Controller
         $subtotal = $items->sum(function ($item) {
             return $item->price * $item->quantity;
         });
-        $tax = round($subtotal * $this->taxRate(), 2);
-        $total = $subtotal + $tax;
+        $emirate = $details['delivery_emirate'];
+        [$subtotal, $shipping, $tax, $total] = $this->cartTotals($subtotal, $emirate);
 
         $customerName = trim(($user->fname ?? '') . ' ' . ($user->lname ?? '')) ?: 'Customer';
         // What the customer typed in the details box, else what their account has
@@ -326,7 +392,7 @@ class CartController extends Controller
         $address = ($details['address'] ?? null) ?: ($user->address ?? null);
         $countryCity = ($details['country_city'] ?? null) ?: (trim(implode(', ', array_filter([$user->city ?? null, $user->country ?? null]))) ?: null);
 
-        $enquiry = DB::transaction(function () use ($request, $details, $items, $user, $customerName, $company, $address, $countryCity, $subtotal, $tax, $total) {
+        $enquiry = DB::transaction(function () use ($request, $details, $items, $user, $customerName, $company, $address, $countryCity, $subtotal, $shipping, $emirate, $tax, $total) {
             $orderid = \App\Models\Order::nextOrderNumber();
 
             $enquiry = new Enquiry();
@@ -337,6 +403,7 @@ class CartController extends Controller
             $enquiry->company = $company;
             $enquiry->address = $address;
             $enquiry->country_city = $countryCity;
+            $enquiry->delivery_emirate = $emirate;
             $enquiry->vat_no = $details['vat_no'] ?? null;
             $enquiry->event_name = $details['event_name'] ?? null;
             $enquiry->event_date = $details['event_date'] ?? null;
@@ -350,6 +417,7 @@ class CartController extends Controller
             }
             $enquiry->message = $request->message ?? 'Enquiry for cart items';
             $enquiry->subtotal = $subtotal;
+            $enquiry->shipping = $shipping;
             $enquiry->tax = $tax;
             $enquiry->total = $total;
             $enquiry->cart_items = $items->map(function ($item) {
