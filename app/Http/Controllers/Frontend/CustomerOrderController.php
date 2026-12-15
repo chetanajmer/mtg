@@ -32,6 +32,17 @@ class CustomerOrderController extends Controller
         return $this->page($order, 'account', $actions, compact('shares'));
     }
 
+    /** GET /orders/{orderid}/live: JSON version of the customer's own order, polled by the order page */
+    public function live($orderid)
+    {
+        if (!session('userid')) {
+            return response()->json(['message' => 'Please login to view your order'], 401);
+        }
+        $order = $this->ownOrder($orderid);
+
+        return response()->json(['version' => $order->liveVersion(true)])->header('Cache-Control', 'no-store');
+    }
+
     /** /orders/{orderid}/invoices/{number}: the logged-in customer's own invoice, ready to print */
     public function invoice($orderid, $number)
     {

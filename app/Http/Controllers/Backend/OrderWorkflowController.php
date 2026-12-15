@@ -29,6 +29,14 @@ class OrderWorkflowController extends Controller
         return view('backend.orders.workflow', compact('order', 'steps', 'selected', 'isSuper'));
     }
 
+    /** GET admin/orders/{order}/live: JSON version of the order, polled by the order page */
+    public function live($order)
+    {
+        $order = Order::findOrFail($order);
+
+        return response()->json(['version' => $order->liveVersion()])->header('Cache-Control', 'no-store');
+    }
+
     public function act(Request $request, OrderWorkflow $workflow, $order, $step, $action)
     {
         $order = Order::with('stepStates')->findOrFail($order);

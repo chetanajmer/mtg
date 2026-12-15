@@ -44,7 +44,7 @@ class AdminPermission
             'deleteimage*', 'deletebulkimage', 'newarrival', 'sale', 'active', 'add_product', 'single_product_add',
             'sku_combination*', 'most_selling', 'featured', 'delete_installation',
             'appliances', 'accessories', 'delete_variation_image', 'products', 'deleteproduct_filter',
-            '*color*', '*branding-option*', '*occasion*', '*preference*', '*exhibition-event*', '*tier-pricing*',
+            '*color*', '*branding-option*', '*occasion*', '*preference*', '*exhibition-event*', '*exhibition-calendar*', '*tier-pricing*',
             'exportproduct', 'importproduct', 'exportappliances', 'exportaccessories', 'bulkdeleteproducts', 'dobulkdeleteproducts',
             'crop-image-upload',
         ],

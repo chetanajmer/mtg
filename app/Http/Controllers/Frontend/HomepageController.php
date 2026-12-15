@@ -91,8 +91,8 @@ class HomepageController extends Controller
 			->filter(function($product) { return $product->imageUrl() && $product->priceForQuantity($product->minOrderQuantity())>0; })->values();
 	}
 
-	// Price lists: these categories come first, in this order, then the rest
-	private const MIX_FIRST=['technology-and-accessories','drinkware-and-kitchenware','office-stationery-and-writing'];
+	// Price lists and On Sale: these categories come first, in this order (Tech, Drinkware, Bags, Stationery, Gift Sets, Apparel), then the rest
+	private const MIX_FIRST=['technology-and-accessories','drinkware-and-kitchenware','bags-and-travels','office-stationery-and-writing','customized-items','apparel-and-accessories'];
 
 	// A new shuffle each time page 1 is opened; later pages (and filters) reuse it so nothing repeats between pages
 	private function mixSeed(Request $request,$list)
@@ -105,7 +105,7 @@ class HomepageController extends Controller
 	}
 
 	// New arrivals first, then the rest. Within each, the categories take turns
-	// (Gadgets, Drinkware, Stationery, then the others) so one type never fills the page
+	// (Tech, Drinkware, Bags, Stationery, Gift Sets, Apparel, then the others) so one type never fills the page
 	private function mixedOrder($products,$seed)
 	{
 		$first=\App\Models\Category::whereIn('slug',self::MIX_FIRST)->pluck('id','slug');
@@ -206,6 +206,9 @@ class HomepageController extends Controller
 				$shown=(float)$product->priceForQuantity($product->minOrderQuantity());
 				return $shown>$from && ($to===null || $shown<=$to);
 			})->values();
+		}
+		if(isset($priceBands[$list]) || $list==='sale')
+		{
 			$all=$this->mixedOrder($all,$this->mixSeed($request,$list));
 		}
 		['filters'=>$filters,'chosen'=>$chosen,'listed'=>$listed]=app(\App\Services\SearchFilters::class)->apply($request,$all);

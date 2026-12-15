@@ -50,11 +50,11 @@ class PageBannerController extends Controller
         $data = $request->validate([
             'page' => ['required', Rule::in(array_keys(config('page_banners.pages')))],
             'images' => 'required|array|max:20',
-            'images.*' => 'required|' . self::IMAGE_RULE,
-            'mobile_image' => 'nullable|' . self::IMAGE_RULE,
+            'images.*' => 'required|' . self::IMAGE_RULE . self::sizeRule($request->input('page'), 'desktop'),
+            'mobile_image' => 'nullable|' . self::IMAGE_RULE . self::sizeRule($request->input('page'), 'mobile'),
             'alt' => 'nullable|string|max:150',
             'link' => ['nullable', 'string', 'max:255', 'regex:#^(/|https://)#'],
-        ], self::MESSAGES);
+        ], self::MESSAGES + self::sizeMessages($request->input('page')));
 
         if ($request->hasFile('mobile_image') && count($request->file('images')) > 1) {
             return back()->withInput()->withErrors(['mobile_image' => 'Add a mobile banner together with one banner at a time, or add it later in the list below.']);
@@ -86,10 +86,10 @@ class PageBannerController extends Controller
             'link' => ['nullable', 'string', 'max:255', 'regex:#^(/|https://)#'],
             'ranking' => 'required|integer|min:0|max:9999',
             'is_active' => 'nullable|boolean',
-            'image' => 'nullable|' . self::IMAGE_RULE,
-            'mobile_image' => 'nullable|' . self::IMAGE_RULE,
+            'image' => 'nullable|' . self::IMAGE_RULE . self::sizeRule($banner->page, 'desktop'),
+            'mobile_image' => 'nullable|' . self::IMAGE_RULE . self::sizeRule($banner->page, 'mobile'),
             'remove_mobile_image' => 'nullable|boolean',
-        ], self::MESSAGES);
+        ], self::MESSAGES + self::sizeMessages($banner->page));
 
         if ($request->hasFile('image')) {
             $banner->deleteUploadedImage();
@@ -119,6 +119,32 @@ class PageBannerController extends Controller
         $banner->delete();
 
         return redirect()->route('page-banners.index', ['page' => $banner->page])->with('success', 'Banner removed.');
+    }
+
+    /** The exact size a page's banners must have, as [width, height], or null when any size is allowed. */
+    public static function exactSize($page, $kind)
+    {
+        return is_string($page) ? config('page_banners.exact_sizes.' . $page . '.' . $kind) : null;
+    }
+
+    private static function sizeRule($page, $kind)
+    {
+        $size = self::exactSize($page, $kind);
+
+        return $size ? '|dimensions:width=' . $size[0] . ',height=' . $size[1] : '';
+    }
+
+    private static function sizeMessages($page)
+    {
+        $messages = [];
+        if ($size = self::exactSize($page, 'desktop')) {
+            $messages['images.*.dimensions'] = $messages['image.dimensions'] = 'The desktop banner must be exactly ' . $size[0] . ' x ' . $size[1] . ' px.';
+        }
+        if ($size = self::exactSize($page, 'mobile')) {
+            $messages['mobile_image.dimensions'] = 'The mobile banner must be exactly ' . $size[0] . ' x ' . $size[1] . ' px.';
+        }
+
+        return $messages;
     }
 
     private function saveImage(UploadedFile $file)

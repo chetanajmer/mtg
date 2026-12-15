@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\Brand;
+use App\Models\Branding_option;
 use App\Models\Category;
 use App\Models\Color;
 use App\Models\FilterSetting;
@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 /**
  * Filters for the search results, built from the products the search found:
- * category, price (the admin's price ranges), brand and colour.
+ * category, price (the admin's price ranges), brand (Branding Options) and colour.
  */
 class SearchFilters
 {
@@ -28,7 +28,7 @@ class SearchFilters
         $filters = [
             'category' => ['Category', $this->options($all, function ($product) { return [(string) $product->category]; }, Category::whereIn('id', $all->pluck('category')->filter()->unique())->pluck('catname', 'id')->all()), true],
             'price' => ['Price', $this->options($all, function ($product) use ($bands) { return array_keys(array_filter($bands, function ($band) use ($product) { return $this->inBand($product, $band); })); }, array_map(function ($band) { return $band['label']; }, $bands)), false],
-            'brand' => ['Brand', $this->options($all, function ($product) { return [(string) $product->brand]; }, Brand::whereIn('id', $all->pluck('brand')->filter()->unique())->where('is_active', 'online')->pluck('brandname', 'id')->all()), true],
+            'brand' => ['Brand', $this->options($all, function ($product) { return $this->brands($product); }, $this->brandNames()), true],
             'color' => ['Colour', $this->options($all, function ($product) { return $this->colors($product); }, $this->colorNames($all)), true],
         ];
 
@@ -46,7 +46,7 @@ class SearchFilters
         $listed = $all->filter(function ($product) use ($chosen, $bands) {
             return (!$chosen['category'] || in_array((string) $product->category, $chosen['category'], true))
                 && (!$chosen['price'] || $this->inBand($product, $bands[$chosen['price'][0]]))
-                && (!$chosen['brand'] || in_array((string) $product->brand, $chosen['brand'], true))
+                && (!$chosen['brand'] || array_intersect($this->brands($product), $chosen['brand']))
                 && (!$chosen['color'] || array_intersect($this->colors($product), $chosen['color']));
         })->values();
 
@@ -85,6 +85,30 @@ class SearchFilters
 
         return $price > 0 && $price >= $band['from'] && ($band['to'] === null || $price < $band['to']);
     }
+
+    /** Brand names (the admin's Branding Options), name => name. */
+    private function brandNames()
+    {
+        if ($this->brandNames === null) {
+            $this->brandNames = Branding_option::orderBy('name')->pluck('name')->map(function ($name) { return trim((string) $name); })
+                ->filter()->unique()->mapWithKeys(function ($name) { return [$name => $name]; })->all();
+        }
+
+        return $this->brandNames;
+    }
+
+    // A product's brands, spelled as in the Branding Options list (the product may store them in another case)
+    private function brands($product)
+    {
+        $byLower = [];
+        foreach ($this->brandNames() as $name) {
+            $byLower[mb_strtolower($name)] = $name;
+        }
+
+        return array_values(array_filter(array_map(function ($name) use ($byLower) { return $byLower[mb_strtolower(trim($name))] ?? null; }, $product->brandingOptionList())));
+    }
+
+    private $brandNames = null;
 
     private function colors($product)
     {

@@ -106,9 +106,9 @@ a.ow-btn { display: inline-block; text-decoration: none; }
 @media (max-width: 900px) { .ow-grid { grid-template-columns: 1fr; } .ow-strip a { font-size: 0; } }
 </style>
 
-<div class="content-page"><div class="content"><div class="container-fluid ow">
+<div class="content-page"><div class="content"><div class="container-fluid ow" data-order-live="{{ route('orders.live', $order->id) }}" data-live-page="{{ request()->fullUrlWithQuery(['step' => $selected]) }}" data-order-version="{{ $order->liveVersion() }}">
 
-    <div class="ow-card ow-head">
+    <div class="ow-card ow-head" data-live="head">
         <div>
             <a class="ow-back" href="{{ route('orders.index') }}">← Store Enquiries</a>
             <h1>Order #{{ $order->orderid }}</h1>
@@ -125,7 +125,7 @@ a.ow-btn { display: inline-block; text-decoration: none; }
         </div>
     </div>
 
-    <nav class="ow-card ow-strip" aria-label="Order progress">
+    <nav class="ow-card ow-strip" aria-label="Order progress" data-live="strip">
         @foreach($steps as $n => $s)
             @php $st = $order->state($n)->state; @endphp
             <a href="?step={{ $n }}" class="{{ $st }} {{ $n == $selected ? 'sel' : '' }}" title="{{ $n }}. {{ $s['title'] }} · {{ \App\Models\OrderStepState::label($st) }}"><span></span>{{ $n }}. {{ \Illuminate\Support\Str::limit($s['title'], 14) }}</a>
@@ -133,7 +133,7 @@ a.ow-btn { display: inline-block; text-decoration: none; }
     </nav>
 
     <div class="ow-grid">
-        <nav class="ow-card ow-steps" aria-label="Steps">
+        <nav class="ow-card ow-steps" aria-label="Steps" data-live="steps">
             @foreach($steps as $n => $s)
                 @php $st = $order->state($n); @endphp
                 <a href="?step={{ $n }}" class="{{ $n == $selected ? 'sel' : '' }}">
@@ -150,6 +150,7 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                     <div class="ow-alert err">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
                 @endif
 
+                <div data-live="step">
                 <div class="ow-step-top">
                     <h2>Step {{ $selected }} · {{ $steps[$selected]['title'] }}</h2>
                     <span class="ow-pill {{ $current->state }}">{{ \App\Models\OrderStepState::label($current->state) }}</span>
@@ -364,9 +365,10 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                     </div>
                     <div class="ow-actions"><button class="ow-btn primary">Add note</button></div>
                 </form>
+                </div>
             </section>
 
-            <section class="ow-card ow-tl">
+            <section class="ow-card ow-tl" data-live="timeline">
                 <div class="ow-tl-top">
                     <h3>{{ $showAll ? 'Full timeline' : 'Timeline for this step' }}</h3>
                     <a href="?step={{ $selected }}{{ $showAll ? '' : '&timeline=all' }}">{{ $showAll ? 'Show this step only' : 'Show all steps (' . $order->events->count() . ')' }}</a>
@@ -397,7 +399,7 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                 @endforelse
             </section>
 
-            <section class="ow-card ow-items">
+            <section class="ow-card ow-items" data-live="items">
                 <h3 style="font-size:16px;font-weight:600;margin:0 0 8px">Products</h3>
                 <table>
                     <thead><tr><th>Product</th><th>SKU</th><th class="n" style="text-align:right">Qty</th><th class="n" style="text-align:right">Unit (AED)</th><th class="n" style="text-align:right">Total (AED)</th></tr></thead>
@@ -416,3 +418,7 @@ a.ow-btn { display: inline-block; text-decoration: none; }
 
 </div></div></div>
 @endsection
+
+@push('custom-scripts')
+<script src="{{ asset('js/order-live.js') }}?v={{ filemtime(public_path('js/order-live.js')) }}" defer></script>
+@endpush

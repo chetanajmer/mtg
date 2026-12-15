@@ -99,6 +99,54 @@
     @endif
   </section>
 
+  {{-- Yearly calendar: the big exhibitions by month, with tags (admin: Products > Exhibition Calendar) --}}
+  @if($yearCalendar->count())
+    @php
+      $months = \App\Models\ExhibitionCalendarItem::MONTHS;
+      $thisMonth = (int) now()->format('n');
+      // Start the year at the current month so the next exhibitions come first
+      $order = array_merge(range($thisMonth, 12), $thisMonth > 1 ? range(1, $thisMonth - 1) : []);
+    @endphp
+    <section class="ev-section" aria-labelledby="evCalendar" id="calendar">
+      <div class="ev-head">
+        <h2 id="evCalendar">Exhibition Calendar</h2>
+        <span class="ev-head-line" aria-hidden="true"></span>
+      </div>
+      <div class="ev-cal-box">
+        <p class="ev-cal-intro">The big UAE exhibitions of the year, month by month. Planning to exhibit or visit? Order your branded giveaways early so they are ready in time.</p>
+        @if($tags->count())
+          <div class="ev-cal-tags" role="group" aria-label="Filter by tag">
+            <button type="button" class="ev-cal-tag is-active" data-tag="">All</button>
+            @foreach($tags as $tag)<button type="button" class="ev-cal-tag" data-tag="{{ $tag }}">{{ $tag }}</button>@endforeach
+          </div>
+        @endif
+        <div class="ev-cal-grid">
+          @foreach($order as $m)
+            @php $items = $yearCalendar->get($m, collect()); @endphp
+            <div class="ev-cal-month{{ $m === $thisMonth ? ' is-now' : '' }}{{ $items->isEmpty() ? ' is-empty' : '' }}">
+              <div class="ev-cal-month-head">
+                <span class="ev-cal-month-name">{{ $months[$m] }}</span>
+                @if($m === $thisMonth)<span class="ev-cal-now">This month</span>@endif
+              </div>
+              @forelse($items as $item)
+                <div class="ev-cal-item" data-tag="{{ $item->tag }}">
+                  <strong>{{ $item->name }}</strong>
+                  @if($item->tag)<span class="ev-cal-chip">{{ $item->tag }}</span>@endif
+                </div>
+              @empty
+                <div class="ev-cal-none">No major exhibitions</div>
+              @endforelse
+            </div>
+          @endforeach
+        </div>
+        <div class="ev-cal-foot">
+          <span>Exact dates are announced by the organisers each year.</span>
+          <a class="ev-btn ev-btn-dark" href="{{ route('custom-order.create') }}">Plan exhibition gifts</a>
+        </div>
+      </div>
+    </section>
+  @endif
+
   {{-- Past --}}
   @if($past->count())
     <section class="ev-section" aria-labelledby="evPast">
@@ -131,6 +179,20 @@
 @endsection
 
 @section('scripts')
+<script>
+// Exhibition Calendar: show only the exhibitions with the chosen tag
+document.querySelectorAll('.ev-cal-tag').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var tag = button.dataset.tag;
+    document.querySelectorAll('.ev-cal-tag').forEach(function (b) { b.classList.toggle('is-active', b === button); b.setAttribute('aria-pressed', b === button ? 'true' : 'false'); });
+    document.querySelectorAll('.ev-cal-item').forEach(function (item) { item.hidden = tag !== '' && item.dataset.tag !== tag; });
+    document.querySelectorAll('.ev-cal-month').forEach(function (month) {
+      var shown = month.querySelectorAll('.ev-cal-item:not([hidden])').length;
+      month.classList.toggle('is-filtered-out', tag !== '' && !shown);
+    });
+  });
+});
+</script>
 <script>
 (function () {
     // Countdown to the next event (counts to midnight of its first day, site time)

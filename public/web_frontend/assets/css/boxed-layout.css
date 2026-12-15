@@ -100,12 +100,9 @@ body.mtg-boxed .mh-logos { gap: var(--mb-gap); padding: 24px 0 0; }
 body.mtg-boxed .mh-logos > div, body.mtg-boxed .mh-logos > div:first-child, body.mtg-boxed .mh-logos > div:last-child { padding: 0; border-right: 0; }
 body.mtg-boxed .mh-logo-row { margin-top: 16px; padding: 22px 0; background: var(--mb-box); }
 
-/* Why choose us: heading on grey, each point a box */
-body.mtg-boxed .mh-why { padding: 24px 0 0; }
-body.mtg-boxed .mh-why-grid { gap: var(--mb-gap); margin-top: 20px; border: 0; }
-body.mtg-boxed .mh-why-col { gap: var(--mb-gap); }
-body.mtg-boxed .mh-why-item, body.mtg-boxed .mh-why-picture { background: var(--mb-box); border: 0; }
-body.mtg-boxed .mh-why-item:hover { background: #fafafa; }
+/* Why choose us: one wide picture box, heading on the picture, see-through rounded points either side (home.css) */
+body.mtg-boxed #homePage .mh-why { padding: 0; background: #2b2d31; }
+body.mtg-boxed #homePage .mh-why .mh-why-item { border-radius: 14px !important; }
 
 @media (max-width: 991px) {
   body.mtg-boxed .mh-track { grid-auto-columns: calc((100% - 3 * var(--mb-gap)) / 4); }
@@ -113,10 +110,9 @@ body.mtg-boxed .mh-why-item:hover { background: #fafafa; }
 }
 @media (max-width: 767px) {
   body.mtg-boxed .mh-cats-sticky { padding: 20px 0 0; }
-  body.mtg-boxed .mh-arrivals, body.mtg-boxed .mh-logos, body.mtg-boxed .mh-why { padding: 20px 0 0; }
+  body.mtg-boxed .mh-arrivals, body.mtg-boxed .mh-logos { padding: 20px 0 0; }
   body.mtg-boxed .mh-track { grid-auto-columns: 68%; }
   body.mtg-boxed .mh-shortcuts a { padding: 10px 0 8px; }
-  body.mtg-boxed .mh-why-grid { margin-top: 16px; }
 }
 
 /* ---------- Customer portal ---------- */

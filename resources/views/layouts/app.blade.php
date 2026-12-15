@@ -404,6 +404,7 @@ figure figcaption {
                                     <li><a href="{{url('occasions')}}">Occasion Tags</a></li>
                                     <li><a href="{{url('preferences')}}">Preferences</a></li>
                                     <li><a href="{{url('exhibition-events')}}">Exhibition Events</a></li>
+                                    <li><a href="{{url('exhibition-calendar')}}">Exhibition Calendar</a></li>
                                     <li><a href="{{url('tier-pricing')}}">Tier Pricing</a></li>
                                     
                                     <!-- <li><a href="{{url('variation')}}">Variations</a></li> -->

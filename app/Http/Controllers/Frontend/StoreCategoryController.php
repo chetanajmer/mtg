@@ -19,7 +19,7 @@ class StoreCategoryController extends Controller
 
     // The Materials filter list. A product matches when its Material (or Cover)
     // specification contains one of the words next to the name.
-    private const MATERIALS = [
+    public const MATERIALS = [
         'Recycled PET (rPET)' => ['rpet', 'recycled pet'],
         'Bamboo' => ['bamboo'],
         'Cork' => ['cork'],
@@ -174,8 +174,8 @@ class StoreCategoryController extends Controller
     // What each filter can offer, taken from the products in this category. Each is value => label.
     private function filterOptions($products, $tags)
     {
-        // Brands are the names on the Branding Options admin page (/branding-options); like materials, every one is offered
-        $brands = Branding_option::orderBy('name')->pluck('name')->map(function ($name) {
+        // Brands are the names on the New Brand admin page (/newbrand); like materials, every one is offered
+        $brands = \App\Models\NewBrand::orderBy('brand_name')->pluck('brand_name')->map(function ($name) {
             return trim((string) $name);
         })->filter()->unique()->values()->all();
         $brands = array_combine($brands, $brands);
@@ -222,7 +222,7 @@ class StoreCategoryController extends Controller
 
     private function matches($product, $chosen, $band, $tags)
     {
-        if ($chosen['brand'] && !array_intersect(array_map('strtolower', $product->brandingOptionList()), array_map('strtolower', $chosen['brand']))) {
+        if ($chosen['brand'] && !array_intersect(array_map('strtolower', $product->newBrandList()), array_map('strtolower', $chosen['brand']))) {
             return false;
         }
         if ($chosen['material'] && !array_intersect($this->materials($product), $chosen['material'])) {
@@ -255,6 +255,8 @@ class StoreCategoryController extends Controller
 
     private function materials($product)
     {
+        // Chosen in Add/Edit Product (Materials select), plus any named in the Material / Cover specification
+        $labels = array_values(array_intersect(array_keys(self::MATERIALS), $product->materialList()));
         $found = [];
         $specifications = json_decode((string) $product->specifications, true);
         foreach (is_array($specifications) ? $specifications : [] as $row) {
@@ -264,7 +266,6 @@ class StoreCategoryController extends Controller
         }
 
         $text = implode(' | ', $found);
-        $labels = [];
         foreach (self::MATERIALS as $label => $words) {
             foreach ($words as $word) {
                 if ($text !== '' && str_contains($text, $word)) {
@@ -274,7 +275,7 @@ class StoreCategoryController extends Controller
             }
         }
 
-        return $labels;
+        return array_values(array_unique($labels));
     }
 
     private function colors($product)

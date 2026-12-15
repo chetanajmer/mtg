@@ -52,16 +52,23 @@ window.location.href = "{{url('/admin')}}";</script>
                                 <p class="pb-note">No banners switched on here, so this page shows the Default banners (or no strip if there are none).</p>
                             @endif
 
+                            @php
+                                // Pages with a fixed banner size (config page_banners.exact_sizes): checked here in the browser and again on the server
+                                $deskSize = \App\Http\Controllers\Backend\PageBannerController::exactSize($page, 'desktop');
+                                $mobSize = \App\Http\Controllers\Backend\PageBannerController::exactSize($page, 'mobile');
+                                $deskAttr = $deskSize ? 'data-exact-size=' . $deskSize[0] . 'x' . $deskSize[1] . ' data-size-label=desktop' : '';
+                                $mobAttr = $mobSize ? 'data-exact-size=' . $mobSize[0] . 'x' . $mobSize[1] . ' data-size-label=mobile' : '';
+                            @endphp
                             <form method="post" action="{{ route('page-banners.store') }}" enctype="multipart/form-data" class="row m-b-20">
                                 @csrf
                                 <input type="hidden" name="page" value="{{ $page }}">
                                 <div class="col-sm-3">
-                                    <label for="pbImages" class="control-label">Banner pictures (you can choose several)</label>
-                                    <input type="file" id="pbImages" name="images[]" class="form-control" accept=".jpg,.jpeg,.png,.webp" multiple required>
+                                    <label for="pbImages" class="control-label">Banner pictures (you can choose several){!! $deskSize ? ' <b>' . $deskSize[0] . ' x ' . $deskSize[1] . ' px</b>' : '' !!}</label>
+                                    <input type="file" id="pbImages" name="images[]" class="form-control" accept=".jpg,.jpeg,.png,.webp" multiple required {{ $deskAttr }}>
                                 </div>
                                 <div class="col-sm-2">
-                                    <label for="pbMobile" class="control-label">Mobile banner (optional)</label>
-                                    <input type="file" id="pbMobile" name="mobile_image" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                                    <label for="pbMobile" class="control-label">Mobile banner (optional){!! $mobSize ? ' <b>' . $mobSize[0] . ' x ' . $mobSize[1] . ' px</b>' : '' !!}</label>
+                                    <input type="file" id="pbMobile" name="mobile_image" class="form-control" accept=".jpg,.jpeg,.png,.webp" {{ $mobAttr }}>
                                 </div>
                                 <div class="col-sm-2">
                                     <label for="pbAlt" class="control-label">Description (optional)</label>
@@ -76,6 +83,9 @@ window.location.href = "{{url('/admin')}}";</script>
                                     <button type="submit" class="btn btn-info waves-effect waves-light">Add banners</button>
                                 </div>
                             </form>
+                            @if($deskSize || $mobSize)
+                            <p class="pb-note" style="color:#9a6b16;"><b>Required size on this page:</b>{{ $deskSize ? ' desktop banner exactly ' . $deskSize[0] . ' x ' . $deskSize[1] . ' px' : '' }}{{ $deskSize && $mobSize ? ',' : '' }}{{ $mobSize ? ' mobile banner exactly ' . $mobSize[0] . ' x ' . $mobSize[1] . ' px' : '' }}. A picture of any other size is not accepted, when adding or replacing.</p>
+                            @endif
                             <p class="pb-note">JPG, PNG or WEBP, up to 4 MB each. Best size {{ config('page_banners.recommended_size') }}: a wide strip. <b>Mobile banner:</b> best size {{ config('page_banners.recommended_mobile_size') }}. Phones show it as a 3:1 strip across the screen; a taller picture is trimmed equally at the top and bottom. Without a mobile banner, phones show the middle of the wide picture, so keep the main subject away from the far edges.</p>
 
                             <div class="table-responsive">
@@ -106,12 +116,12 @@ window.location.href = "{{url('/admin')}}";</script>
                                                 @else
                                                     <span class="pb-none">None: phones show the wide banner</span>
                                                 @endif
-                                                <input form="{{ $form }}" type="file" name="mobile_image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" aria-label="{{ $banner->mobile_image ? 'Replace the mobile banner' : 'Add a mobile banner' }}">
+                                                <input form="{{ $form }}" type="file" name="mobile_image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" {{ $mobAttr }} aria-label="{{ $banner->mobile_image ? 'Replace the mobile banner' : 'Add a mobile banner' }}">
                                                 @if($banner->mobile_image)
                                                     <label class="pb-remove"><input form="{{ $form }}" type="checkbox" name="remove_mobile_image" value="1"> Remove mobile banner</label>
                                                 @endif
                                             </td>
-                                            <td><input form="{{ $form }}" type="file" name="image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" aria-label="Replace the picture"></td>
+                                            <td><input form="{{ $form }}" type="file" name="image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" {{ $deskAttr }} aria-label="Replace the picture"></td>
                                             <td><input form="{{ $form }}" type="number" name="ranking" class="form-control input-sm" min="0" max="9999" required value="{{ $banner->ranking }}" aria-label="Position"></td>
                                             <td><input form="{{ $form }}" type="checkbox" name="is_active" value="1" {{ $banner->is_active ? 'checked' : '' }} aria-label="Show on the website"></td>
                                             <td>
@@ -135,4 +145,28 @@ window.location.href = "{{url('/admin')}}";</script>
                     </div>
                 </div>
             </div>
+<script>
+/* Banners with a fixed size: check each chosen picture's width and height before it is sent */
+document.addEventListener('change', function (e) {
+    var input = e.target;
+    if (!input.matches || !input.matches('input[type=file][data-exact-size]') || !input.files.length) return;
+    var want = input.dataset.exactSize.split('x').map(Number);
+    var files = Array.prototype.slice.call(input.files);
+    Promise.all(files.map(function (file) {
+        return new Promise(function (done) {
+            var url = URL.createObjectURL(file), img = new Image();
+            img.onload = function () { done({ name: file.name, w: img.naturalWidth, h: img.naturalHeight }); URL.revokeObjectURL(url); };
+            img.onerror = function () { done({ name: file.name, w: 0, h: 0 }); URL.revokeObjectURL(url); };
+            img.src = url;
+        });
+    })).then(function (sizes) {
+        var wrong = sizes.filter(function (s) { return s.w !== want[0] || s.h !== want[1]; });
+        if (!wrong.length) return;
+        alert('The ' + input.dataset.sizeLabel + ' banner must be exactly ' + want[0] + ' x ' + want[1] + ' px.\n\n'
+            + wrong.map(function (s) { return s.name + ': ' + (s.w ? s.w + ' x ' + s.h + ' px' : 'not a picture'); }).join('\n')
+            + '\n\nPlease choose a picture of the right size.');
+        input.value = '';
+    });
+});
+</script>
 @endsection

@@ -56,7 +56,7 @@
   </nav>
 </div>
 
-<section class="container-fluid px-4 px-xl-5 op">
+<section class="container-fluid px-4 px-xl-5 op"@if($mode === 'account') data-order-live="{{ route('customer.orders.live', $order->orderid) }}" data-live-page="{{ route('customer.orders.show', $order->orderid) }}" data-order-version="{{ $order->liveVersion(true) }}"@endif>
 
   @if(session('success'))
     <div class="op-flash ok" role="status"><i class="bi bi-check-circle-fill"></i>{{ session('success') }}</div>
@@ -74,7 +74,7 @@
   @endif
 
   {{-- Header --}}
-  <header class="op-card op-head">
+  <header class="op-card op-head" data-live="head">
     <div class="op-head-main">
       <small class="op-eyebrow">Order #{{ $order->orderid }}</small>
       <h1>{{ $currentName }}</h1>
@@ -96,6 +96,7 @@
     </div>
   </header>
 
+  <div data-live="actions">
   {{-- What the customer can do now --}}
   @foreach($actions as $step => $url)
     @php $state = $order->state($step); $sd = (array) $state->data; @endphp
@@ -124,7 +125,7 @@
         <form method="POST" action="{{ $url }}" class="op-form" enctype="multipart/form-data">
           @csrf
           @if($errors->any() && $errTarget === 'respond')
-            <div class="op-flash bad" role="alert"><i class="bi bi-exclamation-circle-fill"></i>{{ $errors->first() }}</div>
+            <div class="op-flash bad" role="alert" data-live-flash><i class="bi bi-exclamation-circle-fill"></i>{{ $errors->first() }}</div>
           @endif
           <label for="msg{{ $step }}">Comments <span>(required to request changes or reject)</span></label>
           <textarea id="msg{{ $step }}" name="message" rows="3" maxlength="5000" placeholder="e.g. Please make the logo slightly bigger">{{ old('message') }}</textarea>
@@ -155,7 +156,7 @@
         <form method="POST" action="{{ $url }}" class="op-form">
           @csrf
           @if($errors->any() && $errTarget === 'respond')
-            <div class="op-flash bad" role="alert"><i class="bi bi-exclamation-circle-fill"></i>{{ $errors->first() }}</div>
+            <div class="op-flash bad" role="alert" data-live-flash><i class="bi bi-exclamation-circle-fill"></i>{{ $errors->first() }}</div>
           @endif
           <fieldset class="op-stars">
             <legend>Your rating</legend>
@@ -213,11 +214,12 @@
       Use the button in our email, or <a href="{{ route('corporate.login') }}">log in</a> and open My Orders.</span>
     </div>
   @endif
+  </div>
 
   <div class="op-grid">
     <div class="op-main">
       {{-- 10 steps --}}
-      <section class="op-card op-pad">
+      <section class="op-card op-pad" data-live="steps">
         <h2 class="op-h2">Progress</h2>
         <ol class="op-steps">
           @foreach($steps as $n => $def)
@@ -260,7 +262,7 @@
       </section>
 
       {{-- Timeline --}}
-      <section class="op-card op-pad">
+      <section class="op-card op-pad" data-live="updates">
         <h2 class="op-h2">Updates</h2>
         @if($events->isEmpty())
           <p class="op-muted">No updates yet.</p>
@@ -292,7 +294,7 @@
 
     <aside class="op-side">
       {{-- Delivery --}}
-      <section class="op-card op-pad">
+      <section class="op-card op-pad" data-live="delivery">
         <h2 class="op-h2"><i class="bi bi-truck"></i>Delivery</h2>
         @if(!empty($ship['courier']))
           <dl class="op-dl">
@@ -309,7 +311,7 @@
       </section>
 
       {{-- Products --}}
-      <section class="op-card op-pad">
+      <section class="op-card op-pad" data-live="products">
         <h2 class="op-h2"><i class="bi bi-box-seam"></i>Products</h2>
         <ul class="op-items">
           @foreach($order->items as $item)
@@ -337,4 +339,10 @@
     </aside>
   </div>
 </section>
+@endsection
+
+@section('scripts')
+@if($mode === 'account')
+<script src="{{ asset('js/order-live.js') }}?v={{ filemtime(public_path('js/order-live.js')) }}" defer></script>
+@endif
 @endsection

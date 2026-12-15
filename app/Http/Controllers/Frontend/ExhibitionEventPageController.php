@@ -18,6 +18,10 @@ class ExhibitionEventPageController extends Controller
         $past = $events->filter(fn ($event) => $event->status() === 'past')
             ->sortByDesc(fn ($event) => optional($event->end_date ?: $event->start_date)->timestamp ?? 0)->values();
 
-        return view('web_frontend.exhibition-events', compact('current', 'past'));
+        // Yearly calendar by month (admin: Products > Exhibition Calendar), starting from this month
+        $yearCalendar = \App\Models\ExhibitionCalendarItem::ordered()->get()->groupBy('month');
+        $tags = \App\Models\ExhibitionCalendarItem::whereNotNull('tag')->where('tag', '!=', '')->orderBy('tag')->distinct()->pluck('tag');
+
+        return view('web_frontend.exhibition-events', compact('current', 'past', 'yearCalendar', 'tags'));
     }
 }

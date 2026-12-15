@@ -576,7 +576,7 @@ class UsersController extends Controller
 
         if (is_string($configured) && $configured !== ''
             && parse_url($configured, PHP_URL_HOST) === $request->getHost()
-            && (int) (parse_url($configured, PHP_URL_PORT) ?: 80) === (int) $request->getPort()) {
+            && (int) (parse_url($configured, PHP_URL_PORT) ?: (parse_url($configured, PHP_URL_SCHEME) === 'https' ? 443 : 80)) === (int) $request->getPort()) {
             return $configured;
         }
 

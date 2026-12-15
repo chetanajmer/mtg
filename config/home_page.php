@@ -35,17 +35,16 @@ return [
             ['Bulk Order Capabilities', 'Solutions for corporate events and large-scale campaigns.'],
             ['Customer-Focused Service', 'Dedicated support from enquiry to delivery.'],
         ],
-        // Pages the site doesn't have yet (Sustainability, Jobs, E-Catalog, Branding Methods, Our Locations, Blogs, FAQs)
-        // point to the closest page that exists; change the url when the page is ready.
+        // Pages the site doesn't have yet (Jobs, E-Catalog, Blogs) point to the closest page that exists; change the url when the page is ready.
         'columns' => [
             'Company Info' => [
-                ['About Us', 'aboutus'], ['Sustainability', 'search?q=eco'], ['Privacy Policy', 'privacy-policy'], ['Jobs', 'contactus'], ['Contact Us', 'contactus'],
+                ['About Us', 'aboutus'], ['Sustainability', 'sustainability'], ['Privacy Policy', 'privacy-policy'], ['Jobs', 'contactus'], ['Contact Us', 'contactus'],
             ],
             'Products' => [
-                ['Home', '/'], ['E-Catalog', 'search?list=all'], ['Products', 'search?list=all'], ['Brands', 'brands'], ['Branding Methods', 'aboutus'],
+                ['Home', '/'], ['E-Catalog', 'search?list=all'], ['Products', 'search?list=all'], ['Brands', 'brands'], ['Branding Methods', 'branding-methods'],
             ],
             'Support' => [
-                ['FAQS', 'contactus'], ['Our Locations', 'contactus'], ['Blogs', 'aboutus'],
+                ['FAQs', 'faqs'], ['Our Locations', 'location'], ['Blogs', 'aboutus'],
             ],
         ],
     ],

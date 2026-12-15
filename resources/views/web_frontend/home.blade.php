@@ -167,22 +167,25 @@
   </section>
   @endif
 
+  @php
+    // Wide picture behind the section: images/home/why-bg.jpg when it exists (about 1920 x 700), else why-gift.jpg
+    $whyPic = file_exists(public_path('web_frontend/assets/images/home/why-bg.jpg')) ? 'why-bg.jpg' : 'why-gift.jpg';
+  @endphp
   <section class="mh-why">
-    <span class="mh-kicker">More Than Giftz</span>
-    <h2 class="mh-title">Why Choose Us</h2>
-    <p class="mh-why-sub">A trusted partner for your corporate gifting needs</p>
-    {{-- Three points either side of the picture (images/home/why-gift.jpg: replace that file to change it) --}}
-    <div class="mh-why-grid">
-      @foreach(['why_left', 'why_right'] as $side)
-        <div class="mh-why-col">
-          @foreach(config('home_page.' . $side) as $item)
-            <div class="mh-why-item"><span><i class="bi {{ $item['icon'] }}"></i></span><div><strong>{{ $item['title'] }}</strong><p>{{ $item['text'] }}</p></div></div>
-          @endforeach
-        </div>
-        @if($side === 'why_left')
-          <div class="mh-why-picture"><img src="{{ asset('web_frontend/assets/images/home/why-gift.jpg') }}?v={{ filemtime(public_path('web_frontend/assets/images/home/why-gift.jpg')) }}" alt="Corporate gifts from More Than Giftz" loading="lazy"></div>
-        @endif
-      @endforeach
+    <img class="mh-why-bg" src="{{ asset('web_frontend/assets/images/home/' . $whyPic) }}?v={{ filemtime(public_path('web_frontend/assets/images/home/' . $whyPic)) }}" alt="Corporate gifts from More Than Giftz" loading="lazy">
+    <div class="mh-why-inner">
+      <h2 class="mh-title">Why Choose Us</h2>
+      <p class="mh-why-sub">A trusted partner for your corporate gifting needs</p>
+      {{-- Three points either side, the picture shows through the middle --}}
+      <div class="mh-why-grid">
+        @foreach(['why_left', 'why_right'] as $side)
+          <div class="mh-why-col mh-why-{{ $side === 'why_left' ? 'left' : 'right' }}">
+            @foreach(config('home_page.' . $side) as $item)
+              <div class="mh-why-item"><span><i class="bi {{ $item['icon'] }}"></i></span><div><strong>{{ $item['title'] }}</strong><p>{{ $item['text'] }}</p></div></div>
+            @endforeach
+          </div>
+        @endforeach
+      </div>
     </div>
   </section>
 

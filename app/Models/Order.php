@@ -100,6 +100,30 @@ class Order extends Model
         return $this->stepStates->firstWhere('step', (int) $step);
     }
 
+    /**
+     * A short fingerprint of everything the order pages show: the order row, its
+     * products, step states, timeline and invoices. It changes whenever anyone
+     * (staff, customer, email link) changes the order, so open pages can poll it
+     * and refresh themselves. The customer's version ignores staff-only notes.
+     */
+    public function liveVersion($forCustomer = false)
+    {
+        $db = \Illuminate\Support\Facades\DB::connection();
+        $row = $db->table('orders')->where('id', $this->id)
+            ->first(['updated_at', 'current_step', 'step_state', 'total', 'step_started_at']);
+        $items = $db->table('cartorders')->where('order_id', $this->id)
+            ->selectRaw("COUNT(*) c, MAX(updated_at) u, SUM(quantity) q, SUM(price * quantity) p, SUM(LENGTH(CONCAT_WS('|', name, color, modelno, thumbnail))) n")->first();
+        $states = $db->table('order_step_states')->where('order_id', $this->id)
+            ->selectRaw("COUNT(*) c, MAX(updated_at) u, GROUP_CONCAT(CONCAT(step, state, LENGTH(COALESCE(data, ''))) ORDER BY step) s")->first();
+        $events = $db->table('order_events')->where('order_id', $this->id)
+            ->when($forCustomer, function ($q) { $q->where('visibility', 'customer'); })
+            ->selectRaw('COUNT(*) c, MAX(id) m')->first();
+        $invoices = $db->table('order_invoices')->where('order_id', $this->id)
+            ->selectRaw('COUNT(*) c, MAX(updated_at) u')->first();
+
+        return substr(md5(json_encode([$row, $items, $states, $events, $invoices])), 0, 16);
+    }
+
     /** e.g. "Mockup Design & Approval · Waiting for customer" */
     public function statusLabel()
     {

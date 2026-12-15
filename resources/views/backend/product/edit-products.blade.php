@@ -250,8 +250,31 @@ window.location.href = "{{url('/admin')}}";</script>
                                             <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
                                               <div class="form-group m-b-20" >
                                                 <label>Brands</label>
-                                                {{-- Names come from Branding Options (/branding-options); a product can have several --}}
-                                                <select name="branding_options[]" class="form-control select2" id="branding_options_select" multiple="" data-placeholder="Select Brands">
+                                                {{-- Brands from the New Brand page (/newbrand); used by the Brands filter on the category pages --}}
+                                                <select name="new_brands[]" class="form-control select2" id="new_brands_select" multiple="" data-placeholder="Select Brands">
+                                                  @foreach(\App\Models\NewBrand::orderBy('brand_name')->pluck('brand_name') as $nb)
+                                                    @continue(trim((string) $nb) === '')
+                                                    <option value="{{ $nb }}" @if(in_array($nb, (array) old('new_brands', !empty($items->new_brands) ? array_map('trim', explode(',', $items->new_brands)) : []), true)) selected @endif>{{ $nb }}</option>
+                                                  @endforeach
+                                                </select>
+                                              </div>
+                                            </div>
+                                            <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
+                                              <div class="form-group m-b-20" >
+                                                <label>Materials</label>
+                                                {{-- Same names as the Materials filter on the category pages; a product can have several --}}
+                                                <select name="materials[]" class="form-control select2" id="materials_select" multiple="" data-placeholder="Select Materials">
+                                                  @foreach(array_keys(\App\Http\Controllers\Frontend\StoreCategoryController::MATERIALS) as $material)
+                                                    <option value="{{ $material }}" @if(in_array($material, (array) old('materials', $items->materials ? array_map('trim', explode(',', $items->materials)) : []), true)) selected @endif>{{ $material }}</option>
+                                                  @endforeach
+                                                </select>
+                                              </div>
+                                            </div>
+                                            <div class="col-lg-3" style="padding-left:15px;padding-right: 15px">
+                                              <div class="form-group m-b-20" >
+                                                <label>Branding Options</label>
+                                                {{-- Printing / branding methods from Branding Options (/branding-options); a product can have several --}}
+                                                <select name="branding_options[]" class="form-control select2" id="branding_options_select" multiple="" data-placeholder="Select Branding Options">
                                                   @foreach($branding_options as $bo)
                                                     @continue(trim((string) $bo->name) === '')
                                                     <option value="{{ $bo->name }}" @if(in_array($bo->name, $selected_branding, true)) selected @endif>{{ $bo->name }}</option>

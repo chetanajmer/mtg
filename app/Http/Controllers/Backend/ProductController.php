@@ -792,6 +792,10 @@ class ProductController extends Controller
 
           'branding_options' => !empty($request->branding_options) ? (is_array($request->branding_options) ? implode(',', $request->branding_options) : $request->branding_options) : null,
 
+          'materials' => $this->materialsInput($request),
+
+          'new_brands' => $this->newBrandsInput($request),
+
           'exhibition_events' => !empty($request->exhibition_events) ? (is_array($request->exhibition_events) ? implode(',', $request->exhibition_events) : $request->exhibition_events) : null,
 
           'occasion_tags' => !empty($occasion_names)?implode(',',$occasion_names):null,
@@ -3091,6 +3095,24 @@ class ProductController extends Controller
     // and a pasted address must be a web link. Message when it isn't, else null.
     const VIDEO_MAX_MB = 25;
 
+    /** The Materials select: only names from the category Materials filter list, comma separated (null when none). */
+    private function materialsInput($request)
+    {
+        $allowed = array_keys(\App\Http\Controllers\Frontend\StoreCategoryController::MATERIALS);
+        $chosen = array_values(array_intersect($allowed, array_map('strval', (array) $request->input('materials', []))));
+
+        return $chosen ? implode(',', $chosen) : null;
+    }
+
+    /** The Brand select: only names from the New Brand admin page (/newbrand), comma separated (null when none). */
+    private function newBrandsInput($request)
+    {
+        $allowed = \App\Models\NewBrand::pluck('brand_name')->map(function ($n) { return trim((string) $n); })->filter()->all();
+        $chosen = array_values(array_unique(array_intersect(array_map('strval', (array) $request->input('new_brands', [])), $allowed)));
+
+        return $chosen ? implode(',', $chosen) : null;
+    }
+
     private function invalidVideo($request)
     {
         if ($request->hasFile('video_file') || !empty($_FILES['video_file']['name'])) {
@@ -3420,6 +3442,8 @@ class ProductController extends Controller
           $branding_options = is_array($request->branding_options) ? implode(',', $request->branding_options) : $request->branding_options;
           $product->branding_options=$branding_options;
        }
+       $product->materials=$this->materialsInput($request);
+       $product->new_brands=$this->newBrandsInput($request);
 
        // exhibition events
        if(!empty($request->exhibition_events))
@@ -3692,6 +3716,8 @@ class ProductController extends Controller
         {
            $product->branding_options=is_array($request->branding_options) ? implode(',', $request->branding_options) : $request->branding_options;
         }
+        $product->materials=$this->materialsInput($request);
+       $product->new_brands=$this->newBrandsInput($request);
 
         $product_color=$request->product_colors;
         if(!empty($product_color))

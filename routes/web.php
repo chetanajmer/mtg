@@ -119,6 +119,8 @@ Route::redirect('guestcheckout', '/cart');
 // Logged-in customer's own orders (the admin list is /admin/orders)
 Route::any('orders', [HomepageController::class, 'orders']);
 Route::get('orders/{orderid}', [CustomerOrderController::class, 'show'])->name('customer.orders.show')->where('orderid', '[0-9]+');
+Route::get('orders/{orderid}/live', [CustomerOrderController::class, 'live'])->name('customer.orders.live')
+    ->where('orderid', '[0-9]+')->middleware('throttle:120,1');
 Route::get('orders/{orderid}/invoices/{number}', [CustomerOrderController::class, 'invoice'])->name('customer.orders.invoice')
     ->where(['orderid' => '[0-9]+', 'number' => '[A-Z0-9-]+']);
 Route::post('orders/{orderid}/steps/{step}/{action}', [CustomerOrderController::class, 'act'])->name('customer.orders.act')
@@ -133,7 +135,12 @@ Route::any('aboutus', [HomepageController::class, 'aboutus']);
 
 
 
-Route::any('privacy-policy', [HomepageController::class, 'privacy']);
+Route::get('privacy-policy', [App\Http\Controllers\Frontend\InfoPageController::class, 'privacy'])->name('web.privacy');
+// Information pages from the client's content brief
+Route::get('branding-methods', [App\Http\Controllers\Frontend\InfoPageController::class, 'brandingMethods'])->name('web.branding-methods');
+Route::get('faqs', [App\Http\Controllers\Frontend\InfoPageController::class, 'faqs'])->name('web.faqs');
+Route::get('sustainability', [App\Http\Controllers\Frontend\InfoPageController::class, 'sustainability'])->name('web.sustainability');
+Route::get('location', [App\Http\Controllers\Frontend\InfoPageController::class, 'location'])->name('web.location');
 Route::any('return-policy', [HomepageController::class, 'return']);
 Route::any('shippment-policy', [HomepageController::class, 'shippment']);
 
@@ -313,7 +320,7 @@ Route::any('attfilter', [FiltersController::class, 'attfilter'])->name('attfilte
 Route::post('contactform', [HomepageController::class, 'contactform'])->name('contactform')->middleware('throttle:10,1');
 Route::any('category_filter', [HomepageController::class, 'category_filter'])->name('category_filter');
 Route::any('sub_category_filter', [HomepageController::class, 'sub_category_filter'])->name('sub_category_filter');
-Route::any('brands', [HomepageController::class, 'brands'])->name('brands');
+Route::get('brands', [App\Http\Controllers\Frontend\InfoPageController::class, 'brands'])->name('brands');
 
 /*Checkout helpers used by the storefront*/
 Route::any('storeshipping', [ShippingController::class, 'storeshipping'])->name('storeshipping');
@@ -674,6 +681,10 @@ Route::any('add-exhibition-event', [ExhibitionEventController::class, 'add'])->n
 Route::any('find-exhibition-event', [ExhibitionEventController::class, 'find'])->name('findexhibitionevent');
 Route::any('update-exhibition-event', [ExhibitionEventController::class, 'update'])->name('updateexhibitionevent');
 Route::any('delete-exhibition-event', [ExhibitionEventController::class, 'delete'])->name('deleteexhibitionevent');
+Route::get('exhibition-calendar', [App\Http\Controllers\Backend\ExhibitionCalendarController::class, 'index'])->name('exhibition-calendar.index');
+Route::post('exhibition-calendar', [App\Http\Controllers\Backend\ExhibitionCalendarController::class, 'store'])->name('exhibition-calendar.store');
+Route::post('exhibition-calendar/{id}', [App\Http\Controllers\Backend\ExhibitionCalendarController::class, 'update'])->name('exhibition-calendar.update')->where('id', '[0-9]+');
+Route::post('exhibition-calendar/{id}/remove', [App\Http\Controllers\Backend\ExhibitionCalendarController::class, 'destroy'])->name('exhibition-calendar.destroy')->where('id', '[0-9]+');
 
 /*Tier Pricing*/
 Route::any('tier-pricing', [ProductController::class, 'tierPricing'])->name('tier_pricing');
@@ -729,6 +740,8 @@ Route::any('product_report', [ReportController::class, 'product_report'])->name(
 /*Orders - Backend Store Enquiries */
 Route::any('admin/orders', [OrderController::class, 'index'])->name('orders.index');
 Route::get('admin/orders/{order}', [OrderWorkflowController::class, 'show'])->name('orders.show')->where('order', '[0-9]+');
+Route::get('admin/orders/{order}/live', [OrderWorkflowController::class, 'live'])->name('orders.live')
+    ->where('order', '[0-9]+')->middleware('throttle:120,1');
 Route::post('admin/orders/{order}/invoices/{type}', [OrderWorkflowController::class, 'issueInvoice'])->name('orders.invoice.issue')
     ->where(['order' => '[0-9]+', 'type' => 'advance|balance']);
 Route::get('admin/orders/{order}/invoices/{invoice}', [OrderWorkflowController::class, 'showInvoice'])->name('orders.invoice.show')

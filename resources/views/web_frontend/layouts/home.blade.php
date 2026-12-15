@@ -18,6 +18,8 @@
 
 @include('web_frontend.partials.home-footer')
 
+@include('web_frontend.partials.whatsapp-float')
+
 @include('web_frontend.partials.save-to-collection')
 
 @include('web_frontend.partials.scripts')
