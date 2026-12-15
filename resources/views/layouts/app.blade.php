@@ -13,9 +13,9 @@ $admin_permission=\App\Models\Admin::where('id',session()->get('admin_id'))->fir
         <meta name="description" content="A fully featured admin theme which can be used to build CRM, CMS, etc.">
         <meta name="author" content="Coderthemes">
 
-        <link rel="shortcut icon" href="/assets/images/users/avatar-1.jpg">
 
         <title>{{$settings->site_name}}</title>
+        @include('partials.favicon')
 
         <!--Morris Chart CSS -->
         <link rel="stylesheet" href="/assets/plugins/morris/morris.css">

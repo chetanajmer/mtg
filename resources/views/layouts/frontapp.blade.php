@@ -10,7 +10,7 @@ $footer_categories=\App\Models\Category::where('is_active','online')->where('fea
 <head>  
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>More Than Giftz</title>
-<link rel="icon" type="image" href="{{asset('frontend/assets/images/favicon.png')}}">
+@include('partials.favicon')
 <link rel="stylesheet" type="text/css" href="/frontend/assets/css/bootstrap.min.css">
 <link rel="stylesheet" type="text/css" href="/frontend/assets/css/font-awesome.css">
 <link rel="stylesheet" type="text/css" href="/frontend/assets/css/owl.carousel.min.css">

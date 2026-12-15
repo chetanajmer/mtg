@@ -19,6 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{{ $invoice->number }} | {{ $invoice->title() }} | {{ $c['name'] ?? 'More Than Giftz' }}</title>
+@include('partials.favicon')
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #f3f4f6; color: #15171a; font: 14px/1.5 Arial, Helvetica, sans-serif; }

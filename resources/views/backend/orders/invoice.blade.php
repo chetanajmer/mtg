@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>Invoice #{{ $items->orderid }} - More Than Giftz</title>
+    @include('partials.favicon')
     <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
     <style>
         body { padding: 30px; color: #111827; }

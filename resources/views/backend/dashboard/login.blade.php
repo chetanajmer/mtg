@@ -9,9 +9,9 @@ $settings=\App\Models\General_setting::where('id',1)->first();
         <meta name="description" content="A fully featured admin theme which can be used to build CRM, CMS, etc.">
         <meta name="author" content="Coderthemes">
 
-        <link rel="shortcut icon" href="assets/images/favicon_1.ico">
 
         <title>Admin Login | More Than Giftz</title>
+        @include('partials.favicon')
 
         <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
         <link href="/assets/css/core.css" rel="stylesheet" type="text/css" />
