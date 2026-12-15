@@ -208,6 +208,37 @@ input {
   color: #15171a;
 }
 
+/* From 992px the header logo is centred and hangs over this row (site-chrome.css .mh-logo, at most 170px wide):
+   the trail stops short of it on one line, and long steps are cut with "…" (the page heading shows the current one in full) */
+@media (min-width: 992px) {
+  .breadcrumb-row {
+    flex-wrap: nowrap;
+    max-width: calc(50% - 85px - 24px);
+    white-space: nowrap;
+  }
+
+  .breadcrumb-row a,
+  .breadcrumb-row [aria-current] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The current page gives way first; the category steps only once it is down to its 7em */
+  .breadcrumb-row a {
+    max-width: 14em;
+    flex-shrink: 0.01;
+  }
+
+  .breadcrumb-row a:first-child {
+    flex-shrink: 0;
+  }
+
+  .breadcrumb-row [aria-current] {
+    min-width: 7em;
+  }
+}
+
 .product-section {
   padding-bottom: 25px;
 }
