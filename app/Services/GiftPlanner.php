@@ -68,13 +68,13 @@ class GiftPlanner
         $plan = null;
         if ($chooser && $bundles) {
             $shortlist = $this->shortlist($candidates);
-            $limits = $this->tierLimits($perPerson);
+            $limits = $this->tierLimits($perPerson, $bundles);
             $plan = $chooser($shortlist, $limits, $round, false);
-            $chosen = $plan ? $this->bundlesFromPlan($plan, $candidates, $perPerson, $images, count($bundles)) : null;
+            $chosen = $plan ? $this->bundlesFromPlan($plan, $candidates, $limits, $images) : null;
             // A choice that no longer fits (a saved one, after product or price changes): the chooser may ask once more
             if (!$chosen && $plan) {
                 $plan = $chooser($shortlist, $limits, $round, true);
-                $chosen = $plan ? $this->bundlesFromPlan($plan, $candidates, $perPerson, $images, count($bundles)) : null;
+                $chosen = $plan ? $this->bundlesFromPlan($plan, $candidates, $limits, $images) : null;
             }
             $bundles = $chosen ?: $bundles;
         }
@@ -218,18 +218,24 @@ class GiftPlanner
         $picked = [];
         for ($r = 0; $r <= $round; $r++) {
             $picked = [];
-            foreach ($tiers as $tier) {
+            foreach ($tiers as $i => $tier) {
                 $best = null;
-                $bestValue = -INF;
                 $target = $maxBudget * $tier['share'];
-                foreach ($sets as $id => $set) {
-                    if ($set['total'] > $target || $set['total'] < $floor || count($set['items']) > $tier['items'] || isset($picked[$id]) || isset($used[$id])) {
-                        continue;
+                // Within the tier's own band first (Premium 85-100% of the budget, ...), down to the floor only if none fits
+                foreach ([$this->tierFloor($i, $maxBudget), $floor] as $lowest) {
+                    $bestValue = -INF;
+                    foreach ($sets as $id => $set) {
+                        if ($set['total'] > $target || $set['total'] < $lowest || count($set['items']) > $tier['items'] || isset($picked[$id]) || isset($used[$id])) {
+                            continue;
+                        }
+                        $value = 10 * $set['total'] / $target + $set['score'] - $set['repeats'];
+                        if ($value > $bestValue) {
+                            $best = $id;
+                            $bestValue = $value;
+                        }
                     }
-                    $value = 10 * $set['total'] / $target + $set['score'] - $set['repeats'];
-                    if ($value > $bestValue) {
-                        $best = $id;
-                        $bestValue = $value;
+                    if ($best !== null) {
+                        break;
                     }
                 }
                 if ($best !== null) {
@@ -317,12 +323,33 @@ class GiftPlanner
         }, $candidates);
     }
 
-    private function tierLimits($maxBudget)
+    /**
+     * Lowest price per person of a tier's own band: where the tier below it ends (the floor for the first tier).
+     */
+    private function tierFloor($index, $maxBudget)
     {
-        $floor = round($maxBudget * config('gift_planner.bundle_min_share'), 2);
-        return array_map(function ($tier) use ($maxBudget, $floor) {
-            return ['tier' => $tier['label'], 'min_total_per_person' => $floor, 'max_total_per_person' => round($maxBudget * $tier['share'], 2), 'max_items' => $tier['items']];
-        }, config('gift_planner.tiers'));
+        $tiers = config('gift_planner.tiers');
+        $share = $index > 0 ? $tiers[$index - 1]['share'] : config('gift_planner.bundle_min_share');
+        return $maxBudget * $share;
+    }
+
+    /**
+     * One limit per standard bundle, for the AI: the tier's own band, lowered only where the standard bundle
+     * itself had to go below it (the products allow nothing better), so the AI never does worse than the standard.
+     */
+    private function tierLimits($maxBudget, array $bundles)
+    {
+        $tiers = config('gift_planner.tiers');
+        return array_map(function ($bundle) use ($tiers, $maxBudget) {
+            $index = array_search($bundle['badge'], array_column($tiers, 'badge'), true);
+            $tier = $tiers[$index];
+            return [
+                'tier' => $tier['label'],
+                'min_total_per_person' => round(min($this->tierFloor($index, $maxBudget), $bundle['price']), 2),
+                'max_total_per_person' => round($maxBudget * $tier['share'], 2),
+                'max_items' => $tier['items'],
+            ];
+        }, $bundles);
     }
 
     /**
@@ -330,9 +357,9 @@ class GiftPlanner
      * only shortlisted products, no repeats, and each bundle within its tier's budget and size.
      * Labels follow the prices, as they do for the standard bundles.
      */
-    private function bundlesFromPlan(array $plan, $candidates, $maxBudget, $images, $expected)
+    private function bundlesFromPlan(array $plan, $candidates, array $limits, $images)
     {
-        if (count($plan) !== $expected) {
+        if (count($plan) !== count($limits)) {
             return null;
         }
         $byId = [];
@@ -360,13 +387,14 @@ class GiftPlanner
         usort($sets, function ($a, $b) {
             return $a['total'] <=> $b['total'];
         });
-        $tiers = config('gift_planner.tiers');
-        $labels = count($sets) === 1 ? [$tiers[1]] : $tiers;
+        $tiers = array_column(config('gift_planner.tiers'), null, 'label');
 
         $bundles = [];
         foreach ($sets as $i => $set) {
-            $tier = $labels[$i] ?? null;
-            if (!$tier || count($set['items']) > $tier['items'] || $set['total'] > $maxBudget * $tier['share'] || $set['total'] < $maxBudget * config('gift_planner.bundle_min_share')) {
+            $limit = $limits[$i];
+            $tier = $tiers[$limit['tier']];
+            $total = round($set['total'], 2);
+            if (count($set['items']) > $limit['max_items'] || $total > $limit['max_total_per_person'] || $total < $limit['min_total_per_person']) {
                 return null;
             }
             $bundles[] = $this->formatBundle($set['items'], $set['total'], $tier, $set['name'], $set['description'], $images);
