@@ -100,6 +100,20 @@ window.location.href = "{{url('/admin')}}";</script>
 
             <div class="card-box" style="padding-bottom:0;margin-bottom:20px;">
 
+              @if(Session::has('error'))
+                          {{-- Why the last Save did not go through, above the tabs so it can't be missed --}}
+                          @php
+                            $saveError = Session::get('error');
+                            $errorTab = \Illuminate\Support\Str::startsWith($saveError, 'Tier pricing') ? '#tab-pricing'
+                              : (\Illuminate\Support\Str::contains($saveError, ['thumbnail', 'video']) ? '#tab-media' : null);
+                          @endphp
+                          <div class="alert alert-danger" id="saveErrorBox" role="alert" style="font-size:14px;">
+                            <strong><i class="fa fa-exclamation-triangle"></i> Not saved:</strong> {{ $saveError }}
+                          </div>
+                          @if($errorTab)
+                          <script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { var a = document.querySelector('#productTabs a[href="{{ $errorTab }}"]'); if (a) a.click(); }, 50); });</script>
+                          @endif
+                          @endif
               <ul class="nav nav-tabs navtab-bg nav-justified" id="productTabs">
 
                 <li class="active"><a href="#tab-basic" data-toggle="tab" aria-expanded="true"><span class="visible-xs"><i class="fa fa-info"></i></span><span class="hidden-xs">Basic Info</span></a></li>
@@ -2266,7 +2280,7 @@ $('#radio2').on('change',function(e)
         row.next('.spec-row').after(row);
     });
 
-    var tierRowHtml = '<div class="row tier-row" style="margin-bottom:10px;"><div class="col-md-3"><input type="number" min="1" name="tier_min[]" class="form-control" placeholder="e.g : 50"></div><div class="col-md-3"><input type="number" min="1" name="tier_max[]" class="form-control" placeholder="Unlimited"></div><div class="col-md-2"><input type="number" step="0.01" min="0" class="form-control tier-percent" placeholder="%" aria-label="Margin % on Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control" placeholder="e.g : 45"></div><div class="col-md-2"><a href="javascript:void(0);" class="tier-remove btn btn-danger btn-sm" title="Remove">X</a></div></div>';
+    var tierRowHtml = '<div class="row tier-row" style="margin-bottom:10px;"><div class="col-md-3"><input type="number" min="1" name="tier_min[]" class="form-control" placeholder="e.g : 50"></div><div class="col-md-3"><input type="number" min="1" name="tier_max[]" class="form-control" placeholder="Unlimited"></div><div class="col-md-2"><input type="number" step="0.01" class="form-control tier-percent" title="Below 0 means the price is under the Cost Price" placeholder="%" aria-label="Margin % on Cost Price"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control" placeholder="e.g : 45"></div><div class="col-md-2"><a href="javascript:void(0);" class="tier-remove btn btn-danger btn-sm" title="Remove">X</a></div></div>';
 
     function toggleTierBody(){
         var isChecked = $('input[name="tier_pricing_enabled"]').is(':checked');
@@ -2277,7 +2291,7 @@ $('#radio2').on('change',function(e)
                 // Start from the defaults on the Tier Pricing page: price per piece = Cost Price + that margin
                 @if(!empty($tier_pricing))
                     @foreach($tier_pricing as $tier)
-                    var tierRow = '<div class="row tier-row" style="margin-bottom:10px;"><div class="col-md-3"><input type="number" min="1" name="tier_min[]" class="form-control" placeholder="e.g : 50" value="{{$tier->min_qty}}"></div><div class="col-md-3"><input type="number" min="1" name="tier_max[]" class="form-control" placeholder="Unlimited" value="{{$loop->last ? '' : $tier->max_qty}}"></div><div class="col-md-2"><input type="number" step="0.01" min="0" class="form-control tier-percent" placeholder="%" aria-label="Margin % on Cost Price" value="{{$tier->percentage + 0}}"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control" placeholder="e.g : 45"></div><div class="col-md-2"><a href="javascript:void(0);" class="tier-remove btn btn-danger btn-sm" title="Remove">X</a></div></div>';
+                    var tierRow = '<div class="row tier-row" style="margin-bottom:10px;"><div class="col-md-3"><input type="number" min="1" name="tier_min[]" class="form-control" placeholder="e.g : 50" value="{{$tier->min_qty}}"></div><div class="col-md-3"><input type="number" min="1" name="tier_max[]" class="form-control" placeholder="Unlimited" value="{{$loop->last ? '' : $tier->max_qty}}"></div><div class="col-md-2"><input type="number" step="0.01" class="form-control tier-percent" title="Below 0 means the price is under the Cost Price" placeholder="%" aria-label="Margin % on Cost Price" value="{{$tier->percentage + 0}}"></div><div class="col-md-2"><input type="number" step="0.01" min="0.01" name="tier_price[]" class="form-control" placeholder="e.g : 45"></div><div class="col-md-2"><a href="javascript:void(0);" class="tier-remove btn btn-danger btn-sm" title="Remove">X</a></div></div>';
                     $('#tier_rows').append(tierRow);
                     @endforeach
                 @else
