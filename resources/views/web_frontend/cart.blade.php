@@ -103,7 +103,7 @@
               {{-- What the customer chose on the product page (shown, not editable here) --}}
               <dl class="qc-opts">
                 @if(count($item->color_options))
-                <div class="qc-opt"><dt>Product Color :</dt><dd>{{ $item->color ? ucfirst($item->color_options[$item->color] ?? strtoupper($item->color)) : 'Not chosen' }}</dd></div>
+                <div class="qc-opt"><dt>Product Color :</dt><dd>@if($item->color && preg_match("/^#[0-9a-f]{3,8}$/i", $item->color))<span class="qc-swatch" style="background: {{ $item->color }}" aria-hidden="true"></span>@endif{{ $item->color ? ucfirst($item->color_options[$item->color] ?? strtoupper($item->color)) : 'Not chosen' }}</dd></div>
                 @endif
                 @if($item->has_techniques)
                 <div class="qc-opt"><dt>Printing Technique :</dt><dd>{{ $item->printing_technique ?: 'Not chosen' }}</dd></div>
