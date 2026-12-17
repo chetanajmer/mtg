@@ -176,3 +176,7 @@ a.qc-img:hover img { opacity: .85; }
 .qc-field-hint { display: block; margin: 2px 0 8px; color: #c92a2a; font-size: .8rem; font-weight: 600; }
 @keyframes qcShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @media (prefers-reduced-motion: reduce) { .qc-field.qc-field-error { animation: none; } }
+
+/* Colour swatch beside the chosen product colour */
+.qc-opt dd { display: inline-flex; align-items: center; gap: 6px; }
+.qc-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); flex: none; }
