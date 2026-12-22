@@ -12,7 +12,7 @@ return [
         ['label' => 'Exhibition Events', 'url' => 'events'],
     ],
     'nav_right' => [
-        
+        ['label' => 'Under 1-10', 'url' => 'search?list=under-10'],
         ['label' => 'Under 10-50', 'url' => 'search?list=10-50'],
         ['label' => 'Above 50', 'url' => 'search?list=above-50'],
         ['label' => 'Sale', 'url' => 'search?list=sale'],
