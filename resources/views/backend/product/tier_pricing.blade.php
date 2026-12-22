@@ -71,6 +71,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
 
                         			<p class="text-muted">Selling price per piece = Cost Price + this margin (e.g. Cost 100 at 25% sells for 125), so larger quantities need a lower margin. Add Product fills in tier prices from this list. To change products that already exist, use Apply to products below.</p>
+                        			@if($tierListProblem)<div class="alert alert-warning"><strong>Fix this list:</strong> {{ $tierListProblem }} New products are filled in from it, and they can't be saved until their tiers are corrected.</div>@endif
                         			<div class="table-responsive">
 
                                         <table class="table table-actions-bar">
