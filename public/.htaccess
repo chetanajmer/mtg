@@ -6,13 +6,16 @@
     RewriteEngine On
 
     # Live site: always https://morethangiftz.com (http and www are sent there).
-    # Only these hosts, so localhost and other domains are left alone.
+    # Only these hosts, so localhost and other domains are left alone. The address is taken from the
+    # original request line, because beta reaches this file through the root .htaccess (public/ prefix).
     RewriteCond %{HTTP_HOST} ^www\.morethangiftz\.com$ [NC]
-    RewriteRule ^ https://morethangiftz.com%{REQUEST_URI} [L,R=301]
+    RewriteCond %{THE_REQUEST} ^\S+\s+(\S+)
+    RewriteRule ^ https://morethangiftz.com%1 [L,R=301,NE]
     RewriteCond %{HTTP_HOST} ^(beta\.)?morethangiftz\.com$ [NC]
     RewriteCond %{HTTPS} off
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    RewriteCond %{THE_REQUEST} ^\S+\s+(\S+)
+    RewriteRule ^ https://%{HTTP_HOST}%1 [L,R=301,NE]
 
     # Never run scripts from the upload folders
     RewriteRule ^(upload|uploads|storage)/.*\.(php\d*|phtml|phar|pht|phps|cgi|pl|py|sh)(/|$) - [F,NC,L]
