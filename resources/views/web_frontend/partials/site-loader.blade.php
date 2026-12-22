@@ -14,14 +14,14 @@
   .mtg-loader-art svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; }
   .mtg-loader-art path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
   .mtg-white { stroke: #fff; }
-  .mtg-gold { stroke: #efb73e; }
+  .mtg-gold { stroke: #8d9096; }
   .mtg-loader-boxes path { animation: mtgDraw .6s ease-out calc(var(--i) * 55ms) forwards, mtgErase .5s ease-in 1.55s forwards; }
   .mtg-loader-word path { stroke: #fff; stroke-width: 1.6; animation: mtgDraw .65s ease-in-out calc(1.6s + var(--i) * 18ms) forwards; }
   .mtg-loader-word { animation: mtgFadeOut .3s ease 2.5s forwards; }
   .mtg-loader-progress { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-  .mtg-loader-percent { min-width: 38px; font-family: 'Nunito Sans', Arial, sans-serif; font-size: 14px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; text-align: right; color: #efb73e; }
+  .mtg-loader-percent { min-width: 38px; font-family: 'Nunito Sans', Arial, sans-serif; font-size: 14px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; text-align: right; color: #fff; }
   .mtg-loader-track { width: 220px; max-width: 55vw; height: 4px; overflow: hidden; background: rgba(255, 255, 255, .18); border-radius: 4px; }
-  .mtg-loader-bar { width: 0; height: 100%; background: #efb73e; border-radius: 4px; transition: width .12s linear; }
+  .mtg-loader-bar { width: 0; height: 100%; background: #fff; border-radius: 4px; transition: width .12s linear; }
   @keyframes mtgDraw { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
   @keyframes mtgErase { from { stroke-dashoffset: 0; opacity: 1; } 99% { stroke-dashoffset: -1; opacity: 1; } to { stroke-dashoffset: -1; opacity: 0; } }
   @keyframes mtgFadeIn { to { opacity: 1; } }
