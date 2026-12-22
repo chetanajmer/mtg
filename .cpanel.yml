@@ -3,13 +3,17 @@
 # Runs inside the cloned repository directory on every
 # "Deploy HEAD Commit" action.
 #
-# DEPLOYPATH = the folder where the app should live on the server.
-# The subdomain's document root should point to DEPLOYPATH/public
-# i.e. /home/morethangiftz/beta.morethangiftz.com/public
+# One file serves both sites; the clone's folder name picks where the code goes:
+#   clone folder "mtg-live"  -> /home/morethangiftz/morethangiftz.com       (live, branch main)
+#   any other clone folder   -> /home/morethangiftz/beta.morethangiftz.com  (beta, for testing)
+# Each domain's document root must point to DEPLOYPATH/public, and DEPLOYPATH must already
+# exist with its own .env in it (the deploy never copies or overwrites .env).
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/morethangiftz/beta.morethangiftz.com
-    - /usr/bin/rsync -av --exclude='.git/' --exclude='.cpanel.yml' --exclude='.env' --exclude='.env.backup' --exclude='.gitignore' --exclude='node_modules/' --exclude='public/upload/' --exclude='storage/framework/cache/data/' --exclude='log_laravel/' $PWD/ $DEPLOYPATH/
+    - if [ "$(basename "$PWD")" = "mtg-live" ]; then export DEPLOYPATH=/home/morethangiftz/morethangiftz.com; else export DEPLOYPATH=/home/morethangiftz/beta.morethangiftz.com; fi
+    # Stop here if the target folder or its .env is missing, so files are never copied to the wrong place
+    - test -n "$DEPLOYPATH" && test -d "$DEPLOYPATH" && test -f "$DEPLOYPATH/.env"
+    - /usr/bin/rsync -av --exclude='.git/' --exclude='.cpanel.yml' --exclude='.env' --exclude='.env.backup' --exclude='.gitignore' --exclude='node_modules/' --exclude='public/upload/' --exclude='public/uploads/' --exclude='storage/framework/cache/data/' --exclude='log_laravel/' $PWD/ $DEPLOYPATH/
     - /usr/bin/find $DEPLOYPATH -type d -exec chmod 755 {} \;
     - /usr/bin/find $DEPLOYPATH -type f -exec chmod 644 {} \;
     - /bin/chmod -R 775 $DEPLOYPATH/storage $DEPLOYPATH/bootstrap/cache

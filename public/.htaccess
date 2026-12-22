@@ -5,6 +5,15 @@
 
     RewriteEngine On
 
+    # Live site: always https://morethangiftz.com (http and www are sent there).
+    # Only these hosts, so localhost and other domains are left alone.
+    RewriteCond %{HTTP_HOST} ^www\.morethangiftz\.com$ [NC]
+    RewriteRule ^ https://morethangiftz.com%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} ^(beta\.)?morethangiftz\.com$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     # Never run scripts from the upload folders
     RewriteRule ^(upload|uploads|storage)/.*\.(php\d*|phtml|phar|pht|phps|cgi|pl|py|sh)(/|$) - [F,NC,L]
 
@@ -21,4 +30,12 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Beta is for testing: tell search engines not to list it, so it never competes with the live site
+<IfModule mod_setenvif.c>
+    SetEnvIfNoCase Host "^beta\." MTG_BETA_SITE
+</IfModule>
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow" env=MTG_BETA_SITE
 </IfModule>

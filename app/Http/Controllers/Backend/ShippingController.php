@@ -81,7 +81,10 @@ class ShippingController extends Controller
 
        $sessionid=session()->get('sessionid');
       $items=Shipping::where('id',(int)$request->id)->first();
-     
+      if (!$items) {
+          return response()->json(['message' => 'Shipping option not found.'], 404);
+      }
+
 
       $shippingcost=$items->shippingcost;
 
