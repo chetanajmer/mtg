@@ -42,6 +42,12 @@ class AppServiceProvider extends ServiceProvider
     {
          Schema::defaultStringLength(191);
 
+         // Live/beta run on https: build every link, redirect and Google callback with https, even if
+         // the server reports the request as http (some hosts end SSL before PHP sees it)
+         if (str_starts_with((string) config('app.url'), 'https://')) {
+             \Illuminate\Support\Facades\URL::forceScheme('https');
+         }
+
          // Logged-out customers log in first, then land on their orders
          View::composer(['web_frontend.partials.home-header', 'web_frontend.partials.home-footer', 'web_frontend.home'], function ($view) {
              $view->with('ordersUrl', session()->has('userid') ? url('orders') : route('corporate.login', ['redirect' => '/orders']));

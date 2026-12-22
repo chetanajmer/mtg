@@ -31,7 +31,7 @@
     <span class="ip-eyebrow"><i class="bi bi-shield-lock" aria-hidden="true"></i> Legal</span>
     <h1>Privacy Policy</h1>
     <p>How we collect, use, store, disclose, and safeguard the personal and corporate information you share with us.</p>
-    <div class="ip-meta">Effective Date: December 2026 &nbsp;·&nbsp; Website: morethangiftz.com (including beta.morethangiftz.com)</div>
+    <div class="ip-meta">Effective Date: December 2026 &nbsp;·&nbsp; Website: morethangiftz.com</div>
   </section>
 
   <section class="ip-section">
