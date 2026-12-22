@@ -5,7 +5,7 @@
   #mtgLoader[hidden] { display: none; }
   #mtgLoader.is-done { pointer-events: none; background: transparent; }
   /* The black screen zooms towards the viewer and fades away; the logo moves separately */
-  .mtg-loader-back { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #000; }
+  .mtg-loader-back { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #080808; }
   #mtgLoader.is-done .mtg-loader-back { animation: mtgZoomFade 1s ease-in-out forwards; }
   #mtgLoader.is-done .mtg-loader-progress { animation: mtgZoomFade .7s ease-in forwards; }
   #mtgLoader.no-target .mtg-loader-art { opacity: 0; transform: scale(1.5); transition: opacity .6s ease, transform .9s ease-in; }

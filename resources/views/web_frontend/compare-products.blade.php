@@ -16,20 +16,20 @@
 
 /* Hero: full width, flush under the header; the products sit on the right of the picture */
 .compare-body .wrap{padding:0 32px}
-.compare-body .hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;margin:0 -32px;background:var(--warm)}
-.compare-body .compare-hero-art,.compare-body .hero-text{grid-area:1/1}
-.compare-body .compare-hero-art{display:block;width:100%;height:auto}
-.compare-body .hero-text{position:relative;max-width:min(610px,43%);padding:24px 35px}
+.compare-body .hero{position:relative;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1920/300;min-height:250px;margin:0 -32px;overflow:hidden;background:var(--warm)}
+/* Same size as the category page banner (1920 x 300 strip); the picture fills it, products kept in view */
+.compare-body .compare-hero-art{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:right 55%}
+.compare-body .hero-text{position:relative;z-index:1;max-width:min(610px,43%);padding:14px 35px}
 .compare-body .eyebrow{display:block;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:3px;color:var(--ink)}
-.compare-body h1{margin:0 0 14px;font-size:52px;font-weight:800;line-height:1;letter-spacing:-1.4px;color:#0d0e10}
-.compare-body .hero p{max-width:520px;font-size:19px;line-height:1.17;color:#3d4148}
-.compare-body .bulk{display:flex;align-items:center;gap:18px;width:466px;max-width:100%;margin-top:24px;padding:16px 20px;background:rgba(255,255,255,.82);border:1px solid #e7dfd5;border-radius:6px}
+.compare-body h1{margin:0 0 10px;font-size:clamp(30px,2.6vw,46px);font-weight:800;line-height:1;letter-spacing:-1.4px;color:#0d0e10}
+.compare-body .hero p{max-width:520px;margin:0;font-size:clamp(15px,1.1vw,18px);line-height:1.17;color:#3d4148}
+.compare-body .bulk{display:flex;align-items:center;gap:18px;width:466px;max-width:100%;margin-top:14px;padding:10px 16px;background:rgba(255,255,255,.82);border:1px solid #e7dfd5;border-radius:6px}
 .compare-body .bulk .ico{font-size:34px;stroke-width:1.6;color:var(--ink)}
 .compare-body .bulk h3{margin-bottom:4px;font-size:16px;font-weight:800;color:var(--ink)}
 .compare-body .bulk p{margin:0;font-size:13.5px;line-height:1.35;color:var(--sub)}
 @media(max-width:1250px){
- .compare-body .hero{display:flex;flex-direction:column;align-items:stretch}
- .compare-body .hero-text{max-width:100%;padding:24px clamp(16px,4vw,32px)}
+ .compare-body .hero{aspect-ratio:auto;min-height:max(190px,15.625vw)}
+ .compare-body .hero-text{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;max-width:100%;padding:14px clamp(16px,4vw,32px);background:linear-gradient(90deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.6) 45%,rgba(255,255,255,0) 75%)}
  .compare-body h1{font-size:36px}
  .compare-body .hero p{font-size:16px}
 }
@@ -72,7 +72,7 @@
 .compare-body .pi{min-width:0}
 .compare-body .pi h3{margin-bottom:6px;font-size:16.5px;font-weight:800;line-height:1.25}
 .compare-body .pi h3 a.plink{color:inherit;text-decoration:none}
-.compare-body .pi h3 a.plink:hover{color:var(--gold-text);text-decoration:underline}
+.compare-body .pi h3 a.plink:hover{color:#15171a;text-decoration:underline}
 .compare-body .pi p{margin-bottom:10px;font-size:14px;line-height:1.4;color:var(--sub)}
 .compare-body .bottle{position:relative;width:50px;height:132px;margin-top:14px;background:linear-gradient(90deg,#222,#000 50%,#2b2b2b);border-radius:8px 8px 6px 6px}
 .compare-body .bottle:before{content:"";position:absolute;top:-18px;left:7px;width:36px;height:18px;border:5px solid #111;border-bottom:0;border-radius:12px 12px 0 0}
@@ -110,7 +110,7 @@
 .compare-body .tbl>.sel{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-text);font-weight:800}
 .compare-body .tbl>.sel.q{display:flex;align-items:center;justify-content:flex-start;gap:9px;padding-left:22px;color:var(--gold-text)}
 .compare-body .tbl>.sel.q svg{fill:var(--gold);stroke:var(--gold);font-size:17px}
-.compare-body .tbl>div:not(.h):hover{background:var(--gold-soft)}
+.compare-body .tbl>div:not(.h):hover{background:#f5f5f6}
 
 /* Savings row */
 .compare-body .sav{display:grid;grid-template-columns:278px repeat(var(--n,3),1fr);gap:4px;margin-top:10px}
@@ -141,7 +141,8 @@
 @media(max-width:900px){
  .compare-body .wrap{padding:0 16px}
  .compare-body .hero{margin:0 -16px}
- .compare-body .hero-text{padding:24px 16px}
+ .compare-body .hero{min-height:170px}
+ .compare-body .hero-text{padding:14px 16px;background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 60%,rgba(255,255,255,.4) 100%)}
  .compare-body .scroll{overflow:visible}
  .compare-body .cmp,.compare-body .tbl,.compare-body .sav{min-width:0}
 

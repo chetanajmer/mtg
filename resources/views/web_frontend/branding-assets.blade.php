@@ -413,8 +413,8 @@
 }
 
 .file-upload-area:hover {
-  background: var(--cream);
-  border-color: var(--gold-text);
+  background: #f5f5f6;
+  border-color: #15171a;
 }
 
 .file-upload-area.dragover {
@@ -654,7 +654,7 @@
               </div>
             @endforeach
           </div>
-          {{ $assets->appends(request()->except('page'))->render() }}
+          @include('web_frontend.partials.pagination', ['paginator' => $assets->appends(request()->except('page'))])
         @else
           <div class="empty-state">
             <div class="empty-state-icon">

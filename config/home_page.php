@@ -60,7 +60,7 @@ return [
         ['icon' => 'bi-headset', 'title' => 'Dedicated Support', 'text' => 'From selection to delivery, we\'re with you at every step'],
     ],
 
-    'new_arrivals_count' => 10,
+    'new_arrivals_count' => 25,
 
     // Featured Products row on the homepage: products switched to Featured in the admin Products list
     'featured_products_count' => 12,

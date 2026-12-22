@@ -125,8 +125,8 @@
         <div class="col-6 col-md-4 col-lg-3">
           <a href="{{ url('category/' . $category->slug) }}" class="ab-tile">
             <div class="ab-tile-img">
-              @if($category->image1 && is_file(public_path('upload/category/' . $category->image1)))
-                <img src="{{ asset('upload/category/' . $category->image1) }}" alt="" loading="lazy">
+              @if($category->picture)
+                <img src="{{ $category->picture }}" alt="{{ $category->catname }}" loading="lazy">
               @else
                 <i class="bi bi-gift"></i>
               @endif

@@ -130,7 +130,6 @@ class StoreCategoryController extends Controller
             'sort' => $sort,
             'sorts' => $sorts,
             'view' => $view,
-            'pageLinks' => $this->pageLinks($products),
             'mostLikedCount' => (int) $listed->max('likes_count'),
         ]);
     }
@@ -298,24 +297,5 @@ class StoreCategoryController extends Controller
         }
 
         return $found;
-    }
-
-    // Page numbers as in the design: 1 2 3 4 5 ... 12
-    private function pageLinks($products)
-    {
-        $last = $products->lastPage();
-        $current = $products->currentPage();
-        if ($last <= 7) {
-            return range(1, max(1, $last));
-        }
-        $start = max(1, min($current - 2, $last - 5));
-        $links = range($start, $start + 4);
-        if ($start > 1) {
-            array_unshift($links, 1, '...');
-        }
-        $links[] = '...';
-        $links[] = $last;
-
-        return $links;
     }
 }

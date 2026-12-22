@@ -149,7 +149,7 @@
             </tbody>
           </table>
         </div>
-        @if($employees->hasPages())<div class="em-pages">{{ $employees->links() }}</div>@endif
+        @include('web_frontend.partials.pagination', ['paginator' => $employees])
       @elseif($search !== '' || $department !== '')
         <div class="em-empty"><i class="bi bi-search"></i><p>No employees match your search. <a href="{{ route('corporate.employees') }}">Show everyone</a></p></div>
       @else

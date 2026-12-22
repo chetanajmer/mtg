@@ -300,7 +300,8 @@ document.addEventListener('DOMContentLoaded', function() {
       catsTrack.style.transform = '';
       cats.style.height = '';
       if (scrolly.matches) {
-        // The section is as tall as the screen plus the sideways distance, so scrolling through it moves the row end to end
+        // The section is as tall as the screen plus the sideways distance, so scrolling through it moves the row end
+        // to end (the row fills the screen height while it holds still; see .is-scrolly in home.css)
         distance = Math.max(0, catsTrack.scrollWidth - catsViewport.clientWidth);
         cats.style.height = (window.innerHeight + distance) + 'px';
       }
@@ -332,16 +333,22 @@ document.addEventListener('DOMContentLoaded', function() {
     const SPEED = 30; // pixels per second
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let offset = 0;
-    let stepSize = 0;
+    let ready = false;
     let hovering = false;
     let lastFrame = null;
 
+    // Each logo is as wide as its picture (plus the same small space either side), so widths differ
+    function firstWidth() {
+      return row.children[0].getBoundingClientRect().width;
+    }
+
     function measure() {
-      const width = row.children[0].getBoundingClientRect().width;
-      if (width <= 0) { return; } // hidden for now: keep the last measurement
-      stepSize = width;
-      // Always one logo more than fits, so no gap shows as the row moves
-      while (row.children.length * stepSize < row.clientWidth + stepSize * 2) {
+      const setWidth = logos.reduce(function(sum, logo) { return sum + logo.getBoundingClientRect().width; }, 0);
+      if (setWidth <= 0 || firstWidth() <= 0) { return; } // hidden or not loaded yet: try again later
+      ready = true;
+      // Enough copies that the row is always full, so no gap shows as it moves
+      let rounds = 0;
+      while (row.scrollWidth < row.clientWidth + setWidth && rounds++ < 20) {
         logos.forEach(function(logo) {
           const copy = logo.cloneNode(true);
           copy.alt = '';
@@ -353,13 +360,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function move(distance) {
+      if (!ready) { return; }
       offset += distance;
-      while (stepSize > 0 && offset >= stepSize) {
+      let width = firstWidth();
+      while (width > 0 && offset >= width) {
         row.appendChild(row.children[0]);
-        offset -= stepSize;
+        offset -= width;
+        width = firstWidth();
       }
       row.style.setProperty('--shift', (-offset) + 'px');
     }
+
+    logos.forEach(function(logo) { logo.addEventListener('load', measure); });
 
     function frame(now) {
       const seconds = lastFrame === null ? 0 : Math.min((now - lastFrame) / 1000, 0.05);
@@ -381,7 +393,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // With reduced motion the row changes one logo at a time, without moving
     if (reducedMotion) {
       setInterval(function() {
-        if (!hovering && !document.hidden) { move(stepSize); }
+        if (!hovering && !document.hidden && ready) { move(firstWidth()); }
       }, 3500);
     } else {
       requestAnimationFrame(frame);

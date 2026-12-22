@@ -31,10 +31,10 @@
 .mh-search-ai i { font-size: 11px; color: #c07f12; }
 .mh-search input { flex: 1 1 auto; min-width: 0; height: 100%; padding: 0 6px; background: transparent; border: 0; outline: 0; font-family: inherit; font-size: 15px; color: #15171a; }
 .mh-search-tool { flex: none; width: 34px; height: 34px; padding: 0; background: none; border: 0; border-radius: 50%; font-size: 19px; color: #15171a; cursor: pointer; }
-.mh-search-tool:hover { background: #f7f0e3; }
+.mh-search-tool:hover { background: #f1f2f3; }
 .mh-search-tool.listening { background: #c07f12; color: #fff; }
 .mh-search-go { display: flex; align-items: center; justify-content: center; flex: none; width: 62px; height: 36px; padding: 0; background: #c07f12; border: 0; border-radius: 18px; font-size: 16px; color: #fff; cursor: pointer; }
-.mh-search-go:hover { background: #a56c0c; }
+.mh-search-go:hover { background: #15171a; }
 .mh-search:focus-within { border-color: #c07f12; }
 /* The hero's own search bar (the header and results searches keep the light style above) */
 .mh-hero .mh-search { height: clamp(44px, 3.6vw, 52px); padding: 0 10px 0 12px; gap: 12px; background: rgba(28, 28, 30, .72); border: 1px solid rgba(255, 255, 255, .14); box-shadow: none; }
@@ -52,8 +52,9 @@
 .mh-hints { position: absolute; left: 10%; right: 10%; bottom: 5%; z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; font-size: clamp(11px, 1vw, 14px); color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 .mh-hints a, .mh-hints button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 4px 8px; background: none; border: 0; font-size: inherit; color: #fff; cursor: pointer; text-align: center; }
 .mh-hints > :not(:last-child)::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: rgba(255, 255, 255, .85); }
-.mh-hints a:hover, .mh-hints button:hover { color: #f4cf86; }
+.mh-hints a:hover, .mh-hints button:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .mh-hints i { font-size: 2.1em; line-height: 1; }
+.mh-hints .mh-hint-img { display: block; width: 2.1em; height: 2.1em; }
 
 /* Shortcuts: black round icons, each name curved over its circle, thin grey lines between */
 .mh-shortcuts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 22px 3% 18px; background: #fff; }
@@ -62,7 +63,7 @@
 .mh-shortcuts svg { width: 120px; height: 120px; overflow: visible; }
 .mh-shortcuts text { font-family: 'Playfair Display', Georgia, serif; font-size: 15.5px; font-weight: 700; fill: currentColor; }
 .mh-shortcut-icon { position: absolute; left: 50%; top: 72px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; background: #000; border-radius: 50%; color: #fff; font-size: 26px; transition: background .2s; }
-.mh-shortcuts a:hover .mh-shortcut-icon { background: #c07f12; }
+.mh-shortcuts a:hover .mh-shortcut-icon { background: #3d3f43; }
 
 /* Search by Category: every category in one row of white cards. On larger screens the section holds still
    while the row slides sideways as the page scrolls (home.js adds .is-scrolly and sets the height); on phones
@@ -70,7 +71,14 @@
 .mh-section { padding: 64px 4% 8px; background: #fff; }
 .mh-cats { position: relative; background: #fff; }
 .mh-cats-sticky { padding: 64px 0 40px; }
-.mh-cats.is-scrolly .mh-cats-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 24px 0; }
+.mh-cats.is-scrolly .mh-cats-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; padding: 24px 0; }
+/* While it holds still the row fills the rest of the screen: the cards (their pictures) grow to the screen height,
+   so there is no empty band above or below them on any desktop screen */
+.mh-cats.is-scrolly .mh-cats-viewport { display: flex; flex: 1 1 auto; min-height: 0; }
+.mh-cats.is-scrolly .mh-cats-track { flex: none; align-items: stretch; }
+.mh-cats.is-scrolly .mh-cat-top { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+.mh-cats.is-scrolly .mh-cat-media { flex: 1 1 auto; height: auto; min-height: 140px; }
+.mh-cats.is-scrolly .mh-cat ul { flex: none; min-height: 108px; } /* room for 4 links, so every title lines up */
 /* Section headings centred like Why Choose Us; the progress bar / View All link stays on the right */
 .mh-cats-head, .mh-arrivals-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; text-align: center; }
 .mh-cats-head > div:first-child, .mh-arrivals-head > div:first-child { grid-column: 2; }
@@ -114,18 +122,19 @@
 .mh-track > * { transform: translateX(var(--shift)); }
 .mh-product { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 14px 13px 11px; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(40, 30, 10, .1); }
 .mh-save { position: absolute; top: 8px; right: 9px; z-index: 2; width: 28px; height: 28px; padding: 0; background: none; border: 0; font-size: 16px; color: #15171a; cursor: pointer; }
-.mh-save:hover, .mh-save.saved { color: #b9770f; }
+.mh-save.saved { color: #b9770f; }
+.mh-save:hover { color: #15171a; }
 .mh-save:focus-visible, .mh-save-close:focus-visible, .mh-save-row button:focus-visible, .mh-save-new button:focus-visible { outline: 2px solid #c07f12; outline-offset: 2px; }
 .mh-product-image { display: flex; align-items: center; justify-content: center; height: 92px; margin-bottom: 7px; }
 .mh-product-image img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
 .mh-product-blank { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #f6f3ee; border-radius: 4px; font-size: 28px; color: #b9b2a6; }
 .mh-product-name { display: -webkit-box; min-height: 32px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: #15171a; }
-.mh-product-name:hover { color: #9a6b16; }
+.mh-product-name:hover { color: #15171a; }
 /* The whole card opens the product: the name link stretches over the card (the save button stays on top) */
 .mh-product-name::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .mh-product { transition: box-shadow .15s; }
 .mh-product:hover, body.mtg-boxed .mh-results .mh-product:hover { box-shadow: 0 6px 18px rgba(30, 20, 5, .12); }
-.mh-product:hover .mh-product-name { color: #9a6b16; }
+.mh-product:hover .mh-product-name { color: #15171a; }
 .mh-product:has(.mh-product-name:focus-visible) { outline: 2px solid #c07f12; outline-offset: 2px; }
 .mh-product-name:focus-visible { outline: none; }
 .mh-product-sku { margin-top: 2px; font-size: 11.5px; color: #6a6e75; }
@@ -137,7 +146,9 @@
 .mh-arrivals .mh-product { padding: 0 0 18px; border: 1px solid #e6e6e6; border-radius: 6px; box-shadow: none; transition: border-color .15s, translate .15s; }
 /* The lift uses translate, not transform: the slider moves each card with transform (home.js) */
 .mh-arrivals .mh-product:hover { border-color: #15171a; box-shadow: none; translate: 0 -3px; }
-.mh-arrivals .mh-product-image { height: 210px; margin-bottom: 16px; padding: 22px; background: #f4f4f4; border-radius: 5px 5px 0 0; }
+.mh-arrivals .mh-product-image { height: auto; aspect-ratio: 1.06; margin-bottom: 16px; padding: 0; overflow: hidden; background: #f4f4f4; border-radius: 5px 5px 0 0; }
+/* The picture fills the top of the card, edge to edge, as on the New Arrivals / category pages */
+.mh-arrivals .mh-product-image img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
 .mh-arrivals .mh-product-blank { background: none; }
 .mh-arrivals .mh-product-name, .mh-arrivals .mh-product-sku, .mh-arrivals .mh-product-price, .mh-arrivals .mh-product-foot { margin-left: 18px; margin-right: 18px; }
 .mh-arrivals .mh-product-name { min-height: 38px; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
@@ -161,14 +172,14 @@
 
 /* Brands and clients: a calm grey band, logos in grey until hovered */
 .mh-logos { display: grid; grid-template-columns: 1fr 1fr; margin-top: 56px; padding: 52px 4% 56px; background: #f4f4f4; }
-.mh-logos > div { padding: 0 2%; }
+.mh-logos > div { min-width: 0; padding: 0 2%; }
 .mh-logos > div:first-child { padding: 0 4% 0 0; border-right: 1px solid #d4d4d4; }
 .mh-logos > div:last-child { padding: 0 0 0 4%; }
 .mh-logos .mh-title { font-size: 24px; }
 .mh-logos-single { grid-template-columns: minmax(0, 1fr); }
 .mh-logos.mh-logos-single > div { padding: 0; border-right: 0; }
-.mh-logo-row { --shift: 0px; display: grid; grid-auto-flow: column; grid-auto-columns: 20%; overflow: hidden; align-items: center; margin-top: 26px; padding: 6px 0; }
-.mh-logo-row img { display: block; width: 100%; height: 38px; transform: translateX(var(--shift)); padding: 0 10px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: .7; transition: opacity .2s, filter .2s; }
+.mh-logo-row { --shift: 0px; display: flex; min-width: 0; overflow: hidden; align-items: center; margin-top: 26px; padding: 6px 0; }
+.mh-logo-row img { display: block; flex: none; width: auto; max-width: 160px; height: 38px; transform: translateX(var(--shift)); padding: 0 14px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: .7; transition: opacity .2s, filter .2s; }
 .mh-logo-row img:hover { filter: none; opacity: 1; }
 
 /* Why choose us: three points either side of a picture, black round icons like the shortcuts under the hero */
@@ -263,7 +274,7 @@
 .mh-save-note { margin: 8px 0; font-size: 14px; color: #5d6168; }
 .mh-save-row { position: relative; flex: none; }
 .mh-save-row button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 9px 12px; background: #fff; border: 1px solid #d7d9dc; border-radius: 6px; font-family: inherit; text-align: left; cursor: pointer; }
-.mh-save-row button:hover:not(:disabled) { border-color: #b98a35; }
+.mh-save-row button:hover:not(:disabled) { border-color: #15171a; }
 .mh-save-row button:disabled { cursor: default; }
 .mh-save-name { min-width: 0; font-size: 14px; font-weight: 700; color: #15171a; overflow-wrap: anywhere; }
 .mh-save-name small { display: block; font-size: 12px; font-weight: 400; color: #6a6e75; }
@@ -310,12 +321,12 @@
 .mh-no-results-picks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; max-width: 620px; margin-bottom: 26px; }
 .mh-no-results-picks span { width: 100%; margin-bottom: 2px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8a8d93; }
 .mh-no-results-picks a { padding: 7px 16px; border: 1px solid #e3d7c0; border-radius: 18px; background: #fffaf0; font-size: 14px; font-weight: 600; color: #15171a; }
-.mh-no-results-picks a:hover, .mh-no-results-picks a:focus-visible { border-color: #b9770f; color: #9a6110; }
+.mh-no-results-picks a:hover, .mh-no-results-picks a:focus-visible { border-color: #15171a; color: #15171a; }
 .mh-no-results-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .mh-no-results-actions a { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px; border: 1.5px solid #15171a; border-radius: 22px; font-size: 14.5px; font-weight: 700; color: #15171a; }
 .mh-no-results-actions a:hover { background: #15171a; color: #fff; }
 .mh-no-results-actions a.primary { border-color: #c07f12; background: #c07f12; color: #fff; }
-.mh-no-results-actions a.primary:hover { border-color: #a56c0c; background: #a56c0c; }
+.mh-no-results-actions a.primary:hover { border-color: #15171a; background: #15171a; }
 /* Search filters: a row of dropdowns above the results */
 /* Search results span the full width: five cards a row on wide screens, so they're not oversized */
 @media (min-width: 1200px) { .sr-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -409,9 +420,9 @@
   .mh-carousel { padding: 0; }
   .mh-arrow { display: none; }
   .mh-track { grid-auto-columns: 68%; gap: 14px; }
-  .mh-arrivals .mh-product-image { height: 170px; }
+  .mh-arrivals .mh-product-image { height: auto; }
   .mh-logos { margin-top: 40px; padding: 40px 16px; }
-  .mh-logo-row { grid-auto-columns: 30%; margin-top: 18px; }
+  .mh-logo-row { margin-top: 18px; }
   .mh-logo-row img { height: 32px; padding: 0 8px; }
   .mh-why-inner { padding: 40px 16px 44px; }
   .mh-why-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 26px; }
