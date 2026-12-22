@@ -3,17 +3,18 @@
 # Runs inside the cloned repository directory on every
 # "Deploy HEAD Commit" action.
 #
-# One file serves both sites; the clone's folder name picks where the code goes:
-#   clone folder "mtg-live"  -> /home/morethangiftz/morethangiftz.com       (live, branch main)
-#   any other clone folder   -> /home/morethangiftz/beta.morethangiftz.com  (beta, for testing)
-# Each domain's document root must point to DEPLOYPATH/public, and DEPLOYPATH must already
-# exist with its own .env in it (the deploy never copies or overwrites .env).
+# The branch checked out in the cPanel clone picks where the code goes:
+#   main (or a clone folder named "mtg-live") -> /home/morethangiftz/public_html            (live: morethangiftz.com)
+#   any other branch                          -> /home/morethangiftz/beta.morethangiftz.com (beta, for testing)
+# DEPLOYPATH must already exist with its own .env in it (the deploy never copies or overwrites .env).
+# The root .htaccess on the server is left as it is: cPanel keeps the site's PHP version there.
 deployment:
   tasks:
-    - if [ "$(basename "$PWD")" = "mtg-live" ]; then export DEPLOYPATH=/home/morethangiftz/morethangiftz.com; else export DEPLOYPATH=/home/morethangiftz/beta.morethangiftz.com; fi
+    - export DEPLOYBRANCH="$(git rev-parse --abbrev-ref HEAD)"
+    - if [ "$DEPLOYBRANCH" = "main" ] || [ "$(basename "$PWD")" = "mtg-live" ]; then export DEPLOYPATH=/home/morethangiftz/public_html; else export DEPLOYPATH=/home/morethangiftz/beta.morethangiftz.com; fi
+    - echo "Deploying branch $DEPLOYBRANCH to $DEPLOYPATH"
     # Stop here if the target folder or its .env is missing, so files are never copied to the wrong place
-    - test -n "$DEPLOYPATH" && test -d "$DEPLOYPATH" && test -f "$DEPLOYPATH/.env"
-    - /usr/bin/rsync -av --exclude='.git/' --exclude='.cpanel.yml' --exclude='.env' --exclude='.env.backup' --exclude='.gitignore' --exclude='node_modules/' --exclude='public/upload/' --exclude='public/uploads/' --exclude='storage/framework/cache/data/' --exclude='log_laravel/' $PWD/ $DEPLOYPATH/
+    - test -n "$DEPLOYPATH" && test -d "$DEPLOYPATH" && test -f "$DEPLOYPATH/.env" && /usr/bin/rsync -av --exclude='.git/' --exclude='.cpanel.yml' --exclude='.env' --exclude='.env.backup' --exclude='.gitignore' --exclude='/.htaccess' --exclude='node_modules/' --exclude='public/upload/' --exclude='public/uploads/' --exclude='storage/framework/cache/data/' --exclude='log_laravel/' $PWD/ $DEPLOYPATH/
     - /usr/bin/find $DEPLOYPATH -type d -exec chmod 755 {} \;
     - /usr/bin/find $DEPLOYPATH -type f -exec chmod 644 {} \;
     - /bin/chmod -R 775 $DEPLOYPATH/storage $DEPLOYPATH/bootstrap/cache
