@@ -844,7 +844,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
                     <a href="javascript:void(0);" id="add_tier_row" class="btn btn-purple btn-sm waves-effect waves-light">Add Tier</a>
 
-                    <p style="color:blue;margin-top:10px;">Leave Max Qty blank on the last tier so it covers every larger order. Tiers must follow on from each other, with no gaps or overlaps. Type a margin % or a price, and the other fills in (price = Cost Price + margin).</p>
+                    <p class="tier-tip" style="margin-top:10px;margin-bottom:0;padding:8px 12px;background:#f4f6f9;border-left:3px solid #9aa4b2;border-radius:4px;color:#5d6168;font-size:13px;line-height:1.5;"><i class="fa fa-info-circle" aria-hidden="true"></i> <strong>Tip:</strong> Leave Max Qty blank on the last tier so it covers every larger order. Tiers must follow on from each other, with no gaps or overlaps. Type a margin % or a price, and the other fills in (price = Cost Price + margin).</p>
 
                   </div>
 
