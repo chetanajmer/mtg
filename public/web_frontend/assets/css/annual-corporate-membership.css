@@ -36,7 +36,7 @@
 /* --plans = number of plan cards (set in the view, max 4); fewer cards stay centred */
 .membership-wrapper .grid{display:grid;grid-template-columns:repeat(var(--plans,3),minmax(0,1fr));gap:15px;max-width:calc(var(--plans,3) * 400px);margin-left:auto;margin-right:auto;text-align:left}
 .membership-wrapper .plan{position:relative;padding:14px 16px 18px;background:#fff;border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.membership-wrapper .plan:hover{border-color:var(--gold)}
+.membership-wrapper .plan:hover{border-color:#15171a}
 .membership-wrapper .plan.selected{border:2px solid var(--gold) !important;background:linear-gradient(180deg,#fffdf9 0,#fff 100%) !important;box-shadow:0 2px 6px rgba(120,85,20,.12)}
 .membership-wrapper .plan.gold{border-color:#d6ad63;background:linear-gradient(180deg,#fffdf9 0,#fff 100%)}
 .membership-wrapper .badge{position:absolute;top:-11px;left:50%;padding:4px 14px;background:var(--gold-text);border-radius:4px;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1px;white-space:nowrap;transform:translateX(-50%);pointer-events:none}

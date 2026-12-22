@@ -137,8 +137,8 @@
 }
 
 .occasion-card:hover {
-  border-color: #c78113;
-  box-shadow: 0 4px 12px rgba(199, 129, 19, 0.15);
+  border-color: #15171a;
+  box-shadow: 0 4px 12px rgba(21, 23, 26, 0.12);
 }
 
 .occasion-card.active {
@@ -257,7 +257,7 @@
 }
 
 .preference-chip:hover {
-  border-color: #c78113;
+  border-color: #15171a;
 }
 
 .preference-chip.active {
@@ -474,7 +474,7 @@
 }
 
 .btn-select-bundle.btn-gold:hover {
-  background: #a86b0e;
+  background: #15171a;
 }
 
 .bundle-right {

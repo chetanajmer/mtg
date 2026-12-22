@@ -63,12 +63,7 @@
           @include('web_frontend.partials.category-product-card')
         @endforeach
       </div>
-      @if($products->hasPages())
-      <div class="mh-pagination">
-        @if($products->previousPageUrl())<a href="{{ $products->previousPageUrl() }}"><i class="bi bi-arrow-left"></i> Previous</a>@endif
-        @if($products->nextPageUrl())<a href="{{ $products->nextPageUrl() }}">Next <i class="bi bi-arrow-right"></i></a>@endif
-      </div>
-      @endif
+      @include('web_frontend.partials.pagination', ['paginator' => $products])
     @elseif($anyFilter)
       <div class="mh-no-results">
         <span class="mh-no-results-icon"><i class="bi bi-funnel"></i></span>

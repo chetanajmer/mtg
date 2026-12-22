@@ -6,7 +6,7 @@
 @endsection
 
 @section('content')
-<main id="homePage">
+<main id="homePage" class="mh-home">
 
   <section class="mh-hero">
     <div class="mh-hero-center">
@@ -24,7 +24,7 @@
     <div class="mh-hints">
       <button type="button" data-focus-search><i class="bi bi-translate"></i> Search in any Language</button>
       <button type="button" data-soon="Searching with a picture arrives with our AI search."><i class="bi bi-camera"></i> Search with Product Pics</button>
-      <a href="{{ route('planner.index') }}"><i class="bi bi-coin"></i> Search with your Budget</a>
+      <a href="{{ route('planner.index') }}"><img class="mh-hint-img" src="{{ asset('web_frontend/assets/images/home/icon-budget-dirham.png') }}" width="27" height="27" alt="" aria-hidden="true"> Search with your Budget</a>
       <a href="{{ $ordersUrl }}"><i class="bi bi-boxes"></i> Track your Order with Invoice no.</a>
     </div>
   </section>

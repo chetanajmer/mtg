@@ -58,7 +58,7 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 .shop-tools form { margin: 0; }
 .shop-tools a, .shop-tools label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; color: #15171a; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .shop-tools i { font-size: 16px; line-height: 1; color: #9a6b16; }
-.shop-tools a:hover, .shop-tools label:hover, .shop-tools a:focus-visible, .shop-tools label:focus-within { color: #9a6b16; }
+.shop-tools a:hover, .shop-tools label:hover, .shop-tools a:focus-visible, .shop-tools label:focus-within { color: #15171a; }
 .shop-tools label.is-busy { opacity: .6; pointer-events: none; }
 .shop-tools-error { flex: 1 0 100%; margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #b42318; text-align: right; }
 @media (max-width: 767px) {

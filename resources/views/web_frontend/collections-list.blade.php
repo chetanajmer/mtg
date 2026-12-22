@@ -116,11 +116,7 @@
         <p>Press Enter to search all your collections.</p>
       </div>
 
-      @if($collections->hasPages())
-      <div class="pagination">
-        {{ $collections->links() }}
-      </div>
-      @endif
+      @include('web_frontend.partials.pagination', ['paginator' => $collections])
     @elseif($search !== '')
       <div class="empty-state">
         <i class="bi bi-search"></i>

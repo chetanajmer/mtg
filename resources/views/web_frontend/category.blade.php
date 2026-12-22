@@ -142,19 +142,7 @@
         </div>
       @endif
 
-      @if($products->lastPage() > 1)
-        <nav class="cp-pages" aria-label="Pages">
-          <a class="{{ $products->onFirstPage() ? 'disabled' : '' }}" href="{{ $products->previousPageUrl() ?: '#' }}" aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
-          @foreach($pageLinks as $link)
-            @if($link === '...')
-              <span>…</span>
-            @else
-              <a class="{{ $link === $products->currentPage() ? 'active' : '' }}" href="{{ $products->url($link) }}" @if($link === $products->currentPage()) aria-current="page" @endif>{{ $link }}</a>
-            @endif
-          @endforeach
-          <a class="{{ $products->hasMorePages() ? '' : 'disabled' }}" href="{{ $products->nextPageUrl() ?: '#' }}" aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-        </nav>
-      @endif
+      @include('web_frontend.partials.pagination', ['paginator' => $products])
     </section>
   </div>
 

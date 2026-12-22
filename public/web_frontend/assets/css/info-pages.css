@@ -25,9 +25,9 @@
 
 /* Buttons */
 .ip-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; font-size: 14px; font-weight: 700; color: #fff; background: var(--ink); border: 1px solid var(--ink); text-decoration: none; transition: background .2s, color .2s; }
-.ip-btn:hover { color: #fff; background: var(--gold-dark); border-color: var(--gold-dark); }
+.ip-btn:hover { color: #fff; background: #3d3f43; border-color: #3d3f43; }
 .ip-btn.is-gold { background: var(--gold); border-color: var(--gold); }
-.ip-btn.is-gold:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+.ip-btn.is-gold:hover { background: var(--ink); border-color: var(--ink); }
 .ip-btn.is-ghost { color: var(--ink); background: #fff; border-color: var(--line); }
 .ip-btn.is-ghost:hover { color: var(--ink); border-color: var(--ink); background: #fff; }
 .ip-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -35,7 +35,7 @@
 /* Cards grid */
 .ip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .ip-card { display: flex; flex-direction: column; padding: 22px; background: #fff; border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s, transform .2s; }
-.ip-card:hover { border-color: var(--gold); box-shadow: 0 12px 28px rgba(21, 23, 26, .08); transform: translateY(-2px); }
+.ip-card:hover { border-color: var(--ink); box-shadow: 0 12px 28px rgba(21, 23, 26, .08); transform: translateY(-2px); }
 .ip-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
 .ip-card p { margin: 0; font-size: 14px; line-height: 1.65; color: #4a5059; }
 .ip-icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 14px; font-size: 21px; color: var(--gold); background: var(--cream); border-radius: 50%; }
@@ -69,7 +69,7 @@
 .ip-faq-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
 .ip-faq-nav { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 4px; }
 .ip-faq-nav a { padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; background: #fafafa; }
-.ip-faq-nav a:hover { border-left-color: var(--gold); background: var(--cream); color: var(--ink); }
+.ip-faq-nav a:hover { border-left-color: var(--ink); background: #f5f5f6; color: var(--ink); }
 .ip-faq-group { margin-bottom: 30px; scroll-margin-top: 110px; }
 .ip-faq-group h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 21px; font-weight: 800; }
 .ip-faq-group h2 i { color: var(--gold); }
@@ -88,7 +88,7 @@
 /* Contact strip */
 .ip-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .ip-contact a, .ip-contact div { display: flex; align-items: center; gap: 12px; padding: 16px 18px; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); }
-.ip-contact a:hover { border-color: var(--gold); color: var(--ink); }
+.ip-contact a:hover { border-color: var(--ink); color: var(--ink); }
 .ip-contact i { font-size: 22px; color: var(--gold); }
 .ip-contact small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .ip-contact span { display: block; font-size: 15px; font-weight: 700; word-break: break-word; }
@@ -100,7 +100,7 @@
 .ip-policy-toc ol { margin: 0; padding-left: 18px; }
 .ip-policy-toc li { margin: 6px 0; font-size: 13.5px; }
 .ip-policy-toc a { color: var(--ink); text-decoration: none; }
-.ip-policy-toc a:hover { color: var(--gold-dark); }
+.ip-policy-toc a:hover { color: var(--ink); }
 .ip-policy section { margin-bottom: 30px; scroll-margin-top: 110px; }
 .ip-policy h2 { margin: 0 0 12px; padding-bottom: 8px; font-size: 21px; font-weight: 800; border-bottom: 2px solid var(--cream); }
 .ip-policy p, .ip-policy li { font-size: 15px; line-height: 1.8; color: #3b4048; }

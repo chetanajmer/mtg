@@ -24,11 +24,11 @@
       <div class="mh-supplies">
         <span>Supplies to:</span>
         <ul>
-          @foreach($supplyCountries->take(10) as $country)
+          @foreach($supplyCountries->take(12) as $country)
             <li><img src="{{ $country->flagUrl() }}" alt="{{ $country->name }}" title="{{ $country->name }}" width="18" height="18"></li>
           @endforeach
-          @if($supplyCountries->count() > 10)
-            <li class="mh-supplies-more" title="{{ $supplyCountries->slice(10)->pluck('name')->implode(', ') }}">+{{ $supplyCountries->count() - 10 }}</li>
+          @if($supplyCountries->count() > 12)
+            <li class="mh-supplies-more" title="{{ $supplyCountries->slice(12)->pluck('name')->implode(', ') }}">+{{ $supplyCountries->count() - 12 }}</li>
           @endif
         </ul>
       </div>

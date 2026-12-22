@@ -56,6 +56,35 @@ class HomeCategoryCard extends Model
     }
 
     /**
+     * Same as pictureFor, but when there is none it borrows one: a picture of one of the category's products,
+     * then of one of its subcategories, then the category banner. Null only when none of those has a file.
+     */
+    public static function pictureOrFallback($card, $category)
+    {
+        if ($picture = self::pictureFor($card, $category)) {
+            return $picture;
+        }
+        $products = Product::where('category', $category->id)->where('is_active', 'online')->orderBy('ranking')->orderBy('id')
+            ->take(10)->get(['id', 'brand', 'thumbnail', 'image1', 'bulk_image']);
+        foreach ($products as $product) {
+            if ($picture = $product->imageUrl()) {
+                return $picture;
+            }
+        }
+        $files = Subcategory::where('catid', $category->id)->where('is_active', 'online')->orderBy('ranking')->orderBy('id')
+            ->pluck('image1')->filter()->map(function ($file) { return 'upload/subcategory/' . $file; });
+        if (!empty($category->bannerimage)) {
+            $files->push('upload/category/' . $category->bannerimage);
+        }
+        foreach ($files as $file) {
+            if (is_file(public_path($file))) {
+                return asset(dirname($file) . '/' . rawurlencode(basename($file)));
+            }
+        }
+        return null;
+    }
+
+    /**
      * Every online category, for the homepage's Search by Category slider. Categories with a card come first
      * in the cards' order and use the card's picture, title and links; a card switched off hides its category.
      * The rest follow in the Categories order, with no picture (the page shows a plain panel) and their first
@@ -64,11 +93,8 @@ class HomeCategoryCard extends Model
      */
     public static function forHome()
     {
-        $categories = Category::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['id', 'catname', 'slug', 'image1', 'featured']);
-        // Categories switched to Featured in the admin (Categories list) are the ones shown; with none switched on, all are
-        if ($categories->contains('featured', 'online')) {
-            $categories = $categories->where('featured', 'online')->values();
-        }
+        // Every online category is shown (the owner asked for all of them, not only the Featured ones)
+        $categories = Category::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['id', 'catname', 'slug', 'image1', 'bannerimage']);
         $cards = self::ordered()->get()->keyBy('category_id');
         $subcategories = Subcategory::where('is_active', 'online')->whereIn('catid', $categories->pluck('id')->all())
             ->orderBy('ranking')->orderBy('id')->get(['id', 'catid', 'catname', 'slug'])->groupBy('catid');
@@ -88,7 +114,7 @@ class HomeCategoryCard extends Model
                     : $own;
                 return [
                     'title' => ($card ? $card->title : null) ?: $category->catname,
-                    'image' => self::pictureFor($card, $category),
+                    'image' => self::pictureOrFallback($card, $category),
                     'url' => url('category/' . $category->slug),
                     'links' => $links->take(self::MAX_LINKS)->map(function ($sub) {
                         return ['label' => $sub->catname, 'url' => url('subcategory/' . $sub->slug)];
