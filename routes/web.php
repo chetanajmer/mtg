@@ -64,6 +64,7 @@ use App\Http\Controllers\Frontend\CorporateEmployeeController;
 use App\Http\Controllers\Frontend\StoreCategoryController;
 use App\Http\Controllers\Frontend\StoreBrandController;
 use App\Http\Controllers\Frontend\FiltersController;
+use App\Http\Controllers\Frontend\ResizedImageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -76,6 +77,11 @@ use App\Http\Controllers\Frontend\FiltersController;
 | CORS is handled by config/cors.php, not by header() calls here.
 |
 */
+
+// Smaller WebP copies of pictures, made on the first visit and then sent by the web server itself (App\Services\ResizedImage)
+Route::get('upload/_r/{width}/{version}/{path}', [ResizedImageController::class, 'show'])
+    ->where(['width' => '[0-9]+', 'version' => '[0-9a-z]+', 'path' => '.+\.webp'])
+    ->name('resized-image');
 
 Route::any('500', [HomepageController::class, 'servererror'])->name('servererror');
 Route::any('404', [HomepageController::class, 'fileerror'])->name('fileerror');
@@ -276,6 +282,7 @@ Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/add', [CartController::class, 'addItem'])->name('cart.add');
 Route::post('/cart/add-bundle', [CartController::class, 'addBundle'])->name('cart.add-bundle')->middleware('throttle:30,1');
 Route::post('/cart/item/{id}', [CartController::class, 'updateItem'])->name('cart.update-item');
+Route::post('/cart/item/{id}/color', [CartController::class, 'updateOptions'])->name('cart.update-color')->middleware('throttle:60,1');
 Route::delete('/cart/item/{id}', [CartController::class, 'removeItem'])->name('cart.remove-item');
 Route::delete('/cart/clear', [CartController::class, 'clearCart'])->name('cart.clear');
 Route::post('/cart/send-enquiry', [CartController::class, 'sendEnquiry'])->name('cart.send-enquiry');

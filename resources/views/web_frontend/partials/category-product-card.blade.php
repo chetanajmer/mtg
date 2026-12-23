@@ -10,7 +10,7 @@
   <button type="button" class="cp-heart" data-save-collection="{{ $product->id }}" data-quantity="{{ $moq }}" data-name="{{ $product->name }}" aria-label="Save {{ $product->name }} to a collection" title="Save to a collection"><i class="bi bi-bookmark" aria-hidden="true"></i></button>
   <a class="cp-card-image" href="{{ route('web.product', $product->slug) }}" aria-label="{{ $product->name }}">
     @if($image)
-      <img src="{{ $image }}" alt="{{ $product->name }}" loading="lazy">
+      <img src="{{ resized_image_url($image, 400) }}" alt="{{ $product->name }}" loading="lazy">
     @else
       <i class="bi bi-gift" aria-hidden="true"></i>
     @endif

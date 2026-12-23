@@ -102,7 +102,7 @@
                   $mainImage = asset('upload/product/product-main.jpg');
                 }
               @endphp
-              <img id="mainProductImage" src="{{ $mainImage }}" alt="{{ $product->name }}">
+              <img id="mainProductImage" src="{{ resized_image_url($mainImage, 1200) }}" alt="{{ $product->name }}">
               <button class="gallery-arrow arrow-right" data-gallery="next" aria-label="Next image">
                 <i class="bi bi-chevron-right"></i>
               </button>
@@ -236,8 +236,8 @@
                 $images = array_unique($images);
               @endphp
               @foreach($images as $index => $img)
-              <button class="thumb {{ $index == 0 ? 'active' : '' }}" data-image="{{ $img }}">
-                <img src="{{ $img }}" alt="{{ $product->name }}">
+              <button class="thumb {{ $index == 0 ? 'active' : '' }}" data-image="{{ resized_image_url($img, 1200) }}">
+                <img src="{{ resized_image_url($img, 160) }}" loading="lazy" alt="{{ $product->name }}">
               </button>
               @endforeach
             </div>

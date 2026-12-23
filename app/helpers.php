@@ -89,4 +89,12 @@ function staff_email()
 		return config('mail.staff_address')
 			?: optional(\Illuminate\Support\Facades\DB::table('header_settings')->where('id', 1)->first())->headeremail;
 }
-?>
+
+/**
+ * A smaller WebP copy of one of the site's pictures, at most $width pixels wide (App\Services\ResizedImage).
+ * Other addresses come back unchanged.
+ */
+function resized_image_url($url, $width)
+{
+    return \App\Services\ResizedImage::url($url, $width);
+}

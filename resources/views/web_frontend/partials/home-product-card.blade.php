@@ -11,7 +11,7 @@
   <button type="button" class="mh-save" data-save-collection="{{ $product->id }}" data-quantity="{{ $moq }}" data-name="{{ $product->name }}" aria-label="Save {{ $product->name }} to a collection" title="Save to Collection"><i class="bi bi-bookmark"></i></button>
   <a href="{{ route('web.product', $product->slug) }}" class="mh-product-image">
     @if($image)
-      <img src="{{ $image }}" alt="{{ $product->name }}" loading="lazy">
+      <img src="{{ resized_image_url($image, 400) }}" alt="{{ $product->name }}" loading="lazy">
     @else
       <span class="mh-product-blank"><i class="bi bi-gift"></i></span>
     @endif

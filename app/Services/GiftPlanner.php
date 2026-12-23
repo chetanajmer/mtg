@@ -287,7 +287,7 @@ class GiftPlanner
             'quantity' => $candidate['quantity'],
             'total' => round($candidate['price'] * $candidate['quantity'], 2),
             'moq' => $product->minOrderQuantity(),
-            'image' => $product->imageUrl(),
+            'image' => resized_image_url($product->imageUrl(), 400),
             'url' => route('web.product', $product->slug),
         ];
     }

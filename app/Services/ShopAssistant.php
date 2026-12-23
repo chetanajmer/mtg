@@ -256,7 +256,7 @@ PROMPT;
                 'sku' => $product->modelno,
                 'moq' => $moq,
                 'price' => number_format($product->priceForQuantity($moq), 2),
-                'image' => $product->imageUrl(),
+                'image' => resized_image_url($product->imageUrl(), 400),
                 'url' => route('web.product', $product->slug),
             ];
         })->values()->all();

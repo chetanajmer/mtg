@@ -33,7 +33,7 @@
     <a href="/corporate-account-settings"><i class="bi bi-gear"></i>Account Settings</a>
     <a href="{{ route('corporate.logout') }}" style="color: #dc3545;"><i class="bi bi-box-arrow-right"></i>Logout</a>
   </nav>
-  <div class="help"><i class="bi bi-headset"></i><div><strong>Need Help?</strong><p>Your dedicated account manager is here.</p></div><a class="outline full help-link" href="mailto:info@morethangiftz.com?subject=Help%20with%20my%20account">Contact Us <i class="bi bi-arrow-right"></i></a><a class="help-call" href="tel:+971557863450"><i class="bi bi-telephone"></i> +971 55 786 3450</a></div>
+  <div class="help"><i class="bi bi-headset"></i><div><strong>Need Help?</strong><p>Your dedicated account manager is here.</p></div><a class="outline full help-link" href="mailto:{{ config('company.email') }}?subject=Help%20with%20my%20account">Contact Us <i class="bi bi-arrow-right"></i></a><a class="help-call" href="tel:+971557863450"><i class="bi bi-telephone"></i> +971 55 786 3450</a></div>
 </aside>
 
 <main class="content">
@@ -106,7 +106,7 @@
               <tr class="cd-row {{ $row->available ? '' : 'gone' }}" id="item-{{ $row->item->id }}">
                 <td data-label="Product">
                   <div class="cd-product">
-                    <span class="cd-thumb">@if($row->image)<img src="{{ $row->image }}" alt="" loading="lazy" onerror="this.remove()">@endif<i class="bi bi-gift"></i></span>
+                    <span class="cd-thumb">@if($row->image)<img src="{{ resized_image_url($row->image, 240) }}" alt="" loading="lazy" onerror="this.remove()">@endif<i class="bi bi-gift"></i></span>
                     <span>
                       <a href="{{ route('web.product', $row->product->slug) }}" class="cd-name">{{ $row->product->name }}</a>
                       @if(!$row->available)<small class="cd-warn">Not available at the moment; skipped when you request a quote.</small>@endif

@@ -138,7 +138,20 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-footer-col a { font-size: 14.5px; }
   .mh-footer-contact li { font-size: 16px; }
 }
-@media (max-width: 991px) {
+/* Between 1200 and 1549px the centred logo box leaves less room: the menu items sit closer so none goes under it */
+@media (min-width: 1400px) and (max-width: 1549px) {
+  .mh-nav-side, .mh-nav-right { gap: 30px; }
+}
+@media (min-width: 1300px) and (max-width: 1399px) {
+  .mh-nav-side, .mh-nav-right { gap: 22px; }
+}
+@media (min-width: 1200px) and (max-width: 1299px) {
+  .mh-nav { font-size: 13.5px; }
+  .mh-nav-side, .mh-nav-right { gap: 15px; }
+  .mh-categories summary { font-size: 18px; gap: 10px; }
+}
+/* Up to 1199px the logo sits at the left and the menu scrolls sideways: a centred logo would cover menu items */
+@media (max-width: 1199px) {
   .mh-supplies, .mh-offer { display: none; }
   .mh-main { flex-wrap: wrap; justify-content: flex-end; min-height: 0; padding: 10px 16px 6px 132px; }
   .mh-links { order: 2; width: 100%; padding: 10px 0 4px; overflow-x: auto; scrollbar-width: none; }
@@ -150,6 +163,8 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-nav::-webkit-scrollbar { display: none; }
   .mh-categories { position: static; }
   .mh-categories-list { position: fixed; top: auto; left: 16px; right: 16px; width: auto; }
+}
+@media (max-width: 991px) {
   .mh-footer { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 40px 24px; }
 }
 @media (max-width: 767px) {

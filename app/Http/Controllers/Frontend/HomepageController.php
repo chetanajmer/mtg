@@ -821,7 +821,7 @@ class HomepageController extends Controller
 			});
 		} catch (\Throwable $e) {
 			\Log::error('Contact form email to staff failed: ' . $e->getMessage());
-			return Redirect::back()->withInput()->with('error', 'Sorry, we could not send your message just now. Please email us at info@morethangiftz.com or call +971 55 786 3450.');
+			return Redirect::back()->withInput()->with('error', 'Sorry, we could not send your message just now. Please email us at ' . config('company.contact_email') . ' or call +971 55 786 3450.');
 		}
 
 		try {

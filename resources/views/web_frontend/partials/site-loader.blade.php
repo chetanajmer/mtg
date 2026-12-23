@@ -39,7 +39,7 @@
 <div id="mtgLoader" hidden>
   <div class="mtg-loader-back"></div>
   <div class="mtg-loader-art">
-    <img src="{{ asset('web_frontend/assets/images/home/logo.png') }}" alt="More Than Giftz. It's an experience." width="520" height="475">
+    <img src="{{ resized_image_url(asset('web_frontend/assets/images/home/logo.png'), 640) }}" alt="More Than Giftz. It's an experience." width="520" height="475">
     <svg viewBox="0 0 520 475" aria-hidden="true" focusable="false">
       <g class="mtg-loader-boxes">
       <path class="mtg-white" style="--i:0" d="M182 205V375H338V205"/>

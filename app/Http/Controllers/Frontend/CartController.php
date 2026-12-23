@@ -61,6 +61,7 @@ class CartController extends Controller
             // The product's own main image (thumbnail / image1 / bulk image / MidOcean URL), or null if it has none.
             // Set after the save above: it is for display only and has no column.
             $item->image_url = $product ? $product->imageUrl() : null;
+            $item->discount_percent = $product ? $product->discountPercent() : 0;
         }
 
         return $items;
@@ -110,12 +111,26 @@ class CartController extends Controller
     /**
      * Sub total, delivery, VAT (on goods and delivery) and total
      */
-    private function cartTotals($subtotal, $emirate)
+    private function cartTotals($subtotal, $emirate, $discount = 0)
     {
         $shipping = $this->shippingFor($emirate);
-        $tax = round(($subtotal + $shipping) * $this->taxRate(), 2);
+        $discount = round(min($discount, $subtotal), 2);
+        $tax = round(($subtotal - $discount + $shipping) * $this->taxRate(), 2);
 
-        return [round($subtotal, 2), $shipping, $tax, round($subtotal + $shipping + $tax, 2)];
+        return [round($subtotal, 2), $shipping, $tax, round($subtotal - $discount + $shipping + $tax, 2), $discount];
+    }
+
+    /**
+     * The product discounts (Discount % set in the admin) on these cart lines, in AED
+     */
+    private function cartDiscount($items)
+    {
+        $percents = Product::whereIn('id', $items->pluck('product_id'))->pluck('discount_percent', 'id');
+
+        return round($items->sum(function ($item) use ($percents) {
+            $percent = min(100, max(0, (float) ($percents[$item->product_id] ?? 0)));
+            return round($item->price * $item->quantity * $percent / 100, 2);
+        }), 2);
     }
 
     public function index(Request $request)
@@ -130,7 +145,7 @@ class CartController extends Controller
         });
         $deliveryCharges = self::DELIVERY_CHARGES;
         $emirate = $this->deliveryEmirate($request->old('delivery_emirate'), $user);
-        [$subtotal, $shipping, $tax, $total] = $this->cartTotals($subtotal, $emirate);
+        [$subtotal, $shipping, $tax, $total, $discount] = $this->cartTotals($subtotal, $emirate, $this->cartDiscount($items));
 
         // The colours and printing techniques each line can pick from
         $products = Product::whereIn('id', $items->pluck('product_id'))->get()->keyBy('id');
@@ -143,7 +158,7 @@ class CartController extends Controller
             $item->has_techniques = $product && count($product->brandingOptionList()) > 0;
         }
 
-        return view('web_frontend.cart', compact('items', 'user', 'subtotal', 'shipping', 'tax', 'total', 'deliveryCharges', 'emirate'));
+        return view('web_frontend.cart', compact('items', 'user', 'subtotal', 'discount', 'shipping', 'tax', 'total', 'deliveryCharges', 'emirate'));
     }
 
     public function addItem(Request $request)
@@ -279,6 +294,33 @@ class CartController extends Controller
         }
     }
 
+    /**
+     * The customer changes a line's colour on the quote cart page (one of the product's own colours)
+     */
+    public function updateOptions(Request $request, $id)
+    {
+        $request->validate([
+            'color' => 'required|string|max:100',
+        ]);
+
+        $item = $this->cartQuery()->where('id', $id)->first();
+        if (!$item) {
+            return response()->json(['success' => false, 'message' => 'Item not found'], 404);
+        }
+
+        $product = Product::find($item->product_id);
+        $colors = $product ? $product->colorList() : [];
+        $color = strtolower((string) $request->color);
+        if (!array_key_exists($color, $colors)) {
+            return response()->json(['success' => false, 'message' => 'This colour is not available for this product.'], 422);
+        }
+
+        $item->color = $color;
+        $item->save();
+
+        return response()->json(['success' => true, 'color' => $color, 'color_name' => ucfirst($colors[$color])]);
+    }
+
     public function updateItem(Request $request, $id)
     {
         $request->validate([
@@ -301,10 +343,11 @@ class CartController extends Controller
         $item->save();
 
         // New cart totals, so the page can update them without reloading
-        $subtotal = $this->cartQuery()->get()->sum(function ($line) {
+        $lines = $this->cartQuery()->get();
+        $subtotal = $lines->sum(function ($line) {
             return $line->price * $line->quantity;
         });
-        [$subtotal, $shipping, $tax, $total] = $this->cartTotals($subtotal, $this->deliveryEmirate($request->delivery_emirate));
+        [$subtotal, $shipping, $tax, $total, $discount] = $this->cartTotals($subtotal, $this->deliveryEmirate($request->delivery_emirate), $this->cartDiscount($lines));
 
         return response()->json([
             'success' => true,
@@ -312,6 +355,7 @@ class CartController extends Controller
             'quantity' => (int) $item->quantity,
             'line_total' => round($item->price * $item->quantity, 2),
             'subtotal' => $subtotal,
+            'discount' => $discount,
             'shipping' => $shipping,
             'tax' => $tax,
             'total' => $total,
@@ -384,7 +428,7 @@ class CartController extends Controller
             return $item->price * $item->quantity;
         });
         $emirate = $details['delivery_emirate'];
-        [$subtotal, $shipping, $tax, $total] = $this->cartTotals($subtotal, $emirate);
+        [$subtotal, $shipping, $tax, $total, $discount] = $this->cartTotals($subtotal, $emirate, $this->cartDiscount($items));
 
         $customerName = trim(($user->fname ?? '') . ' ' . ($user->lname ?? '')) ?: 'Customer';
         // What the customer typed in the details box, else what their account has
@@ -392,7 +436,7 @@ class CartController extends Controller
         $address = ($details['address'] ?? null) ?: ($user->address ?? null);
         $countryCity = ($details['country_city'] ?? null) ?: (trim(implode(', ', array_filter([$user->city ?? null, $user->country ?? null]))) ?: null);
 
-        $enquiry = DB::transaction(function () use ($request, $details, $items, $user, $customerName, $company, $address, $countryCity, $subtotal, $shipping, $emirate, $tax, $total) {
+        $enquiry = DB::transaction(function () use ($request, $details, $items, $user, $customerName, $company, $address, $countryCity, $subtotal, $discount, $shipping, $emirate, $tax, $total) {
             $orderid = \App\Models\Order::nextOrderNumber();
 
             $enquiry = new Enquiry();
@@ -417,6 +461,7 @@ class CartController extends Controller
             }
             $enquiry->message = $request->message ?? 'Enquiry for cart items';
             $enquiry->subtotal = $subtotal;
+            $enquiry->discount = $discount;
             $enquiry->shipping = $shipping;
             $enquiry->tax = $tax;
             $enquiry->total = $total;
