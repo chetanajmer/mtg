@@ -1027,10 +1027,10 @@ figure figcaption {
         <!--Morris Chart-->
         <script src="/assets/plugins/morris/morris.min.js"></script>
         <script src="/assets/plugins/raphael/raphael-min.js"></script>
-        <script src="/assets/pages/morris.init.js"></script>
          <!-- Chart JS -->
         <script src="/assets/plugins/chart.js/chart.min.js"></script>
-        <script src="/assets/pages/jquery.chartjs.init.js"></script>
+        {{-- The theme's demo charts (morris.init.js, jquery.chartjs.init.js) are not loaded: no admin page has
+             their chart boxes, so they only threw errors on every page --}}
 
 <script type="text/javascript">
     $(document).ready(function () {
@@ -1062,7 +1062,7 @@ figure figcaption {
             }
         });
     });
-    TableManageButtons.init();
+    if (window.TableManageButtons) { TableManageButtons.init(); } // the theme's script for it is not on every page
 
 </script>
 <script>
@@ -1124,12 +1124,15 @@ $(".gambar").attr("src", "https://user.gadjian.com/static/images/personnel_boy.p
 
         <script type="text/javascript">
            
-                $('.counter').counterUp({
-                    delay: 100,
-                    time: 1200
-                });
+                // Only where the plugin is loaded, so a missing one never stops the scripts after it
+                if ($.fn.counterUp) {
+                    $('.counter').counterUp({
+                        delay: 100,
+                        time: 1200
+                    });
+                }
 
-                $(".knob").knob();
+                if ($.fn.knob) { $(".knob").knob(); }
 
            
         </script>

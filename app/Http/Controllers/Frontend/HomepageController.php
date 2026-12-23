@@ -651,7 +651,7 @@ class HomepageController extends Controller
 		// Picture for each tile: the homepage's picture for the category, else one borrowed from its products or subcategories
 		$cards=\App\Models\HomeCategoryCard::whereIn('category_id',$categories->pluck('id'))->get()->keyBy('category_id');
 		foreach($categories as $category){
-			$category->picture=\App\Models\HomeCategoryCard::pictureOrFallback($cards->get($category->id),$category);
+			$category->picture=\App\Support\LightImage::url(\App\Models\HomeCategoryCard::pictureOrFallback($cards->get($category->id),$category));
 		}
 		$steps=config('order_steps');
 		$content=About::pageContent(); // wording edited in the admin About editor

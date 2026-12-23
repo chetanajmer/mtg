@@ -40,7 +40,7 @@ $footer_categories=\App\Models\Category::where('is_active','online')->where('fea
   <div class="close shadowpt"></div>
   <a href="javascript:void(0);" class="close btnsclose">x</a>
    <div class="innercallwrap">
-     <a href="#" class="default_div logo"><img src="/frontend/assets/images/logo.png" alt="meem"></a>
+     <a href="{{ url('/') }}" class="default_div logo"><img src="{{ asset('web_frontend/assets/images/home/logo.png') }}" alt="More Than Giftz" style="max-height: 70px; width: auto;"></a>
      
       <ul class="default_div mobile-menu-item">
         <li> <a class="nav-link" href="{{url('/')}}">Home</a></li>
