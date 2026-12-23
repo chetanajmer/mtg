@@ -3,6 +3,21 @@
 @section('title', 'More Than Giftz | Corporate Gifts in the UAE')
 @section('meta')
   <meta name="description" content="Discover, compare and find the perfect corporate gifts. Branded gifts, bulk orders and custom logos for companies across the UAE and GCC.">
+  @php
+    // The top picture in a size that fits the screen, asked for at once instead of after home.css has loaded
+    $heroPic = asset('web_frontend/assets/images/home/hero-office.webp');
+    $heroSizes = [800 => resized_image_url($heroPic, 800), 1200 => resized_image_url($heroPic, 1200), 1600 => resized_image_url($heroPic, 1600)];
+  @endphp
+  {{-- Same screen widths as the rules below, so each screen downloads only one of them --}}
+  <link rel="preload" as="image" fetchpriority="high" href="{{ $heroSizes[800] }}" media="(max-width: 767px)">
+  <link rel="preload" as="image" fetchpriority="high" href="{{ $heroSizes[1200] }}" media="(min-width: 768px) and (max-width: 1199px)">
+  <link rel="preload" as="image" fetchpriority="high" href="{{ $heroSizes[1600] }}" media="(min-width: 1200px)">
+  <style>
+    /* .mh-home in front so these win over home.css, which loads after this */
+    .mh-home .mh-hero { background-image: url('{{ $heroSizes[1600] }}'); }
+    @media (max-width: 1199px) { .mh-home .mh-hero { background-image: url('{{ $heroSizes[1200] }}'); } }
+    @media (max-width: 767px) { .mh-home .mh-hero { background-image: url('{{ $heroSizes[800] }}'); } }
+  </style>
 @endsection
 
 @section('content')
@@ -67,7 +82,7 @@
         <a href="{{ $card['url'] }}" class="mh-cat-top">
           <span class="mh-cat-media">
           @if($card['image'])
-            <img src="{{ $card['image'] }}" alt="{{ $card['title'] }}" loading="lazy">
+            <img src="{{ resized_image_url($card['image'], 480) }}" alt="{{ $card['title'] }}" loading="lazy">
           @else
             <span class="mh-cat-blank" aria-hidden="true"><i class="bi bi-gift"></i><span>MoreThanGiftz</span></span>
           @endif
@@ -158,7 +173,7 @@
         <h2 class="mh-title">{{ $title }}</h2>
         <div class="mh-logo-row">
           @foreach($homeLogos[$type] as $logo)
-            <img src="{{ $logo->logoUrl() }}" alt="{{ $logo->name }}" title="{{ $logo->name }}" loading="lazy">
+            <img src="{{ resized_image_url($logo->logoUrl(), 320) }}" alt="{{ $logo->name }}" title="{{ $logo->name }}" loading="lazy">
           @endforeach
         </div>
       </div>
@@ -172,7 +187,8 @@
     $whyPic = file_exists(public_path('web_frontend/assets/images/home/why-bg.jpg')) ? 'why-bg.jpg' : 'why-gift.jpg';
   @endphp
   <section class="mh-why">
-    <img class="mh-why-bg" src="{{ asset('web_frontend/assets/images/home/' . $whyPic) }}?v={{ filemtime(public_path('web_frontend/assets/images/home/' . $whyPic)) }}" alt="Corporate gifts from More Than Giftz" loading="lazy">
+    @php $whyUrl = asset('web_frontend/assets/images/home/' . $whyPic); @endphp
+    <img class="mh-why-bg" src="{{ resized_image_url($whyUrl, 1600) }}" srcset="{{ resized_image_url($whyUrl, 800) }} 800w, {{ resized_image_url($whyUrl, 1200) }} 1200w, {{ resized_image_url($whyUrl, 1600) }} 1600w" sizes="100vw" alt="Corporate gifts from More Than Giftz" loading="lazy">
     <div class="mh-why-inner">
       <h2 class="mh-title">Why Choose Us</h2>
       <p class="mh-why-sub">A trusted partner for your corporate gifting needs</p>

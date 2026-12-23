@@ -208,9 +208,9 @@ input {
   color: #15171a;
 }
 
-/* From 992px the header logo is centred and hangs over this row (site-chrome.css .mh-logo, at most 170px wide):
+/* From 1200px the header logo is centred and hangs over this row (site-chrome.css .mh-logo, at most 170px wide):
    the trail stops short of it on one line, and long steps are cut with "…" (the page heading shows the current one in full) */
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .breadcrumb-row {
     flex-wrap: nowrap;
     max-width: calc(50% - 85px - 24px);

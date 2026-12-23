@@ -60,7 +60,7 @@
         <div class="es-item">
           <div class="es-item-img">
             @if(!empty($item['image_url']))
-              <img src="{{ $item['image_url'] }}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'), {className: 'bi bi-image'}))">
+              <img src="{{ resized_image_url($item['image_url'], 240) }}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'), {className: 'bi bi-image'}))">
             @else
               <i class="bi bi-image"></i>
             @endif
@@ -80,6 +80,9 @@
       <div class="es-summary-totals">
         <div><span>Total Items</span><span>{{ $totalItems }}</span></div>
         <div><span>Total Quantity</span><span>{{ $totalQuantity }} pcs</span></div>
+        @if((float) $enquiry->discount > 0)
+        <div><span>Discount</span><span>- AED {{ number_format($enquiry->discount, 2) }}</span></div>
+        @endif
         @if(!empty($enquiry->delivery_emirate))
         <div><span>Delivery ({{ $enquiry->delivery_emirate }})</span><span>{{ (float) $enquiry->shipping > 0 ? 'AED ' . number_format($enquiry->shipping, 2) : 'Free' }}</span></div>
         @endif
@@ -123,7 +126,7 @@
       </div>
       <p>Feel free to contact our support team for any questions.</p>
       <a href="https://wa.me/{{ preg_replace('/\D/', '', config('company.whatsapp')) }}" target="_blank" rel="noopener" class="es-btn-dark"><i class="bi bi-whatsapp"></i> Call / WhatsApp</a>
-      <a href="mailto:{{ config('company.enquiry_email') }}" class="es-btn-outline"><i class="bi bi-envelope"></i> Email Us</a>
+      <a href="mailto:{{ config('company.email') }}" class="es-btn-outline"><i class="bi bi-envelope"></i> Email Us</a>
     </div>
   </div>
 

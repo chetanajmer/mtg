@@ -14,7 +14,10 @@ return [
     'name' => env('COMPANY_NAME', 'More Than Giftz'),
     'address' => env('COMPANY_ADDRESS', ''),
     'trn' => env('COMPANY_TRN', ''),
-    'email' => env('COMPANY_EMAIL', 'info@morethangiftz.com'),
+    // Order-related email: invoices, quotes, order emails and the customer account pages
+    'email' => env('COMPANY_EMAIL', 'orders@morethangiftz.com'),
+    // Contact Us page, support pages (FAQs, Our Locations, Privacy Policy) and the site footer
+    'contact_email' => env('COMPANY_CONTACT_EMAIL', 'contact@morethangiftz.com'),
     'phone' => env('COMPANY_PHONE', '+971 55 786 3450'),
     // Website header and footer (client's new design, 19 Nov)
     'whatsapp' => env('COMPANY_WHATSAPP', '+971 52 786 110 9'),

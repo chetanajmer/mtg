@@ -33,7 +33,7 @@
   $socials = array_filter([
     ['f', optional($settings)->facebook, 'Facebook'],
     ['ig', optional($settings)->instagram, 'Instagram'],
-    ['X', optional($settings)->twitter, 'X'],
+    ['in', optional($settings)->linkedin, 'LinkedIn'],
     ['&#9654;', optional($settings)->youtube, 'YouTube'],
     ['tt', $company['tiktok'] ?? null, 'TikTok'],
   ], function ($s) { return !empty($s[1]); });

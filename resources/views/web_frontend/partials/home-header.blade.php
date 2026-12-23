@@ -59,7 +59,7 @@
   </div>
 
   <a href="{{ url('/') }}" class="mh-logo" aria-label="More Than Giftz home">
-    <img src="{{ asset('web_frontend/assets/images/home/logo.png') }}" alt="More Than Giftz. It's an experience.">
+    <img src="{{ resized_image_url(asset('web_frontend/assets/images/home/logo.png'), 240) }}" alt="More Than Giftz. It's an experience.">
   </a>
 
   <nav class="mh-nav" aria-label="Products">

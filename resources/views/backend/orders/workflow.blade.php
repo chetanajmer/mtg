@@ -24,6 +24,15 @@
 .ow-card { background: var(--ow-card); border: 1px solid var(--ow-line); border-radius: 12px; }
 .ow-head { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-start; padding: 22px 24px; margin-bottom: 16px; }
 .ow-head h1 { font-size: 24px; font-weight: 600; margin: 4px 0 6px; color: var(--ow-ink); }
+.ow-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+/* Products pop-up: the order's product list, opened from the header */
+.ow-dialog { width: min(900px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 14px; box-shadow: 0 20px 60px rgba(20, 28, 40, .3); color: var(--ow-ink); }
+.ow-dialog::backdrop { background: rgba(15, 20, 30, .55); }
+.ow-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--ow-line); }
+.ow-dialog-top h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.ow-dialog-close { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--ow-line); border-radius: 8px; background: #fff; color: var(--ow-ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.ow-dialog-close:hover { background: var(--ow-bg); }
+.ow-dialog-body.ow-items { padding: 6px 20px 18px; }
 .ow-back { font-size: 13px; text-decoration: none; }
 .ow-cust { color: var(--ow-muted); line-height: 1.6; }
 .ow-cust strong { color: var(--ow-ink); }
@@ -55,6 +64,44 @@
 .ow-steps .t { font-weight: 500; line-height: 1.3; } .ow-steps .s { font-size: 12px; color: var(--ow-muted); }
 .ow-main { display: grid; gap: 16px; min-width: 0; }
 .ow-step { padding: 22px 24px; }
+/* Add a note: one row (title, note, who can see it, files, button), as in the client's design */
+.ow-note { padding: 18px 20px; border-radius: 18px; box-shadow: 0 6px 24px rgba(20, 28, 40, .06); }
+.ow-nb { display: flex; align-items: flex-end; gap: 16px 20px; flex-wrap: wrap; margin: 0; }
+/* "Add a note" sits above the note box, styled like the other section titles (Timeline, Products) */
+.ow-nb-msg { display: flex; flex-direction: column; gap: 8px; flex: 1 1 260px; min-width: 0; margin: 0; }
+.ow-nb-msg h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.ow-nb-msg h3 label { margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.ow-nb-msg textarea { display: block; width: 100%; min-height: 54px; max-height: 220px; padding: 15px 16px; border: 1px solid #d5dae1; border-radius: 12px; background: #fff; font: inherit; font-size: 15px; line-height: 1.5; color: var(--ow-ink); resize: vertical; }
+.ow-nb-msg textarea::placeholder { color: #8a929c; font-style: italic; }
+.ow-nb-field { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.ow-nb-field > label:first-child { margin: 0; font-size: 13px; font-weight: 500; color: #3d4652; }
+.ow-nb-select { position: relative; }
+.ow-nb-select select { height: 44px; min-width: 170px; padding: 0 38px 0 44px; border: 1px solid #d5dae1; border-radius: 12px; background: #fff; font: inherit; font-size: 14.5px; color: var(--ow-ink); cursor: pointer; -webkit-appearance: none; appearance: none; }
+.ow-nb-lead, .ow-nb-chev { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ow-ink); }
+.ow-nb-lead { left: 14px; }
+.ow-nb-chev { right: 14px; }
+.ow-nb-file { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; max-width: 240px; margin: 0; padding: 0 18px; border: 1px solid #d5dae1; border-radius: 12px; background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ow-ink); cursor: pointer; }
+.ow-nb-file input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ow-nb-file svg { flex: none; }
+.ow-nb-file .bootstrap-filestyle { display: none !important; } /* the admin theme adds its own file button to every file field */
+.ow-nb-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow-nb-file:hover, .ow-nb-select select:hover { border-color: #b8c0ca; }
+.ow-nb-file:focus-within, .ow-nb-select select:focus, .ow-nb-msg textarea:focus { outline: none; border-color: var(--ow-accent); box-shadow: 0 0 0 3px var(--ow-accent-soft); }
+.ow-nb-sep { align-self: stretch; width: 1px; margin: 4px 0; background: var(--ow-line); }
+/* Same green button as the step actions (Confirm order...); here it only lines up with the fields */
+.ow-nb-btn { flex: none; white-space: nowrap; }
+.ow-note .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Narrower screens: the note takes a full row, the separators go */
+@media (max-width: 1300px) {
+  .ow-nb-msg { order: 1; flex-basis: 100%; }
+  .ow-nb-sep { display: none; }
+  .ow-nb-field, .ow-nb-btn { order: 2; }
+  .ow-nb-btn { margin-left: auto; align-self: flex-end; }
+}
+@media (max-width: 600px) {
+  .ow-nb-field, .ow-nb-select select, .ow-nb-file { width: 100%; max-width: none; }
+  .ow-nb-btn { width: 100%; justify-content: center; margin-left: 0; }
+}
 .ow-step-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
 .ow-step h2 { font-size: 19px; font-weight: 600; margin: 0; color: var(--ow-ink); }
 .ow-hint { color: var(--ow-muted); margin: 6px 0 18px; }
@@ -111,7 +158,11 @@ a.ow-btn { display: inline-block; text-decoration: none; }
     <div class="ow-card ow-head" data-live="head">
         <div>
             <a class="ow-back" href="{{ route('orders.index') }}">← Store Enquiries</a>
-            <h1>Order #{{ $order->orderid }}</h1>
+            <div class="ow-title-row">
+                <h1>Order #{{ $order->orderid }}</h1>
+                {{-- Opens the order's product list in a pop-up --}}
+                <button type="button" class="ow-btn primary ow-products-open" aria-haspopup="dialog" aria-controls="owProductsDialog">Products ({{ $order->items->count() }})</button>
+            </div>
             <div class="ow-cust">
                 <strong>{{ $order->customer_name ?: 'Customer' }}</strong>@if($order->customer_company) · {{ $order->customer_company }}@endif<br>
                 @if($order->customer_email){{ $order->customer_email }}@endif @if($order->customer_phone) · {{ $order->customer_phone }}@endif
@@ -230,7 +281,7 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                     @if($type === 'approval')
                         @if($current->state !== 'waiting_customer')
                             <form class="ow-form" method="POST" action="{{ $form('send') }}" enctype="multipart/form-data">@csrf
-                                <h3>{{ empty($data['round']) ? 'Send version 1 to the customer' : 'Send version ' . ($data['round'] + 1) . ' to the customer' }}</h3>
+                                <h3>{{ empty($data['round']) ? 'Upload Final Mockup' : 'Send version ' . ($data['round'] + 1) . ' to the customer' }}</h3>
                                 <div class="ow-fields">
                                     <div class="ow-field full"><label for="files_send">{{ $selected == 2 ? 'Mockup files' : 'Sample photos' }} (images or PDF, up to 10 MB each)</label><input id="files_send" name="files[]" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.pdf"></div>
                                     <div class="ow-field full"><label for="msg_send">Message to the customer</label><textarea id="msg_send" name="message" placeholder="What changed in this version, what to check">{{ $formErr === 'send' ? old('message') : '' }}</textarea></div>
@@ -260,7 +311,7 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                                 <div class="ow-field"><label for="method">Method</label><select id="method" name="method" required>@foreach(\App\Services\OrderWorkflow::PAYMENT_METHODS as $k => $v)<option value="{{ $k }}" {{ $old('method') === $k ? 'selected' : '' }}>{{ $v }}</option>@endforeach</select></div>
                                 <div class="ow-field"><label for="reference">Reference / transaction no.</label><input id="reference" name="reference" required value="{{ $old('reference') }}"></div>
                                 <div class="ow-field"><label for="paid_on">Received on</label><input id="paid_on" name="paid_on" type="date" required value="{{ $old('paid_on', date('Y-m-d')) }}"></div>
-                                <div class="ow-field full"><label for="files_pay">Receipt (optional)</label><input id="files_pay" name="files[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf"></div>
+                                <div class="ow-field full"><label for="files_pay">Invoice</label><input id="files_pay" name="files[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf"></div>
                                 <div class="ow-field full"><label for="msg_pay">Message to the customer (optional)</label><textarea id="msg_pay" name="message">{{ $formErr === 'record' ? old('message') : '' }}</textarea></div>
                             </div>
                             <div class="ow-actions">@if($override)<label><input type="checkbox" name="override" value="1"> Override order</label>@endif<button class="ow-btn good">Record payment</button></div>
@@ -355,17 +406,37 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                 @elseif($current->state === 'done')
                     <div class="ow-alert ok">This step is done{{ $current->completed_at ? ' (' . $current->completed_at->format('d M Y') . ')' : '' }}. You can still add notes below.</div>
                 @endif
-
-                <form class="ow-form" method="POST" action="{{ route('orders.act', [$order->id, $selected, 'note']) }}" enctype="multipart/form-data">@csrf
-                    <h3>Add a note</h3>
-                    <div class="ow-fields">
-                        <div class="ow-field full"><label for="note_msg">Note</label><textarea id="note_msg" name="message" required>{{ $formErr === 'note' ? old('message') : '' }}</textarea></div>
-                        <div class="ow-field"><label for="note_vis">Who can see it</label><select id="note_vis" name="visibility"><option value="internal">Staff only</option><option value="customer">Customer too (emails them)</option></select></div>
-                        <div class="ow-field"><label for="note_files">Files (optional)</label><input id="note_files" name="files[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf"></div>
-                    </div>
-                    <div class="ow-actions"><button class="ow-btn primary">Add note</button></div>
-                </form>
                 </div>
+            </section>
+
+            {{-- Its own box, outside the live-updated step, so a live refresh never clears a note being typed --}}
+            <section class="ow-card ow-note">
+                {{-- One row: title, note, who can see it, files, button (wraps on narrower screens) --}}
+                <form class="ow-nb" method="POST" action="{{ route('orders.act', [$order->id, $selected, 'note']) }}" enctype="multipart/form-data">@csrf
+                    <div class="ow-nb-msg">
+                        <h3><label for="note_msg">Add a note</label></h3>
+                        <textarea id="note_msg" name="message" rows="1" placeholder="Write your note here..." required>{{ $formErr === 'note' ? old('message') : '' }}</textarea>
+                    </div>
+                    <div class="ow-nb-field">
+                        <label for="note_vis">Who can see it</label>
+                        <div class="ow-nb-select">
+                            <svg class="ow-nb-lead" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>
+                            <select id="note_vis" name="visibility" title="Customer too: the customer sees the note and gets an email"><option value="customer" selected>Customer too</option><option value="internal">Staff only</option></select>
+                            <svg class="ow-nb-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </div>
+                    </div>
+                    <span class="ow-nb-sep" aria-hidden="true"></span>
+                    <div class="ow-nb-field">
+                        <label for="note_files">Files (optional)</label>
+                        <label class="ow-nb-file">
+                            <input id="note_files" name="files[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg>
+                            <span class="ow-nb-file-name" data-empty="Choose file">Choose file</span>
+                        </label>
+                    </div>
+                    <span class="ow-nb-sep" aria-hidden="true"></span>
+                    <button class="ow-btn good ow-nb-btn">Add note</button>
+                </form>
             </section>
 
             <section class="ow-card ow-tl" data-live="timeline">
@@ -399,8 +470,17 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                 @endforelse
             </section>
 
-            <section class="ow-card ow-items" data-live="items">
-                <h3 style="font-size:16px;font-weight:600;margin:0 0 8px">Products</h3>
+        </div>
+    </div>
+
+    {{-- Products pop-up, opened by the Products button at the top --}}
+    <dialog class="ow-dialog" id="owProductsDialog" aria-labelledby="owProductsTitle">
+        <div class="ow-dialog-top">
+            <h2 id="owProductsTitle">Products · Order #{{ $order->orderid }}</h2>
+            <button type="button" class="ow-dialog-close" aria-label="Close">&times;</button>
+        </div>
+        {{-- The list lives only here; data-live keeps it up to date like the rest of the page --}}
+        <div class="ow-dialog-body ow-items" data-live="items">
                 <table>
                     <thead><tr><th>Product</th><th>SKU</th><th class="n" style="text-align:right">Qty</th><th class="n" style="text-align:right">Unit (AED)</th><th class="n" style="text-align:right">Total (AED)</th></tr></thead>
                     <tbody>
@@ -412,13 +492,50 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                     </tbody>
                 </table>
                 <p style="margin:10px 0 0"><a href="{{ url('printinvoice/' . $order->orderid) }}" target="_blank" rel="noopener">Print invoice</a></p>
-            </section>
         </div>
-    </div>
+    </dialog>
 
 </div></div></div>
 @endsection
 
 @push('custom-scripts')
 <script src="{{ asset('js/order-live.js') }}?v={{ filemtime(public_path('js/order-live.js')) }}" defer></script>
+<script>
+// Products pop-up: the button sits in the live-updated header, so clicks are caught on the page
+(function () {
+    var dialog = document.getElementById('owProductsDialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('.ow-products-open')) {
+            dialog.showModal();
+            return;
+        }
+        // The close button, or a click on the dark backdrop around the box
+        if (e.target.closest('.ow-dialog-close') || e.target === dialog) { dialog.close(); }
+    });
+    dialog.addEventListener('close', function () {
+        var again = document.querySelector('.ow-products-open');
+        if (again) { again.focus(); }
+    });
+})();
+
+// Add a note: the file button shows what was chosen
+(function () {
+    var input = document.getElementById('note_files');
+    if (!input) return;
+    var label = input.parentNode.querySelector('.ow-nb-file-name');
+    // The theme's file plugin takes the field out of the Tab order: the button itself can be reached and opened from the keyboard
+    var button = input.parentNode;
+    button.tabIndex = 0;
+    button.setAttribute('role', 'button');
+    button.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+    });
+    input.addEventListener('change', function () {
+        var n = input.files.length;
+        label.textContent = n === 0 ? label.dataset.empty : (n === 1 ? input.files[0].name : n + ' files');
+        input.parentNode.title = Array.prototype.map.call(input.files, function (f) { return f.name; }).join(', ');
+    });
+})();
+</script>
 @endpush

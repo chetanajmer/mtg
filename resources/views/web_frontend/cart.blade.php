@@ -28,7 +28,11 @@
     <div class="qc-head mb-box">
       <h1>Your Order <small>( Total {{ $items->count() }} {{ $items->count() === 1 ? 'item' : 'items' }})</small></h1>
       @if($items->count() > 0)
-        <button type="button" class="qc-clear" onclick="clearCart()"><i class="bi bi-trash" aria-hidden="true"></i> Clear Cart</button>
+        <div class="qc-head-actions">
+          {{-- More products can be added to the same quote from the product list --}}
+          <a href="{{ route('home.search', ['list' => 'all']) }}" class="qc-add"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add Product</a>
+          <button type="button" class="qc-clear" onclick="clearCart()"><i class="bi bi-trash" aria-hidden="true"></i> Clear Cart</button>
+        </div>
       @endif
     </div>
 
@@ -92,7 +96,7 @@
             <div class="qc-img">
             @endif
               @if($item->image_url)
-                <img src="{{ $item->image_url }}" alt="" onerror="this.remove()">
+                <img src="{{ resized_image_url($item->image_url, 240) }}" alt="" onerror="this.remove()">
               @endif
               <i class="bi bi-gift" aria-hidden="true"></i>
             @if($item->product_url)</a>@else</div>@endif
@@ -103,12 +107,16 @@
               {{-- What the customer chose on the product page (shown, not editable here) --}}
               <dl class="qc-opts">
                 @if(count($item->color_options))
-                <div class="qc-opt"><dt>Product Color :</dt><dd>@php($colorName = $item->color ? ucfirst($item->color_options[$item->color] ?? strtoupper($item->color)) : null)@if($colorName && preg_match("/^#[0-9a-f]{3,8}$/i", $item->color))<span class="qc-swatch" style="background: {{ $item->color }}" title="{{ $colorName }}" role="img" aria-label="{{ $colorName }}"></span>@else{{ $colorName ?: 'Not chosen' }}@endif</dd></div>
+                {{-- The customer can change the colour here: one of the product's own colours (changeColor below) --}}
+                <div class="qc-opt"><dt>Product Color :</dt><dd class="qc-colors" role="radiogroup" aria-label="Colour of {{ $item->name }}">@foreach($item->color_options as $code => $name)<button type="button" class="qc-swatch qc-swatch-pick{{ $item->color === $code ? ' is-on' : '' }}" style="background: {{ $code }}" title="{{ ucfirst($name) }}" role="radio" aria-checked="{{ $item->color === $code ? 'true' : 'false' }}" aria-label="{{ ucfirst($name) }}" onclick="changeColor({{ $item->id }}, this, @js($code))"></button>@endforeach<span class="qc-color-name">{{ $item->color && isset($item->color_options[$item->color]) ? ucfirst($item->color_options[$item->color]) : 'Not chosen' }}</span></dd></div>
                 @endif
                 @if($item->has_techniques)
                 <div class="qc-opt"><dt>Printing Technique :</dt><dd>{{ $item->printing_technique ?: 'Not chosen' }}</dd></div>
                 @endif
                 <div class="qc-opt"><dt>Request for Sample :</dt><dd>{{ $item->sample_requested ? 'Yes' : 'No' }}</dd></div>
+                @if($item->discount_percent > 0)
+                <div class="qc-opt"><dt>Discount :</dt><dd class="qc-free">{{ rtrim(rtrim(number_format($item->discount_percent, 2), '0'), '.') }}% off</dd></div>
+                @endif
               </dl>
             </div>
           </div>
@@ -162,7 +170,8 @@
         <!-- Totals and actions -->
         <div class="qc-summary mb-box">
           <div class="qc-sum-row"><span>Sub Total</span><span data-cart="subtotal">AED {{ number_format($subtotal, 2) }}</span></div>
-          <div class="qc-sum-row"><span>Discount</span><span class="qc-free">Free</span></div>
+          {{-- The Discount % the admin set on each product, taken off before VAT --}}
+          <div class="qc-sum-row"><span>Discount</span><span data-cart="discount" class="qc-free">{{ $discount > 0 ? '- AED ' . number_format($discount, 2) : 'Free' }}</span></div>
           <div class="qc-sum-row"><span>Shipping<small data-cart="emirate">{{ $emirate ? ' (' . $emirate . ')' : '' }}</small></span><span data-cart="shipping" class="{{ $emirate && $shipping <= 0 ? 'qc-free' : '' }}">{{ !$emirate ? 'Choose emirate' : ($shipping > 0 ? 'AED ' . number_format($shipping, 2) : 'Free') }}</span></div>
           <div class="qc-sum-row"><span>VAT {{ rtrim(rtrim(number_format(config('app.cart_tax_rate', 0.05) * 100, 2), '0'), '.') }}%</span><span data-cart="tax">AED {{ number_format($tax, 2) }}</span></div>
           <div class="qc-sum-total"><span>Total</span><strong data-cart="total">AED {{ number_format($total, 2) }}</strong></div>
@@ -400,15 +409,19 @@ function aed(n) {
 const deliverySelect = document.getElementById('deliveryEmirate');
 const cartTaxRate = {{ (float) config('app.cart_tax_rate', 0.05) }};
 let cartSubtotal = {{ (float) $subtotal }};
+let cartDiscount = {{ (float) $discount }};
 function renderTotals() {
   const opt = deliverySelect && deliverySelect.selectedOptions[0];
   const chosen = !!(opt && opt.value);
   const shipping = chosen ? parseFloat(opt.dataset.charge) || 0 : 0;
-  const tax = Math.round((cartSubtotal + shipping) * cartTaxRate * 100) / 100;
+  // Same as CartController::cartTotals(): VAT on the goods after the discount, plus delivery
+  const goods = cartSubtotal - cartDiscount;
+  const tax = Math.round((goods + shipping) * cartTaxRate * 100) / 100;
   const set = function (key, text) { const el = document.querySelector('[data-cart="' + key + '"]'); if (el) el.textContent = text; };
   set('subtotal', aed(cartSubtotal));
+  set('discount', cartDiscount > 0 ? '- ' + aed(cartDiscount) : 'Free');
   set('tax', aed(tax));
-  set('total', aed(cartSubtotal + shipping + tax));
+  set('total', aed(goods + shipping + tax));
   set('shipping', !chosen ? 'Choose emirate' : (shipping > 0 ? aed(shipping) : 'Free'));
   set('emirate', chosen ? ' (' + opt.value + ')' : '');
   const ship = document.querySelector('[data-cart="shipping"]');
@@ -481,11 +494,38 @@ function setQuantity(itemId, quantity) {
           if (line) line.textContent = aed(data.line_total);
         }
         cartSubtotal = data.subtotal;
+        cartDiscount = data.discount || 0;
         renderTotals();
       })
       .catch(function () { location.reload(); }) // something went wrong: show the saved state
       .finally(function () { if (row && qtyRequests[itemId] === ticket) row.classList.remove('is-saving'); });
   }, 350);
+}
+
+// The customer picks another colour on a cart line: saved at once, the ring and the name follow
+function changeColor(itemId, button, code) {
+  if (button.classList.contains('is-on')) return;
+  const group = button.closest('.qc-colors');
+  const token = document.querySelector('meta[name="csrf-token"]')?.content || document.querySelector('#quoteForm input[name="_token"]').value;
+  group.classList.add('is-saving');
+  fetch('/cart/item/' + itemId + '/color', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token },
+    body: JSON.stringify({ color: code })
+  })
+    .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+    .then(function (res) {
+      if (!res.ok || !res.data.success) { location.reload(); return; }
+      group.querySelectorAll('.qc-swatch-pick').forEach(function (b) {
+        const on = b === button;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      const name = group.querySelector('.qc-color-name');
+      if (name) name.textContent = res.data.color_name;
+    })
+    .catch(function () { location.reload(); })
+    .finally(function () { group.classList.remove('is-saving'); });
 }
 
 function removeItem(itemId, name) {

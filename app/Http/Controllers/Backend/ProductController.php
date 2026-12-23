@@ -748,6 +748,9 @@ class ProductController extends Controller
 
           'sprice' => $request->sprice,
 
+          // Discount % taken off this product's line total in the cart (0 to 100)
+          'discount_percent' => min(100, max(0, (float) $request->discount_percent)),
+
           'date_sale_price_start' => $request->date_sale_price_start,
 
           'date_sale_price_ends' => $request->date_sale_price_ends,
@@ -3396,6 +3399,9 @@ class ProductController extends Controller
        // Base Price is no longer on the form (new products have none)
 
        $product->sprice=$request->sprice;
+
+       // Discount % taken off this product's line total in the cart (0 to 100)
+       $product->discount_percent=min(100, max(0, (float) $request->discount_percent));
 
        $product->date_sale_price_start=$request->date_sale_price_start;
 

@@ -20,4 +20,4 @@
     <p class="mh-save-error" id="saveCollectionError" role="alert" hidden></p>
   </div>
 </div>
-<script src="{{ asset('web_frontend/assets/js/save-to-collection.js') }}" defer></script>
+<script src="{{ asset('web_frontend/assets/js/save-to-collection.js') }}?v={{ @filemtime(public_path('web_frontend/assets/js/save-to-collection.js')) }}" defer></script>

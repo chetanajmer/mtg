@@ -5,11 +5,11 @@
   $socials = [
     ['Facebook', 'bi-facebook', optional($settings)->facebook],
     ['Instagram', 'bi-instagram', optional($settings)->instagram],
-    ['X', 'bi-twitter-x', optional($settings)->twitter],
+    ['LinkedIn', 'bi-linkedin', optional($settings)->linkedin],
     ['YouTube', 'bi-youtube', optional($settings)->youtube],
     ['TikTok', 'bi-tiktok', config('company.tiktok')],
   ];
-  $email = config('company.enquiry_email');
+  $email = config('company.contact_email');
   $landline = config('company.landline');
   $whatsapp = config('company.whatsapp');
 @endphp

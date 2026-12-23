@@ -713,6 +713,12 @@ window.location.href = "{{url('/admin')}}";</script>
                   </div>
 
                   <div class="form-group m-b-20">
+                    <label for="discount_percent">Discount %</label>
+                    <input type="number" name="discount_percent" id="discount_percent" class="form-control" min="0" max="100" step="0.01" placeholder="e.g : 10" value="">
+                    <small class="text-muted">Taken off this product's total in the customer's cart. Leave blank for no discount.</small>
+                  </div>
+
+                  <div class="form-group m-b-20">
 
                     <label>Discounted Price (Sale Price)</label>
 

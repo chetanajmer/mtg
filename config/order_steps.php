@@ -16,7 +16,7 @@ return [
           'hint' => 'Check quantities, prices and branding, then confirm the order with the customer.'],
     2 => ['title' => 'Mockup Design & Approval', 'customer' => 'Design approval', 'type' => 'approval',
           'hint' => 'Upload the mockup, send it to the customer and record their decision. Each version is kept.'],
-    3 => ['title' => 'Advance Payment (50%)', 'customer' => 'Advance payment', 'type' => 'payment', 'share' => 0.5,
+    3 => ['title' => 'Advance Payment', 'customer' => 'Advance payment', 'type' => 'payment', 'share' => 0.5,
           'hint' => 'Record the 50% advance once it is received.'],
     4 => ['title' => 'Sample Production & Approval', 'customer' => 'Sample approval', 'type' => 'approval',
           'hint' => 'Upload photos of the physical sample, send them and record the customer\'s decision.'],

@@ -9,7 +9,7 @@
       <h1>QUOTATION</h1>
       <strong>{{ config('company.name') }}</strong>
       @if(config('company.address'))<span>{{ config('company.address') }}</span>@endif
-      <span>{{ config('company.enquiry_email') }} &middot; {{ config('company.landline') }}</span>
+      <span>{{ config('company.email') }} &middot; {{ config('company.landline') }}</span>
       <span>{{ config('company.website') }}</span>
       @if(config('company.trn'))<span>TRN: {{ config('company.trn') }}</span>@endif
     </div>
@@ -101,6 +101,6 @@
 
   <div class="qp-foot">
     <span>Thank you, More Than Giftz Sales Team</span>
-    <span>{{ config('company.website') }} &middot; {{ config('company.enquiry_email') }} &middot; {{ config('company.whatsapp') }}</span>
+    <span>{{ config('company.website') }} &middot; {{ config('company.email') }} &middot; {{ config('company.whatsapp') }}</span>
   </div>
 </div>

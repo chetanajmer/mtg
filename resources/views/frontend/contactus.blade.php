@@ -44,7 +44,7 @@
            <i class="fa fa-envelope-o" aria-hidden="true"></i>
            <strong>Email</strong>
          </div>
-           <a href="mailto:support@meem.com">order@meemindustrial.com</a>
+           <a href="mailto:{{ config('company.contact_email') }}">{{ config('company.contact_email') }}</a>
          </div>
        </div>
        <div class="w49">

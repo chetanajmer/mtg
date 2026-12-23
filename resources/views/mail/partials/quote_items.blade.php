@@ -17,6 +17,9 @@
   @endforeach
   @if($enquiry->total > 0)
   <tr><td colspan="4" align="right" style="padding:8px 8px 2px;color:#6a6e75;">Subtotal</td><td align="right" style="padding:8px 8px 2px;">{{ number_format($enquiry->subtotal, 2) }}</td></tr>
+  @if((float) $enquiry->discount > 0)
+  <tr><td colspan="4" align="right" style="padding:2px 8px;color:#6a6e75;">Discount</td><td align="right" style="padding:2px 8px;color:#1f8a3b;">- {{ number_format($enquiry->discount, 2) }}</td></tr>
+  @endif
   @if(!empty($enquiry->delivery_emirate))
   <tr><td colspan="4" align="right" style="padding:2px 8px;color:#6a6e75;">Delivery ({{ $enquiry->delivery_emirate }})</td><td align="right" style="padding:2px 8px;">{{ (float) $enquiry->shipping > 0 ? number_format($enquiry->shipping, 2) : 'Free' }}</td></tr>
   @endif

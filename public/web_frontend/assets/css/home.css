@@ -470,3 +470,20 @@
   .mh-wa-tip { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mh-wa-float::before { animation: none; opacity: 0; } }
+
+/* Tablets: a long section title and its "View All" link would run into each other on one row, so the link goes under the title */
+@media (min-width: 768px) and (max-width: 991px) {
+  .mh-arrivals-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .mh-arrivals-head > div:first-child, .mh-arrivals-head .mh-view-all { grid-column: 1; justify-self: center; }
+}
+/* Phones: the Why Choose Us line keeps a little room from the screen edges */
+@media (max-width: 767px) {
+  .mh-why-sub { padding: 0 16px; }
+}
+/* Small phones (up to 400px): the curved shortcut titles stay inside their boxes */
+@media (max-width: 400px) {
+  .mh-shortcuts { padding: 14px 4px 10px; }
+  .mh-shortcuts svg { width: 90px; height: 90px; }
+  .mh-shortcuts text { font-size: 15px; }
+  .mh-shortcut-icon { top: 54px; width: 44px; height: 44px; font-size: 20px; }
+}
