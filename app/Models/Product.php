@@ -74,21 +74,59 @@ class Product extends Model
     {
         $quantity = max(1, (int) $quantity);
 
-        $tier = $this->tier_pricing_enabled !== 'yes' ? null : \DB::table('product_tier_prices')
-            ->where('product_id', $this->id)
-            ->where('price', '>', 0) // a tier without a real price never applies
-            ->where('min_qty', '<=', $quantity)
-            ->where(function ($query) use ($quantity) {
-                $query->whereNull('max_qty')->orWhere('max_qty', '>=', $quantity);
-            })
-            ->orderByDesc('min_qty')
-            ->first();
-
-        if ($tier) {
-            return (float) $tier->price;
+        if ($this->tier_pricing_enabled === 'yes') {
+            // Tiers are largest min_qty first, so the first one that contains the quantity is the slab
+            foreach ($this->tierPriceRows() as $tier) {
+                if ($tier->min_qty <= $quantity && ($tier->max_qty === null || $tier->max_qty >= $quantity)) {
+                    return (float) $tier->price;
+                }
+            }
         }
 
         return $this->displayPrice();
+    }
+
+    /** Tier rows already read in this request, by product id */
+    protected static $tierPriceCache = [];
+
+    /** Products read from the database whose tiers are not read yet, by id */
+    protected static $tierPricePending = [];
+
+    protected static function booted()
+    {
+        // Every product read is noted, so its tiers are read together with the others in one query
+        // (a page of 25 product cards makes 1 query, not 25). A product read again gets fresh tiers.
+        static::retrieved(function ($product) {
+            if ($product->id) {
+                unset(static::$tierPriceCache[$product->id]);
+                static::$tierPricePending[$product->id] = true;
+            }
+        });
+    }
+
+    /**
+     * This product's tier rows with a real price, largest min_qty first. Read for every product noted
+     * so far in one query, and kept for the rest of the request.
+     */
+    protected function tierPriceRows()
+    {
+        if (!array_key_exists($this->id, static::$tierPriceCache)) {
+            $ids = array_keys(static::$tierPricePending + [$this->id => true]);
+            static::$tierPricePending = [];
+            foreach (array_chunk($ids, 500) as $chunk) {
+                $rows = \DB::table('product_tier_prices')
+                    ->whereIn('product_id', $chunk)
+                    ->where('price', '>', 0) // a tier without a real price never applies
+                    ->orderByDesc('min_qty')
+                    ->get(['product_id', 'min_qty', 'max_qty', 'price'])
+                    ->groupBy('product_id');
+                foreach ($chunk as $id) {
+                    static::$tierPriceCache[$id] = isset($rows[$id]) ? $rows[$id]->all() : [];
+                }
+            }
+        }
+
+        return static::$tierPriceCache[$this->id];
     }
 
     /**

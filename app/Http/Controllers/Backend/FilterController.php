@@ -19,7 +19,9 @@ class FilterController extends Controller
     {
         $id=$request->id;
         $subcategories =DB::Table('subcategories')->select('*')->where('id',$id)->get();
-        $slug=$subcategories['0']->slug;
+        // No such subcategory (or no id sent): no filters, instead of an error
+        if ($subcategories->isEmpty()) { return response()->json(['subcat_filters' => []]); }
+        $slug=$subcategories[0]->slug;
         $subcat_filters =DB::Table('category_filters')->select('*')->where('subcat_slug',$slug)->get();
         return response()->json([
         'subcat_filters' =>  $subcat_filters
@@ -31,7 +33,8 @@ class FilterController extends Controller
     {
         $id=$request->id;
         $categories =DB::Table('categories')->select('*')->where('id',$id)->get();
-        $slug=$categories['0']->slug;
+        if ($categories->isEmpty()) { return response()->json(['cat_filters' => []]); }
+        $slug=$categories[0]->slug;
         $cat_filters =DB::Table('category_filters')->select('*')->where('category_slug',$slug)->get();
         return response()->json([
         'cat_filters' =>  $cat_filters

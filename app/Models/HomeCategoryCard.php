@@ -114,7 +114,7 @@ class HomeCategoryCard extends Model
                     : $own;
                 return [
                     'title' => ($card ? $card->title : null) ?: $category->catname,
-                    'image' => self::pictureOrFallback($card, $category),
+                    'image' => \App\Support\LightImage::url(self::pictureOrFallback($card, $category)), // a light copy of a heavy picture
                     'url' => url('category/' . $category->slug),
                     'links' => $links->take(self::MAX_LINKS)->map(function ($sub) {
                         return ['label' => $sub->catname, 'url' => url('subcategory/' . $sub->slug)];

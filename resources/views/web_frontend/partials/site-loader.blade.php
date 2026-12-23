@@ -102,7 +102,7 @@
     }
 
     var MIN_TIME = 2900; // long enough for the boxes to become the logo
-    var MAX_TIME = 6000; // a slow picture never keeps the visitor waiting longer than this
+    var MAX_TIME = 4000; // a slow connection never keeps the visitor waiting longer than this
     var ZOOM_TIME = 1000;
     var track = loader.querySelector('.mtg-loader-track');
     var bar = loader.querySelector('.mtg-loader-bar');
@@ -115,7 +115,8 @@
     loader.querySelectorAll('path').forEach(function (path) { path.setAttribute('pathLength', '1'); });
     loader.hidden = false;
     root.classList.add('mtg-loading');
-    window.addEventListener('load', function () { loaded = true; });
+    // The page is ready to use once its HTML is read; pictures further down keep loading behind it
+    if (document.readyState !== 'loading') { loaded = true; } else { document.addEventListener('DOMContentLoaded', function () { loaded = true; }); }
 
     var timer = setInterval(function () {
       var elapsed = Date.now() - start;
