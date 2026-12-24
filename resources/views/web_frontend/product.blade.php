@@ -351,6 +351,7 @@
 
             <button type="button" class="sample-link" id="sampleToggle" aria-pressed="false"><i class="bi bi-gift"></i> <span>Request a Sample</span></button>
             <button type="button" class="btn btn-dark quote-button quote-button-full" id="addToQuoteBtn"><i class="bi bi-cart3"></i> Add to Quote</button>
+            <p class="stock-note"><i class="bi bi-info-circle" aria-hidden="true"></i> <span>All products are subject to stock availability. Our sales team will confirm product availability with the warehouse before processing your order.</span></p>
           </div>
         </div>
 
