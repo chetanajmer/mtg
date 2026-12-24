@@ -25,7 +25,7 @@
 .mh-eyebrow { margin-bottom: 6px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(10px, .85vw, 12.5px); font-weight: 600; letter-spacing: 2px; color: #fff; white-space: nowrap; }
 .mh-hero h1 { margin: 0 0 clamp(10px, 1.5vw, 22px); font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 2.95vw, 44px); font-weight: 700; line-height: 1.15; color: #fff; }
 .mh-hero h1 em { font-style: normal; }
-.mh-hero-center > p { margin: 0 0 clamp(14px, 2.2vw, 30px); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(13px, 1.2vw, 17px); color: #fff; }
+.mh-hero-center > p { margin: 0 0 clamp(24px, 4.6vw, 88px); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(13px, 1.2vw, 17px); color: #fff; }
 .mh-search { display: flex; align-items: center; gap: 8px; width: 100%; height: 50px; padding: 0 7px 0 8px; background: #fff; border: 1.5px solid #f0d9a5; border-radius: 26px; box-shadow: 0 0 18px rgba(232, 180, 80, .55); }
 .mh-search-ai { display: flex; align-items: center; justify-content: center; flex: none; height: 36px; padding: 0 9px 0 11px; background: linear-gradient(180deg, #fff8e8, #f6e3ba); border-radius: 18px; font-size: 19px; font-weight: 800; color: #15171a; }
 .mh-search-ai i { font-size: 11px; color: #c07f12; }
@@ -399,7 +399,7 @@
   .mh-search input { font-size: 14px; padding: 0 3px; }
   .mh-search-tool { width: 30px; height: 30px; font-size: 16px; }
   .mh-search-go { width: 42px; height: 32px; }
-  .mh-hero-center > p { margin-bottom: 18px; }
+  .mh-hero-center > p { margin-bottom: 30px; }
   .mh-hero .mh-search { padding: 0 6px; gap: 4px; }
   .mh-hero .mh-search-ai { height: 28px; font-size: 16px; }
   .mh-hero .mh-search-go { width: 42px; margin-left: 4px; }

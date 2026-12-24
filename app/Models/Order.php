@@ -28,6 +28,29 @@ class Order extends Model
     }
 
     /**
+     * How the order's total is made up: products, discount, delivery and VAT. 'known' is false on
+     * orders whose saved figures don't add up to the total (old imports): show only the total then.
+     */
+    public function totals()
+    {
+        $total = round((float) $this->total, 2);
+        $subtotal = round($this->items->sum(function ($item) { return $item->lineTotal(); }), 2);
+        $enquiry = Enquiry::where('orderid', $this->orderid)->first();
+        if ($enquiry && abs($enquiry->subtotal - $subtotal) < 0.05
+            && abs($enquiry->subtotal - $enquiry->discount + $enquiry->shipping + $enquiry->tax - $total) < 0.05) {
+            return ['subtotal' => $subtotal, 'discount' => (float) $enquiry->discount, 'shipping' => (float) $enquiry->shipping,
+                'tax' => (float) $enquiry->tax, 'total' => $total, 'known' => true];
+        }
+
+        // No quote, or its delivery and discount are already inside a total staff confirmed
+        $discount = round($this->items->sum(function ($item) { return $item->lineDiscount(); }), 2);
+        $tax = round($total - $subtotal + $discount, 2);
+        $expected = ($subtotal - $discount) * (float) config('app.cart_tax_rate', 0.05);
+        return ['subtotal' => $subtotal, 'discount' => $discount, 'shipping' => 0.0, 'tax' => $tax, 'total' => $total,
+            'known' => $subtotal > 0 && abs($tax - $expected) < 1];
+    }
+
+    /**
      * Staff confirmed the order's total, including VAT. Line prices follow it in
      * proportion, so invoices and the payment steps add up to the agreed total.
      */
@@ -56,6 +79,9 @@ class Order extends Model
                 $item->price = round($line / max(1, (int) $item->quantity), 2);
                 $item->subtotal = $line;
                 $item->ordertotal = $total;
+                if ((float) $item->discount_percent > 0) {
+                    $item->discount_percent = 0; // the agreed total already includes it
+                }
                 $item->save();
             }
 
@@ -68,6 +94,9 @@ class Order extends Model
                     }
                 }
                 $enquiry->subtotal = $subtotal;
+                // The line prices above now add up to the whole agreed total
+                $enquiry->discount = 0;
+                $enquiry->shipping = 0;
                 $enquiry->tax = round($total - $subtotal, 2);
                 $enquiry->total = $total;
                 $enquiry->cart_items = json_encode($lines);

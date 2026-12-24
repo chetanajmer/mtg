@@ -45,7 +45,12 @@ window.location.href = "{{url('/admin')}}";
                                                 <td>{{$order->created_at ?? 'N/A'}}</td>
                                                 <td>{{$order->ordertotal ?? 'N/A'}}</td>
                                                 <td>{{$order->orderstatus ?? 'Pending'}}</td>
-                                                <td>
+                                                <td style="white-space: nowrap;">
+                                                    @if($order->order_id)
+                                                    <a href="{{ route('orders.edit', $order->order_id) }}" class="btn btn-sm waves-effect waves-light" style="background: #1d2430; border-color: #1d2430; color: #fff;">
+                                                        Edit Order
+                                                    </a>
+                                                    @endif
                                                     <a href="{{ $order->order_id ? route('orders.show', $order->order_id) : route('ordertracking.show', $order->id) }}" class="btn btn-sm btn-info waves-effect waves-light">
                                                         Order Tracking
                                                     </a>

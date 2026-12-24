@@ -128,6 +128,8 @@
 
     <table class="totals">
       <tr><td>Subtotal (excl. VAT)</td><td class="num">{{ $money($d['subtotal'] ?? 0) }}</td></tr>
+      @if(!empty($d['discount']))<tr><td>Discount</td><td class="num">&minus; {{ $money($d['discount']) }}</td></tr>@endif
+      @if(!empty($d['shipping']))<tr><td>Delivery</td><td class="num">{{ $money($d['shipping']) }}</td></tr>@endif
       <tr><td>VAT {{ $vatPercent }}%</td><td class="num">{{ $money($d['vat'] ?? 0) }}</td></tr>
       <tr class="grand"><td>Order total</td><td class="num">{{ $money($d['total'] ?? 0) }}</td></tr>
       @if($isBalance)

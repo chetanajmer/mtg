@@ -99,8 +99,8 @@ class OrderInvoices
             $unit = (float) $item->price;
             return ['name' => $item->name, 'modelno' => $item->modelno, 'quantity' => (int) $item->quantity, 'unit' => round($unit, 2), 'total' => round($unit * (int) $item->quantity, 2)];
         })->values()->all();
-        $subtotal = round(array_sum(array_column($lines, 'total')), 2);
-        $total = round((float) $order->total, 2);
+        $totals = $order->totals();
+        $total = $totals['total'];
         $received = round((float) $payment['amount'], 2);
         $step = self::TYPES[$type]['step'];
 
@@ -115,9 +115,11 @@ class OrderInvoices
             ],
             'order' => ['orderid' => $order->orderid, 'date' => optional($order->created_at)->format('Y-m-d')],
             'lines' => $lines,
-            'subtotal' => $subtotal,
+            'subtotal' => $totals['subtotal'],
+            'discount' => $totals['discount'],
+            'shipping' => $totals['shipping'],
             'vat_rate' => (float) config('app.cart_tax_rate', 0.05),
-            'vat' => round($total - $subtotal, 2),
+            'vat' => $totals['tax'],
             'total' => $total,
             'due' => round((float) ($payment['due'] ?? OrderWorkflow::amountDue($order, $step)), 2),
             'payment' => $this->payment($payment),

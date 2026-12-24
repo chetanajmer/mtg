@@ -486,9 +486,17 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                     <tbody>
                         @foreach($order->items as $item)
                             <tr><td>{{ $item->name }}</td><td>{{ $item->modelno ?: '-' }}</td><td class="n">{{ $item->quantity }}</td>
-                                <td class="n">{{ $item->price !== null ? number_format($item->price, 2) : '-' }}</td>
+                                <td class="n">{{ $item->price !== null ? number_format($item->price, 2) : '-' }}@if((float) $item->discount_percent > 0)<br><small style="color:var(--ow-done)">{{ (float) $item->discount_percent }}% off</small>@endif</td>
                                 <td class="n">{{ $item->subtotal !== null ? number_format($item->subtotal, 2) : '-' }}</td></tr>
                         @endforeach
+                        @php $totals = $order->totals(); @endphp
+                        @if($totals && $totals['known'])
+        <tr><td colspan="4" class="n">Products</td><td class="n">{{ number_format($totals['subtotal'], 2) }}</td></tr>
+        @if($totals['discount'] > 0)<tr><td colspan="4" class="n">Discount</td><td class="n">- {{ number_format($totals['discount'], 2) }}</td></tr>@endif
+        @if($totals['shipping'] > 0)<tr><td colspan="4" class="n">Delivery</td><td class="n">{{ number_format($totals['shipping'], 2) }}</td></tr>@endif
+        <tr><td colspan="4" class="n">VAT</td><td class="n">{{ number_format($totals['tax'], 2) }}</td></tr>
+        @endif
+                        <tr><td colspan="4" class="n"><b>Order total</b></td><td class="n"><b>{{ $order->total > 0 ? number_format($order->total, 2) : '-' }}</b></td></tr>
                     </tbody>
                 </table>
                 <p style="margin:10px 0 0"><a href="{{ url('printinvoice/' . $order->orderid) }}" target="_blank" rel="noopener">Print invoice</a></p>

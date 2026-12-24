@@ -12,6 +12,18 @@ class Cartorder extends Model
 
     use HasFactory;
 
+    /** Unit price × quantity, before discount (price is stored as text). */
+    public function lineTotal()
+    {
+        return round((float) $this->price * (int) $this->quantity, 2);
+    }
+
+    /** The discount on this line, in AED. */
+    public function lineDiscount()
+    {
+        return round($this->lineTotal() * min(100, max(0, (float) $this->discount_percent)) / 100, 2);
+    }
+
     public function workflow()
     {
         return $this->hasOne(\App\Models\OrderProcessingWorkflow::class, 'cartorder_id');
