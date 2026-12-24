@@ -26,6 +26,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  // Categories menu: the arrow opens a category's subcategories (phones; on larger screens hover and focus do it)
+  document.querySelectorAll('.mh-subcats-toggle').forEach(function(button) {
+    button.addEventListener('click', function() {
+      button.setAttribute('aria-expanded', button.parentNode.classList.toggle('open') ? 'true' : 'false');
+    });
+  });
+
   // Header search: the cursor goes straight into the field; Esc closes it.
   // On the search results page the page already has a search field, so the button jumps to that instead.
   const pageSearch = document.querySelector('#resultsSearch input');

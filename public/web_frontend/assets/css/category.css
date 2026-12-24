@@ -59,7 +59,7 @@
 .cp-sort select { height: 40px; min-width: 150px; padding: 0 10px; font: inherit; font-weight: 600; color: #15171a; background-color: #fff; border: 1px solid #e3e3e3; border-radius: 6px; }
 .cp-views { display: flex; gap: 6px; }
 .cp-views a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; font-size: 18px; color: #3d4148; text-decoration: none; background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; }
-.cp-views a.active { color: #fff; background: #c28a24; border-color: #c28a24; }
+.cp-views a.active { color: #fff; background: #15171a; border-color: #15171a; }
 
 /* Tiles show the picture; the name and price appear on hover, and always on touch screens */
 .cp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }

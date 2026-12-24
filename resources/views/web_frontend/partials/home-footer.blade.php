@@ -9,7 +9,7 @@
     ['YouTube', 'bi-youtube', optional($settings)->youtube],
     ['TikTok', 'bi-tiktok', config('company.tiktok')],
   ];
-  $email = config('company.contact_email');
+  $email = config('company.email');
   $landline = config('company.landline');
   $whatsapp = config('company.whatsapp');
 @endphp
