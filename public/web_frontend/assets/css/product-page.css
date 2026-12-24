@@ -33,6 +33,9 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 .sample-link.selected { color: #176b2b; }
 .sample-link:focus-visible { outline: 2px solid #9a6b16; outline-offset: 3px; }
 .quote-button-full { width: 100%; height: 46px; margin-top: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+/* Stock note under Add to Quote */
+.stock-note { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; padding: 10px 12px; background: #f4f5f6; border-radius: 6px; font-size: 13px; line-height: 1.5; color: #4d525a; }
+.stock-note i { flex: none; margin-top: 1px; font-size: 14px; }
 
 /* Product Details: label / value table */
 .product-facts { flex: 0 0 auto; width: min(760px, 60%); margin-right: 30px; border-collapse: collapse; font-size: 13px; }
