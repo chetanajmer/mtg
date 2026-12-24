@@ -49,10 +49,8 @@ class HomepageController extends Controller
 
 		$newArrivals=$this->newArrivals()->take(config('home_page.new_arrivals_count'));
 
-		// Products switched to Featured in the admin (Products list), newest first, leaving out any without a picture or price
-		$featuredProducts=Product::where('is_active','online')->where('featured','online')->orderByRaw('ranking IS NULL, ranking')->orderByDesc('id')->get()
-			->filter(function($product) { return $product->imageUrl() && $product->priceForQuantity($product->minOrderQuantity())>0; })
-			->take(config('home_page.featured_products_count',12))->values();
+		// Products switched to Featured in the admin (Products list), different ones on every visit
+		$featuredProducts=$this->freshProducts(Product::where('featured','online'),'featured',config('home_page.featured_products_count',12));
 
 		$homeLogos=HomeLogo::where('is_active',true)->ordered()->get()->groupBy('type');
 
@@ -66,20 +64,37 @@ class HomepageController extends Controller
 
 	/**
 	 * Product sections for the categories switched on under "Home Section" in the admin (Categories list, at most 3):
-	 * the category and its latest products with a picture and a price.
+	 * the category and some of its products, different ones on every visit.
 	 */
 	private function categorySections()
 	{
 		return \App\Models\Category::where('is_active','online')->where('home_section','online')
 			->orderByRaw('ranking IS NULL, ranking')->orderBy('id')->take(3)->get()
 			->map(function($category) {
-				$products=Product::where('is_active','online')->where('category',$category->id)
-					->orderByRaw("newarrival='online' desc")->orderByDesc('id')->take(40)->get()
-					->filter(function($product) { return $product->imageUrl() && $product->priceForQuantity($product->minOrderQuantity())>0; })
-					->take(12)->values();
+				$products=$this->freshProducts(Product::where('category',$category->id),'category-'.$category->id,12);
 				return (object) ['category'=>$category,'products'=>$products];
 			})
 			->filter(function($section) { return $section->products->count()>0; })->values();
+	}
+
+	/**
+	 * Random online products with a picture and a price, changing each time the page is opened: the ones this visitor
+	 * has not just seen come first, then those that were further along the row, and last the ones it started with.
+	 */
+	private function freshProducts($query,$name,$count)
+	{
+		$key='home_shown.'.$name;
+		$shown=array_map('intval',(array)session($key,[]));
+		$start=array_slice($shown,0,5); // the cards visible without sliding the row on a desktop
+		if($shown) { $query->orderByRaw('id in ('.implode(',',$shown).')'); }
+
+		$products=$query->where('is_active','online')->inRandomOrder()->take(60)->get()
+			->filter(function($product) { return $product->imageUrl() && $product->priceForQuantity($product->minOrderQuantity())>0; })
+			->sortBy(function($product) use ($shown,$start) { return in_array($product->id,$start,true) ? 2 : (in_array($product->id,$shown,true) ? 1 : 0); })
+			->take($count)->values();
+
+		session()->put($key,$products->pluck('id')->all());
+		return $products;
 	}
 
 	/**
