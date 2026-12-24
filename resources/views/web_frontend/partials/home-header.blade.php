@@ -67,9 +67,22 @@
       <details class="mh-categories">
         <summary><i class="bi bi-list"></i> CATEGORIES</summary>
         <div class="mh-categories-list">
+          {{-- Subcategories open beside the list on hover or keyboard focus; on phones the arrow opens them below (home.js) --}}
+          <div class="mh-categories-scroll">
           @foreach($navCategories ?? [] as $category)
-            <a href="{{ url('category/' . $category->slug) }}">{{ $category->catname }}</a>
+            <div class="mh-categories-item">
+              <a href="{{ url('category/' . $category->slug) }}">{{ $category->catname }}</a>
+              @if($category->subs->count())
+              <button type="button" class="mh-subcats-toggle" aria-expanded="false" aria-label="{{ $category->catname }} subcategories"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+              <div class="mh-subcats">
+                @foreach($category->subs as $sub)
+                  <a href="{{ url('subcategory/' . $sub->slug) }}">{{ $sub->catname }}</a>
+                @endforeach
+              </div>
+              @endif
+            </div>
           @endforeach
+          </div>
         </div>
       </details>
       @foreach(config('home_page.nav_left') as $link)

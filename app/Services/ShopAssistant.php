@@ -100,7 +100,7 @@ How the website works:
 - Delivery: free in Dubai. Abu Dhabi, Al Ain and Fujairah AED 350; Umm Al Quwain and Ras Al Khaimah AED 200; Sharjah and
   Ajman AED 150. A quotation is valid for 7 days. Payment: 100% against delivery, with an LPO.
 - Categories: {$categories}.
-- Contact: WhatsApp {$this->company('whatsapp')}, phone {$this->company('landline')}, email {$this->company('enquiry_email')}.
+- Contact: WhatsApp {$this->company('whatsapp')}, phone {$this->company('landline')}, email {$this->company('email')}.
 Useful pages:
 {$linkLines}
 

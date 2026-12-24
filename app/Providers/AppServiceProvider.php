@@ -61,7 +61,10 @@ class AppServiceProvider extends ServiceProvider
                  return \App\Models\HeaderTopbarItem::where('is_active', true)->ordered()->get();
              }, collect(), false));
              $view->with('navCategories', rescue(function () {
-                 return \App\Models\Category::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['catname', 'slug']);
+                 // Each with its online subcategories, shown beside it on hover
+                 $subs = \App\Models\Subcategory::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['catid', 'catname', 'slug'])->groupBy('catid');
+                 return \App\Models\Category::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['id', 'catname', 'slug'])
+                     ->each(function ($category) use ($subs) { $category->subs = $subs->get($category->id, collect()); });
              }, collect(), false));
          });
 

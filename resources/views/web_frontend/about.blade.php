@@ -160,7 +160,7 @@
         @if($c['cta_text'])<p>{{ $c['cta_text'] }}</p>@endif
         <div class="ab-cta-contact">
           @if(!empty($company['phone']))<a href="tel:{{ preg_replace('/[^0-9+]/', '', $company['phone']) }}"><i class="bi bi-telephone"></i> {{ $company['phone'] }}</a>@endif
-          @if(config('company.contact_email'))<a href="mailto:{{ config('company.contact_email') }}"><i class="bi bi-envelope"></i> {{ config('company.contact_email') }}</a>@endif
+          @if(config('company.email'))<a href="mailto:{{ config('company.email') }}"><i class="bi bi-envelope"></i> {{ config('company.email') }}</a>@endif
           @if(!empty($company['address']))<span><i class="bi bi-geo-alt"></i> {{ $company['address'] }}</span>@endif
         </div>
       </div>
