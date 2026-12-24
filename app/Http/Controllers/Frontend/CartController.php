@@ -494,6 +494,7 @@ class CartController extends Controller
                 $order->price = $item->price;
                 $order->quantity = $item->quantity;
                 $order->subtotal = round($item->price * $item->quantity, 2);
+                $order->discount_percent = $product ? $product->discountPercent() : 0;
                 $order->ordertotal = $total;
                 $order->orderstatus = 'Pending';
                 $order->customer_name = $customerName;

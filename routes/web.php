@@ -46,6 +46,7 @@ use App\Http\Controllers\Backend\FlipbookController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\PortfolioController;
 use App\Http\Controllers\Backend\OrderTrackingController;
+use App\Http\Controllers\Backend\OrderEditController;
 use App\Http\Controllers\Backend\OrderWorkflowController;
 use App\Http\Controllers\Backend\MembershipController;
 use App\Http\Controllers\Frontend\MembershipPageController;
@@ -747,6 +748,9 @@ Route::any('product_report', [ReportController::class, 'product_report'])->name(
 /*Orders - Backend Store Enquiries */
 Route::any('admin/orders', [OrderController::class, 'index'])->name('orders.index');
 Route::get('admin/orders/{order}', [OrderWorkflowController::class, 'show'])->name('orders.show')->where('order', '[0-9]+');
+Route::get('admin/orders/{order}/edit', [OrderEditController::class, 'edit'])->name('orders.edit')->where('order', '[0-9]+');
+Route::post('admin/orders/{order}/edit', [OrderEditController::class, 'update'])->name('orders.update')->where('order', '[0-9]+');
+Route::get('admin/orders/edit-products', [OrderEditController::class, 'products'])->name('orders.edit.products');
 Route::get('admin/orders/{order}/live', [OrderWorkflowController::class, 'live'])->name('orders.live')
     ->where('order', '[0-9]+')->middleware('throttle:120,1');
 Route::post('admin/orders/{order}/invoices/{type}', [OrderWorkflowController::class, 'issueInvoice'])->name('orders.invoice.issue')

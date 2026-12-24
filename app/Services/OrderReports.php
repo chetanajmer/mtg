@@ -51,10 +51,10 @@ class OrderReports
         return optional($order->state($step))->state === 'done';
     }
 
-    /** Unit price × quantity of one product line (cartorders.price is stored as text). */
+    /** Unit price × quantity of one product line, less its discount. */
     public static function lineTotal($item)
     {
-        return round((float) $item->price * (int) $item->quantity, 2);
+        return round($item->lineTotal() - $item->lineDiscount(), 2);
     }
 
     public function summary(Collection $orders): array
