@@ -110,6 +110,13 @@
 .mh-cat-all { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; margin: 8px 16px 18px; padding-bottom: 2px; border-bottom: 1px solid #15171a; font-size: 13px; font-weight: 700; color: #15171a; }
 .mh-cat-all i { font-size: 10px; }
 .mh-cat-all:hover { color: #6a6e75; border-color: #6a6e75; }
+/* Computers: the 5 categories fill one row, nothing to slide */
+@media (min-width: 1024px) {
+  .mh-cats-progress { display: none; }
+  .mh-cats-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+  .mh-cat { width: auto; }
+  .mh-cat-media { height: auto; aspect-ratio: 1 / 1.05; }
+}
 
 /* New arrivals, brands and why-us share the hero's look (2 Dec 2026): black, white and greys, roomy spacing */
 .mh-kicker { display: block; margin-bottom: 6px; font-family: 'Playfair Display', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #5d6168; }

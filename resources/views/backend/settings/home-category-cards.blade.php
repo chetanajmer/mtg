@@ -18,7 +18,7 @@ window.location.href = "{{url('/admin')}}";</script>
                             <div class="col-sm-12">
                                 <h4 class="page-title">Home Category Cards</h4>
                                 <ol class="breadcrumb">
-                                    <li>Every online category shows in the homepage's Search by Category slider. Add a card here to give a category its picture, title and links; categories without a card follow after these, on a plain grey panel. Untick "On website" to hide a category from the slider.</li>
+                                    <li>The first {{ \App\Models\HomeCategoryCard::HOME_LIMIT }} categories show in the homepage's Search by Category, in the order of Position. Add a card here to give a category its picture, title and links; categories without a card follow after these, on a plain grey panel. Untick "On website" to hide a category from the slider.</li>
                                 </ol>
                             </div>
                         </div>
