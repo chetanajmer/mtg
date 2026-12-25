@@ -82,7 +82,7 @@
         <a href="{{ $card['url'] }}" class="mh-cat-top">
           <span class="mh-cat-media">
           @if($card['image'])
-            <img src="{{ resized_image_url($card['image'], 480) }}" alt="{{ $card['title'] }}" loading="lazy">
+            <img src="{{ resized_image_url($card['image'], 400, true) }}" alt="{{ $card['title'] }}" width="400" height="400" loading="lazy">
           @else
             <span class="mh-cat-blank" aria-hidden="true"><i class="bi bi-gift"></i><span>MoreThanGiftz</span></span>
           @endif

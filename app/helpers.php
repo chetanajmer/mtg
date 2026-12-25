@@ -91,10 +91,11 @@ function staff_email()
 }
 
 /**
- * A smaller WebP copy of one of the site's pictures, at most $width pixels wide (App\Services\ResizedImage).
+ * A smaller WebP copy of one of the site's pictures, at most $width pixels wide, or a $width x $width square
+ * cut from its middle (App\Services\ResizedImage).
  * Other addresses come back unchanged.
  */
-function resized_image_url($url, $width)
+function resized_image_url($url, $width, $square = false)
 {
-    return \App\Services\ResizedImage::url($url, $width);
+    return \App\Services\ResizedImage::url($url, $width, $square);
 }

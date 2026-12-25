@@ -82,7 +82,7 @@ use App\Http\Controllers\Frontend\ResizedImageController;
 
 // Smaller WebP copies of pictures, made on the first visit and then sent by the web server itself (App\Services\ResizedImage)
 Route::get('upload/_r/{width}/{version}/{path}', [ResizedImageController::class, 'show'])
-    ->where(['width' => '[0-9]+', 'version' => '[0-9a-z]+', 'path' => '.+\.webp'])
+    ->where(['width' => '[0-9]+(x[0-9]+)?', 'version' => '[0-9a-z]+', 'path' => '.+\.webp'])
     ->name('resized-image');
 
 Route::any('500', [HomepageController::class, 'servererror'])->name('servererror');

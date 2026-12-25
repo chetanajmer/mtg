@@ -15,6 +15,9 @@ class ResizedImage
     /** The only widths made, so the copies can't multiply */
     public const WIDTHS = [160, 240, 320, 400, 480, 640, 800, 1200, 1600];
 
+    /** Squares, cut from the middle of the picture: "400x400" in the address */
+    public const SQUARES = [400];
+
     /** Folders under public/ whose pictures may be copied */
     private const FOLDERS = ['upload/', 'uploads/exhibition_events/', 'web_frontend/assets/images/'];
 
@@ -27,11 +30,11 @@ class ResizedImage
     private const MAX_PIXELS = 40000000;
 
     /**
-     * Address of a copy at most $width pixels wide; any other address (another site, a missing file) comes back as it was.
+     * Address of a copy at most $width pixels wide, or exactly $width x $width with $square; any other address (another site, a missing file) comes back as it was.
      */
-    public static function url($url, $width)
+    public static function url($url, $width, $square = false)
     {
-        if (empty($url) || !in_array((int) $width, self::WIDTHS, true)) {
+        if (empty($url) || !in_array((int) $width, $square ? self::SQUARES : self::WIDTHS, true)) {
             return $url;
         }
         $relative = self::relativePath($url);
@@ -41,7 +44,7 @@ class ResizedImage
         }
         $segments = array_map('rawurlencode', explode('/', $relative));
 
-        return asset(self::CACHE . '/' . (int) $width . '/' . self::version($source) . '/' . implode('/', $segments) . '.webp');
+        return asset(self::CACHE . '/' . (int) $width . ($square ? 'x' . (int) $width : '') . '/' . self::version($source) . '/' . implode('/', $segments) . '.webp');
     }
 
     /**
@@ -100,7 +103,7 @@ class ResizedImage
     /**
      * Makes the copy at $destination. False when the picture can't be read.
      */
-    public static function make($source, $destination, $width)
+    public static function make($source, $destination, $width, $square = false)
     {
         $info = @getimagesize($source);
         if (!$info || $info[0] < 1 || $info[1] < 1 || $info[0] * $info[1] > self::MAX_PIXELS) {
@@ -125,13 +128,23 @@ class ResizedImage
 
         $w = imagesx($image);
         $h = imagesy($image);
-        if ($w > $width) {
-            $newH = max(1, (int) round($h * $width / $w));
+        if ($square || $w > $width) {
+            // A square is cut from the middle; otherwise the whole picture is kept
+            $x = $y = 0;
+            $newH = $width;
+            if ($square) {
+                $side = min($w, $h);
+                $x = intdiv($w - $side, 2);
+                $y = intdiv($h - $side, 2);
+                $w = $h = $side;
+            } else {
+                $newH = max(1, (int) round($h * $width / $w));
+            }
             $small = imagecreatetruecolor($width, $newH);
             imagealphablending($small, false);
             imagesavealpha($small, true);
             imagefill($small, 0, 0, imagecolorallocatealpha($small, 0, 0, 0, 127));
-            imagecopyresampled($small, $image, 0, 0, 0, 0, $width, $newH, $w, $h);
+            imagecopyresampled($small, $image, 0, 0, $x, $y, $width, $newH, $w, $h);
             imagedestroy($image);
             $image = $small;
         } else {
