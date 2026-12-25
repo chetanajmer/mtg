@@ -55,7 +55,7 @@
 .ev-btn-dark:hover { color: #fff; background: #2a2d31; }
 .ev-btn-light { color: var(--ink); background: #fff; border-color: #6e747c; }
 .ev-btn-light:hover { color: var(--ink); border-color: var(--ink); }
-.ev-btn-gold { color: #fff; background: var(--gold); }
+.ev-btn-gold { color: #fff; background: #996300; }
 .ev-btn-gold:hover { color: #fff; background: var(--ink); }
 .ev-btn-outline { color: #fff; background: transparent; border-color: rgba(255, 255, 255, .5); }
 .ev-btn-outline:hover { color: #fff; border-color: #fff; }
@@ -132,7 +132,7 @@
 .evp-info strong { display: block; font-size: 16px; font-weight: 800; color: #15171a; }
 .evp-info span { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; color: #687180; }
 .evp-info span i { color: #c78113; }
-.evp-when { flex: none; padding: 5px 10px; font-size: 12px; font-weight: 800; color: #fff; background: #c78113; border-radius: 4px; white-space: nowrap; }
+.evp-when { flex: none; padding: 5px 10px; font-size: 12px; font-weight: 800; color: #fff; background: #996300; border-radius: 4px; white-space: nowrap; }
 .evp-when.live { background: #17752c; }
 .evp-actions { display: flex; gap: 10px; padding: 6px 28px 24px; }
 .evp-actions .ev-btn { flex: 1; }

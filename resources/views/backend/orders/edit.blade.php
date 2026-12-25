@@ -2,7 +2,7 @@
 
 @section('content')
 <style>
-.oe { --oe-ink:#1d2430; --oe-muted:#6b7480; --oe-line:#e3e7ec; --oe-bg:#f5f7f9; --oe-accent:#b5761a; --oe-done:#1f8a4c; --oe-bad:#c0392b; --oe-blue:#2563c9;
+.oe { --oe-ink:#1d2430; --oe-muted:#5f6772; --oe-line:#e3e7ec; --oe-bg:#f5f7f9; --oe-accent:#b5761a; --oe-done:#1c7d45; --oe-bad:#c0392b; --oe-blue:#2563c9;
       font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--oe-ink); font-size: 14px; }
 .oe * { box-sizing: border-box; }
 .oe-card { background: #fff; border: 1px solid var(--oe-line); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }

@@ -1,0 +1,101 @@
+/* The admin login page: the theme's rules it uses (css/ and config/admin_assets.php), put inside the page */
+@font-face { font-family: FontAwesome; src: url("../fonts/fontawesome-webfont.woff2?v=4.6.3") format("woff2"), url("../fonts/fontawesome-webfont.woff?v=4.6.3") format("woff"), url("../fonts/fontawesome-webfont.ttf?v=4.6.3") format("truetype"); font-weight: normal; font-style: normal; }
+html{font-family: sans-serif; text-size-adjust: 100%;}
+body{margin: 0px;}
+strong{font-weight: 700;}
+button,input{margin: 0px; font: inherit; color: inherit;}
+button{overflow: visible;}
+button{text-transform: none;}
+button{appearance: button; cursor: pointer;}
+input{line-height: normal;}
+input[type="checkbox"]{box-sizing: border-box; padding: 0px;}
+@media print{
+*{color: rgb(0, 0, 0) !important; text-shadow: none !important; background: 0px 0px !important; box-shadow: none !important;}
+h3{orphans: 3; widows: 3;}
+h3{break-after: avoid;}
+}
+*{box-sizing: border-box;}
+::after{box-sizing: border-box;}
+html{font-size: 10px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);}
+body{font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.42857; color: rgb(51, 51, 51); background-color: rgb(255, 255, 255);}
+button,input{font-family: inherit; font-size: inherit; line-height: inherit;}
+h3{font-family: inherit; font-weight: 500; line-height: 1.1; color: inherit;}
+h3{margin-top: 20px; margin-bottom: 10px;}
+h3{font-size: 24px;}
+.text-center{text-align: center;}
+.text-uppercase{text-transform: uppercase;}
+.row{margin-right: -15px; margin-left: -15px;}
+.col-sm-12,.col-xs-12{position: relative; min-height: 1px; padding-right: 15px; padding-left: 15px;}
+.col-xs-12{float: left;}
+.col-xs-12{width: 100%;}
+@media (min-width: 768px){
+.col-sm-12{float: left;}
+.col-sm-12{width: 100%;}
+}
+label{display: inline-block; max-width: 100%; margin-bottom: 5px; font-weight: 700;}
+input[type="checkbox"]{margin: 4px 0px 0px; line-height: normal;}
+input[type="checkbox"]:focus{outline: 5px auto -webkit-focus-ring-color; outline-offset: -2px;}
+.form-control{display: block; width: 100%; height: 34px; padding: 6px 12px; font-size: 14px; line-height: 1.42857; color: rgb(85, 85, 85); background-color: rgb(255, 255, 255); background-image: none; border: 1px solid rgb(204, 204, 204); border-radius: 4px; box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset; transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;}
+.form-control:focus{border-color: rgb(102, 175, 233); outline: 0px; box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset, rgba(102, 175, 233, 0.6) 0px 0px 8px;}
+.form-control::-webkit-input-placeholder{color: rgb(153, 153, 153);}
+.form-group{margin-bottom: 15px;}
+.checkbox{position: relative; display: block; margin-top: 10px; margin-bottom: 10px;}
+.checkbox label{min-height: 20px; padding-left: 20px; margin-bottom: 0px; font-weight: 400; cursor: pointer;}
+.checkbox input[type="checkbox"]{position: absolute; margin-left: -20px;}
+.form-horizontal .checkbox{padding-top: 7px; margin-top: 0px; margin-bottom: 0px;}
+.form-horizontal .checkbox{min-height: 27px;}
+.form-horizontal .form-group{margin-right: -15px; margin-left: -15px;}
+.btn{display: inline-block; padding: 6px 12px; margin-bottom: 0px; font-size: 14px; font-weight: 400; line-height: 1.42857; text-align: center; white-space: nowrap; vertical-align: middle; touch-action: manipulation; cursor: pointer; user-select: none; background-image: none; border: 1px solid transparent; border-radius: 4px;}
+.btn:active:focus,.btn:focus{outline: 5px auto -webkit-focus-ring-color; outline-offset: -2px;}
+.btn:focus,.btn:hover{color: rgb(51, 51, 51); text-decoration: none;}
+.btn:active{background-image: none; outline: 0px; box-shadow: rgba(0, 0, 0, 0.125) 0px 3px 5px inset;}
+.btn-info{color: rgb(255, 255, 255); background-color: rgb(91, 192, 222); border-color: rgb(70, 184, 218);}
+.btn-info:focus{color: rgb(255, 255, 255); background-color: rgb(49, 176, 213); border-color: rgb(27, 109, 133);}
+.btn-info:hover{color: rgb(255, 255, 255); background-color: rgb(49, 176, 213); border-color: rgb(38, 154, 188);}
+.btn-info:active{color: rgb(255, 255, 255); background-color: rgb(49, 176, 213); border-color: rgb(38, 154, 188);}
+.btn-info:active:focus,.btn-info:active:hover{color: rgb(255, 255, 255); background-color: rgb(38, 154, 188); border-color: rgb(27, 109, 133);}
+.btn-info:active{background-image: none;}
+.btn-block{display: block; width: 100%;}
+.panel-body{padding: 15px;}
+.panel-heading{padding: 10px 15px; border-bottom: 1px solid transparent; border-top-left-radius: 3px; border-top-right-radius: 3px;}
+.clearfix::after,.clearfix::before,.form-horizontal .form-group::after,.form-horizontal .form-group::before,.panel-body::after,.panel-body::before,.row::after,.row::before{display: table; content: " ";}
+.clearfix::after,.form-horizontal .form-group::after,.panel-body::after,.row::after{clear: both;}
+body{background: rgb(235, 239, 242); font-family: Roboto, sans-serif; margin: 0px; overflow-x: hidden; color: rgb(121, 121, 121);}
+html{position: relative; min-height: 100%; background: rgb(235, 239, 242);}
+h3{color: rgb(80, 84, 88); font-family: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif; margin: 10px 0px;}
+h3{line-height: 30px;}
+*{outline: none !important;}
+.m-t-40{margin-top: 40px !important;}
+.card-box{padding: 20px; border-radius: 5px; background-clip: padding-box; margin-bottom: 20px; background-color: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.06) 0px 0px 8px 0px, rgba(0, 0, 0, 0.02) 0px 1px 0px 0px;}
+.row{margin-right: -10px; margin-left: -10px;}
+.col-sm-12,.col-xs-12{padding-left: 10px; padding-right: 10px;}
+.text-custom{color: rgb(126, 87, 194);}
+.form-control{background-color: rgb(255, 255, 255); border: 1px solid rgb(227, 227, 227); border-radius: 10px; color: rgb(86, 86, 86); padding: 7px 12px; height: 38px; max-width: 100%; box-shadow: none; transition: 300ms linear;}
+.form-control:focus{background-color: rgb(255, 255, 255); border: 1px solid rgb(170, 170, 170); box-shadow: none; color: rgb(51, 51, 51); outline: 0px !important;}
+.form-horizontal .form-group{margin-left: -10px; margin-right: -10px;}
+.waves-effect{position: relative; cursor: pointer; display: inline-block; overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent; vertical-align: middle; z-index: 1; will-change: opacity, transform; transition: 0.3s ease-out;}
+.btn{border-radius: 15px; outline: none !important;}
+.btn-info{color: rgb(255, 255, 255) !important;}
+.btn-info,.btn-info:hover,.btn-info:focus,.btn-info:active{background-color: rgb(128, 130, 133) !important; border: 1px solid rgb(128, 130, 133) !important;}
+.checkbox{padding-left: 20px;}
+.checkbox label{display: inline-block; padding-left: 5px; position: relative;}
+.checkbox label::before{background-color: rgb(255, 255, 255); border-radius: 3px; border: 1px solid rgb(204, 204, 204); content: ""; display: inline-block; height: 17px; left: 0px; margin-left: -20px; position: absolute; transition: 0.3s ease-in-out; width: 17px; outline: none !important;}
+.checkbox label::after{color: rgb(85, 85, 85); display: inline-block; font-size: 11px; height: 16px; left: 0px; margin-left: -20px; padding-left: 3px; padding-top: 1px; position: absolute; top: 0px; width: 16px;}
+.checkbox input[type="checkbox"]{cursor: pointer; opacity: 0; z-index: 1; outline: none !important;}
+.checkbox input[type="checkbox"]:disabled + label{opacity: 0.65;}
+.checkbox input[type="checkbox"]:focus + label::before{outline-offset: -2px; outline: thin dotted;}
+.checkbox input[type="checkbox"]:checked + label::after{content: ""; font-family: FontAwesome;}
+.checkbox input[type="checkbox"]:disabled + label::before{background-color: rgb(238, 238, 238); cursor: not-allowed;}
+.checkbox-primary input[type="checkbox"]:checked + label::before{background-color: rgb(93, 156, 236); border-color: rgb(93, 156, 236);}
+.checkbox-primary input[type="checkbox"]:checked + label::after{color: rgb(255, 255, 255);}
+.panel-heading{padding: 10px 20px; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important;}
+.account-pages{background: url("../images/agsquare.png"); position: absolute; height: 100%; width: 100%;}
+.wrapper-page{margin: 5% auto; position: relative; width: 420px;}
+.wrapper-page .card-box{border: 1px solid rgba(54, 64, 74, 0.1);}
+@media (min-width: 768px) and (max-width: 991px){
+body{overflow-x: hidden;}
+}
+@media (max-width: 767px){
+body{overflow-x: hidden;}
+.wrapper-page{width: 90%;}
+}

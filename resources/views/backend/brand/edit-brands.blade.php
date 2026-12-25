@@ -388,7 +388,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                                 <div style="position: relative;">
                                                                 <figure> <img src="{{ URL::asset('upload/brand/'.$items->image1) }}" alt="your image" style="width:120px;margin-bottom: 20px;" class=" img-responsive img-thumbnail" id="item-img-output" style="max-width: 110px;max-height: 138px;" />
                                                                   <center> 
-                                                                <a href="javascript:void(0)" style="background-color:white; position: absolute; top:-5px; right:357px; border:1px solid #ddd; padding:2px; cursor:pointer;color:grey; border-radius:50%; width:25px;" onclick="deletebrand_thumbnail('{{$items->id}}')"  >X</a> </center>
+                                                                <a href="javascript:void(0)" style="background-color:white; position: absolute; top:-5px; right:357px; border:1px solid #ddd; padding:2px; cursor:pointer;color:#666; border-radius:50%; width:25px;" onclick="deletebrand_thumbnail('{{$items->id}}')"  >X</a> </center>
                                                             </div>
 
 
@@ -546,7 +546,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                         <div style="position: relative;">
                                                                 <figure> <img src="{{ URL::asset('upload/brand/'.$items->bannerimage) }}" alt="your image" style="width:120px;height:120px;margin-bottom: 20px;" class=" img-responsive img-thumbnail" id="item-img-output" style="max-width: 110px;max-height: 138px;" />
                                                                   <center> 
-                                                                <a href="javascript:void(0)" style="background-color:white; position: absolute; top:-5px; right:357px; border:1px solid #ddd; padding:2px; cursor:pointer;color:grey; border-radius:50%; width:25px;" onclick="deletebrand_banner('{{$items->id}}')"  >X</a> </center>
+                                                                <a href="javascript:void(0)" style="background-color:white; position: absolute; top:-5px; right:357px; border:1px solid #ddd; padding:2px; cursor:pointer;color:#666; border-radius:50%; width:25px;" onclick="deletebrand_banner('{{$items->id}}')"  >X</a> </center>
                                                             </div>
 
 

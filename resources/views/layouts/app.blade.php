@@ -5,61 +5,34 @@ $email=session()->get('admin_email');
 $admin_permission=\App\Models\Admin::where('id',session()->get('admin_id'))->first();    
 @endphp
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="A fully featured admin theme which can be used to build CRM, CMS, etc.">
-        <meta name="author" content="Coderthemes">
+        @php
+            $pageHtml = \App\Support\AdminAssets::content($__env->yieldContent('content'));
+            [$pageScripts, $lateStyles] = \App\Support\AdminAssets::liftStyles($__env->yieldPushContent('custom-scripts'));
+            $pageName = \App\Support\AdminAssets::pageName($pageHtml);
+        @endphp
+        <meta name="description" content="{{ $pageName }}: {{ $settings->site_name }} admin panel for products, orders, customers and website settings.">
 
 
-        <title>{{$settings->site_name}}</title>
+        <title>{{ $pageName }} | {{ $settings->site_name }}</title>
         @include('partials.favicon')
 
-        <!--Morris Chart CSS -->
-        <link rel="stylesheet" href="/assets/plugins/morris/morris.css">
-        <!-- Plugins css-->
-        <link href="/assets/plugins/custombox/css/custombox.css" rel="stylesheet">
-        <link href="/assets/plugins/bootstrap-tagsinput/css/bootstrap-tagsinput.css" rel="stylesheet" />
-        <link href="/assets/plugins/switchery/css/switchery.min.css" rel="stylesheet" />
-        <link href="/assets/plugins/multiselect/css/multi-select.css"  rel="stylesheet" type="text/css" />
-        <link href="/assets/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
-        <link href="/assets/plugins/bootstrap-touchspin/css/jquery.bootstrap-touchspin.min.css" rel="stylesheet" />
-
-        <!-- Summernote -->
-        <link href="/assets/plugins/summernote/summernote.css" rel="stylesheet" />
-          <link href="/assets/plugins/bootstrap-sweetalert/sweet-alert.css" rel="stylesheet" type="text/css">
-
-        <!-- Dropzone css -->
-        <link href="/assets/plugins/dropzone/dropzone.css" rel="stylesheet" type="text/css" />
-
-        <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/core.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/components.css" rel="stylesheet" type="text/css" />
-        <link href="{{asset('assets/css/icons.css')}}" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/pages.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/responsive.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/image-uploader.min.css" rel="stylesheet" type="text/css" />
-        <!-- pickers -->
-
-        <link href="/assets/plugins/timepicker/bootstrap-timepicker.min.css" rel="stylesheet">
-        <link href="/assets/plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.min.css" rel="stylesheet">
-        <link href="/assets/plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet">
-        <link href="/assets/plugins/clockpicker/css/bootstrap-clockpicker.min.css" rel="stylesheet">
-        <link href="/assets/plugins/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet">  
-        <!-- Datatables -->
-        <link href="/assets/plugins/datatables/jquery.dataTables.min.css" rel="stylesheet" type="text/css"/>
-        <link href="/assets/plugins/datatables/buttons.bootstrap.min.css" rel="stylesheet" type="text/css"/>
-        <link href="/assets/plugins/datatables/fixedHeader.bootstrap.min.css" rel="stylesheet" type="text/css"/>
-        <link href="/assets/plugins/datatables/responsive.bootstrap.min.css" rel="stylesheet" type="text/css"/>
-        <link href="/assets/plugins/datatables/scroller.bootstrap.min.css" rel="stylesheet" type="text/css"/>
-        <link href="/assets/plugins/datatables/dataTables.colVis.css" rel="stylesheet" type="text/css"/>
-        <link href="/assets/plugins/datatables/dataTables.bootstrap.min.css" rel="stylesheet" type="text/css"/>
-        <link href="/assets/plugins/datatables/fixedColumns.dataTables.min.css" rel="stylesheet" type="text/css"/>
-        
-<link href="/assets/plugins/croppie/croppie.css" rel="stylesheet">
+        @php
+            // Speed: this page's own HTML and scripts, read first to see which plugins it uses (config/admin_assets.php)
+            $pageGroups = \App\Support\AdminAssets::groupsIn($pageHtml . $__env->yieldPushContent('header-scripts') . $pageScripts);
+        @endphp
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Sans+Pro:wght@300;400;600;700&display=optional" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+        {{-- The theme's CSS (all files, joined). The part pages show first is in the page itself. --}}
+        <style>{!! \App\Support\InlineCss::of(['assets/css/admin-first.css']) !!}</style>
+        @foreach(\App\Support\AdminAssets::cssUrls() as $url)
+        <link href="{{ $url }}" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+        <noscript><link href="{{ $url }}" rel="stylesheet"></noscript>
+        @endforeach
 <style type="text/css">
     label.cabinet{
     display: block;
@@ -92,16 +65,7 @@ figure figcaption {
     text-shadow: 0 0 10px #fff;
 }
 </style>
-        <!-- HTML5 Shiv and Respond.js IE8 support of HTML5 elements and media queries -->
-        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-        <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-        <![endif]-->
-
-        <script src="/assets/js/modernizr.min.js"></script>
-
-<!-- 
+{{-- 
         <style >
           .btn-default{
 
@@ -127,7 +91,7 @@ figure figcaption {
              color:<?php  $settings->admincolor; ?> !important;
 
           }
-        </style> -->
+        </style> --}}
 
         <style>
           /* ===== Admin theme — clean & decent ===== */
@@ -157,7 +121,6 @@ figure figcaption {
           #sidebar-menu ul ul a:hover{color:#4a76fd;}
           #sidebar-menu ul ul li.active a{color:#4a76fd;}
           #sidebar-menu .subdrop{background:#f4f8fb !important;border-left:3px solid #4a76fd;color:#4a76fd !important;}
-          .menu-title{color:#94a3b8;}
 
           /* Collapsed sidebar — same white theme */
           #wrapper.enlarged .left.side-menu{background:#ffffff;border-right:1px solid #e9edf3;}
@@ -165,20 +128,29 @@ figure figcaption {
           #wrapper.enlarged .left.side-menu #sidebar-menu ul > li:hover > a{background:#f4f8fb;color:#4a76fd;border-color:#4a76fd;}
         </style>
 
-        {{-- Styled modal instead of the browser's confirm()/alert() popups --}}
-        <script src="{{ asset('assets/js/admin-dialogs.js') }}?v={{ @filemtime(public_path('assets/js/admin-dialogs.js')) }}"></script>
+        <style>{!! \App\Support\InlineCss::of(['assets/css/admin-fixes.css']) !!}</style>
 
-        @stack('header-scripts')
+        {{-- Styled modal instead of the browser's confirm()/alert() popups --}}
+        <script src="{{ asset('assets/js/admin-dialogs.js') }}?v={{ @filemtime(public_path('assets/js/admin-dialogs.js')) }}" defer></script>
+
+        {!! \App\Support\AdminAssets::headerScripts($__env->yieldPushContent('header-scripts')) !!}
     </head>
 
 
     <body class="fixed-left">
 
         <div id="loading" style="display: none">
-                <img src="/assets/images/preloader.gif" id="loading-image">
+                <img src="/assets/images/preloader.gif" id="loading-image" alt="Loading" loading="lazy">
             </div>
         <!-- Begin page -->
         <div id="wrapper">
+        <script>
+            // Small screens start with the menu closed (as jquery.app.js would do later), so the page doesn't jump
+            if (document.documentElement.clientWidth <= 990) {
+                document.getElementById('wrapper').className = 'enlarged';
+                document.body.className = 'smallscreen ' + (/Mobi|Android|iP(hone|od)/i.test(navigator.userAgent) ? 'mobile' : 'fixed-left-void');
+            }
+        </script>
 
             <!-- Top Bar Start -->
             <div class="topbar">
@@ -187,8 +159,8 @@ figure figcaption {
                 <div class="topbar-left">
                     
                         <a href="{{url('/')}}" class="logo">
-                            <img src="/assets/images/logo.png" alt="logo-img" class="large_logo">
-                            <img src="/assets/images/logo_small.png" alt="logo-img" class="small_logo">
+                            <img src="/assets/images/logo.png" alt="{{ $settings->site_name }} website" class="large_logo" width="215" height="35">
+                            <img src="/assets/images/logo_small.png" alt="{{ $settings->site_name }} website" class="small_logo" width="40" height="35">
                         </a>
                         
                 </div>
@@ -198,13 +170,13 @@ figure figcaption {
                     <div class="container">
                         <div class="">
                             <div class="pull-left">
-                                <button class="button-menu-mobile open-left waves-effect waves-light">
+                                <button type="button" aria-label="Open or close the menu" class="button-menu-mobile open-left waves-effect waves-light">
                                     <i class="md md-menu"></i>
                                 </button>
                                 <span class="clearfix"></span>
                             </div>
 
-                            <!-- <ul class="nav navbar-nav hidden-xs">
+                            {{-- <ul class="nav navbar-nav hidden-xs">
                                 <li><a href="#" class="waves-effect waves-light">Files</a></li>
                                 <li class="dropdown">
                                     <a href="#" class="dropdown-toggle waves-effect waves-light" data-toggle="dropdown"
@@ -217,31 +189,31 @@ figure figcaption {
                                         <li><a href="#">Separated link</a></li>
                                     </ul>
                                 </li>
-                            </ul> -->
+                            </ul> --}}
 
-                            <!-- <form role="search" class="navbar-left app-search pull-left hidden-xs">
+                            {{-- <form role="search" class="navbar-left app-search pull-left hidden-xs">
                                  <input type="text" placeholder="Search..." class="form-control">
                                  <a href=""><i class="fa fa-search"></i></a>
-                            </form> -->
+                            </form> --}}
 
 
                             <ul class="nav navbar-nav navbar-right pull-right">
                                 <!--  -->
                                 <li class="hidden-xs">
-                                    <a href="#" id="btn-fullscreen" class="waves-effect waves-light"><i class="icon-size-fullscreen"></i></a>
+                                    <a href="#" id="btn-fullscreen" role="button" aria-label="Full screen" class="waves-effect waves-light"><i class="icon-size-fullscreen"></i></a>
                                 </li>
                                 <li class="hidden-xs">
                                 @adminCan('cms-settings')
-                                    <a href="{{url('cms-settings')}}" class="right-bar-toggle waves-effect waves-light"><i class="icon-settings"></i></a>
+                                    <a href="{{url('cms-settings')}}" class="waves-effect waves-light" aria-label="Settings"><i class="icon-settings"></i></a>
                                 @endadminCan
                                 </li>
                                 <li class="dropdown top-menu-item-xs">
-                                    <a href="" class="dropdown-toggle profile waves-effect waves-light" data-toggle="dropdown" aria-expanded="true"><img src="/assets/images/users/admin.png" alt="user-img" class="img-circle"> </a>
+                                    <a href="#" role="button" class="dropdown-toggle profile waves-effect waves-light" data-toggle="dropdown" aria-expanded="false"><img src="/assets/images/users/admin.png" width="36" height="36" alt="Your account" class="img-circle"> </a>
                                     <ul class="dropdown-menu">
-                                        <!-- <li><a href="javascript:void(0)"><i class="ti-user m-r-10 text-custom"></i> Profile</a></li>
+                                        {{-- <li><a href="javascript:void(0)"><i class="ti-user m-r-10 text-custom"></i> Profile</a></li>
                                         <li><a href="javascript:void(0)"><i class="ti-settings m-r-10 text-custom"></i> Settings</a></li>
-                                        <li><a href="javascript:void(0)"><i class="ti-lock m-r-10 text-custom"></i> Lock screen</a></li> -->
-                                        <!-- <li class="divider"></li> -->
+                                        <li><a href="javascript:void(0)"><i class="ti-lock m-r-10 text-custom"></i> Lock screen</a></li> --}}
+                                        {{-- <li class="divider"></li> --}}
                                         <li><a href="{{url('adminlogout')}}" ><i class="ti-power-off m-r-10 text-danger"></i> Logout</a></li>
                                     </ul>
                                 </li>
@@ -270,8 +242,8 @@ figure figcaption {
                               
                             </li>
 
-                            <!-- <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-paint-bucket"></i> <span> UI Kit </span> <span class="menu-arrow"></span> </a>
+                            {{-- <li class="has_sub">
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-paint-bucket"></i> <span> UI Kit </span> <span class="menu-arrow"></span> </a>
                                 <ul class="list-unstyled">
                                     <li><a href="ui-buttons.html">Buttons</a></li>
                                     <li><a href="ui-loading-buttons.html">Loading Buttons</a></li>
@@ -291,7 +263,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-light-bulb"></i><span class="label label-primary pull-right">9</span><span> Components </span> </a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-light-bulb"></i><span class="label label-primary pull-right">9</span><span> Components </span> </a>
                                 <ul class="list-unstyled">
                                     <li><a href="components-grid.html">Grid</a></li>
                                     <li><a href="components-widgets.html">Widgets</a></li>
@@ -306,7 +278,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-spray"></i> <span> Icons </span> <span class="menu-arrow"></span> </a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-spray"></i> <span> Icons </span> <span class="menu-arrow"></span> </a>
                                 <ul class="list-unstyled">
                                     <li><a href="icons-glyphicons.html">Glyphicons</a></li>
                                     <li><a href="icons-materialdesign.html">Material Design</a></li>
@@ -320,7 +292,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-pencil-alt"></i><span> Forms </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-pencil-alt"></i><span> Forms </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="form-elements.html">General Elements</a></li>
                                     <li><a href="form-advanced.html">Advanced Form</a></li>
@@ -336,7 +308,7 @@ figure figcaption {
                                     <li><a href="form-image-crop.html">Image Crop</a></li>
                                 </ul>
                             </li>
- -->
+ --}}
                         
                             @adminCan('listbrand')
                             <li>
@@ -353,70 +325,96 @@ figure figcaption {
 
                             
                          
-                             <!-- <li>
+                             {{-- <li>
                                 <a href="{{url('listparentcategory')}}" class="waves-effect"><i class="ti-menu-alt"></i><span>Parent Categories</span></a>  
-                            </li> -->
+                            </li> --}}
                       
                         
-                           <!--  <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-menu-alt"></i><span>Category </span> <span class="menu-arrow"></span></a>
+                           {{--  <li class="has_sub">
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-menu-alt"></i><span>Category </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="{{url('listcategory')}}">Categories</a></li>   
                                 </ul>
-                            </li> -->
+                            </li> --}}
 
                             
-                             @adminCan('listcategory')
+                             @adminCan('listcategory', 'transfer_category')
                              <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-layout-menu-v"></i><span>Categories </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-layout-menu-v"></i><span>Categories </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
+                                    @adminCan('listcategory')
                                     <li><a href="{{url('listcategory')}}">Categories</a></li>
+                                    @endadminCan
                                        
+                                    @adminCan('listsubcat')
                                     <li><a href="{{url('listsubcat')}}">Sub Categories</a></li>
+                                    @endadminCan
                                       
+                                    @adminCan('transfer_category')
                                     <li><a href="{{url('transfer_category')}}">Transfer Categories</a></li>
+                                    @endadminCan
                                         
                                 </ul>
                             </li>
                              @endadminCan
                      
  
-                            @adminCan('listproduct')
+                            @adminCan('listproduct', 'color', 'exhibition-events', 'tier-pricing')
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-package"></i><span> Product </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-package"></i><span> Product </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
-                                   <!--  <li class="has_sub">
-                                        <a href="javascript:void(0);" class="waves-effect"><span> Bulk Product </span> <span class="menu-arrow"></span></a>
+                                   {{--  <li class="has_sub">
+                                        <a href="javascript:void(0);" role="button" class="waves-effect"><span> Bulk Product </span> <span class="menu-arrow"></span></a>
                                         <ul class="list-unstyled">
                                              <li><a href="{{url('add-products')}}">New Product</a></li>
                                             <li><a href="{{url('add_image')}}">Upload Image</a></li>
                                         </ul>
-                                    </li> -->
+                                    </li> --}}
+                                    @adminCan('add_product')
                                     <li><a href="{{url('add_product')}}">Single Product</a></li>
+                                    @endadminCan
+                                    @adminCan('bulkdeleteproducts')
                                     <li><a href="{{url('bulkdeleteproducts')}}">Delete Products</a></li>
+                                    @endadminCan
 
 
                                     
+                                     @adminCan('listproduct')
                                      <li><a href="{{url('listproduct')}}">Product List</a></li>
+                                     @endadminCan
                                    
+                                    @adminCan('color')
                                     <li><a href="{{url('color')}}">Colors</a></li>
+                                    @endadminCan
+                                    @adminCan('branding-options')
                                     <li><a href="{{url('branding-options')}}">Branding Options</a></li>
+                                    @endadminCan
+                                    @adminCan('occasions')
                                     <li><a href="{{url('occasions')}}">Occasion Tags</a></li>
+                                    @endadminCan
+                                    @adminCan('preferences')
                                     <li><a href="{{url('preferences')}}">Preferences</a></li>
+                                    @endadminCan
+                                    @adminCan('exhibition-events')
                                     <li><a href="{{url('exhibition-events')}}">Exhibition Events</a></li>
+                                    @endadminCan
+                                    @adminCan('exhibition-calendar')
                                     <li><a href="{{url('exhibition-calendar')}}">Exhibition Calendar</a></li>
+                                    @endadminCan
+                                    @adminCan('tier-pricing')
                                     <li><a href="{{url('tier-pricing')}}">Tier Pricing</a></li>
+                                    @endadminCan
                                     
-                                    <!-- <li><a href="{{url('variation')}}">Variations</a></li> -->
+                                    {{-- <li><a href="{{url('variation')}}">Variations</a></li> --}}
 
                                 </ul>
                             </li>
                             @endadminCan
 
-                            <!-- <li>
+                            {{-- <li>
                                 <a href="{{url('exhibition-events')}}" class="waves-effect"><i class="ti-shopping-cart-full"></i><span>Exhibition Events</span></a>
 
-                            </li> -->
+                            </li> --}}
                             @adminCan('admin/orders')
                             <li>
                                 <a href="{{route('orders.index')}}" class="waves-effect"><i class="ti-shopping-cart-full"></i><span>Store Enquiries</span></a>
@@ -437,11 +435,15 @@ figure figcaption {
                           
                             @adminCan('list-slider')
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-layout-slider"></i><span> Sliders </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-layout-slider"></i><span> Sliders </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
+                                    @adminCan('show-slider')
                                     <li><a href="{{url('show-slider')}}">New Slider</a></li>
-                                    <!-- <li><a href="{{url('edit-products')}}">Edit Product</a></li> -->
+                                    @endadminCan
+                                    {{-- <li><a href="{{url('edit-products')}}">Edit Product</a></li> --}}
+                                    @adminCan('list-slider')
                                     <li><a href="{{url('list-slider')}}">Slider List</a></li>
+                                    @endadminCan
 
                                 </ul>
                             </li>
@@ -459,21 +461,31 @@ figure figcaption {
 
 
                             
-                            @adminCan('banners')
+                            @adminCan('banners', 'superadmin-settings')
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-layout-slider-alt"></i><span>Banners</span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-layout-slider-alt"></i><span>Banners</span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li class="has_sub">
                                         <a href="javascript:void(0);"class="waves-effect"><span>Small Banner</span>  <span class="menu-arrow"></span></a>
                                         <ul class="list-unstyled" style="">
+                                            @adminCan('small_banners_section1')
                                             <li><a href="{{url('small_banners_section1')}}"><span>Section 1</span></a></li>
+                                            @endadminCan
+                                            @adminCan('small_banners_section2')
                                             <li><a href="{{url('small_banners_section2')}}"><span>Section 2</span></a></li>
+                                            @endadminCan
+                                            @adminCan('small_banners_section3')
                                             <li><a href="{{url('small_banners_section3')}}"><span>Section 3</span></a></li>
+                                            @endadminCan
                                         </ul>
                                     </li>
 
+                                     @adminCan('banners')
                                      <li><a href="{{url('banners')}}" >Full Banner</a></li>
+                                     @endadminCan
+                                     @adminCan('page-banners')
                                      <li><a href="{{ route('page-banners.index') }}" >Page Banners</a></li>
+                                     @endadminCan
 
                                      @if($role=="superadmin")
 
@@ -542,39 +554,77 @@ figure figcaption {
                             @endadminCan
 
 
-                            @adminCan('cms-settings')
+                            @adminCan('cms-settings', 'home-logos', 'category-section', 'superadmin-settings')
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-settings"></i><span> Setup & Config </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-settings"></i><span> Setup & Config </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
+                                    @adminCan('cms-settings')
                                     <li><a href="{{url('cms-settings')}}" >CMS Settings</a></li>
+                                    @endadminCan
+                                    @adminCan('seo-settings')
                                     <li><a href="{{url('seo-settings')}}" >SEO Settings</a></li>
+                                    @endadminCan
+                                    @adminCan('header-settings')
                                     <li><a href="{{url('header-settings')}}" >Header Settings</a></li>
+                                    @endadminCan
+                                    @adminCan('supply-countries')
                                     <li><a href="{{url('supply-countries')}}" >Supplies To</a></li>
+                                    @endadminCan
+                                    @adminCan('filter-settings')
                                     <li><a href="{{url('filter-settings')}}" >Category Page Filters</a></li>
+                                    @endadminCan
+                                    @adminCan('home-logos')
                                     <li><a href="{{url('home-logos')}}" >Brands &amp; Clients</a></li>
+                                    @endadminCan
+                                    @adminCan('home-category-cards')
                                     <li><a href="{{url('home-category-cards')}}" >Home Category Cards</a></li>
+                                    @endadminCan
+                                    @adminCan('header-topbar')
                                     <li><a href="{{ route('header-topbar.index') }}" >Header Top Bar</a></li>
+                                    @endadminCan
+                                    @adminCan('admin/email-templates')
                                     <li><a href="{{ route('email-templates.index') }}" >Email Templates</a></li>
+                                    @endadminCan
+                                    @adminCan('footerlevel1')
                                     <li><a href="{{url('footerlevel1')}}" >Footer L1 Settings </a></li>
+                                    @endadminCan
+                                    @adminCan('footer-section1')
                                     <li class="has_sub">
                                         <a href="javascript:void(0);"class="waves-effect"><span>Footer L2 Settings</span>  <span class="menu-arrow"></span></a>
                                         <ul class="list-unstyled" style="">
+                                            @adminCan('footer-section1')
                                             <li><a href="{{url('footer-section1')}}"><span>Section 1</span></a></li>
+                                            @endadminCan
+                                            @adminCan('footer-section2')
                                             <li><a href="{{url('footer-section2')}}"><span>Section 2</span></a></li>
+                                            @endadminCan
+                                            @adminCan('footer-section3')
                                             <li><a href="{{url('footer-section3')}}"><span>Section 3</span></a></li>
+                                            @endadminCan
                                         </ul>
                                     </li>
+                                    @endadminCan
 
+                                    @adminCan('category-section')
                                     <li class="has_sub">
                                         <a href="javascript:void(0);"class="waves-effect"><span>Homepage Settings</span>  <span class="menu-arrow"></span></a>
                                         <ul class="list-unstyled" style="">
+                                            @adminCan('category-section')
                                             <li><a href="{{url('category-section')}}"><span>Display Category</span></a></li>
+                                            @endadminCan
+                                            @adminCan('tag-section')
                                             <li><a href="{{url('tag-section')}}"><span>Display Meta Tags</span></a></li>
+                                            @endadminCan
+                                            @adminCan('content-section')
                                             <li><a href="{{url('content-section')}}"><span>Homepage Content</span></a></li>
+                                            @endadminCan
                                         </ul>
                                     </li>
+                                    @endadminCan
 
+                                     @adminCan('homepage-settings')
                                      <li><a href="{{url('homepage-settings')}}" >Store Settings</a></li>
+                                     @endadminCan
                                      @if($role=="superadmin")
                                      <li><a href="{{url('superadmin-settings')}}" >Super Admin Restriction</a></li>
                                      @endif
@@ -583,23 +633,25 @@ figure figcaption {
                             @endadminCan
                          
 
-                            <!-- <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-book"></i><span> Corporate Pages </span> <span class="menu-arrow"></span></a>
+                            {{-- <li class="has_sub">
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-book"></i><span> Corporate Pages </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="{{url('addprivacy')}}">Privacy Policy</a></li>
                                     <li><a href="{{url('addreturn')}}">Return Policy</a></li>
                                     <li><a href="{{url('addshippment')}}">Shippment Policy</a></li>
 
                                 </ul>
-                            </li> -->
+                            </li> --}}
 
                             @adminCan('weightshipping')
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-truck"></i><span> Shippings </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-truck"></i><span> Shippings </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
-                                    <!-- <li><a href="{{url('shipping')}}">Area Based </a></li>
-                                    <li><a href="{{url('edit-products')}}">Edit Product</a></li>  -->
+                                    {{-- <li><a href="{{url('shipping')}}">Area Based </a></li>
+                                    <li><a href="{{url('edit-products')}}">Edit Product</a></li>  --}}
+                                   @adminCan('weightshipping')
                                    <li><a href="{{url('weightshipping')}}">Area & Weight Based </a></li>
+                                   @endadminCan
                                 </ul>
                             </li>
                             @endadminCan
@@ -613,21 +665,29 @@ figure figcaption {
 
                             @adminCan('list-portfolio')
                             <li class="has_sub">
-                              <a href="javascript:void(0);" class="waves-effect">
+                              <a href="javascript:void(0);" role="button" class="waves-effect">
                                 <i class="ti-layout-media-center-alt"></i><span> Portfolio </span><span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
+                                  @adminCan('list-portfolio-category')
                                   <li><a href="{{url('list-portfolio-category')}}">Category </a></li>
+                                  @endadminCan
+                                  @adminCan('list-portfolio-subcategory')
                                   <li><a href="{{url('list-portfolio-subcategory')}}">Subcategory </a></li>
+                                  @endadminCan
+                                  @adminCan('list-divisions')
                                   <li><a href="{{url('list-divisions')}}">Divisions </a></li>
+                                  @endadminCan
+                                  @adminCan('list-portfolio')
                                   <li><a href="{{url('list-portfolio')}}">Portfolio </a></li>
+                                  @endadminCan
                                 </ul>
                             </li>
                             @endadminCan
 
-                             <!-- <li >
+                             {{-- <li >
                                 <a href="{{url('storecontactus')}}" class="waves-effect"><i class="ti-location-pin"></i><span>Contact us </span></a>
                               
-                            </li>-->
+                            </li>--}}
 
                             @adminCan('storeaboutus')
                             <li>
@@ -635,21 +695,24 @@ figure figcaption {
                             </li>
                             @endadminCan
 
-                            @if($role=="superadmin")
-                             <li>
-                                <a href="{{url('adminusers')}}" class="waves-effect"><i class="ti-lock"></i><span>Users
-                                </span></a>
-                            </li> 
-                            @endif
+                            @adminCan('adminusers')
+                             <li class="has_sub">
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-lock"></i><span> Users & Roles </span> <span class="menu-arrow"></span></a>
+                                <ul class="list-unstyled">
+                                    <li><a href="{{url('adminusers')}}">Users</a></li>
+                                    <li><a href="{{ route('admin-roles.index') }}">Roles & Permissions</a></li>
+                                </ul>
+                            </li>
+                            @endadminCan
                             
-                            <!-- <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-pencil-alt"></i><span>Store Settings </span> <span class="menu-arrow"></span></a>
+                            {{-- <li class="has_sub">
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-pencil-alt"></i><span>Store Settings </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="{{url('add-products')}}">Home Page</a></li>
                                    
                             
                            <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-bar-chart"></i><span class="label label-pink pull-right">11</span><span> Charts </span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-bar-chart"></i><span class="label label-pink pull-right">11</span><span> Charts </span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="chart-flot.html">Flot Chart</a></li>
                                     <li><a href="chart-morris.html">Morris Chart</a></li>
@@ -666,7 +729,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-location-pin"></i><span> Maps </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-location-pin"></i><span> Maps </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="map-google.html"> Google Map</a></li>
                                     <li><a href="map-vector.html"> Vector Map</a></li>
@@ -676,7 +739,7 @@ figure figcaption {
                             <li class="text-muted menu-title">More</li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-files"></i><span> Pages </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-files"></i><span> Pages </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="page-starter.html">Starter Page</a></li>
                                     <li><a href="page-login.html">Login</a></li>
@@ -696,7 +759,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-gift"></i><span> Extras </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-gift"></i><span> Extras </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="extra-profile.html">Profile</a></li>
                                     <li><a href="extra-timeline.html">Timeline</a></li>
@@ -713,7 +776,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-crown"></i><span class="label label-success pull-right">3</span><span> Apps </span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-crown"></i><span class="label label-success pull-right">3</span><span> Apps </span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="apps-calendar.html"> Calendar</a></li>
                                     <li><a href="apps-contact.html"> Contact</a></li>
@@ -722,7 +785,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-email"></i><span> Email </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-email"></i><span> Email </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="email-inbox.html"> Inbox</a></li>
                                     <li><a href="email-read.html"> Read Mail</a></li>
@@ -731,7 +794,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-widget"></i><span> Layouts </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-widget"></i><span> Layouts </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="layout-leftbar_2.html"> Leftbar with User</a></li>
                                     <li><a href="layout-menu-collapsed.html"> Menu Collapsed</a></li>
@@ -741,10 +804,10 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-share"></i><span>Multi Level </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-share"></i><span>Multi Level </span> <span class="menu-arrow"></span></a>
                                 <ul>
                                     <li class="has_sub">
-                                        <a href="javascript:void(0);" class="waves-effect"><span>Menu Level 1.1</span>  <span class="menu-arrow"></span></a>
+                                        <a href="javascript:void(0);" role="button" class="waves-effect"><span>Menu Level 1.1</span>  <span class="menu-arrow"></span></a>
                                         <ul style="">
                                             <li><a href="javascript:void(0);"><span>Menu Level 2.1</span></a></li>
                                             <li><a href="javascript:void(0);"><span>Menu Level 2.2</span></a></li>
@@ -760,7 +823,7 @@ figure figcaption {
                             <li class="text-muted menu-title">Extra</li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-user"></i><span> Crm </span> <span class="menu-arrow"></span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-user"></i><span> Crm </span> <span class="menu-arrow"></span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="crm-dashboard.html"> Dashboard </a></li>
                                     <li><a href="crm-contact.html"> Contacts </a></li>
@@ -771,7 +834,7 @@ figure figcaption {
                             </li>
 
                             <li class="has_sub">
-                                <a href="javascript:void(0);" class="waves-effect"><i class="ti-shopping-cart"></i><span class="label label-warning pull-right">6</span><span> eCommerce </span></a>
+                                <a href="javascript:void(0);" role="button" class="waves-effect"><i class="ti-shopping-cart"></i><span class="label label-warning pull-right">6</span><span> eCommerce </span></a>
                                 <ul class="list-unstyled">
                                     <li><a href="ecommerce-dashboard.html"> Dashboard</a></li>
                                     <li><a href="ecommerce-products.html"> Products</a></li>
@@ -780,7 +843,7 @@ figure figcaption {
                                     <li><a href="ecommerce-orders.html"> Orders</a></li>
                                     <li><a href="ecommerce-sellers.html"> Sellers</a></li>
                                 </ul>
-                            </li> -->
+                            </li> --}}
 
                         </ul>
                         <div class="clearfix"></div>
@@ -811,7 +874,31 @@ figure figcaption {
         </div>
 
             </div>
-            @yield('content')
+            {{-- Styles pages wrote among their scripts: here they count from the first look, not after all scripts --}}
+            <style>
+    #loading {
+  position: fixed;
+  display: block;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  text-align: center;
+  opacity: 0.7;
+  background-color: transparent;
+  z-index: 99;
+}
+
+#loading-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  right: 50%;
+  z-index: 100;
+}
+</style>
+            {!! implode("\n", $lateStyles) !!}
+            {!! $pageHtml !!}
         
 
                 <footer class="footer text-right">
@@ -831,116 +918,6 @@ figure figcaption {
             <!-- ============================================================== -->
 
 
-            <!-- Right Sidebar -->
-            <div class="side-bar right-bar nicescroll">
-                <h4 class="text-center">Chat</h4>
-                <div class="contact-list nicescroll">
-                    <ul class="list-group contacts-list">
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-1.jpg" alt="">
-                                </div>
-                                <span class="name">Chadengle</span>
-                                <i class="fa fa-circle online"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-2.jpg" alt="">
-                                </div>
-                                <span class="name">Tomaslau</span>
-                                <i class="fa fa-circle online"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-3.jpg" alt="">
-                                </div>
-                                <span class="name">Stillnotdavid</span>
-                                <i class="fa fa-circle online"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-4.jpg" alt="">
-                                </div>
-                                <span class="name">Kurafire</span>
-                                <i class="fa fa-circle online"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-5.jpg" alt="">
-                                </div>
-                                <span class="name">Shahedk</span>
-                                <i class="fa fa-circle away"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-6.jpg" alt="">
-                                </div>
-                                <span class="name">Adhamdannaway</span>
-                                <i class="fa fa-circle away"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-7.jpg" alt="">
-                                </div>
-                                <span class="name">Ok</span>
-                                <i class="fa fa-circle away"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-8.jpg" alt="">
-                                </div>
-                                <span class="name">Arashasghari</span>
-                                <i class="fa fa-circle offline"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-9.jpg" alt="">
-                                </div>
-                                <span class="name">Joshaustin</span>
-                                <i class="fa fa-circle offline"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                        <li class="list-group-item">
-                            <a href="#">
-                                <div class="avatar">
-                                    <img src="/assets/images/users/avatar-10.jpg" alt="">
-                                </div>
-                                <span class="name">Sortino</span>
-                                <i class="fa fa-circle offline"></i>
-                            </a>
-                            <span class="clearfix"></span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <!-- /Right-bar -->
-
         </div>
         <!-- END wrapper -->
 
@@ -950,87 +927,27 @@ figure figcaption {
             var resizefunc = [];
         </script>
 
-         <!-- jQuery  -->
-        <script src="/assets/js/jquery.min.js"></script>
-        <script src="/assets/js/bootstrap.min.js"></script>
-        <script src="/assets/js/detect.js"></script>
-        <script src="/assets/js/fastclick.js"></script>
-        <script src="/assets/js/jquery.slimscroll.js"></script>
-        <script src="/assets/js/jquery.blockUI.js"></script>
-        <script src="/assets/js/waves.js"></script>
-        <script src="/assets/js/wow.min.js"></script>
-        <script src="/assets/js/jquery.nicescroll.js"></script>
-        <script src="/assets/js/jquery.scrollTo.min.js"></script>
-
-        <script src="/assets/plugins/bootstrap-tagsinput/js/bootstrap-tagsinput.min.js"></script>
-        <script src="/assets/plugins/switchery/js/switchery.min.js"></script>
-        <script type="text/javascript" src="/assets/plugins/multiselect/js/jquery.multi-select.js"></script>
-        <script type="text/javascript" src="/assets/plugins/jquery-quicksearch/jquery.quicksearch.js"></script>
-        <script src="/assets/plugins/select2/js/select2.min.js" type="text/javascript"></script>
-        <script src="/assets/plugins/bootstrap-select/js/bootstrap-select.min.js" type="text/javascript"></script>
-        <script src="/assets/plugins/bootstrap-filestyle/js/bootstrap-filestyle.min.js" type="text/javascript"></script>
-        <script src="/assets/plugins/bootstrap-touchspin/js/jquery.bootstrap-touchspin.min.js" type="text/javascript"></script>
-        <script src="/assets/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js" type="text/javascript"></script>
-        <script src="/assets/plugins/dropzone/dropzone.js"></script>
-
-       <!--  <script type="text/javascript" src="/assets/plugins/autocomplete/jquery.mockjax.js"></script>
-        <script type="text/javascript" src="/assets/plugins/autocomplete/jquery.autocomplete.min.js"></script>
-        <script type="text/javascript" src="/assets/plugins/autocomplete/countries.js"></script>
-        <script type="text/javascript" src="{{asset('assets/pages/autocomplete.js')}}"></script> -->
-
-        <script type="text/javascript" src="/assets/pages/jquery.form-advanced.init.js"></script>
-
-         <!-- Modal-Effect -->
-        <script src="/assets/plugins/custombox/js/custombox.min.js"></script>
-        <script src="/assets/plugins/custombox/js/legacy.min.js"></script>
-
-              <!-- Pickers -->
-      <script src="{{asset('assets/plugins/moment/moment.js')}}"></script>
-      <script src="/assets/plugins/timepicker/bootstrap-timepicker.js"></script>
-      <script src="/assets/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js"></script>
-      <script src="/assets/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
-      <script src="/assets/plugins/clockpicker/js/bootstrap-clockpicker.min.js"></script>
-      <script src="/assets/plugins/bootstrap-daterangepicker/daterangepicker.js"></script>
-      <script src="/assets/pages/jquery.form-pickers.init.js"></script>
-
-        <script src="/assets/js/jquery.core.js"></script>
-        <script src="/assets/js/jquery.app.js"></script>
-        <script src="/assets/js/image-uploader.min.js"></script>
-        <script src="/assets/plugins/summernote/summernote.min.js"></script>
-
-        <script src="/assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
-        <script src="/assets/pages/jquery.sweet-alert.init.js"></script>
-        <script src="/assets/plugins/notifyjs/js/notify.js"></script>
-        <script src="/assets/plugins/notifications/notify-metro.js"></script>
-        <script src="/assets/plugins/croppie/croppie.js"></script>
-        <!-- datatables -->
-
-
-        <script src="/assets/plugins/datatables/jquery.dataTables.min.js"></script>
-        <script src="/assets/plugins/datatables/dataTables.bootstrap.js"></script>
-
-        <script src="/assets/plugins/datatables/dataTables.buttons.min.js"></script>
-        <script src="/assets/plugins/datatables/buttons.bootstrap.min.js"></script>
-        <script src="/assets/plugins/datatables/jszip.min.js"></script>
-        <script src="/assets/plugins/datatables/pdfmake.min.js"></script>
-        <script src="/assets/plugins/datatables/vfs_fonts.js"></script>
-        <script src="/assets/plugins/datatables/buttons.html5.min.js"></script>
-        <script src="/assets/plugins/datatables/buttons.print.min.js"></script>
-        <script src="/assets/plugins/datatables/dataTables.fixedHeader.min.js"></script>
-        <script src="/assets/plugins/datatables/dataTables.keyTable.min.js"></script>
-        <script src="/assets/plugins/datatables/dataTables.responsive.min.js"></script>
-        <script src="/assets/plugins/datatables/responsive.bootstrap.min.js"></script>
-        <script src="/assets/plugins/datatables/dataTables.scroller.min.js"></script>
-        <script src="/assets/plugins/datatables/dataTables.colVis.js"></script>
-        <script src="/assets/plugins/datatables/dataTables.fixedColumns.min.js"></script>
-        <script src="/assets/plugins/jquery-sparkline/jquery.sparkline.min.js"></script>
-        <!--Morris Chart-->
-        <script src="/assets/plugins/morris/morris.min.js"></script>
-        <script src="/assets/plugins/raphael/raphael-min.js"></script>
-         <!-- Chart JS -->
-        <script src="/assets/plugins/chart.js/chart.min.js"></script>
-        {{-- The theme's demo charts (morris.init.js, jquery.chartjs.init.js) are not loaded: no admin page has
-             their chart boxes, so they only threw errors on every page --}}
+        {{-- Speed: only the plugins this page uses; any other is loaded when it is needed (admin-plugins.js) --}}
+        <script>window.adminPlugins = @json(\App\Support\AdminAssets::lazyGroups($pageGroups));</script>
+        @foreach(['core', 'core2'] as $part)
+        @foreach(\App\Support\AdminAssets::urls($part, config('admin_assets.' . $part)) as $url)
+        <script src="{{ $url }}"></script>
+        @endforeach
+        @endforeach
+        @foreach($pageGroups as $group)
+        @foreach(\App\Support\AdminAssets::urls($group, config('admin_assets.groups.' . $group . '.files')) as $url)
+        <script src="{{ $url }}"></script>
+        @endforeach
+        @endforeach
+        @foreach(\App\Support\AdminAssets::urls('start', config('admin_assets.start')) as $url)
+        <script src="{{ $url }}"></script>
+        @endforeach
+        <script>
+            $(document).ready(function () {
+                $('.colorpicker-default').colorpicker({ format: 'hex' });
+                $('.colorpicker-rgba').colorpicker();
+            });
+        </script>
 
 <script type="text/javascript">
     $(document).ready(function () {
@@ -1088,7 +1005,8 @@ $(".gambar").attr("src", "https://user.gadjian.com/static/images/personnel_boy.p
                             }
                         }
 
-                        $uploadCrop = $('#upload-demo').croppie({
+                        // Only on pages with a picture to crop
+                        $uploadCrop = $('.item-img').length === 0 ? $() : $('#upload-demo').croppie({
                             viewport: {
                                 width: 200,
                                 height: 200,
@@ -1137,6 +1055,7 @@ $(".gambar").attr("src", "https://user.gadjian.com/static/images/personnel_boy.p
            
         </script>
 
+@include('layouts.partials.admin-access')
 <script >
 @if(Session::has('error'))
 
@@ -1534,31 +1453,10 @@ function deletechildsubcategory_banner($id)
 
 </script>
 
-        @stack('custom-scripts')
+        {!! $pageScripts !!}
 
 
-    <style>
-    #loading {
-  position: fixed;
-  display: block;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  text-align: center;
-  opacity: 0.7;
-  background-color: transparent;
-  z-index: 99;
-}
-
-#loading-image {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  right: 50%;
-  z-index: 100;
-}
-</style>
+    
 
     </body>
 </html>

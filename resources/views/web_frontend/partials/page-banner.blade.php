@@ -8,7 +8,7 @@
   <div class="mh-page-banner{{ $pageBanner->mobileImageUrl() ? ' has-mobile' : '' }}">
     @if($pageBanner->link)<a href="{{ $pageBanner->link }}">@endif
       <picture>
-        @if($pageBanner->mobileImageUrl())<source media="(max-width: 767px)" srcset="{{ $pageBanner->mobileImageUrl() }}">@endif
+        @if($pageBanner->mobileImageUrl())<source media="(max-width: 767px)" srcset="{{ resized_image_url($pageBanner->mobileImageUrl(), 1200) }}">@endif
         <img src="{{ $pageBanner->imageUrl() }}" alt="{{ $pageBanner->alt ?: '' }}" width="1920" height="250" fetchpriority="high">
       </picture>
     @if($pageBanner->link)</a>@endif

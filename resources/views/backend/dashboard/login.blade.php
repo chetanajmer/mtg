@@ -2,42 +2,29 @@
 $settings=\App\Models\General_setting::where('id',1)->first();
 @endphp
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="A fully featured admin theme which can be used to build CRM, CMS, etc.">
-        <meta name="author" content="Coderthemes">
+        <meta name="description" content="Sign in to the {{ $settings->site_name }} admin panel.">
 
 
         <title>Admin Login | More Than Giftz</title>
         @include('partials.favicon')
 
-        <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/core.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/components.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/icons.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/pages.css" rel="stylesheet" type="text/css" />
-        <link href="/assets/css/responsive.css" rel="stylesheet" type="text/css" />
-
-        <!-- HTML5 Shiv and Respond.js IE8 support of HTML5 elements and media queries -->
-        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-        <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-        <![endif]-->
-
-        <script src="/assets/js/modernizr.min.js"></script>
-        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+Pro:wght@400;600;700&display=optional" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+        {{-- Speed: only the rules this page uses, inside the page; it needs no scripts --}}
+        <style>{!! \App\Support\InlineCss::of(['assets/css/admin-login.css', 'assets/css/admin-fixes.css']) !!}</style>
     </head>
     <body>
 
         <div class="account-pages"></div>
         <div class="clearfix"></div>
-        <div class="wrapper-page">
+        <div class="wrapper-page" role="main">
             <div class=" card-box">
             <div class="panel-heading"> 
-                <h3 class="text-center"> Sign In to <br><strong class="text-custom" style="color:rgb(52,145,215);">{{$settings->site_name}}</strong> </h3>
+                <h3 class="text-center"> Sign In to <br><strong class="text-custom" style="color:#1f6fb0;">{{$settings->site_name}}</strong> </h3>
             </div> 
 
             @if(Session::has('success'))
@@ -53,13 +40,13 @@ $settings=\App\Models\General_setting::where('id',1)->first();
                 
                 <div class="form-group ">
                     <div class="col-xs-12">
-                        <input class="form-control" type="text" required="" name="email" placeholder="Username">
+                        <input class="form-control" type="text" required="" name="email" placeholder="Username" aria-label="Username" autocomplete="username">
                     </div>
                 </div>
 
                 <div class="form-group">
                     <div class="col-xs-12">
-                        <input class="form-control" type="password" required="" name="password" placeholder="Password">
+                        <input class="form-control" type="password" required="" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
                     </div>
                 </div>
 
@@ -81,46 +68,23 @@ $settings=\App\Models\General_setting::where('id',1)->first();
                     </div>
                 </div>
 
-               <!--  <div class="form-group m-t-30 m-b-0">
+               {{--  <div class="form-group m-t-30 m-b-0">
                     <div class="col-sm-12">
                         <a href="page-recoverpw.html" class="text-dark"><i class="fa fa-lock m-r-5"></i> Forgot your password?</a>
                     </div>
-                </div> -->
+                </div> --}}
             </form> 
             
             </div>   
             </div>                              
                 <div class="row">
                 <div class="col-sm-12 text-center">
-                    <!-- <p>Don't have an account? <a href="page-register.html" class="text-primary m-l-5"><b>Sign Up</b></a></p> -->
+                    {{-- <p>Don't have an account? <a href="page-register.html" class="text-primary m-l-5"><b>Sign Up</b></a></p> --}}
                         
                     </div>
             </div>
             
         </div>
-        
-        
 
-        
-        <script>
-            var resizefunc = [];
-        </script>
-
-        <!-- jQuery  -->
-        <script src="/assets/js/jquery.min.js"></script>
-        <script src="/assets/js/bootstrap.min.js"></script>
-        <script src="/assets/js/detect.js"></script>
-        <script src="/assets/js/fastclick.js"></script>
-        <script src="/assets/js/jquery.slimscroll.js"></script>
-        <script src="/assets/js/jquery.blockUI.js"></script>
-        <script src="/assets/js/waves.js"></script>
-        <script src="/assets/js/wow.min.js"></script>
-        <script src="/assets/js/jquery.nicescroll.js"></script>
-        <script src="/assets/js/jquery.scrollTo.min.js"></script>
-
-
-        <script src="/assets/js/jquery.core.js"></script>
-        <script src="/assets/js/jquery.app.js"></script>
-    
     </body>
 </html>

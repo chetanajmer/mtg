@@ -24,7 +24,7 @@
 
 @include('web_frontend.partials.scripts')
 
-<script src="{{ asset('web_frontend/assets/js/home.js') }}?v={{ filemtime(public_path('web_frontend/assets/js/home.js')) }}"></script>
+<script src="{{ asset('web_frontend/assets/js/home.js') }}?v={{ filemtime(public_path('web_frontend/assets/js/home.js')) }}" defer></script>
 @yield('scripts')
 
 @include('web_frontend.partials.welcome-modal')

@@ -6,128 +6,115 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Shipping;
 use App\Models\Admin;
+use App\Models\AdminRole;
 use App\Models\Midocean_product;
 use App\Models\Searchproduct;
 use DB;
 use Illuminate\Support\Facades\Redirect;
 use Session;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Carbon\Carbon;
 use App\Services\GoogleAnalytics as LaravelGoogleAnalytics;
 use Spatie\Analytics\Period;
 
 class AdminController extends Controller
 {
+  /** Staff accounts (every admin that is not a Super Admin) and their roles */
   public function adminusers(Request $request)
   {
-    $items_array=Admin::where('role','!=','superadmin')->get();
-    // echo "<pre>";print_r($items_array);die;
-    return view('backend.users.list',compact('items_array'));
+    $users=$this->staff()->with('adminRole')->orderBy('name')->get();
+    $superadmins=Admin::where('role','superadmin')->orderBy('name')->get(['id','name','email']);
+    $roles=AdminRole::orderBy('name')->get();
+
+    return view('backend.users.list',compact('users','superadmins','roles'));
   }
 
   public function add(Request $request)
   {
-    $admins=Admin::where('email',$request->email)->first();
-    if(!empty($admins))
+    $data=$this->validated($request,null);
+    $item=new Admin;
+    $item->name=$data['name'];
+    $item->email=$data['email'];
+    $item->password=Hash::make($data['password']);
+    $item->role='staff';
+    $item->role_id=$data['role_id'];
+    $item->save();
+
+    return $this->saved($request,'User added.');
+  }
+
+  public function find(Request $request)
+  {
+    $item=$this->staff()->findOrFail((int)$request->id);
+
+    return $item->only(['id','name','email','role_id']);
+  }
+
+  public function update(Request $request)
+  {
+    $item=$this->staff()->findOrFail((int)$request->id);
+    $data=$this->validated($request,$item);
+    $item->name=$data['name'];
+    $item->email=$data['email'];
+    if(!empty($data['role_id']))
     {
-      $msg="Email Id Already Exists ! ";
-    }  
-    else
-    {
-        $item=new Admin;
-       $item->name=$request->name;
-       $item->email=$request->email;
-       $item->password=Hash::make($request->password);
-       $item->role=$request->role;
-       $item->brand_status=$request->brand_status;
-       $item->parentcategory_status=$request->parentcategory_status;
-       $item->category_status=$request->category_status;
-       $item->product_status=$request->product_status;
-       $item->order_status=$request->order_status;
-       $item->slider_status=$request->slider_status;
-       $item->subscriber_status=$request->subscriber_status;
-       $item->banner_status=$request->banner_status;
-       $item->config_status=$request->config_status;
-       $item->save();
-
-       $msg="Successfully Added !";
-      }  
-
-       
-
-       
-       return $msg;
-
-        //$request->session()->flash('success','Saved Successfully !');
-        //return Redirect::back();
-
+      $item->role_id=$data['role_id'];
+      $item->role=$item->role ?: 'staff';
     }
-
-    public function find(Request $request)
+    // Only change the password when a new one was entered
+    if(!empty($data['password']))
     {
-
-      
-    	$items=Admin::where('id',$request->id)->first();
-       
-       //$msg="Successfully Added !";
-       return $items ? $items->makeHidden('password') : $items;
-
-        //$request->session()->flash('success','Saved Successfully !');
-        //return Redirect::back();
-
+      $item->password=Hash::make($data['password']);
     }
+    $item->save();
 
+    return $this->saved($request,'User updated.');
+  }
 
-    public function update(Request $request)
-    {
-        // echo "<pre>";print_r($_POST);die;
-        $id=(int)$request->id;
+  public function delete(Request $request)
+  {
+    $this->staff()->findOrFail((int)$request->id)->delete();
 
-        $data=['name' => $request->name,
-                    'email' => $request->email,
-                    'role' => $request->role,
-                    'brand_status' =>$request->brand_status,
-                    'parentcategory_status' => $request->parentcategory_status,
-                    'category_status' =>$request->category_status,
-                    'product_status' =>$request->product_status,
-                    'order_status' =>$request->order_status,
-                    'slider_status' =>$request->slider_status,
-                    'subscriber_status' =>$request->subscriber_status,
-                    'banner_status' =>$request->banner_status,
-                    'config_status' =>$request->config_status
-                             ];
-        // Only change the password when a new one was entered
-        if(!empty($request->password))
-        {
-          $data['password']=Hash::make($request->password);
-        }
+    return $this->saved($request,'User deleted.');
+  }
 
-        DB::table('admins')
-        ->where('id',$id)
-        ->update($data);
+  /** Super Admin accounts are never listed, changed or deleted from the Users page */
+  private function staff()
+  {
+    return Admin::where(function ($q) { $q->where('role','!=','superadmin')->orWhereNull('role'); });
+  }
 
-       $msg="Updated Successfully !";
-       return $msg;                    
+  private function validated(Request $request, ?Admin $item)
+  {
+    return $request->validate([
+      'name' => 'required|string|max:100',
+      'email' => ['required','email','max:190',Rule::unique('admins','email')->ignore($item ? $item->id : null)],
+      'password' => [$item ? 'nullable' : 'required','string','min:8','max:100'],
+      // Accounts from before roles existed may stay on their old permissions
+      'role_id' => [$item && !$item->role_id ? 'nullable' : 'required','integer',Rule::exists('admin_roles','id')],
+    ],[
+      'email.unique' => 'Another admin already uses this email.',
+      'role_id.required' => 'Choose a role.',
+    ]);
+  }
 
+  private function saved(Request $request, $message)
+  {
+    $request->session()->flash('success',$message);
 
-    }   
-
-
-    public function delete(Request $request)
-    {
-      $id=(int)$request->id;
-      Admin::where('id', $id)->delete();
-      $msg="Deleted !";
-      return $msg;                    
-    }  
+    return response()->json(['message' => $message]);
+  }
 
 
     public function dashboard(Request $request)
     {
-      $user=ga_safe(function () { return LaravelGoogleAnalytics::getTotalUsersByDate(Period::days(7)); });
-      $country=ga_safe(function () { return LaravelGoogleAnalytics::getTotalUsersByCountry(Period::days(7)); });
-      $newandreturningusers=ga_safe(function () { return LaravelGoogleAnalytics::getTotalNewAndReturningUsers(Period::days(7)); });
-      $most_views_page=ga_safe(function () { return LaravelGoogleAnalytics::getMostViewsByPage(Period::days(7), 20); });
+      // Google Analytics answers slowly: its numbers are kept for 15 minutes
+      $ga=function ($name, $query) { return \Illuminate\Support\Facades\Cache::remember('admin_ga_'.$name, 900, function () use ($query) { return ga_safe($query); }); };
+      $user=$ga('users', function () { return LaravelGoogleAnalytics::getTotalUsersByDate(Period::days(7)); });
+      $country=$ga('countries', function () { return LaravelGoogleAnalytics::getTotalUsersByCountry(Period::days(7)); });
+      $newandreturningusers=$ga('returning', function () { return LaravelGoogleAnalytics::getTotalNewAndReturningUsers(Period::days(7)); });
+      $most_views_page=$ga('pages', function () { return LaravelGoogleAnalytics::getMostViewsByPage(Period::days(7), 20); });
       
       if(!empty( $newandreturningusers[0]['totalUsers']))
       {

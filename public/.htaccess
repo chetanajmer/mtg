@@ -49,10 +49,10 @@
 </IfModule>
 
 <IfModule mod_setenvif.c>
-    SetEnvIf Request_URI "^/(public/)?upload/_r/" MTG_RESIZED
+    SetEnvIf Request_URI "^/(public/)?upload/_[rb]/" MTG_RESIZED
 </IfModule>
 # Speed: browsers keep pictures and fonts instead of asking again on every page.
-# The small copies in upload/_r never change (a new picture gets a new address), so they are kept for a year.
+# The small copies in upload/_r and the admin panel's joined files in upload/_b never change (a new one gets a new address), so they are kept for a year.
 # CSS and JS keep the server's own setting: some of their links have no ?v= version.
 <IfModule mod_headers.c>
     <FilesMatch "\.(jpe?g|png|gif|webp|avif|svg|ico|woff2?|ttf|otf|mp4|webm)$">

@@ -111,7 +111,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                         @if($items->image)
                                                             <img src="{{ asset('upload/branding_options/' . $items->image) }}" alt="{{$items->name}}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
                                                         @else
-                                                            <span style="color: #999;">No image</span>
+                                                            <span style="color: #666;">No image</span>
                                                         @endif
                                                     </td>
 

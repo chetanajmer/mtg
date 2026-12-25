@@ -79,10 +79,15 @@ class AppServiceProvider extends ServiceProvider
          });
 
          // @adminCan('listproduct') ... @endadminCan: show a menu item only to
-         // admins who may open that page (same rules as AdminPermission).
-         \Illuminate\Support\Facades\Blade::if('adminCan', function ($path) {
-             $flag = \App\Http\Middleware\AdminPermission::flagFor($path);
-             return !$flag || \App\Http\Middleware\AdminPermission::allowed(session()->get('admin_id'), $flag);
+         // admins who may open that page (same rules as AdminPermission). With
+         // several paths, one that may be opened is enough (menu groups).
+         \Illuminate\Support\Facades\Blade::if('adminCan', function (...$paths) {
+             foreach ($paths as $path) {
+                 if (\App\Services\AdminAccess::canOpen(session()->get('admin_id'), $path)) {
+                     return true;
+                 }
+             }
+             return false;
          });
     }
 }

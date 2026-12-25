@@ -19,6 +19,15 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Speed: tells a moving row when it comes near the screen (true) and when it is far away again (false),
+  // so rows nobody can see cost nothing
+  function watchNear(el, callback) {
+    if (!('IntersectionObserver' in window)) { callback(true); return; }
+    new IntersectionObserver(function(entries) {
+      callback(entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '400px 0px' }).observe(el);
+  }
+
   // Header menus (and the search field) close when something else is clicked
   document.addEventListener('click', function(event) {
     document.querySelectorAll('.mh-menu[open], .mh-categories[open], .mh-search-menu[open]').forEach(function(menu) {
@@ -110,6 +119,8 @@ document.addEventListener('DOMContentLoaded', function() {
     let lastSlide = Date.now();
     let hovering = false;
     let touching = false;
+    let near = false; // on the screen, or almost
+    let moving = false;
     let lastFrame = null;
 
     products.forEach(function(card, i) {
@@ -146,6 +157,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function measure() {
+      if (!near) { return; } // measured when it comes near the screen
       const width = track.children[0].getBoundingClientRect().width;
       if (width <= 0) { return; } // hidden for now: keep the last measurement
       const styles = getComputedStyle(track);
@@ -184,12 +196,14 @@ document.addEventListener('DOMContentLoaded', function() {
       page = target;
       lastSlide = Date.now();
       refreshDots();
+      startMoving();
     }
 
     // With no more products than fit in the row, it still slides, round to the same products
     function slideRound(direction) {
       nudge += direction * perSlide * stepSize;
       lastSlide = Date.now();
+      startMoving();
     }
 
     function slideNext() {
@@ -227,6 +241,14 @@ document.addEventListener('DOMContentLoaded', function() {
         if (nudge === 0) { offset = Math.round(offset / stepSize) * stepSize; } // land exactly on a card
         place();
       }
+      if (nudge !== 0) { requestAnimationFrame(frame); } else { moving = false; }
+    }
+
+    // Runs only while the row slides
+    function startMoving() {
+      if (moving) { return; }
+      moving = true;
+      lastFrame = null;
       requestAnimationFrame(frame);
     }
 
@@ -262,13 +284,15 @@ document.addEventListener('DOMContentLoaded', function() {
     track.addEventListener('touchcancel', function() { touching = false; touchX = null; }, { passive: true });
 
     setInterval(function() {
-      if (!isHeld() && !document.hidden && Date.now() - lastSlide >= SLIDE_EVERY_MS) { slideNext(); }
+      if (near && !document.hidden && !isHeld() && Date.now() - lastSlide >= SLIDE_EVERY_MS) { slideNext(); }
     }, 250);
 
     window.addEventListener('resize', measure);
     window.addEventListener('load', measure);
-    measure();
-    requestAnimationFrame(frame);
+    watchNear(carousel, function(isNear) {
+      if (isNear && !near) { near = true; lastSlide = Date.now(); if (stepSize <= 0) { measure(); } }
+      near = isNear;
+    });
   }
   setupCarousel('arrivals');
   setupCarousel('featured');
@@ -342,6 +366,9 @@ document.addEventListener('DOMContentLoaded', function() {
     let offset = 0;
     let ready = false;
     let hovering = false;
+    let near = false; // on the screen, or almost
+    let moving = false;
+    let width = 0; // of the first logo, kept so it isn't measured on every frame
     let lastFrame = null;
 
     // Each logo is as wide as its picture (plus the same small space either side), so widths differ
@@ -350,6 +377,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function measure() {
+      if (!near) { return; } // measured when it comes near the screen
       const setWidth = logos.reduce(function(sum, logo) { return sum + logo.getBoundingClientRect().width; }, 0);
       if (setWidth <= 0 || firstWidth() <= 0) { return; } // hidden or not loaded yet: try again later
       ready = true;
@@ -364,12 +392,12 @@ document.addEventListener('DOMContentLoaded', function() {
           row.appendChild(copy);
         });
       }
+      width = firstWidth();
     }
 
     function move(distance) {
       if (!ready) { return; }
       offset += distance;
-      let width = firstWidth();
       while (width > 0 && offset >= width) {
         row.appendChild(row.children[0]);
         offset -= width;
@@ -383,6 +411,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function frame(now) {
       const seconds = lastFrame === null ? 0 : Math.min((now - lastFrame) / 1000, 0.05);
       lastFrame = now;
+      if (!near) { moving = false; return; }
       if (!hovering) { move(SPEED * seconds); }
       requestAnimationFrame(frame);
     }
@@ -395,15 +424,22 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     window.addEventListener('resize', measure);
     window.addEventListener('load', measure);
-    measure();
+    watchNear(row, function(isNear) {
+      near = isNear;
+      if (!near) { return; }
+      measure();
+      if (!reducedMotion && !moving) {
+        moving = true;
+        lastFrame = null;
+        requestAnimationFrame(frame);
+      }
+    });
 
     // With reduced motion the row changes one logo at a time, without moving
     if (reducedMotion) {
       setInterval(function() {
-        if (!hovering && !document.hidden && ready) { move(firstWidth()); }
+        if (near && !hovering && !document.hidden && ready) { move(firstWidth()); }
       }, 3500);
-    } else {
-      requestAnimationFrame(frame);
     }
   });
 

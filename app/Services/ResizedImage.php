@@ -16,7 +16,7 @@ class ResizedImage
     public const WIDTHS = [160, 240, 320, 400, 480, 640, 800, 1200, 1600];
 
     /** Folders under public/ whose pictures may be copied */
-    private const FOLDERS = ['upload/', 'web_frontend/assets/images/'];
+    private const FOLDERS = ['upload/', 'uploads/exhibition_events/', 'web_frontend/assets/images/'];
 
     private const TYPES = ['jpg', 'jpeg', 'png', 'webp'];
 

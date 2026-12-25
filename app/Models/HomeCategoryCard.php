@@ -64,6 +64,14 @@ class HomeCategoryCard extends Model
         if ($picture = self::pictureFor($card, $category)) {
             return $picture;
         }
+        // The borrowed picture is looked up again after 5 minutes, not on every visit
+        return \Illuminate\Support\Facades\Cache::remember('home_card_borrowed.' . md5(asset('') . '|' . $category->id), 300, function () use ($category) {
+            return self::borrowedPicture($category) ?: '';
+        }) ?: null;
+    }
+
+    private static function borrowedPicture($category)
+    {
         $products = Product::where('category', $category->id)->where('is_active', 'online')->orderBy('ranking')->orderBy('id')
             ->take(10)->get(['id', 'brand', 'thumbnail', 'image1', 'bulk_image']);
         foreach ($products as $product) {
