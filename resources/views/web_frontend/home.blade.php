@@ -64,13 +64,13 @@
     @endforeach
   </nav>
 
-  {{-- Every category; on larger screens the row slides sideways as the page scrolls down (home.js) --}}
+  {{-- The first 5 categories (HomeCategoryCard::HOME_LIMIT): one row on computers, slid or swiped on smaller screens --}}
   @if(count($categoryCards))
   <section class="mh-cats" id="homeCategories" aria-label="Search by Category">
     <div class="mh-cats-sticky">
       <div class="mh-cats-head">
         <div>
-          <span class="mh-kicker">{{ count($categoryCards) }} Categories</span>
+          <span class="mh-kicker">Top Categories</span>
           <h2 class="mh-title">Search by Category</h2>
         </div>
         <div class="mh-cats-progress" aria-hidden="true"><span></span></div>

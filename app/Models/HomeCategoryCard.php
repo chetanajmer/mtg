@@ -9,6 +9,7 @@ class HomeCategoryCard extends Model
 {
     const UPLOAD_FOLDER = 'upload/home-category-cards';
     const MAX_LINKS = 4;
+    const HOME_LIMIT = 5; // how many categories the homepage shows
 
     protected $fillable = ['category_id', 'title', 'image', 'subcategory_ids', 'is_active', 'ranking'];
 
@@ -93,7 +94,7 @@ class HomeCategoryCard extends Model
     }
 
     /**
-     * Every online category, for the homepage's Search by Category slider. Categories with a card come first
+     * The first HOME_LIMIT online categories, for the homepage's Search by Category. Categories with a card come first
      * in the cards' order and use the card's picture, title and links; a card switched off hides its category.
      * The rest follow in the Categories order, with no picture (the page shows a plain panel) and their first
      * four subcategories. Links are the chosen subcategories that are still online, else the first four.
@@ -101,7 +102,7 @@ class HomeCategoryCard extends Model
      */
     public static function forHome()
     {
-        // Every online category is shown (the owner asked for all of them, not only the Featured ones)
+        // Not only the Featured ones: the cards' order decides which are shown
         $categories = Category::where('is_active', 'online')->orderBy('ranking')->orderBy('id')->get(['id', 'catname', 'slug', 'image1', 'bannerimage']);
         $cards = self::ordered()->get()->keyBy('category_id');
         $subcategories = Subcategory::where('is_active', 'online')->whereIn('catid', $categories->pluck('id')->all())
@@ -113,6 +114,7 @@ class HomeCategoryCard extends Model
 
         return $withCard->concat($without)
             ->reject(function ($category) use ($cards) { return $cards->has($category->id) && !$cards[$category->id]->is_active; })
+            ->take(self::HOME_LIMIT)
             ->map(function ($category) use ($cards, $subcategories) {
                 $card = $cards->get($category->id);
                 $own = $subcategories->get($category->id, collect());
