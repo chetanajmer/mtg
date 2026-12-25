@@ -63,7 +63,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                 </div>
                                 <div class="col-sm-12" style="margin-top: 12px;">
                                     <button type="submit" class="btn btn-info waves-effect waves-light">Add card</button>
-                                    <span class="hcc-note" style="margin-left: 10px;">Square picture, JPG, PNG or WEBP, up to 2 MB. 800 × 800 looks sharp in the slider.</span>
+                                    <span class="hcc-note" style="margin-left: 10px;">Square picture, JPG, PNG or WEBP, up to 2 MB. Shown as 400 × 400: other shapes are cut to a square from the middle.</span>
                                 </div>
                             </form>
                         </div>
