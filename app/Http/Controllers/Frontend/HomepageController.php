@@ -86,12 +86,12 @@ class HomepageController extends Controller
 		$key='home_shown.'.$name;
 		$shown=array_map('intval',(array)session($key,[]));
 		$start=array_slice($shown,0,5); // the cards visible without sliding the row on a desktop
-		if($shown) { $query->orderByRaw('id in ('.implode(',',$shown).')'); }
+		if($shown) { $query->orderByRaw('case when id in ('.implode(',',$start).') then 2 when id in ('.implode(',',$shown).') then 1 else 0 end'); }
 
-		$products=$query->where('is_active','online')->inRandomOrder()->take(60)->get()
+		// lazy(): checking stops as soon as there are enough
+		$products=$query->where('is_active','online')->inRandomOrder()->take(60)->get()->lazy()
 			->filter(function($product) { return $product->imageUrl() && $product->priceForQuantity($product->minOrderQuantity())>0; })
-			->sortBy(function($product) use ($shown,$start) { return in_array($product->id,$start,true) ? 2 : (in_array($product->id,$shown,true) ? 1 : 0); })
-			->take($count)->values();
+			->take($count)->values()->collect();
 
 		session()->put($key,$products->pluck('id')->all());
 		return $products;

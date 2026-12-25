@@ -14,6 +14,7 @@ use App\Http\Controllers\Backend\SubscriberController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\ShippingController;
 use App\Http\Controllers\Backend\AdminController;
+use App\Http\Controllers\Backend\AdminRoleController;
 use App\Http\Controllers\Backend\CategorybannerController;
 use App\Http\Controllers\Backend\ColorController;
 use App\Http\Controllers\Backend\BrandingOptionController;
@@ -710,6 +711,14 @@ Route::any('add-adminuser', [AdminController::class, 'add'])->name('addadminuser
 Route::any('find-adminuser', [AdminController::class, 'find'])->name('findadminuser');
 Route::any('update-adminuser', [AdminController::class, 'update'])->name('updateadminuser');
 Route::any('delete-adminuser', [AdminController::class, 'delete'])->name('deleteadminuser');
+
+/* Roles & Permissions (Super Admin only) */
+Route::get('admin/roles', [AdminRoleController::class, 'index'])->name('admin-roles.index');
+Route::get('admin/roles/create', [AdminRoleController::class, 'create'])->name('admin-roles.create');
+Route::post('admin/roles', [AdminRoleController::class, 'store'])->name('admin-roles.store');
+Route::get('admin/roles/{id}/edit', [AdminRoleController::class, 'edit'])->name('admin-roles.edit')->where('id', '[0-9]+');
+Route::post('admin/roles/{id}', [AdminRoleController::class, 'update'])->name('admin-roles.update')->where('id', '[0-9]+');
+Route::post('admin/roles/{id}/delete', [AdminRoleController::class, 'destroy'])->name('admin-roles.destroy')->where('id', '[0-9]+');
 
 
 /* Referral / Reward: removed, its database tables were never created */

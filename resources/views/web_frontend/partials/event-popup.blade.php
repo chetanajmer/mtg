@@ -7,7 +7,7 @@
   }, collect(), false);
 @endphp
 @if($announce->count())
-<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/events.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/events.css')) }}">
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/events.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/events.css')) }}" media="print" onload="this.onload=null;this.media='all'">
 <div class="evp-backdrop" id="eventPopup" role="dialog" aria-modal="true" aria-labelledby="eventPopupTitle" hidden
      data-key="{{ $announce->pluck('id')->implode('-') }}">
   <div class="evp-box">
@@ -22,7 +22,7 @@
         <li class="evp-item">
           <div class="evp-thumb">
             @if($event->imageUrl())
-              <img src="{{ $event->imageUrl() }}" alt="">
+              <img src="{{ resized_image_url($event->imageUrl(), 320) }}" alt="" loading="lazy">
             @else
               <div class="ev-placeholder"><i class="bi bi-calendar2-week" aria-hidden="true"></i></div>
             @endif

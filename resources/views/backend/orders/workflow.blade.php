@@ -16,8 +16,8 @@
     $formErr = session('form');
 @endphp
 <style>
-.ow { --ow-ink:#1d2430; --ow-muted:#6b7480; --ow-line:#e3e7ec; --ow-bg:#f5f7f9; --ow-card:#fff; --ow-accent:#b5761a; --ow-accent-soft:#fbf1e1;
-      --ow-done:#1f8a4c; --ow-done-soft:#e3f4ea; --ow-wait:#6a4fc4; --ow-wait-soft:#eeeafb; --ow-bad:#c0392b; --ow-bad-soft:#fbe7e4; --ow-blue:#2563c9; --ow-blue-soft:#e6eefb;
+.ow { --ow-ink:#1d2430; --ow-muted:#5f6772; --ow-line:#e3e7ec; --ow-bg:#f5f7f9; --ow-card:#fff; --ow-accent:#b5761a; --ow-accent-soft:#fbf1e1;
+      --ow-done:#1c7d45; --ow-done-soft:#e3f4ea; --ow-wait:#6a4fc4; --ow-wait-soft:#eeeafb; --ow-bad:#c0392b; --ow-bad-soft:#fbe7e4; --ow-blue:#2563c9; --ow-blue-soft:#e6eefb;
       font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--ow-ink); font-size: 14px; }
 .ow * { box-sizing: border-box; }
 .ow a { color: var(--ow-blue); }

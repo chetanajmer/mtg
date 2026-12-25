@@ -157,8 +157,10 @@
       <div class="mh-catsec-banner{{ $banner->link ? ' has-link' : '' }}">
         @if($banner->link)<a href="{{ $banner->link }}" aria-label="{{ $banner->alt ?: 'View offer' }}">@endif
           <picture>
-            @if($banner->mobileImageUrl())<source media="(max-width: 767px)" srcset="{{ $banner->mobileImageUrl() }}">@endif
-            <img src="{{ $banner->imageUrl() }}" alt="{{ $banner->alt ?: '' }}" loading="lazy">
+            <source media="(max-width: 767px)" srcset="{{ resized_image_url($banner->mobileImageUrl() ?: $banner->imageUrl(), 1200) }}">
+            {{-- Screens wider than the largest light copy get the original --}}
+            <source media="(min-width: 1601px)" srcset="{{ $banner->imageUrl() }}">
+            <img src="{{ resized_image_url($banner->imageUrl(), 1600) }}" alt="{{ $banner->alt ?: '' }}" loading="lazy">
           </picture>
         @if($banner->link)</a>@endif
       </div>
@@ -227,5 +229,5 @@
 @endsection
 
 @section('scripts')
-<script src="{{ asset('web_frontend/assets/js/shop-assistant.js') }}?v={{ filemtime(public_path('web_frontend/assets/js/shop-assistant.js')) }}"></script>
+<script src="{{ asset('web_frontend/assets/js/shop-assistant.js') }}?v={{ filemtime(public_path('web_frontend/assets/js/shop-assistant.js')) }}" defer></script>
 @endsection

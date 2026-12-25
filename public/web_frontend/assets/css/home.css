@@ -112,7 +112,7 @@
 .mh-cat-all:hover { color: #6a6e75; border-color: #6a6e75; }
 
 /* New arrivals, brands and why-us share the hero's look (2 Dec 2026): black, white and greys, roomy spacing */
-.mh-kicker { display: block; margin-bottom: 6px; font-family: 'Playfair Display', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #6a6e75; }
+.mh-kicker { display: block; margin-bottom: 6px; font-family: 'Playfair Display', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #5d6168; }
 
 /* New arrivals */
 .mh-arrivals { padding: 64px 4% 8px; background: #fff; }
@@ -166,12 +166,15 @@
 .mh-arrow:hover { background: #3d3f43; }
 .mh-arrow-prev { left: 0; }
 .mh-arrow-next { right: 0; }
-.mh-dots { display: flex; justify-content: center; gap: 6px; margin-top: 26px; }
+/* Each dot is an 8px dot in a 24px button, so it is easy to tap on a phone */
+.mh-dots { display: flex; justify-content: center; margin: 18px 0 -8px; }
 .mh-dots[hidden] { display: none; }
-.mh-dots button { width: 8px; height: 8px; padding: 0; background: #d3d3d3; border: 0; border-radius: 4px; cursor: pointer; transition: width .2s; }
-.mh-dots button:hover { background: #9a9a9a; }
+.mh-dots button { display: flex; align-items: center; justify-content: center; flex: 0 1 24px; min-width: 8px; height: 24px; padding: 0; background: none; border: 0; cursor: pointer; }
+.mh-dots button::before { content: ''; width: 8px; height: 8px; background: #d3d3d3; border-radius: 4px; transition: width .2s; }
+.mh-dots button:hover::before { background: #9a9a9a; }
 .mh-dots button:focus-visible { outline: 2px solid #15171a; outline-offset: 2px; }
-.mh-dots button.active { width: 24px; background: #15171a; }
+.mh-dots button.active { flex: none; width: 36px; }
+.mh-dots button.active::before { width: 24px; background: #15171a; }
 
 /* Brands and clients: a calm grey band, logos in grey until hovered */
 .mh-logos { display: grid; grid-template-columns: 1fr 1fr; margin-top: 56px; padding: 52px 4% 56px; background: #f4f4f4; }

@@ -96,7 +96,7 @@ body.mtg-boxed .mh-arrivals-head { margin: 0 4px 16px; }
 body.mtg-boxed .mh-track { gap: var(--mb-gap); grid-auto-columns: calc((100% - 4 * var(--mb-gap)) / 5); padding: 0; }
 body.mtg-boxed .mh-arrivals .mh-product { background: var(--mb-box); border: 0; }
 body.mtg-boxed .mh-arrivals .mh-product-image { background: var(--mb-box); }
-body.mtg-boxed .mh-dots { margin-top: 16px; }
+body.mtg-boxed .mh-dots { margin-top: 8px; }
 
 /* Our Brands / Our Clientele: titles on grey, each row of logos a box */
 body.mtg-boxed .mh-logos { gap: var(--mb-gap); padding: 24px 0 0; }

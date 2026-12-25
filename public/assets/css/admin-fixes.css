@@ -1,0 +1,50 @@
+/*
+ * Admin panel: the theme's colours with enough contrast to read (4.5 : 1), on every page.
+ * Put inside the page by layouts/app, after the theme's own CSS.
+ */
+body, h1, h2, h3, h4, h5, h6, label, td, th, .text-dark { color: #565c66; }
+h1.text-dark, h2.text-dark, h3.text-dark, h4.text-dark, h5.text-dark, b.text-dark, a.text-dark { color: #4b515b !important; }
+.text-muted { color: #5f6873 !important; }
+.page-title-alt { color: #5f6673 !important; }
+.menu-title { color: #64748b !important; }
+.text-danger { color: #c92a2a !important; }
+.content-page a:not([class]) { color: #2a5fa5; }
+.content-page a.active, .breadcrumb > .active { color: #5a616b; }
+code { color: #2b62ad; }
+/* Links among words are underlined, as their colour alone is hard to tell */
+.content-page p a:not(.btn):not([role=button]), .content-page small a:not(.btn), .content-page nav[role=navigation] a { text-decoration: underline; }
+#sidebar-menu > ul > li > a.active, #sidebar-menu .subdrop, #sidebar-menu ul ul li.active a, #sidebar-menu ul ul a.active,
+#sidebar-menu > ul > li > a:hover, #sidebar-menu ul ul a:hover { color: #2f5be0 !important; }
+
+.btn-default, .btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active,
+.open > .dropdown-toggle.btn-default { background-color: #356fae !important; border-color: #356fae !important; }
+.btn-default:hover, .btn-default:focus { background-color: #2d6099 !important; }
+.btn-info, .btn-info:focus, .btn-info:active { background-color: #676a6e !important; border-color: #676a6e !important; }
+.btn-info:hover { background-color: #595c60 !important; border-color: #595c60 !important; }
+.btn-primary, .btn-primary:focus, .btn-primary:active { background-color: #2f70c4 !important; border-color: #2f70c4 !important; }
+.btn-primary:hover { background-color: #285fa7 !important; border-color: #285fa7 !important; }
+.btn-danger, .btn-danger:focus, .btn-danger:active { background-color: #d03434 !important; border-color: #d03434 !important; }
+.btn-danger:hover { background-color: #b52b2b !important; border-color: #b52b2b !important; }
+.btn-success, .btn-success:focus, .btn-success:active { background-color: #3c7f27 !important; border-color: #3c7f27 !important; }
+.btn-success:hover { background-color: #336c21 !important; border-color: #336c21 !important; }
+.label-pink { background-color: #c2255c; }
+.label-success { background-color: #3c7f27; }
+.label-danger { background-color: #d03434; }
+.label-info { background-color: #0e7490; }
+.label-primary { background-color: #2f70c4; }
+.label-warning { background-color: #a15c00 !important; }
+.alert-info { color: #0b5566 !important; }
+.select2-container .select2-selection__choice { color: #3f4650 !important; }
+.select2-container .select2-selection__choice__remove { color: #5f6673 !important; }
+.note-editor .btn-default, .note-editor .btn-default:hover, .note-editor .btn-default:focus, .note-editor .btn-default.active { background-color: #fff !important; border-color: #ccc !important; color: #333 !important; }
+.ec-note, .pl-note, .ab-hint, .rl-note, .rp-note, .us-note { color: #5f6673 !important; }
+
+/* The room a field takes once its plugin has dressed it, so the page doesn't move when that happens */
+input[type=file].filestyle:not([style*="absolute"]), input[type=file][data-buttonname]:not([style*="absolute"]) { height: 34px; }
+select.select2:not(.select2-hidden-accessible):not([multiple]) { height: 38px; }
+input[data-plugin="switchery"]:not([data-switchery]) { width: 50px; height: 30px; margin: 0; vertical-align: middle; visibility: hidden; }
+input[data-plugin="switchery"][data-size="small"]:not([data-switchery]) { width: 33px; height: 20px; }
+
+/* Speed: a change in the page doesn't set out the menu again, and the dashboard's lower part is drawn when it is reached */
+.left.side-menu { contain: layout style; }
+.draw-later { content-visibility: auto; contain-intrinsic-size: auto 420px; }

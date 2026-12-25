@@ -220,9 +220,16 @@ function($) {
      */
     //switch
     Components.prototype.initSwitchery = function() {
-        $('[data-plugin="switchery"]').each(function (idx, obj) {
-            new Switchery($(this)[0], $(this).data());
-        });
+        // A few at a time: long lists have sixty of them, and the page stayed stuck until all were made
+        var boxes = $('[data-plugin="switchery"]').toArray();
+        (function next() {
+            var until = Date.now() + 12;
+            while (boxes.length && Date.now() < until) {
+                var box = boxes.shift();
+                new Switchery(box, $(box).data());
+            }
+            if (boxes.length) { setTimeout(next); }
+        })();
     },
     //multiselect
     Components.prototype.initMultiSelect = function() {
