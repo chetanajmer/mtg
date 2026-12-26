@@ -328,6 +328,7 @@ input {
 }
 
 .product-info {
+  min-width: 0;
   padding: 8px 0 0 3px;
 }
 
@@ -447,11 +448,13 @@ input {
 
 .color-options {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
 
 .color-swatch {
+  flex: none;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -550,12 +553,15 @@ input {
 
 .branding-options {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1.2fr;
+  /* As many equal boxes as fit; the rest go to the next line */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
   gap: 8px;
 }
 
 .branding-option {
-  height: 48px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 10px;
   background: #fff;
   border: 1px solid #d8dde3;
   border-radius: 5px;
@@ -565,6 +571,15 @@ input {
   gap: 9px;
   font-size: 11px;
   color: #252a31;
+}
+
+.branding-option i {
+  flex: none;
+}
+
+.branding-option span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .branding-option.selected {
@@ -943,6 +958,18 @@ input {
   }
 }
 
+/* Three narrow columns: the four features go two by two */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .feature-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+
+  .feature:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
 @media (max-width: 767px) {
   .header-main {
     gap: 12px;
@@ -1030,12 +1057,12 @@ input {
 
   /* Branding methods as compact two-per-row choices */
   .branding-options {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .branding-option {
-    height: 42px;
-    padding: 0 8px;
+    min-height: 42px;
+    padding: 5px 8px;
     font-size: 12px;
     text-align: center;
   }
