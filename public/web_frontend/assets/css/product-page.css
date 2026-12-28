@@ -15,10 +15,15 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 
 /* The whole picture shows, square, on white (product photos come on white; cover cut them off) */
 .product-gallery .gallery-main { height: auto; aspect-ratio: 1 / 1; background: #fff; border: 1px solid #eceef1; }
-.product-gallery .gallery-main > img { object-fit: contain; padding: 24px; }
 
-/* Three thumbnails across; more scroll sideways (the arrows also step through them), no scrollbar */
-.product-gallery .thumbnail-row { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 16px) / 3); gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+
+/* The main picture is a button that opens the pop-up */
+.gallery-zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gallery-zoom > img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 24px; }
+.gallery-zoom:focus-visible { outline: 2px solid #9a6b16; outline-offset: -3px; }
+
+/* Two rows of thumbnails, three across; over six scroll sideways (the arrows also step through them), no scrollbar */
+.product-gallery .thumbnail-row { display: grid; grid-template-columns: repeat(var(--thumb-columns, 3), calc((100% - 16px) / 3)); gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
 .product-gallery .thumbnail-row::-webkit-scrollbar { display: none; }
 .product-gallery .thumb { height: auto; aspect-ratio: 1 / 1; background: #fff; }
 .product-gallery .thumb img { object-fit: contain; padding: 6px; }
@@ -32,8 +37,13 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 .sample-link i { font-size: 16px; }
 .sample-link.selected { color: #176b2b; }
 .sample-link:focus-visible { outline: 2px solid #9a6b16; outline-offset: 3px; }
-.quote-button-full { width: 100%; height: 46px; margin-top: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-/* Stock note under Add to Quote */
+.quote-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.quote-button-full { flex: 0 1 260px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.quote-whatsapp { flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #25d366; color: #fff; font-size: 21px; text-decoration: none; }
+.quote-whatsapp:hover { background: #1da851; color: #fff; }
+.quote-whatsapp:focus-visible { outline: 2px solid #15171a; outline-offset: 2px; }
+.moq-text { font-size: 13px; color: #6b7280; white-space: nowrap; }
+/* Stock note under the tier prices */
 .stock-note { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; padding: 10px 12px; background: #f4f5f6; border-radius: 6px; font-size: 13px; line-height: 1.5; color: #4d525a; }
 .stock-note i { flex: none; margin-top: 1px; font-size: 14px; }
 
@@ -70,6 +80,34 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
   .shop-tools li, .shop-tools li:first-child, .shop-tools li:last-child { padding: 0; border-right: 0; }
   .shop-tools-error { text-align: left; }
 }
+
+/* Related products: the home page's cards in a row that scrolls sideways */
+.pd-related .mh-track { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; touch-action: auto; }
+.pd-related .mh-track::-webkit-scrollbar { display: none; }
+.pd-related .mh-track > * { scroll-snap-align: start; }
+.pd-related .mh-arrow[hidden] { display: none; }
+/* The section is one white box: the heading lines up with the cards, and phones get space at the sides */
+body.mtg-boxed .pd-related .mh-arrivals-head { margin: 0 56px 16px; }
+@media (max-width: 767px) {
+  body.mtg-boxed .pd-related { padding: 20px 16px 0; }
+  body.mtg-boxed .pd-related .mh-arrivals-head { margin: 0 0 16px; }
+}
+
+/* The picture pop-up */
+.pd-image-dialog { width: min(860px, 94vw); max-height: 94vh; padding: 0; overflow: hidden; color: #15171a; background: #fff; border: 0; border-radius: 10px; box-shadow: 0 24px 70px rgba(0, 0, 0, .5); }
+.pd-image-dialog::backdrop { background: rgba(10, 10, 12, .78); }
+.pd-image-head { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 12px 0 16px; border-bottom: 1px solid #eceef1; font-size: 14px; }
+.pd-image-head strong { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pd-image-head span { color: #6b7280; }
+.pd-image-close { flex: none; width: 36px; height: 36px; font-size: 16px; color: #15171a; background: #f1f2f4; border: 0; border-radius: 50%; }
+.pd-image-close:hover { background: #e2e5e8; }
+.pd-image-frame { position: relative; height: min(calc(94vh - 56px), 94vw, 780px); padding: 16px; }
+.pd-image-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pd-image-arrow { position: absolute; top: 50%; z-index: 1; width: 44px; height: 44px; transform: translateY(-50%); border: 0; border-radius: 50%; background: #15171a; color: #fff; font-size: 18px; }
+.pd-image-arrow:hover { background: #3a3e44; }
+.pd-image-arrow.is-prev { left: 12px; }
+.pd-image-arrow.is-next { right: 12px; }
+.is-single .pd-image-arrow { display: none; }
 
 /* Product video: a gold "Watch Video" badge on the main picture, and a pop-up player */
 .pd-video-badge { position: absolute; left: 14px; bottom: 14px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; font-size: 13px; font-weight: 600; color: #fff; background: #15171a; border: 0; border-radius: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); cursor: pointer; transition: transform .15s, background .15s; }

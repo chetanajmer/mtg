@@ -102,7 +102,20 @@
                   $mainImage = asset('upload/product/product-main.jpg');
                 }
               @endphp
-              <img id="mainProductImage" src="{{ resized_image_url($mainImage, 1200) }}" alt="{{ $product->name }}">
+              {{-- Name and picture shown with the link when it is shared, e.g. on WhatsApp --}}
+              @section('share_preview')
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="{{ $product->name }}">
+  <meta property="og:url" content="{{ url()->current() }}">
+  @if($product->subheading)<meta property="og:description" content="{{ $product->subheading }}">@endif
+
+  @if($mainImage)<meta property="og:image" content="{{ url(resized_image_url($mainImage, 800)) }}">@endif
+
+              @endsection
+              {{-- A click opens the picture large in a pop-up (script below) --}}
+              <button type="button" class="gallery-zoom" id="openImagePopup" aria-label="Open the picture of {{ $product->name }} large" aria-haspopup="dialog">
+                <img id="mainProductImage" src="{{ resized_image_url($mainImage, 1200) }}" alt="{{ $product->name }}">
+              </button>
               <button class="gallery-arrow arrow-right" data-gallery="next" aria-label="Next image">
                 <i class="bi bi-chevron-right"></i>
               </button>
@@ -135,7 +148,7 @@
               @endif
             </div>
 
-            <div class="thumbnail-row">
+            <div class="thumbnail-row" id="thumbnailRow">
               @php
                 $images = [];
                 if($product->brand != '42' && $product->thumbnail) {
@@ -235,12 +248,28 @@
                 }
                 $images = array_unique($images);
               @endphp
+              {{-- Two rows: three across, or more columns (sideways scroll) when there are over six pictures --}}
+              <style>#thumbnailRow { --thumb-columns: {{ max(3, (int) ceil(count($images) / 2)) }}; }</style>
               @foreach($images as $index => $img)
               <button class="thumb {{ $index == 0 ? 'active' : '' }}" data-image="{{ resized_image_url($img, 1200) }}">
                 <img src="{{ resized_image_url($img, 160) }}" loading="lazy" alt="{{ $product->name }}">
               </button>
               @endforeach
             </div>
+
+            {{-- The large picture, opened by a click on the main picture (script below) --}}
+            <dialog class="pd-image-dialog" id="imagePopup" aria-label="{{ $product->name }} pictures">
+              <div class="pd-image-head">
+                <strong>{{ $product->name }}</strong>
+                <span id="imagePopupCount" aria-live="polite"></span>
+                <button type="button" class="pd-image-close" id="imagePopupClose" aria-label="Close the picture"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+              </div>
+              <div class="pd-image-frame">
+                <button type="button" class="pd-image-arrow is-prev" data-gallery="prev" aria-label="Previous image"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                <img id="imagePopupPicture" alt="{{ $product->name }}">
+                <button type="button" class="pd-image-arrow is-next" data-gallery="next" aria-label="Next image"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </dialog>
 
             @if($video)
               {{-- The video player, opened by the Watch Video badge or the Video thumbnail (script below) --}}
@@ -333,6 +362,7 @@
               $moq = max(1, (int) $product->min_order_quantity);
               $moqUnit = $product->moq_unit ?: 'Pieces';
               $startUnitPrice = $product->priceForQuantity($moq);
+              $moqShort = stripos($moqUnit, 'piece') === 0 ? 'pcs' : strtolower($moqUnit);
             @endphp
             <div class="quantity-pricing-container">
               <div class="quantity-wrapper">
@@ -344,14 +374,18 @@
                 </div>
               </div>
               <div class="pricing-wrapper">
-                <div class="pricing-text">Total: <span class="price-highlight" id="totalPrice">AED {{ number_format($startUnitPrice * $moq, 2) }}</span></div>
+                <div class="pricing-text">Total: <span class="price-highlight" id="totalPrice">AED {{ number_format($startUnitPrice * $moq, 2) }}</span> <span class="moq-text">(MOQ {{ $moq }} {{ $moqShort }})</span></div>
                 <span class="minimum-text" id="unitPriceText">AED {{ number_format($startUnitPrice, 2) }} per piece × {{ $moq }} {{ $moqUnit }}</span>
-                <span class="minimum-text">Minimum order quantity: {{ $moq }} {{ $moqUnit }}</span>              </div>
+              </div>
             </div>
 
             <button type="button" class="sample-link" id="sampleToggle" aria-pressed="false"><i class="bi bi-gift"></i> <span>Request a Sample</span></button>
-            <button type="button" class="btn btn-dark quote-button quote-button-full" id="addToQuoteBtn"><i class="bi bi-cart3"></i> Add to Quote</button>
-            <p class="stock-note"><i class="bi bi-info-circle" aria-hidden="true"></i> <span>All products are subject to stock availability. Our sales team will confirm product availability with the warehouse before processing your order.</span></p>
+            <div class="quote-row">
+              <button type="button" class="btn btn-dark quote-button quote-button-full" id="addToQuoteBtn"><i class="bi bi-cart3"></i> Add to Quote</button>
+              {{-- Opens WhatsApp with this product's name, link and the choices made here (the script adds the choices) --}}
+              @php $waDigits = preg_replace('/\D/', '', (string) config('company.whatsapp')) ?: '971527861109'; @endphp
+              <a class="quote-whatsapp" id="whatsappProduct" href="https://wa.me/{{ $waDigits }}?text={{ rawurlencode("Hello More Than Giftz, I am interested in this product:\n" . $product->name . "\n" . url()->current()) }}" data-number="{{ $waDigits }}" target="_blank" rel="noopener" aria-label="Ask about {{ $product->name }} on WhatsApp" title="Ask on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+            </div>
           </div>
         </div>
 
@@ -401,6 +435,8 @@
               </table>
             </div>
             @endif
+
+            <p class="stock-note"><i class="bi bi-info-circle" aria-hidden="true"></i> <span>All products are subject to stock availability. Our sales team will confirm product availability with the warehouse before processing your order.</span></p>
 
             <div class="benefit-grid">
               <div class="benefit"><i class="bi bi-bounding-box-circles"></i><span>Free Customization<small>(Logo / Message)</small></span></div>
@@ -469,7 +505,6 @@
             @endphp
             @if(count($detailSpecs) > 0)
             <div class="details-copy">
-              <h3>Product Specifications</h3>
               <table class="table table-bordered">
                 @foreach($detailSpecs as $spec)
                 <tr>
@@ -480,17 +515,16 @@
               </table>
             </div>
             @else
-            <div class="placeholder-panel"><h3>Specifications</h3><p>No specifications available.</p></div>
+            <div class="placeholder-panel"><p>No specifications available.</p></div>
             @endif
             @else
-            <div class="placeholder-panel"><h3>Specifications</h3><p>{!! $product->specification ?? 'No specifications available.' !!}</p></div>
+            <div class="placeholder-panel"><p>{!! $product->specification ?? 'No specifications available.' !!}</p></div>
             @endif
           </div>
 
           <div class="detail-panel" id="branding">
             @if($product->branding_options)
             <div class="details-copy">
-              <h3>Branding Options</h3>
               <p>Available branding methods for this product:</p>
               <ul>
                 @php
@@ -502,12 +536,12 @@
               </ul>
             </div>
             @else
-            <div class="placeholder-panel"><h3>Branding Guide</h3><p>Custom branding options are available. Contact us for more details.</p></div>
+            <div class="placeholder-panel"><p>Custom branding options are available. Contact us for more details.</p></div>
             @endif
           </div>
 
           <div class="detail-panel" id="shipping">
-            <div class="placeholder-panel"><h3>Shipping &amp; Delivery</h3>
+            <div class="placeholder-panel">
             <p>Fast delivery available across UAE &amp; GCC.</p>
             @if($product->estimated_delivery_time)
             <p><strong>Estimated Delivery:</strong> {{ $product->estimated_delivery_time }}</p>
@@ -542,6 +576,30 @@
         </div>
       </div>
     </section>
+
+    <!-- RELATED PRODUCTS: same cards as the home page; the arrows (computers) or a swipe (phones) show the rest -->
+    @if($relatedProducts->count())
+    <section class="mh-section mh-arrivals pd-related" aria-labelledby="relatedTitle">
+      <div class="mh-arrivals-head">
+        <div>
+          <span class="mh-kicker">You May Also Like</span>
+          <h2 class="mh-title" id="relatedTitle">Related Products</h2>
+        </div>
+        @if($crumbCategory)
+        <a href="{{ url('category/' . $crumbCategory->slug) }}" class="mh-view-all">View All <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        @endif
+      </div>
+      <div class="mh-carousel">
+        <button type="button" class="mh-arrow mh-arrow-prev" data-related="-1" aria-label="Previous related products" hidden><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+        <div class="mh-track" id="relatedTrack">
+          @foreach($relatedProducts as $related)
+            @include('web_frontend.partials.home-product-card', ['product' => $related])
+          @endforeach
+        </div>
+        <button type="button" class="mh-arrow mh-arrow-next" data-related="1" aria-label="Next related products" hidden><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </section>
+    @endif
 @include('web_frontend.partials.save-to-collection')
 @endsection
 
@@ -551,7 +609,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const mainImage = document.getElementById('mainProductImage');
     const thumbs = document.querySelectorAll('.thumb');
-    const galleryArrows = document.querySelectorAll('.gallery-arrow');
+    const galleryArrows = document.querySelectorAll('.gallery-arrow, .pd-image-arrow');
     let currentImageIndex = 0;
     const images = [];
 
@@ -582,11 +640,33 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Arrow navigation
+    // The large picture in the pop-up follows the main picture
+    const imagePopup = document.getElementById('imagePopup');
+    const popupPicture = document.getElementById('imagePopupPicture');
+    function showInPopup() {
+        popupPicture.src = images[currentImageIndex] ? images[currentImageIndex].src : mainImage.src;
+        document.getElementById('imagePopupCount').textContent = images.length > 1 ? (currentImageIndex + 1) + ' / ' + images.length : '';
+    }
+    imagePopup.classList.toggle('is-single', images.length < 2);
+    document.getElementById('openImagePopup').addEventListener('click', function () {
+        showInPopup();
+        if (typeof imagePopup.showModal === 'function') { imagePopup.showModal(); } else { window.open(popupPicture.src, '_blank', 'noopener'); }
+    });
+    document.getElementById('imagePopupClose').addEventListener('click', function () { imagePopup.close(); });
+    // A click on the dark area around the picture closes it; the arrow keys change the picture
+    imagePopup.addEventListener('click', function (event) { if (event.target === imagePopup) { imagePopup.close(); } });
+    imagePopup.addEventListener('keydown', function (event) {
+        if (images.length < 2) { return; }
+        if (event.key === 'ArrowLeft') { stepImage('prev'); } else if (event.key === 'ArrowRight') { stepImage('next'); }
+    });
+
+    // Arrow navigation, on the page and in the pop-up
     galleryArrows.forEach(arrow => {
-        arrow.addEventListener('click', function() {
-            const direction = this.getAttribute('data-gallery');
-            
+        arrow.addEventListener('click', function() { stepImage(this.getAttribute('data-gallery')); });
+    });
+
+    function stepImage(direction) {
+            if (!images.length) { return; }
             if (direction === 'next') {
                 currentImageIndex = (currentImageIndex + 1) % images.length;
             } else if (direction === 'prev') {
@@ -604,11 +684,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (index === currentImageIndex) {
                     thumb.classList.add('active');
                     // Thumbnails past the third are scrolled into view
-                    thumb.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    if (!imagePopup.open) { thumb.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
                 }
             });
-        });
-    });
+            if (imagePopup.open) { showInPopup(); }
+    }
 
     // Like: one per customer or browser; the count updates in place
     const likeButton = document.getElementById('likeButton');
@@ -788,6 +868,22 @@ document.addEventListener('DOMContentLoaded', function() {
         refreshTotal();
     }
 
+    // WhatsApp: the message carries this product's name, link and what is picked on the page
+    const whatsappProduct = document.getElementById('whatsappProduct');
+    if (whatsappProduct) {
+        whatsappProduct.addEventListener('click', function() {
+            setQty(currentQty());
+            const color = document.querySelector('.color-swatch.selected');
+            const technique = document.querySelector('.branding-option.selected');
+            const lines = ['Hello More Than Giftz, I am interested in this product:', @json($product->name), 'Quantity: ' + currentQty() + ' ' + @json($moqShort)];
+            if (color) { lines.push('Color: ' + color.dataset.color); }
+            if (technique) { lines.push('Branding: ' + technique.dataset.technique); }
+            if (sampleToggle && sampleToggle.getAttribute('aria-pressed') === 'true') { lines.push('Sample requested'); }
+            lines.push(@json(url()->current()));
+            whatsappProduct.href = 'https://wa.me/' + whatsappProduct.dataset.number + '?text=' + encodeURIComponent(lines.join('\n'));
+        });
+    }
+
     // Add to Quote
     const addToQuoteBtn = document.getElementById('addToQuoteBtn');
     if (addToQuoteBtn) {
@@ -840,6 +936,26 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(function () { note.remove(); }, link ? 4000 : 2500);
     }
 });
+</script>
+<script>
+// Related products: the arrows move one screen of cards and hide when there is nothing more on that side
+(function () {
+    var track = document.getElementById('relatedTrack');
+    if (!track) { return; }
+    var arrows = document.querySelectorAll('[data-related]');
+    function refresh() {
+        var end = track.scrollWidth - track.clientWidth;
+        arrows.forEach(function (arrow) {
+            arrow.hidden = arrow.dataset.related === '1' ? track.scrollLeft >= end - 2 : track.scrollLeft <= 2;
+        });
+    }
+    arrows.forEach(function (arrow) {
+        arrow.addEventListener('click', function () { track.scrollBy({ left: arrow.dataset.related * track.clientWidth, behavior: 'smooth' }); });
+    });
+    track.addEventListener('scroll', refresh, { passive: true });
+    window.addEventListener('resize', refresh);
+    refresh();
+})();
 </script>
 <script>
 // Product video: opens in a pop-up player; closing it stops the video

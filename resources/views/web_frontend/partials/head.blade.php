@@ -4,6 +4,7 @@
   <title>@yield('title', 'More Than Giftz')</title>
   @include('partials.favicon')
   @yield('meta')
+  @yield('share_preview')
 
   <!-- Bootstrap 5 + Bootstrap Icons -->
   {{-- The home page gets its own short styles inside the page (partials/site-chrome-head) --}}
