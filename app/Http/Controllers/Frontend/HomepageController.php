@@ -260,7 +260,18 @@ class HomepageController extends Controller
 		$liked=ProductLikeController::likedByCurrent($product);
 		// "Most Liked" when no product in its category has more likes
 		$mostLiked=$product->likes_count>0 && !Product::where('is_active','online')->where('category',$product->category)->where('likes_count','>',$product->likes_count)->exists();
-		return view('web_frontend.product',compact('product','tier_prices','liked','mostLiked'));
+		// Related Products under the tabs: the same subcategory first, then the rest of the category
+		$relatedProducts=$product->category
+			? Product::where('is_active','online')->where('category',$product->category)->where('id','!=',$product->id)
+				->orderByRaw('CASE WHEN subcategory = ? THEN 0 ELSE 1 END',[(string)$product->subcategory])
+				->orderByDesc('likes_count')->orderByDesc('id')->limit(10)->get()
+			: collect();
+		// A small category: fill the row of 5 with the products closest in price
+		if($relatedProducts->count()<5) {
+			$relatedProducts=$relatedProducts->concat(Product::where('is_active','online')->where('id','!=',$product->id)->whereNotIn('id',$relatedProducts->pluck('id'))
+				->orderByRaw('ABS(price - ?)',[(float)$product->price])->orderByDesc('id')->limit(5-$relatedProducts->count())->get());
+		}
+		return view('web_frontend.product',compact('product','tier_prices','liked','mostLiked','relatedProducts'));
 	}
 
 	public function compareProducts()

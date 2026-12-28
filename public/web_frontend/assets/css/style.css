@@ -346,7 +346,7 @@ input {
 
 .product-info h1 {
   margin: 11px 0 2px;
-  font-size: 31px;
+  font-size: 29px;
   line-height: 1.1;
   letter-spacing: -1px;
   font-weight: 750;
@@ -552,24 +552,26 @@ input {
 }
 
 .branding-options {
-  display: grid;
-  /* As many equal boxes as fit; the rest go to the next line */
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
-  gap: 8px;
+  /* Small boxes in one line: names may break into two lines first, and only a box that still can't fit goes below */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .branding-option {
-  min-width: 0;
-  min-height: 48px;
-  padding: 6px 10px;
+  flex: 1 1 min-content;
+  max-width: max-content;
+  min-height: 36px;
+  padding: 4px 8px;
   background: #fff;
   border: 1px solid #d8dde3;
   border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 5px;
   font-size: 11px;
+  line-height: 1.2;
   color: #252a31;
 }
 
@@ -578,8 +580,7 @@ input {
 }
 
 .branding-option span {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .branding-option.selected {
@@ -1053,18 +1054,6 @@ input {
 
   .product-buttons {
     grid-template-columns: 1fr;
-  }
-
-  /* Branding methods as compact two-per-row choices */
-  .branding-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .branding-option {
-    min-height: 42px;
-    padding: 5px 8px;
-    font-size: 12px;
-    text-align: center;
   }
 
   .quantity-pricing-container {
