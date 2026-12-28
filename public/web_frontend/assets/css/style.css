@@ -660,9 +660,11 @@ input {
   font-weight: 750;
 }
 
-.pricing-header h2 i {
+.pricing-header h2 .tier-coin {
+  width: 28px;
+  height: 28px;
   margin-right: 8px;
-  font-size: 23px;
+  vertical-align: -7px;
 }
 
 .pricing-header h2 span {
