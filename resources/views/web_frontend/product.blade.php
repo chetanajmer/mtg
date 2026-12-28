@@ -400,7 +400,7 @@
             @endphp
             <div class="pricing-header">
               <div>
-                <h2><i class="bi bi-coin"></i> Tier Pricing <span>(Per Piece)</span></h2>
+                <h2>{{-- Dirham coin --}}<svg class="tier-coin" viewBox="0 0 27 27" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="13.5" cy="13.5" r="12.6" stroke-width="1.2"/><circle cx="13.5" cy="13.5" r="10.4" stroke-width=".8"/><path d="M9.8 8.1h3.1a5.4 5.4 0 0 1 0 10.8H9.8z" stroke-width="1.4"/><path d="M7.2 12.2h13M7.2 14.8h13" stroke-width=".9"/></svg> Tier Pricing <span>(Per Piece)</span></h2>
                 <p>Transparent pricing. No hidden charges.</p>
               </div>
               @if($saveUpTo > 0)
