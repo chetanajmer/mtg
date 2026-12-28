@@ -293,6 +293,10 @@
 
             <h1>{{ $product->name }}</h1>
             <div class="product-subtitle">{{ $product->subheading ?? '' }}</div>
+            {{-- Model number: the same code the orders and the admin show --}}
+            @if(filled($product->modelno))
+            <div class="product-code">Product Code: <strong>{{ $product->modelno }}</strong></div>
+            @endif
 
             @if($product->review_count > 0)
             <div class="rating-row">

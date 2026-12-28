@@ -131,3 +131,15 @@ body.mtg-boxed .pd-related .mh-arrivals-head { margin: 0 56px 16px; }
   .pd-video-badge { left: 10px; bottom: 10px; padding-right: 12px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .pd-video-badge-icon::after { animation: none; } }
+
+/* Product code under the name */
+.product-code {
+  margin-top: 8px;
+  color: #586171;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.product-code strong {
+  color: #111214;
+}
