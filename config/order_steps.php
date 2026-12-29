@@ -24,7 +24,7 @@ return [
           'hint' => 'Start production with an expected finish date, then mark it finished.'],
     6 => ['title' => 'Quality Check & Packing', 'customer' => 'Quality check & packing', 'type' => 'checklist',
           'hint' => 'Confirm the QC checklist and packed quantity, with photos.'],
-    7 => ['title' => 'Balance Payment (50%)', 'customer' => 'Balance payment', 'type' => 'payment', 'share' => 0.5,
+    7 => ['title' => 'Balance Payment', 'customer' => 'Balance payment', 'type' => 'payment', 'share' => 0.5,
           'hint' => 'Record the remaining 50% once it is received.'],
     8 => ['title' => 'Delivery', 'customer' => 'Delivery', 'type' => 'shipment',
           'hint' => 'Mark the order dispatched with courier and tracking number, then delivered with proof.'],
