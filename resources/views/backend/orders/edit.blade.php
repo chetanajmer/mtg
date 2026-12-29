@@ -37,6 +37,11 @@
 .oe-foot { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end; }
 .oe-totals { width: 320px; max-width: 100%; margin-left: auto; }
 .oe-totals div { display: flex; justify-content: space-between; padding: 5px 0; font-variant-numeric: tabular-nums; }
+.oe-totals .oe-disc { align-items: center; }
+.oe-disc label { display: flex; align-items: center; gap: 8px; margin: 0; font: inherit; color: inherit; }
+.oe-disc input { width: 84px; padding: 6px 8px; text-align: right; }
+.oe-totals .oe-hint { max-width: none; }
+.oe-hint[hidden] { display: none; }
 .oe-totals .grand { border-top: 1px solid var(--oe-line); margin-top: 6px; padding-top: 10px; font-size: 18px; font-weight: 600; }
 .oe-alert { border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
 .oe-alert.err { background: #fbe7e4; color: var(--oe-bad); }
@@ -84,14 +89,15 @@
             @unless($locked)<button type="button" class="oe-btn" id="oeAdd">+ Add product</button>@endunless
         </div>
         <table class="oe-table">
-            <thead><tr><th>Product</th><th>Quantity</th><th>Unit price (AED)</th><th>Discount %</th><th class="n">Total (AED)</th><th></th></tr></thead>
+            <thead><tr><th>Product</th><th>Quantity</th><th class="n">Total (AED)</th><th></th></tr></thead>
             <tbody id="oeRows"></tbody>
         </table>
 
         <div class="oe-foot" style="margin-top:16px">
             <div class="oe-totals" aria-live="polite">
                 <div><span>Products</span><span id="oeSub"></span></div>
-                <div id="oeDiscRow" style="color:var(--oe-done)"><span>Discount</span><span id="oeDisc"></span></div>
+                <div class="oe-disc" id="oeDiscRow" style="color:var(--oe-done)"><label>Discount <input type="number" id="oePercent" min="0" max="100" step="0.01" aria-label="Discount % on the whole order" @disabled($locked)> %</label><span id="oeDisc"></span></div>
+                <small class="oe-hint" id="oeDiscHint" hidden>The products have different discounts. A % typed here applies to all of them.</small>
                 @if($shipping > 0)<div><span>Delivery</span><span>{{ number_format($shipping, 2) }}</span></div>@endif
                 <div><span>VAT {{ (float) config('app.cart_tax_rate', 0.05) * 100 }}%</span><span id="oeVat"></span></div>
                 <div class="grand"><span>Order total</span><span id="oeTotal"></span></div>
@@ -120,8 +126,9 @@
 (function () {
     var lines = @json($lines), shipping = @json((float) $shipping), vat = @json((float) config('app.cart_tax_rate', 0.05));
     var locked = @json((bool) $locked), version = @json($version), removed = [], dirty = false, saving = false;
+    var orderPercent = null; // the % typed for the whole order; until then each product keeps its own
     var $ = function (id) { return document.getElementById(id); };
-    var body = $('oeRows'), save = $('oeSave');
+    var body = $('oeRows'), save = $('oeSave'), percent = $('oePercent');
     var cents = function (v) { return Math.round((v + Number.EPSILON) * 100) / 100; };
     var money = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 
@@ -149,7 +156,9 @@
         var tax = cents((sub - disc + shipping) * vat);
         $('oeSub').textContent = money(sub);
         $('oeDisc').textContent = '- ' + money(disc);
-        $('oeDiscRow').style.display = disc > 0 ? '' : 'none';
+        $('oeDiscRow').style.display = !locked || disc > 0 ? '' : 'none';
+        if (orderPercent === null) percent.value = sub > 0 ? cents(disc / sub * 100) : 0;
+        $('oeDiscHint').hidden = locked || !lines.some(function (l) { return (parseFloat(l.discount) || 0) !== (parseFloat(lines[0].discount) || 0); });
         $('oeVat').textContent = money(tax);
         $('oeTotal').textContent = 'AED ' + money(cents(sub - disc + shipping + tax));
         if (save) save.disabled = !dirty || saving || !lines.length;
@@ -157,22 +166,15 @@
 
     function row(line) {
         var qty = el('input', { type: 'number', min: 1, step: 1, value: line.quantity, disabled: locked, 'aria-label': 'Quantity of ' + line.name });
-        var price = el('input', { type: 'number', min: 0, step: '0.01', value: line.price === null ? '' : line.price, disabled: locked, 'aria-label': 'Unit price of ' + line.name });
-        var disc = el('input', { type: 'number', min: 0, max: 100, step: '0.01', value: line.discount, disabled: locked, 'aria-label': 'Discount % on ' + line.name });
-        var qtyHint = el('span', { className: 'oe-hint' }), priceHint = el('span', { className: 'oe-hint' });
+        // Only a product with no price yet gets a price box; the others follow the quantity's tier
+        var price = line.price !== null ? null : el('input', { type: 'number', min: 0, step: '0.01', value: '', disabled: locked, 'aria-label': 'Unit price of ' + line.name });
+        var qtyHint = el('span', { className: 'oe-hint' });
         var total = el('td', { className: 'n', 'data-label': 'Total (AED)' });
 
         function refresh() {
             var n = parseInt(line.quantity, 10) || 0, cat = catalogue(line, n);
             qtyHint.textContent = !locked && n > 0 && n < line.moq ? 'Below the minimum of ' + line.moq : '';
-            priceHint.replaceChildren();
-            if (!locked && cat && n > 0 && Math.abs(cat - (parseFloat(line.price) || 0)) >= 0.005) {
-                priceHint.append('Website price ' + money(cat) + ' ', el('button', { type: 'button', textContent: 'Use', onclick: function () {
-                    line.price = cat; price.value = cat; changed();
-                } }));
-            }
-            total.replaceChildren(el('b', { textContent: money(cents(lineTotal(line) - lineDiscount(line))) }));
-            if (lineDiscount(line) > 0) { total.append(el('br'), el('small', { textContent: money(lineTotal(line)) + ' less ' + money(lineDiscount(line)) })); }
+            total.replaceChildren(el('b', { textContent: money(lineTotal(line)) }));
         }
         function changed() { dirty = true; refresh(); totals(); }
 
@@ -182,13 +184,12 @@
             var follows = Math.abs((catalogue(line, before) || 0) - (parseFloat(line.price) || 0)) < 0.005;
             line.quantity = qty.value;
             if (now > 0) {
-                if (follows && catalogue(line, now)) { line.price = catalogue(line, now); price.value = line.price; }
+                if (follows && catalogue(line, now)) { line.price = catalogue(line, now); if (price) price.value = line.price; }
                 line.goodQty = now;
             }
             changed();
         };
-        price.oninput = function () { line.price = price.value; changed(); };
-        disc.oninput = function () { line.discount = disc.value; changed(); };
+        if (price) price.oninput = function () { line.price = price.value; changed(); };
 
         var name = el('div', {}, [el('b', { textContent: line.name }), el('small', { textContent: 'SKU ' + (line.modelno || '-') + (line.id && line.color ? ' · ' + line.color : '') })]);
         if (!line.id) {
@@ -200,11 +201,10 @@
                 name.append(el('br'), color);
             }
         }
+        if (price) name.append(el('br'), el('small', { textContent: 'No price yet. Unit price (AED) ' }), price);
         var tr = el('tr', {}, [
             el('td', {}, [el('div', { className: 'oe-prod' }, [picture(line.image), name])]),
             el('td', { 'data-label': 'Quantity' }, [qty, qtyHint]),
-            el('td', { 'data-label': 'Unit price (AED)' }, [price, priceHint]),
-            el('td', { 'data-label': 'Discount %' }, [disc]),
             total,
             el('td', {}, [locked ? null : el('button', { type: 'button', className: 'oe-remove', textContent: 'Remove', 'aria-label': 'Remove ' + line.name, onclick: function () {
                 if (lines.length === 1) { return error('An order needs at least one product. Add another one before removing this.'); }
@@ -222,6 +222,12 @@
         $('oeError').hidden = !text;
         if (text) $('oeError').scrollIntoView({ block: 'center' });
     }
+
+    percent.oninput = function () {
+        orderPercent = percent.value;
+        lines.forEach(function (l) { l.discount = orderPercent; });
+        dirty = true; totals();
+    };
 
     lines.forEach(function (l) { body.append(row(l)); });
     totals();
@@ -245,7 +251,7 @@
             }).catch(function () { if (mine === request) results.textContent = 'Products could not be loaded. Please try again.'; });
     }
     function add(p) {
-        var line = Object.assign({}, p, { quantity: p.moq, price: catalogue(p, p.moq), color: '' });
+        var line = Object.assign({}, p, { quantity: p.moq, price: catalogue(p, p.moq), color: '', discount: orderPercent === null ? p.discount : orderPercent });
         lines.push(line);
         var tr = row(line);
         body.append(tr);
