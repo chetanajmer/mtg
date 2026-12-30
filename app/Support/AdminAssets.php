@@ -56,18 +56,24 @@ class AdminAssets
     }
 
     /** Addresses to link for a list of files, joined into one when possible */
-    public static function urls($name, array $files, $type = 'js')
+    public static function urls($name, array $files, $type = 'js', $base = 'assets/')
     {
         $key = '';
         foreach ($files as $file) {
-            $key .= $file . '@' . @filemtime(public_path('assets/' . $file)) . '|';
+            $key .= $file . '@' . @filemtime(public_path($base . $file)) . '|';
         }
         $path = self::FOLDER . '/' . $name . '-' . substr(md5($key . '4'), 0, 12) . '.' . $type;
-        if (is_file(public_path($path)) || self::join($files, public_path($path), $type)) {
+        if (is_file(public_path($path)) || self::join($files, public_path($path), $type, $base)) {
             return [asset($path)];
         }
 
-        return array_map(function ($file) { return asset('assets/' . $file); }, $files);
+        return array_map(function ($file) use ($base) { return asset($base . $file) . '?v=' . @filemtime(public_path($base . $file)); }, $files);
+    }
+
+    /** The website's own styles (web_frontend/assets/css), joined and shortened: one file instead of several */
+    public static function siteCss($name, array $files)
+    {
+        return self::urls($name, $files, 'css', 'web_frontend/assets/css/');
     }
 
     public static function cssUrls()
@@ -103,18 +109,18 @@ class AdminAssets
         }, $html);
     }
 
-    private static function join(array $files, $destination, $type)
+    private static function join(array $files, $destination, $type, $base = 'assets/')
     {
         $text = '';
         foreach ($files as $file) {
-            $source = @file_get_contents(public_path('assets/' . $file));
+            $source = @file_get_contents(public_path($base . $file));
             if ($source === false) {
                 return false;
             }
             $source = preg_replace('/^\xEF\xBB\xBF/', '', $source);
             if ($type === 'css') {
                 // Written from this file's own folder, so it works under any address of the site
-                $source = str_replace(rtrim(asset(''), '/') . '/', '../../', InlineCss::shorten($source, 'assets/' . $file));
+                $source = str_replace(rtrim(asset(''), '/') . '/', '../../', InlineCss::shorten($source, $base . $file));
                 // Google's fonts are linked in the layout: an @import only works at the top of a file, and is slow.
                 // Icon fonts are declared in admin-first.css: declared again here, the browser would set out the whole page anew.
                 $text .= preg_replace('/@import\s+url\([^)]*\);?|@charset\s+[^;]+;|@font-face\s*\{[^}]*\}/i', '', $source) . "\n";

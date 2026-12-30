@@ -230,6 +230,8 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                     $labels = ['confirmed_total' => 'Confirmed total', 'round' => 'Versions sent', 'amount' => 'Amount received', 'method' => 'Method', 'reference' => 'Reference',
                         'paid_on' => 'Paid on', 'start_date' => 'Started', 'expected_finish' => 'Expected finish', 'finished_on' => 'Finished', 'packed_qty' => 'Packed pieces',
                         'courier' => 'Courier', 'tracking_number' => 'Tracking number', 'dispatch_date' => 'Dispatched', 'delivered_on' => 'Delivered', 'received_by' => 'Received by', 'rating' => 'Rating', 'last_decision' => 'Last customer decision'];
+                    // An advance recorded without a method has an invoice date, not a received date
+                    if ($type === 'payment' && empty($data['method'])) { $labels['amount'] = 'Amount'; $labels['paid_on'] = 'Invoice date'; }
                     foreach ($labels as $k => $label) {
                         if (!isset($data[$k]) || $data[$k] === '') continue;
                         $v = $data[$k];
@@ -339,17 +341,18 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                     @endif
 
                     @if($type === 'payment')
+                        @php $isAdvance = $selected == \App\Services\OrderInvoices::ADVANCE_STEP; @endphp
                         <form class="ow-form" method="POST" action="{{ $form('record') }}" enctype="multipart/form-data">@csrf
                             <h3>Record the payment</h3>
                             <div class="ow-fields">
-                                <div class="ow-field"><label for="amount">Amount received (AED)</label><input id="amount" name="amount" type="number" step="0.01" min="0.01" required value="{{ $old('amount', \App\Services\OrderWorkflow::amountDue($order, $selected)) }}"></div>
-                                <div class="ow-field"><label for="method">Method</label><select id="method" name="method" required>@foreach(\App\Services\OrderWorkflow::PAYMENT_METHODS as $k => $v)<option value="{{ $k }}" {{ $old('method') === $k ? 'selected' : '' }}>{{ $v }}</option>@endforeach</select></div>
+                                <div class="ow-field"><label for="amount">{{ $isAdvance ? 'Amount' : 'Amount received (AED)' }}</label><input id="amount" name="amount" type="number" step="0.01" min="0.01" required value="{{ $old('amount', \App\Services\OrderWorkflow::amountDue($order, $selected)) }}"></div>
+                                @unless($isAdvance)<div class="ow-field"><label for="method">Method</label><select id="method" name="method" required>@foreach(\App\Services\OrderWorkflow::PAYMENT_METHODS as $k => $v)<option value="{{ $k }}" {{ $old('method') === $k ? 'selected' : '' }}>{{ $v }}</option>@endforeach</select></div>@endunless
                                 <div class="ow-field"><label for="reference">Reference / transaction no.</label><input id="reference" name="reference" required value="{{ $old('reference') }}"></div>
-                                <div class="ow-field"><label for="paid_on">Received on</label><input id="paid_on" name="paid_on" type="date" required value="{{ $old('paid_on', date('Y-m-d')) }}"></div>
+                                <div class="ow-field"><label for="paid_on">{{ $isAdvance ? 'Invoice date' : 'Received on' }}</label><input id="paid_on" name="paid_on" type="date" required value="{{ $old('paid_on', date('Y-m-d')) }}"></div>
                                 <div class="ow-field full"><label for="files_pay">Invoice</label><input id="files_pay" name="files[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf"></div>
                                 <div class="ow-field full"><label for="msg_pay">Message to the customer (optional)</label><textarea id="msg_pay" name="message">{{ $formErr === 'record' ? old('message') : '' }}</textarea></div>
                             </div>
-                            <div class="ow-actions">@if($override)<label><input type="checkbox" name="override" value="1"> Override order</label>@endif<button class="ow-btn good">Record payment</button></div>
+                            <div class="ow-actions">@if($override)<label><input type="checkbox" name="override" value="1"> Override order</label>@endif<button class="ow-btn good">{{ $isAdvance ? 'Send Invoice' : 'Record payment' }}</button></div>
                         </form>
                     @endif
 

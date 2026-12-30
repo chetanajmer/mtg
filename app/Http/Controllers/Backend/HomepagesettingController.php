@@ -48,15 +48,16 @@ class HomepagesettingController extends Controller
 	{
 		$category=Category::where('is_active','online')->get();
 		$color=Color::get();
-		$category1=Category_setting::where('id','1')->first();
-		$category2=Category_setting::where('id','2')->first();
-		$category3=Category_setting::where('id','3')->first();
-		$category4=Category_setting::where('id','4')->first();
-		$category5=Category_setting::where('id','5')->first();
-		$category6=Category_setting::where('id','6')->first();
-		$category7=Category_setting::where('id','7')->first();
-		$category8=Category_setting::where('id','8')->first();
-		$category9=Category_setting::where('id','9')->first();
+		$settings=Category_setting::whereIn('id',range(1,9))->get()->keyBy('id');
+		$category1=$settings->get(1);
+		$category2=$settings->get(2);
+		$category3=$settings->get(3);
+		$category4=$settings->get(4);
+		$category5=$settings->get(5);
+		$category6=$settings->get(6);
+		$category7=$settings->get(7);
+		$category8=$settings->get(8);
+		$category9=$settings->get(9);
 		return view('backend.homepage.homepage_settings',compact('category','category1','category2','category3','category4','category5','category6','category7','category8','category9','color'));	
 
 	}

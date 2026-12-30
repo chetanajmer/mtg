@@ -26,7 +26,7 @@
       </div>
     </div>
     <div class="bp-hero-image">
-      <img src="{{ asset('web_frontend/assets/images/planner/budget-planner-banner.jpg') }}" alt="Branded mug, gift box, pen, notebook and thank-you card">
+      <img src="{{ resized_image_url(asset('web_frontend/assets/images/planner/budget-planner-banner.jpg'), 1600) }}" alt="Branded mug, gift box, pen, notebook and thank-you card">
     </div>
   </section>
 

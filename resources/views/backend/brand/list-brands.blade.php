@@ -198,17 +198,11 @@ window.location.href = "{{url('/admin')}}";</script>
 
 
 
+                                                @php $productCounts=\App\Models\Product::selectRaw('`brand`+0 as k, count(*) as n')->groupBy('k')->pluck('n','k'); @endphp
                                                 @foreach($items_array as $items)
 
                                                   @php
-                                                    if($items->id=='42')
-                                                    {
-                                                      $product_count=App\Models\Product::where('brand','42')->get();
-                                                    }
-                                                    else
-                                                    {
-                                                      $product_count=App\Models\Product::where('brand',$items->id)->get();
-                                                    }
+                                                    $product_count=$productCounts[$items->id] ?? 0;
                                                       
                                                   
                                                    
@@ -239,7 +233,7 @@ window.location.href = "{{url('/admin')}}";</script>
 
 
                                                     <td>{{$items->brandname}}
-                                                        /&nbsp;<span class="label label-pink">{{count($product_count)}}</span>
+                                                        /&nbsp;<span class="label label-pink">{{$product_count}}</span>
                                                     </td>
 
                                                     <td>

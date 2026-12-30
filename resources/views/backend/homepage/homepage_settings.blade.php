@@ -81,9 +81,6 @@ window.location.href = "{{url('/admin')}}";</script>
                                                        <select class="form-control select2" name="category1">
                                                             <option value="">Select Category</option>
                                                            @foreach($category as $items)
-                                                             @php 
-                                                              $cat=App\Models\Category::where('parentcat_id',$items->id)->get();
-                                                             @endphp
                                                              <option value="{{$items->id}}" @if($category1->category_id==$items->id) selected=""@endif>{{$items->catname}}</option>
                                                            @endforeach
                                                        </select>

@@ -60,7 +60,7 @@
 .mh-shortcuts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 22px 3% 18px; background: #fff; }
 .mh-shortcuts a { position: relative; display: flex; justify-content: center; color: #15171a; text-decoration: none; }
 .mh-shortcuts > :not(:last-child)::after { content: ''; position: absolute; top: 24%; bottom: 14%; right: 0; width: 1.5px; background: #8a8a8a; }
-.mh-shortcuts img { display: block; width: 110px; height: auto; transition: opacity .2s; }
+.mh-shortcuts img { display: block; width: 90px; height: 95px; object-fit: contain; transition: opacity .2s; }
 .mh-shortcuts a:hover img { opacity: .75; }
 
 /* Search by Category: every category in one row of white cards. On larger screens the section holds still
@@ -414,7 +414,6 @@
   .mh-hints { position: relative; left: 0; right: 0; bottom: 0; z-index: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; margin-top: 22px; font-size: var(--fs-small); }
   .mh-hints > :nth-child(2)::after { display: none; }
   .mh-shortcuts { padding: 14px 8px 10px; }
-  .mh-shortcuts img { width: 100px; }
   .mh-section { padding: 44px 16px 4px; }
   .mh-cats-sticky { padding: 44px 0 24px; }
   .mh-cats-head, .mh-arrivals-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -492,5 +491,4 @@
 /* Small phones (up to 400px): the curved shortcut titles stay inside their boxes */
 @media (max-width: 400px) {
   .mh-shortcuts { padding: 14px 4px 10px; }
-  .mh-shortcuts img { width: 90px; }
 }

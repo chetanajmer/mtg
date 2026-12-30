@@ -310,7 +310,8 @@ class OrderWorkflow
                 $rules = ['decision' => 'required|in:' . implode(',', array_keys(self::DECISIONS)), 'message' => 'required_unless:decision,approved|nullable|string|max:5000'];
                 return $this->customerFiles ? array_merge($rules, $this->customerFileRules()) : $rules;
             case 'payment.record':
-                return ['amount' => 'required|numeric|min:0.01', 'method' => 'required|in:' . implode(',', array_keys(self::PAYMENT_METHODS)),
+                // The advance form (step 3) has no payment method; its date is the invoice date
+                return ['amount' => 'required|numeric|min:0.01', 'method' => ($step == OrderInvoices::ADVANCE_STEP ? 'nullable' : 'required') . '|in:' . implode(',', array_keys(self::PAYMENT_METHODS)),
                     'reference' => 'required|string|max:120', 'paid_on' => 'required|date', 'files.*' => self::FILES, 'message' => 'nullable|string|max:5000'];
             case 'production.start':
                 return ['start_date' => 'required|date', 'expected_finish' => 'required|date|after_or_equal:start_date', 'message' => 'nullable|string|max:5000'];
@@ -362,11 +363,14 @@ class OrderWorkflow
             case 'payment.record':
                 $due = self::amountDue($order, $step);
                 $paid = (float) $in['amount'];
-                $text = 'Payment of AED ' . number_format($paid, 2) . ' received on ' . $date($in['paid_on']) . ' (' . self::PAYMENT_METHODS[$in['method']] . ', ref ' . $in['reference'] . ').';
+                $method = $in['method'] ?? '';
+                $text = $method !== ''
+                    ? 'Payment of AED ' . number_format($paid, 2) . ' received on ' . $date($in['paid_on']) . ' (' . self::PAYMENT_METHODS[$method] . ', ref ' . $in['reference'] . ').'
+                    : 'Payment of AED ' . number_format($paid, 2) . ' received (ref ' . $in['reference'] . '). Invoice date: ' . $date($in['paid_on']) . '.';
                 if ($due > 0 && $paid + 0.009 < $due) {
                     $text .= ' Due was AED ' . number_format($due, 2) . '.';
                 }
-                return [$to, trim($text . ' ' . $msg), ['amount' => $paid, 'method' => $in['method'], 'reference' => $in['reference'], 'paid_on' => $in['paid_on'], 'due' => $due]];
+                return [$to, trim($text . ' ' . $msg), ['amount' => $paid, 'method' => $method, 'reference' => $in['reference'], 'paid_on' => $in['paid_on'], 'due' => $due]];
             case 'production.start':
                 return [$to, trim('Production started on ' . $date($in['start_date']) . ', expected to finish ' . $date($in['expected_finish']) . '. ' . $msg),
                     ['start_date' => $in['start_date'], 'expected_finish' => $in['expected_finish']]];

@@ -1,10 +1,3 @@
-@php
-$headersettings=\App\Models\Header_setting::where('id','1')->first();
-$footersettings=\App\Models\Footer_setting::where('id','1')->first();
-$tmporders=\App\Models\Tmporder::where('sessionid',session()->get('sessionid'))->get();
-$brands=\App\Models\Brand::where('is_active','online')->where('featured','online')->orderby('ranking')->get()->take(3);
-$footer_categories=\App\Models\Category::where('is_active','online')->where('featured','online')->get();
-@endphp
 <!DOCTYPE html>
 <html>
 <head>  
@@ -59,10 +52,12 @@ $footer_categories=\App\Models\Category::where('is_active','online')->where('fea
 
      @php
         $main_brand=\App\Models\Brand::where('is_active','online')->get();
+        $menuCategories=\App\Models\Category::whereIn('brand_id',$main_brand->pluck('id')->map('strval'))->get()->groupBy('brand_id');
+        $menuSubcategories=$menuCategories->isEmpty() ? collect() : \App\Models\Subcategory::whereIn('catid',$menuCategories->flatten()->pluck('id')->map('strval'))->get()->groupBy('catid');
       @endphp
 
      @foreach($main_brand as $brand)
-      @php $categories=\App\Models\Category::where('brand_id',$brand->id)->get();  @endphp
+      @php $categories=$menuCategories->get($brand->id, collect());  @endphp
     <div class="c-accordion">
       <ul class="default_div menucategry">
         <li> <a href="{{url('brand/'.$brand->slug)}}">{{$brand->brandname}}</a>
@@ -74,7 +69,7 @@ $footer_categories=\App\Models\Category::where('is_active','online')->where('fea
             <div class="c-accordion">
               <ul class="menucategry_sub">
                 <li><a href="{{url('category/'.$cat->slug)}}">{{$cat->catname}}</a>
-                  @php $subcategories=\App\Models\Subcategory::where('catid',$cat->id)->get();  @endphp
+                  @php $subcategories=$menuSubcategories->get($cat->id, collect());  @endphp
                   <a href="javascript:void(0)" class="js-btn"></a>
                   
                   <div class="accordion__body">

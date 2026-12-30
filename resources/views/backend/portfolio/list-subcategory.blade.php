@@ -62,11 +62,12 @@ $email=session()->get('admin_email');
                 </tr>
               </thead>
               <tbody>
+                @php $categoriesById=App\Models\Portfolio_category::get()->keyBy('id'); @endphp
                 @foreach($items_array as $items)
                   <tr>
                      <td>{{$items->name}}</td>
                     @php
-                      $category=App\Models\Portfolio_category::where('id',$items->cat_id)->first();
+                      $category=$categoriesById->get((int)$items->cat_id);
                     @endphp
                   <td>{{$category->name}}</td>
                  

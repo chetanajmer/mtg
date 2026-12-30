@@ -127,6 +127,7 @@ $email=session()->get('admin_email');
               </thead>
               <tbody>
                 @if(count($items_array)>0)
+                @php $categoriesById=\App\Models\Category::get(['id','catname'])->keyBy('id'); $subcategoriesById=\App\Models\Subcategory::get(['id','catname'])->keyBy('id'); @endphp
                 @foreach($items_array as $items)
                   <tr>
                   @if(!empty($items->thumbnail))
@@ -143,7 +144,7 @@ $email=session()->get('admin_email');
                   <td style="width:300px">
                     @if(!empty($items->category))
                       @php
-                        $cat_data=\App\Models\Category::where('id',$items->category)->first();
+                        $cat_data=$categoriesById->get((int)$items->category);
                       @endphp
 
                       @if(!empty($cat_data))
@@ -153,7 +154,7 @@ $email=session()->get('admin_email');
                      
                      @if(!empty($items->subcategory))
                       @php
-                        $subcat_data=\App\Models\Subcategory::where('id',$items->subcategory)->first();
+                        $subcat_data=$subcategoriesById->get((int)$items->subcategory);
                       @endphp
 
                       @if(!empty($subcat_data))

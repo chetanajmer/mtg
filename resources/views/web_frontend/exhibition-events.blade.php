@@ -52,7 +52,7 @@
       <article class="ev-featured">
         <div class="ev-featured-media">
           @if($featured->imageUrl())
-            <img src="{{ $featured->imageUrl() }}" alt="{{ $featured->name }}">
+            <img src="{{ resized_image_url($featured->imageUrl(), 1200) }}" alt="{{ $featured->name }}">
           @else
             <div class="ev-placeholder"><i class="bi bi-calendar2-week" aria-hidden="true"></i></div>
           @endif

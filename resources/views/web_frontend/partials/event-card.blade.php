@@ -2,7 +2,7 @@
 <article class="ev-card ev-card-{{ $event->status() }}">
   <div class="ev-card-media">
     @if($event->imageUrl())
-      <img src="{{ $event->imageUrl() }}" alt="{{ $event->name }}" loading="lazy">
+      <img src="{{ resized_image_url($event->imageUrl(), 800) }}" alt="{{ $event->name }}" loading="lazy">
     @else
       <div class="ev-placeholder"><i class="bi bi-calendar2-week" aria-hidden="true"></i></div>
     @endif
