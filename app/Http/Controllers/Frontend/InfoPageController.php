@@ -6,15 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Branding_option;
 
 /**
- * Information pages: Branding Methods, FAQs, Privacy Policy, Brands, Sustainability and Location.
+ * Information pages: Branding Methods, FAQs, Privacy Policy, Brands and Sustainability.
  * Wording from the client's "Content Addition in Website" brief; styles in web_frontend/assets/css/info-pages.css.
  */
 class InfoPageController extends Controller
 {
-    /** Office address and the Google Maps link from the brief. */
-    public const ADDRESS = 'Office 201, Al Safa Commercial Building, Bur Dubai, Dubai, UAE';
-    public const MAP_LINK = 'https://share.google/aWEzDb67rSRRnBm50';
-
     public function brandingMethods()
     {
         return view('web_frontend.info.branding-methods', ['pictures' => $this->brandingPictures()]);
@@ -58,11 +54,6 @@ class InfoPageController extends Controller
     public function sustainability()
     {
         return view('web_frontend.info.sustainability', ['materials' => array_keys(StoreCategoryController::MATERIALS)]);
-    }
-
-    public function location()
-    {
-        return view('web_frontend.info.location');
     }
 
     /** Branding Options pictures by lower-case name, for the methods that have one. */
