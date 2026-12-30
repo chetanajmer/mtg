@@ -215,6 +215,10 @@ class OrderWorkflow
             return $this->record($order, $step, 'idea', $text, ['files' => $count], $request, true, null);
         }
 
+        if ($action === 'total' && $type === 'review' && !$this->actor) {
+            return $this->changeTotal($order, $step, $request);
+        }
+
         $definition = self::ACTIONS[$type][$action] ?? abort(404);
         $state = $order->state($step);
 
@@ -239,6 +243,41 @@ class OrderWorkflow
             }
             $state->save();
             return $this->record($order, $step, $action, $message, $details, $request, $definition['customer'], $to);
+        });
+    }
+
+    /**
+     * Staff correct the total of an order that is already confirmed (step 1 done), until a payment or invoice is
+     * recorded. The steps don't move. The customer hears about it only when staff tick the box.
+     */
+    private function changeTotal(Order $order, int $step, Request $request)
+    {
+        $data = $request->validate([
+            'confirmed_total' => 'required|numeric|min:0.01|max:999999999',
+            'message' => 'nullable|string|max:5000',
+            'tell_customer' => 'nullable|boolean',
+        ]);
+
+        return DB::transaction(function () use ($order, $step, $request, $data) {
+            $order = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $order->load(['items', 'stepStates']);
+            $state = $order->state($step);
+            if (!$state || $state->state !== 'done') {
+                throw ValidationException::withMessages(['confirmed_total' => 'Confirm the order first.']);
+            }
+            if ($reason = OrderEditor::lockedReason($order)) {
+                throw ValidationException::withMessages(['confirmed_total' => $reason]);
+            }
+            $old = (float) $order->total;
+            $new = round((float) $data['confirmed_total'], 2);
+            if (abs($old - $new) < 0.005) {
+                throw ValidationException::withMessages(['confirmed_total' => 'The total is already AED ' . number_format($old, 2) . '.']);
+            }
+            $order->applyConfirmedTotal($new);
+            $state->update(['data' => array_merge((array) $state->data, ['confirmed_total' => $new])]);
+
+            return $this->record($order, $step, 'edited', trim('Order total changed from AED ' . number_format($old, 2) . ' to AED ' . number_format($new, 2) . '. '
+                . trim((string) ($data['message'] ?? ''))), ['confirmed_total' => $new], $request, $request->boolean('tell_customer'), null);
         });
     }
 

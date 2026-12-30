@@ -34,7 +34,7 @@
 <p style="color:#58585a;font-size:16px;font-weight:400;text-align:left;display:block;margin:15px 0 15px 0;padding:0;box-sizing:border-box;line-height:22px;">Email : <a href="mailto:estore@sevenwonder.ae" style="color:#005c84;">estore@sevenwonder.ae</a>
 </p>
 
-<p style="color:#58585a;font-size:16px;font-weight:400;text-align:left;display:block;margin:0 0 5px 0;padding:0;box-sizing:border-box;line-height:22px;">Call : +971 4 353 4400
+<p style="color:#58585a;font-size:16px;font-weight:400;text-align:left;display:block;margin:0 0 5px 0;padding:0;box-sizing:border-box;line-height:22px;">Call : +971 52 786 1109
 </p>
 
 <p style="color:#58585a;font-size:16px;font-weight:400;text-align:left;display:block;margin:20px 0 0px 0;padding:0;box-sizing:border-box;line-height:22px;">Thank you
@@ -51,7 +51,7 @@
 
 <li style="display:inline-block;margin:0;padding:0;box-sizing:border-box;"><a href="https://www.facebook.com/SevenWondersElectronics" target="_blank" rel="noopener noreferrer" data-auth="NotApplicable" style="color:#00B6F1;font-size:16px;text-align:center;background-color:white;display:block;height:28px;box-sizing:border-box;line-height:28px;" data-linkindex="1"><img data-imagetype="External" src="https://beta.sevenwonder.ae/assets/fb_icon.png" style="box-sizing:border-box;"></a></li>
 
-<li style="display:inline-block;margin:0;padding:0;box-sizing:border-box;"><a href="https://www.instagram.com/sevenwonderselectronics/?hl=en" target="_blank" rel="noopener noreferrer" data-auth="NotApplicable" style="color:#00B6F1;font-size:16px;text-align:center;background-color:white;display:block;height:28px;box-sizing:border-box;line-height:28px;" data-linkindex="2"><img data-imagetype="External" src="https://beta.sevenwonder.ae/assets/insta_icon.png" style="box-sizing:border-box;"></a></li>
+<li style="display:inline-block;margin:0;padding:0;box-sizing:border-box;"><a href="https://www.instagram.com/morethangiftz" target="_blank" rel="noopener noreferrer" data-auth="NotApplicable" style="color:#00B6F1;font-size:16px;text-align:center;background-color:white;display:block;height:28px;box-sizing:border-box;line-height:28px;" data-linkindex="2"><img data-imagetype="External" src="https://beta.sevenwonder.ae/assets/insta_icon.png" style="box-sizing:border-box;"></a></li>
 
 <li style="display:inline-block;margin:0;padding:0;box-sizing:border-box;"><a href="https://twitter.com/SevenWonders786" target="_blank" rel="noopener noreferrer" data-auth="NotApplicable" style="color:#00B6F1;font-size:16px;text-align:center;background-color:white;display:block;height:28px;box-sizing:border-box;line-height:28px;" data-linkindex="4"><img data-imagetype="External" src="https://beta.sevenwonder.ae/assets/twitter_icon.png" style="box-sizing:border-box;"></a></li></ul>
 </div>

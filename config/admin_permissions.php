@@ -36,9 +36,9 @@ return [
             'paths' => ['admin/orders/*/steps/*/record', 'admin/orders/*/invoices/advance', 'admin/orders/*/invoices/balance'],
         ],
         'order_edit' => [
-            'group' => 'Orders & customers', 'label' => 'Edit Order', 'hint' => 'Change products, quantity and discount of an order',
+            'group' => 'Orders & customers', 'label' => 'Edit Order', 'hint' => 'Change the products, quantity, discount, details and confirmed total of an order',
             'legacy' => 'order_status', 'needs' => 'orders',
-            'paths' => ['admin/orders/*/edit', 'admin/orders/edit-products'],
+            'paths' => ['admin/orders/*/edit', 'admin/orders/edit-products', 'admin/orders/*/steps/*/total'],
         ],
         'orders' => [
             'group' => 'Orders & customers', 'label' => 'Orders & tracking', 'hint' => 'Store Enquiries, order steps, notes',

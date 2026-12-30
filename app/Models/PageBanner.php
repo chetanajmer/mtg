@@ -9,6 +9,9 @@ class PageBanner extends Model
 {
     const UPLOAD_FOLDER = 'upload/page-banners';
 
+    /** A 1 x 1 clear picture: what phones get when a banner has no mobile picture. */
+    const EMPTY_PICTURE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
     protected $fillable = ['page', 'image', 'mobile_image', 'alt', 'link', 'is_active', 'ranking'];
 
     protected $casts = ['is_active' => 'boolean'];
@@ -23,7 +26,7 @@ class PageBanner extends Model
         return asset($this->image);
     }
 
-    /** The picture for phones, or null when the banner has none (phones then show the wide picture). */
+    /** The picture for phones, or null when the banner has none (phones then show no banner). */
     public function mobileImageUrl()
     {
         return $this->mobile_image ? asset($this->mobile_image) : null;

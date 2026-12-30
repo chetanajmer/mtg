@@ -37,7 +37,7 @@
            <i class="fa fa-phone" aria-hidden="true"></i>
            <strong>Phone numbers</strong>
          </div>
-           <a href="tel:+971585351786">+971 58 535 1786</a>
+           <a href="tel:+971527861109">+971 52 786 1109</a>
          </div>
          <div class="default_div address-row">
           <div class="addrow">

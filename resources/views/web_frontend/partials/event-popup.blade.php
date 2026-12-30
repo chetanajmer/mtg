@@ -1,7 +1,7 @@
 {{-- Upcoming events pop-up: events on now or starting within a month (ExhibitionEvent::ANNOUNCE_DAYS) appear when the
-     site opens. Once a day per browser; not on the Exhibition Events page itself, nor over the welcome message. --}}
+     site opens. Once a day per browser; not on the Exhibition Events page itself, the login and register forms, nor over the welcome message. --}}
 @php
-  $announce = request()->is('events') || session('account_created') ? collect() : rescue(function () {
+  $announce = request()->is('events', 'corporate/login', 'corporate/register') || session('account_created') ? collect() : rescue(function () {
     return \App\Models\ExhibitionEvent::toAnnounce()->whereNotNull('name')->where('name', '!=', '')
       ->orderBy('start_date')->take(3)->get();
   }, collect(), false);

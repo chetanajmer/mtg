@@ -57,7 +57,19 @@
 .oe-results { margin-top: 10px; height: 380px; max-height: 55vh; overflow-y: auto; }
 .oe-result { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--oe-line); }
 .oe-result > div { flex: 1; min-width: 0; }
+/* Customer and delivery details: same box as on the cart */
+.oe-details { display: grid; grid-template-columns: 1.3fr 1.15fr .8fr; gap: 4px 32px; align-items: start; }
+.oe-field { display: flex; align-items: center; gap: 8px; min-height: 38px; margin: 0; font: inherit; color: inherit; }
+.oe-field > span { flex: none; font-weight: 600; }
+.oe-field > em { font-style: normal; color: var(--oe-bad); }
+.oe .oe-field input, .oe .oe-field select { flex: 1 1 auto; width: 100%; min-width: 0; padding: 5px 4px; border: 0; border-bottom: 1px dashed #b9c0c8; border-radius: 0; background: transparent; }
+.oe .oe-field input:focus, .oe .oe-field select:focus { border-bottom: 1px solid var(--oe-accent); box-shadow: 0 1px 0 var(--oe-accent); }
+.oe .oe-field.bad input, .oe .oe-field.bad select { border-bottom: 1px solid var(--oe-bad); }
+.oe-field.bad > span { color: var(--oe-bad); }
+.oe-field-error { display: block; margin: 0 0 6px; color: var(--oe-bad) !important; }
+@media (max-width: 1100px) { .oe-details { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) {
+  .oe-details { grid-template-columns: minmax(0, 1fr); }
   .oe-card { padding: 16px; }
   .oe-table thead { display: none; }
   .oe-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--oe-line); }
@@ -79,10 +91,50 @@
         <a class="oe-btn plain" href="{{ route('orders.show', $order->id) }}">Order Tracking</a>
     </div>
 
-    <div class="oe-card">
+    @if(session('success') || $locked)
+    <div>
         @if(session('success'))<div class="oe-alert ok" role="status">{{ session('success') }}</div>@endif
         @if($locked)<div class="oe-alert info">{{ $locked }}</div>@endif
-        <div class="oe-alert err" id="oeError" role="alert" hidden></div>
+    </div>
+    @endif
+    <div class="oe-alert err" id="oeError" role="alert" hidden></div>
+
+    <div class="oe-card" id="oeDetails">
+        <div class="oe-top">
+            <h2>Customer details</h2>
+            @unless($locked)<small><span style="color:var(--oe-bad)">*</span> Required</small>@endunless
+        </div>
+        <div class="oe-details">
+            @foreach([
+                [['company', 'text', 191, true], ['address', 'text', 255, true], ['country_city', 'text', 191, true], ['delivery_emirate', 'select', null, true], ['vat_no', 'text', 100, false]],
+                [['event_name', 'text', 191, false], ['event_date', 'date', null, false], ['delivery_date', 'date', null, false]],
+                [['attn', 'text', 191, false]],
+            ] as $column)
+            <div>
+                @if($loop->last)
+                <div class="oe-field"><span>Ref No:</span> {{ $order->orderid }}</div>
+                <div class="oe-field"><span>Date:</span> {{ optional($order->created_at)->format('d/m/Y') }}</div>
+                @endif
+                @foreach($column as [$field, $type, $max, $required])
+                <label class="oe-field"><span>{{ \App\Services\OrderEditor::DETAILS[$field] }} :</span>@if($required)<em aria-hidden="true">*</em>@endif
+                    @if($type === 'select')
+                    <select data-detail="{{ $field }}" required @disabled($locked)>
+                        <option value="" data-charge="0">Choose emirate</option>
+                        @foreach($deliveryCharges as $name => $charge)
+                        <option value="{{ $name }}" data-charge="{{ $charge }}" @selected($details[$field] === $name)>{{ $name }} ({{ $charge > 0 ? 'AED ' . number_format($charge) : 'Free' }})</option>
+                        @endforeach
+                    </select>
+                    @else
+                    <input type="{{ $type }}" data-detail="{{ $field }}" value="{{ $details[$field] }}" @if($max) maxlength="{{ $max }}" @endif @required($required) @disabled($locked)>
+                    @endif
+                </label>
+                @endforeach
+            </div>
+            @endforeach
+        </div>
+    </div>
+
+    <div class="oe-card">
 
         <div class="oe-top">
             <h2>Products</h2>
@@ -98,7 +150,7 @@
                 <div><span>Products</span><span id="oeSub"></span></div>
                 <div class="oe-disc" id="oeDiscRow" style="color:var(--oe-done)"><label>Discount <input type="number" id="oePercent" min="0" max="100" step="0.01" aria-label="Discount % on the whole order" @disabled($locked)> %</label><span id="oeDisc"></span></div>
                 <small class="oe-hint" id="oeDiscHint" hidden>The products have different discounts. A % typed here applies to all of them.</small>
-                @if($shipping > 0)<div><span>Delivery</span><span>{{ number_format($shipping, 2) }}</span></div>@endif
+                <div id="oeShipRow"><span>Delivery</span><span id="oeShip"></span></div>
                 <div><span>VAT {{ (float) config('app.cart_tax_rate', 0.05) * 100 }}%</span><span id="oeVat"></span></div>
                 <div class="grand"><span>Order total</span><span id="oeTotal"></span></div>
             </div>
@@ -128,6 +180,8 @@
     var locked = @json((bool) $locked), version = @json($version), removed = [], dirty = false, saving = false;
     var orderPercent = null; // the % typed for the whole order; until then each product keeps its own
     var $ = function (id) { return document.getElementById(id); };
+    var fields = Array.from(document.querySelectorAll('[data-detail]')), emirate = document.querySelector('[data-detail="delivery_emirate"]');
+    var savedShipping = shipping, savedEmirate = emirate.value;
     var body = $('oeRows'), save = $('oeSave'), percent = $('oePercent');
     var cents = function (v) { return Math.round((v + Number.EPSILON) * 100) / 100; };
     var money = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
@@ -159,6 +213,8 @@
         $('oeDiscRow').style.display = !locked || disc > 0 ? '' : 'none';
         if (orderPercent === null) percent.value = sub > 0 ? cents(disc / sub * 100) : 0;
         $('oeDiscHint').hidden = locked || !lines.some(function (l) { return (parseFloat(l.discount) || 0) !== (parseFloat(lines[0].discount) || 0); });
+        $('oeShip').textContent = money(shipping);
+        $('oeShipRow').style.display = emirate.value || shipping > 0 ? '' : 'none';
         $('oeVat').textContent = money(tax);
         $('oeTotal').textContent = 'AED ' + money(cents(sub - disc + shipping + tax));
         if (save) save.disabled = !dirty || saving || !lines.length;
@@ -233,6 +289,23 @@
     totals();
     if (locked) return;
 
+    // Customer details. Another emirate brings its own delivery charge; going back to the saved one brings back the saved charge.
+    function mark(field, bad) {
+        var label = field.closest('.oe-field'), note = label.nextElementSibling;
+        label.classList.toggle('bad', bad);
+        field.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        if (note && note.className === 'oe-field-error') note.remove();
+        if (bad) label.after(el('small', { className: 'oe-field-error', textContent: field === emirate ? 'Choose the delivery emirate.' : 'This field is required.' }));
+    }
+    fields.forEach(function (field) {
+        field.addEventListener('input', function () {
+            dirty = true;
+            if (field.required && field.value.trim()) mark(field, false);
+            if (field === emirate) shipping = emirate.value === savedEmirate ? savedShipping : parseFloat(emirate.selectedOptions[0].dataset.charge) || 0;
+            totals();
+        });
+    });
+
     // Add product
     var dialog = $('oeDialog'), search = $('oeSearch'), results = $('oeResults'), timer, request = 0;
     function find() {
@@ -263,11 +336,16 @@
     dialog.onclick = function (e) { if (e.target === dialog || e.target.closest('.oe-close')) dialog.close(); };
 
     save.onclick = function () {
+        var missing = fields.filter(function (f) { return f.required && !f.value.trim(); });
+        fields.forEach(function (f) { if (f.required) mark(f, missing.indexOf(f) >= 0); });
+        if (missing.length) { missing[0].focus(); missing[0].scrollIntoView({ block: 'center' }); return; }
+        var details = {};
+        fields.forEach(function (f) { details[f.dataset.detail] = f.value.trim() || null; });
         saving = true; save.textContent = 'Saving…'; error(''); totals();
         fetch(@json(route('orders.update', $order->id)), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': @json(csrf_token()) },
-            body: JSON.stringify({ version: version, removed: removed, lines: lines.map(function (l) {
+            body: JSON.stringify({ version: version, details: details, removed: removed, lines: lines.map(function (l) {
                 return { id: l.id || null, product_id: l.product_id || null, color: l.color || null, quantity: l.quantity, price: l.price, discount: l.discount === '' ? 0 : l.discount };
             }) })
         }).then(function (r) {

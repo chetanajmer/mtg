@@ -453,51 +453,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                 </div>
 
 
-                                                <div class="card-box">
-
-                                                    <h5 class="text-muted text-uppercase m-t-0"><b>Category Banner</b></h5>
-
-                                                    <p>Image size must be exactly <b>1920 x 300 px</b> (JPG, PNG or WEBP, up to 5 MB)</p>@error('bannerimage')<p class="text-danger cat-size-error">{{ $message }}</p>@enderror
-
-
-
-                                                    <div id="categorybannerdiv">
-
-                                                    @if($items->bannerimage)
-
-
-
-                                                          <div style="position: relative;">
-
-                                                                <img src="{{ URL::asset('upload/category/'.$items->bannerimage) }}" alt="your image" style="width:120px;height:120px;margin-bottom: 20px;" class=" img-responsive img-thumbnail" id="item-img-output" style="max-width: 110px;max-height: 138px;" />
-
-                                                                  <center> 
-
-                                                                <a href="javascript:void(0)" style="background-color:white; position: absolute; top:-5px; right:357px; border:1px solid #ddd; padding:2px; cursor:pointer;color:grey; border-radius:50%; width:25px;" onclick="deletecategory_banner('{{$items->id}}')"  >X</a> </center>
-
-                                                            </div>
-
-
-
-                                                        @else
-
-
-
-                                                        <img id="imagepreview1" class="img-rounded" src="/assets/images/upload.png" alt="your image" style="max-width:100px; max-height:100px;margin-bottom: 20px;">
-
-
-
-                                                    @endif
-
-                                                </div>
-
-                                                    <input type="file" id="files1" name="bannerimage" class="" accept="image/jpeg,image/png,image/webp" data-size="1920x300" data-label="Category Banner">
-
-                                                        <input type="hidden" name="oldbannerimage" value="{{$items->bannerimage}}">
-
-
-
-                                                </div> 
+                                                @include('backend.category.partials.banner-pictures') 
 
 
 
@@ -1533,74 +1489,6 @@ canvas.toBlob(function(blob)
 
 
 })
-
-
-
-</script>
-
-<script>
-
-  
-
-    $("#files1").on("change", function () {
-
-
-
-            if (typeof ($("#files1")[0].files) != "undefined") 
-
-
-
-            {
-
-
-
-                var size = parseFloat($("#files1")[0].files[0].size / 1024).toFixed(2);
-
-
-
-           
-
-                    var reader = new FileReader();
-
-
-
-                    reader.onload = function (e) {
-
-
-
-                    document.getElementById("imagepreview1").src = e.target.result;
-
-
-
-                    };
-
-
-
-                    reader.readAsDataURL(this.files[0]);
-
-
-
-            } 
-
-
-
-            else 
-
-
-
-            {
-
-
-
-                alert("This browser does not support HTML5.");
-
-
-
-            }
-
-
-
-        });
 
 
 

@@ -48,7 +48,7 @@ class OrderWorkflowController extends Controller
         }
 
         return redirect()->route('orders.show', [$order->id, 'step' => $step])
-            ->with('success', $action === 'note' ? 'Note added.' : (OrderWorkflow::ACTIONS[OrderWorkflow::type($step)][$action]['label'] ?? 'Saved') . ': done.');
+            ->with('success', $action === 'note' ? 'Note added.' : ($action === 'total' ? 'Order total changed.' : (OrderWorkflow::ACTIONS[OrderWorkflow::type($step)][$action]['label'] ?? 'Saved') . ': done.'));
     }
 
     /** POST: issue the advance (step 3) or balance (step 7) invoice once that payment is recorded. */

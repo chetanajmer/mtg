@@ -15,7 +15,7 @@ class DemoDataCleanupSeeder extends Seeder
 {
     public function run()
     {
-        $productIds = DB::table('products')->where('modelno', 'like', 'DEMO-%')->pluck('id');
+        $productIds = DB::table('products')->where('old_modelno', 'like', 'DEMO-%')->orWhere('modelno', 'like', 'DEMO-%')->pluck('id');
         DB::table('product_tier_prices')->whereIn('product_id', $productIds)->delete();
         DB::table('reviews')->where('email', 'like', '%@demo.example.test')->delete();
         DB::table('b2enquiries')->where('email', 'like', '%@demo.example.test')->delete();

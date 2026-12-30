@@ -63,11 +63,11 @@ window.location.href = "{{url('/admin')}}";</script>
                                 @csrf
                                 <input type="hidden" name="page" value="{{ $page }}">
                                 <div class="col-sm-3">
-                                    <label for="pbImages" class="control-label">Banner pictures (you can choose several){!! $deskSize ? ' <b>' . $deskSize[0] . ' x ' . $deskSize[1] . ' px</b>' : '' !!}</label>
-                                    <input type="file" id="pbImages" name="images[]" class="form-control" accept=".jpg,.jpeg,.png,.webp" multiple required {{ $deskAttr }}>
+                                    <label for="pbImages" class="control-label">Desktop banner (you can choose several){!! $deskSize ? ' <b>' . $deskSize[0] . ' x ' . $deskSize[1] . ' px</b>' : '' !!}</label>
+                                    <input type="file" id="pbImages" name="images[]" class="form-control" accept=".jpg,.jpeg,.png,.webp" multiple {{ $deskAttr }}>
                                 </div>
                                 <div class="col-sm-2">
-                                    <label for="pbMobile" class="control-label">Mobile banner (optional){!! $mobSize ? ' <b>' . $mobSize[0] . ' x ' . $mobSize[1] . ' px</b>' : '' !!}</label>
+                                    <label for="pbMobile" class="control-label">Mobile banner (phones){!! $mobSize ? ' <b>' . $mobSize[0] . ' x ' . $mobSize[1] . ' px</b>' : '' !!}</label>
                                     <input type="file" id="pbMobile" name="mobile_image" class="form-control" accept=".jpg,.jpeg,.png,.webp" {{ $mobAttr }}>
                                 </div>
                                 <div class="col-sm-2">
@@ -86,16 +86,17 @@ window.location.href = "{{url('/admin')}}";</script>
                             @if($deskSize || $mobSize)
                             <p class="pb-note" style="color:#9a6b16;"><b>Required size on this page:</b>{{ $deskSize ? ' desktop banner exactly ' . $deskSize[0] . ' x ' . $deskSize[1] . ' px' : '' }}{{ $deskSize && $mobSize ? ',' : '' }}{{ $mobSize ? ' mobile banner exactly ' . $mobSize[0] . ' x ' . $mobSize[1] . ' px' : '' }}. A picture of any other size is not accepted, when adding or replacing.</p>
                             @endif
-                            <p class="pb-note">JPG, PNG or WEBP, up to 4 MB each. Best size {{ config('page_banners.recommended_size') }}: a wide strip. <b>Mobile banner:</b> best size {{ config('page_banners.recommended_mobile_size') }}. Phones show it as a 3:1 strip across the screen; a taller picture is trimmed equally at the top and bottom. Without a mobile banner, phones show the middle of the wide picture, so keep the main subject away from the far edges.</p>
+                            <p class="pb-note">Computers show the desktop banner and phones show the mobile banner. Without a mobile banner, phones show no banner at all. To give a banner you already added a mobile one, choose only the mobile banner here and press Add banners, or choose it in the list below and press Save.</p>
+                            <p class="pb-note">JPG, PNG or WEBP, up to 4 MB each. Best size {{ config('page_banners.recommended_size') }}: a wide strip. <b>Mobile banner:</b> best size {{ config('page_banners.recommended_mobile_size') }}. Phones show it as a 3:1 strip across the screen; a taller picture is trimmed equally at the top and bottom.</p>
 
                             <div class="table-responsive">
                                 <table class="table table-actions-bar">
                                     <thead>
                                         <tr>
-                                            <th style="width:280px;">Banner</th>
+                                            <th style="width:280px;">Desktop banner</th>
                                             <th>Description and link</th>
                                             <th style="width:170px;">Mobile banner</th>
-                                            <th style="width:200px;">Replace picture</th>
+                                            <th style="width:200px;">Replace desktop banner</th>
                                             <th style="width:90px;">Position</th>
                                             <th style="width:90px;">On website</th>
                                             <th style="min-width:150px;">Action</th>
@@ -114,14 +115,14 @@ window.location.href = "{{url('/admin')}}";</script>
                                                 @if($banner->mobileImageUrl())
                                                     <a href="{{ $banner->mobileImageUrl() }}" target="_blank" rel="noopener"><img class="pb-mthumb" src="{{ $banner->mobileImageUrl() }}" alt=""></a>
                                                 @else
-                                                    <span class="pb-none">None: phones show the wide banner</span>
+                                                    <span class="pb-none">None: not shown on phones</span>
                                                 @endif
                                                 <input form="{{ $form }}" type="file" name="mobile_image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" {{ $mobAttr }} aria-label="{{ $banner->mobile_image ? 'Replace the mobile banner' : 'Add a mobile banner' }}">
                                                 @if($banner->mobile_image)
                                                     <label class="pb-remove"><input form="{{ $form }}" type="checkbox" name="remove_mobile_image" value="1"> Remove mobile banner</label>
                                                 @endif
                                             </td>
-                                            <td><input form="{{ $form }}" type="file" name="image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" {{ $deskAttr }} aria-label="Replace the picture"></td>
+                                            <td><input form="{{ $form }}" type="file" name="image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" {{ $deskAttr }} aria-label="Replace the desktop banner"></td>
                                             <td><input form="{{ $form }}" type="number" name="ranking" class="form-control input-sm" min="0" max="9999" required value="{{ $banner->ranking }}" aria-label="Position"></td>
                                             <td><input form="{{ $form }}" type="checkbox" name="is_active" value="1" {{ $banner->is_active ? 'checked' : '' }} aria-label="Show on the website"></td>
                                             <td>

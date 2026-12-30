@@ -248,6 +248,8 @@ class ProductController extends Controller
 
         $categories=Category::where('is_active','online')->get();
 
+        $modelno=Product::nextCode();
+
         return view('backend.product.add-products',compact('categories','modelno','brands'));
 
     }
@@ -787,7 +789,7 @@ class ProductController extends Controller
 
           'specifications' => !empty($specifications)?json_encode($specifications):null,
 
-          'min_order_quantity' => $request->min_order_quantity,
+          'min_order_quantity' => max(Product::MIN_QUANTITY,(int)$request->min_order_quantity),
 
           'moq_unit' => $request->moq_unit,
 
@@ -2900,6 +2902,8 @@ class ProductController extends Controller
 
         $tier_pricing = DB::table('tier_pricing')->orderBy('min_qty')->get();
 
+        $modelno=Product::nextCode();
+
         return view('backend.singleproducts.add-products',compact('categories','modelno','brands','exhibition_events','tier_pricing'));
 
     }
@@ -2983,7 +2987,7 @@ class ProductController extends Controller
             foreach($products as $product)
             {
                 DB::table('product_tier_prices')->where('product_id',$product->id)->delete();
-                $moq=max(1,(int)$product->min_order_quantity);
+                $moq=max(Product::MIN_QUANTITY,(int)$product->min_order_quantity);
                 $sort=0;
                 foreach($rows as $row)
                 {
@@ -3215,7 +3219,7 @@ class ProductController extends Controller
 
         usort($tiers,function($a,$b){ return $a['min']-$b['min']; });
 
-        $moq=max(1,(int)$request->min_order_quantity);
+        $moq=max(Product::MIN_QUANTITY,(int)$request->min_order_quantity);
         foreach($tiers as $i=>$tier)
         {
             if($tier['max']>0 && $tier['max']<$moq)
@@ -3392,7 +3396,8 @@ class ProductController extends Controller
 
        $product->weight=$request->weight;
 
-       $product->modelno=$request->modelno;
+       // The form's code, unless another product was saved with it in the meantime
+       $product->modelno=blank($request->modelno) || Product::where('modelno',$request->modelno)->exists() ? Product::nextCode() : $request->modelno;
 
        $product->price=$request->price;
 
@@ -3452,7 +3457,7 @@ class ProductController extends Controller
        }
        $product->specifications=!empty($specifications)?json_encode($specifications):null;
 
-       $product->min_order_quantity=$request->min_order_quantity;
+       $product->min_order_quantity=max(Product::MIN_QUANTITY,(int)$request->min_order_quantity);
 
        $product->moq_unit=$request->moq_unit;
 

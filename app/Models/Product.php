@@ -4,10 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 
 class Product extends Model
 {
     use HasFactory;
+
+   /** Customers can't order fewer pieces than this of any product */
+   const MIN_QUANTITY = 20;
 
    protected $fillable = ['id','name','subheading','modelno','suppliercode','sku','brand','parentcategory','category','subcategory' ,'childsubcategory','shortdescription' ,'description' ,'specification' ,'price' ,'sprice' ,'quantity' ,'stock' ,'low_stock' ,'weight' ,'ranking' ,'is_active' ,'newarrival' ,'sale' ,'most_selling' ,'video' ,'pdf' ,'thumbnail' ,'thumbnail2' ,'image1' ,'image2' ,'image3', 'image4' ,'image5' ,'image6' ,'image7' ,'image8' ,'bulk_image' ,'metatitle','metakey' ,'metadesc' ,'title' ,'og_type' ,'og_url' ,'twitter_card' ,'twitter_url' ,'tax' ,'slug','choice_options' ,'colors' ,'variations' ,'support_heading1' ,'support_pdf1' ,'support_heading2' ,'support_pdf2' ,'support_heading3' ,'support_pdf3' ,'filters' ,'product_availability' ,'country_origin' ,'unit_size' ,'no_of_pack' ,'packaging_length' ,'packaging_width' ,'packaging_height' ,'packaging_weight' ,'packaging_cbm' ,'min_order_quantity' ,'estimated_delivery_time' ,'services' ,'master_product' ,'variant_name','product_warranty' ,'date_sale_price_start' ,'date_sale_price_ends' ,'installation_title' ,'installation_opt_title' ,'installation_opt_price' ,'related_product','refurbished_product','catlogue_no','rating','review_count','reviews_enabled','specifications','moq_unit','tier_pricing_enabled','branding_options','materials','new_brands','occasion_tags','preferences','ai_tags','base_price','exhibition_events','discount_percent'
     ];
@@ -16,6 +20,23 @@ class Product extends Model
     
 
         public $timestamps=false;
+
+    /**
+     * The code (modelno) for the next new product: the prefix from the admin's settings (MTG) and the number after
+     * the highest one used, so a code is never given twice.
+     */
+    public static function nextCode()
+    {
+        $prefix = trim((string) optional(Product_setting::find(1))->startsfrom) ?: 'MTG';
+        $highest = (int) optional(Counter::orderByDesc('id')->first())->counterstartsfrom;
+        foreach (self::where('modelno', 'like', addcslashes($prefix, '%_\\') . '%')->pluck('modelno') as $code) {
+            if (preg_match('/^' . preg_quote($prefix, '/') . '(\d{1,9})$/', trim($code), $match)) {
+                $highest = max($highest, (int) $match[1]);
+            }
+        }
+
+        return $prefix . ($highest + 1);
+    }
 
     /**
      * The words to search for in what was typed. Plurals become singular, so "bottles" also finds
@@ -47,6 +68,9 @@ class Product extends Model
     public function scopeMatchingWords($query, array $words, $withDescription, $everyWord = true)
     {
         $columns = ['name', 'modelno', 'ai_tags', 'occasion_tags', 'preferences'];
+        if (Schema::hasColumn('products', 'old_modelno')) {
+            $columns[] = 'old_modelno'; // the code before all codes became MTG…, as on older orders and quotes
+        }
         if ($withDescription) {
             $columns[] = 'shortdescription';
         }
@@ -83,7 +107,18 @@ class Product extends Model
             }
         }
 
-        return $this->displayPrice();
+        return $this->priceWithoutTier();
+    }
+
+    /**
+     * Unit price for a quantity no tier covers, such as fewer pieces than the first tier: the normal price,
+     * but never less than the first tier's, so a small order can't be cheaper per piece than a bigger one.
+     */
+    public function priceWithoutTier()
+    {
+        $tiers = $this->tier_pricing_enabled === 'yes' ? $this->tierPriceRows() : [];
+
+        return $tiers ? max($this->displayPrice(), (float) end($tiers)->price) : $this->displayPrice();
     }
 
     /** Tier rows already read in this request, by product id */
@@ -160,11 +195,11 @@ class Product extends Model
     }
 
     /**
-     * Smallest quantity a customer may order (at least 1).
+     * Smallest quantity a customer may order: MIN_QUANTITY, or more when the admin set a higher one on the product.
      */
     public function minOrderQuantity()
     {
-        return max(1, (int) $this->min_order_quantity);
+        return max(self::MIN_QUANTITY, (int) $this->min_order_quantity);
     }
 
     /**

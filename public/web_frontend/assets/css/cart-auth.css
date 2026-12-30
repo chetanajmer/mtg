@@ -216,7 +216,8 @@
   line-height: 1.4;
 }
 
-.auth-terms u {
+.auth-terms a {
+  color: inherit;
   text-decoration: underline;
 }
 
@@ -434,4 +435,23 @@ body:has(> .auth-fullpage) { background: #efefef; }
     padding: 34px 26px;
     justify-content: flex-start;
   }
+}
+
+/* Login and register: between the site's header and footer, the picture on the left half and the form on the right half */
+.auth-fullpage.auth-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; padding: 0; }
+.auth-split > .auth-photo, .auth-split > .auth-form-side { min-width: 0; box-sizing: border-box; }
+.auth-split .auth-form-side { min-height: 620px; padding-left: 30px; padding-right: 30px; }
+/* The picture fills its half whatever the form's height is */
+.auth-photo { position: relative; overflow: hidden; background: #f7f1e6; }
+.auth-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; }
+.auth-split .auth-head { width: 100%; max-width: 440px; margin: 0 auto 26px; text-align: center; }
+.auth-split .auth-head h1 { margin: 0 0 10px; font-size: 32px; font-weight: 800; line-height: 1.15; color: #1a1a1a; }
+.auth-split .auth-head .auth-gold { color: #b28c46; }
+.auth-split .auth-head p { margin: 0; font-size: 15px; line-height: 1.55; color: #6b6457; }
+/* Phones and small tablets: the picture is a strip above the form */
+@media (max-width: 860px) {
+  .auth-fullpage.auth-split { grid-template-columns: minmax(0, 1fr); }
+  .auth-split .auth-photo { height: 200px; }
+  .auth-split .auth-form-side { min-height: 0; }
+  .auth-split .auth-head h1 { font-size: 26px; }
 }

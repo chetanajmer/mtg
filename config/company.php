@@ -18,9 +18,9 @@ return [
     'email' => env('COMPANY_EMAIL', 'orders@morethangiftz.com'),
     // Only the Contact Us page (and its form's error message)
     'contact_email' => env('COMPANY_CONTACT_EMAIL', 'contact@morethangiftz.com'),
-    'phone' => env('COMPANY_PHONE', '+971 55 786 3450'),
+    'phone' => env('COMPANY_PHONE', '+971 52 786 1109'),
     // Website header and footer (client's new design, 19 Nov)
-    'whatsapp' => env('COMPANY_WHATSAPP', '+971 52 786 110 9'),
+    'whatsapp' => env('COMPANY_WHATSAPP', '+971 52 786 1109'),
     'landline' => env('COMPANY_LANDLINE', '+971 4 398 3465'),
     'tiktok' => env('COMPANY_TIKTOK_URL', ''),
     'website' => env('COMPANY_WEBSITE', 'www.morethangiftz.com'),

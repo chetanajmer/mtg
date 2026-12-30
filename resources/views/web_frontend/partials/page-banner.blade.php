@@ -4,11 +4,12 @@
   $pageBanner = request()->is('/') ? null : rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
 @endphp
 @if($pageBanner)
-  {{-- Phones show the mobile banner in full when there is one, else the middle of the wide banner --}}
-  <div class="mh-page-banner{{ $pageBanner->mobileImageUrl() ? ' has-mobile' : '' }}">
+  {{-- Phones show only the mobile banner; without one the strip is hidden there, and the empty picture
+       keeps them from downloading the wide one --}}
+  <div class="mh-page-banner{{ $pageBanner->mobileImageUrl() ? ' has-mobile' : ' no-mobile' }}">
     @if($pageBanner->link)<a href="{{ $pageBanner->link }}">@endif
       <picture>
-        @if($pageBanner->mobileImageUrl())<source media="(max-width: 767px)" srcset="{{ resized_image_url($pageBanner->mobileImageUrl(), 1200) }}">@endif
+        <source media="(max-width: 767px)" srcset="{{ $pageBanner->mobileImageUrl() ? resized_image_url($pageBanner->mobileImageUrl(), 1200) : \App\Models\PageBanner::EMPTY_PICTURE }}">
         <img src="{{ $pageBanner->imageUrl() }}" alt="{{ $pageBanner->alt ?: '' }}" width="1920" height="250" fetchpriority="high">
       </picture>
     @if($pageBanner->link)</a>@endif

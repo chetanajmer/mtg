@@ -66,7 +66,7 @@
       <div class="address-header">
         <h3><i class="bi bi-person-gear"></i> Profile Details</h3>
       </div>
-      <form action="{{ route('corporate.account-settings.update') }}" method="POST" style="padding: 20px;">
+      <form action="{{ route('corporate.account-settings.update') }}" method="POST" enctype="multipart/form-data" style="padding: 20px;">
         @csrf
         <fieldset {{ session('member_id') ? 'disabled' : '' }} style="border: 0; padding: 0; margin: 0; min-width: 0;">
         <div class="settings-grid">
@@ -90,6 +90,17 @@
           <div class="form-group">
             <label for="company">Company</label>
             <input type="text" id="company" name="company" value="{{ old('company', $user->company ?? '') }}">
+          </div>
+          <div class="form-group">
+            <label for="logo">Company Logo</label>
+            @if(!empty($user->logo))
+              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 8px;">
+                <img src="{{ asset('storage/' . $user->logo) }}" alt="Your current logo" style="max-width: 110px; max-height: 60px; object-fit: contain;">
+                <label style="margin: 0; font-weight: 400;"><input type="checkbox" name="remove_logo" value="1" style="width: auto;"> Remove logo</label>
+              </div>
+            @endif
+            <input type="file" id="logo" name="logo" accept=".png,.jpg,.jpeg,.webp">
+            <small style="color: #6b7280; font-size: 12px; margin-top: 5px; display: block;">PNG, JPG or WebP, up to 2 MB. Shown on top of the menu on your order pages.</small>
           </div>
           <div class="form-group">
             <label for="location">Location</label>

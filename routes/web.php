@@ -149,8 +149,11 @@ Route::get('branding-methods', [App\Http\Controllers\Frontend\InfoPageController
 Route::get('faqs', [App\Http\Controllers\Frontend\InfoPageController::class, 'faqs'])->name('web.faqs');
 Route::get('sustainability', [App\Http\Controllers\Frontend\InfoPageController::class, 'sustainability'])->name('web.sustainability');
 Route::get('location', [App\Http\Controllers\Frontend\InfoPageController::class, 'location'])->name('web.location');
-Route::any('return-policy', [HomepageController::class, 'return']);
-Route::any('shippment-policy', [HomepageController::class, 'shippment']);
+// Terms, cookies, how to order, shipping and returns: config/policy_pages.php
+foreach (['terms-and-conditions', 'cookie-policy', 'how-to-order', 'shipping-policy', 'return-policy'] as $policyPage) {
+    Route::get($policyPage, [App\Http\Controllers\Frontend\InfoPageController::class, 'policy'])->name('web.' . $policyPage);
+}
+Route::redirect('shippment-policy', '/shipping-policy', 301); // the old address
 
 
 /*Users Login*/

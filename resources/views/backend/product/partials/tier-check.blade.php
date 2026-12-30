@@ -95,7 +95,7 @@
         if(tiers.length === 0){ return 'tier pricing is on but no tiers were entered. Add a tier or turn tier pricing off.'; }
 
         tiers.sort(function(a, b){ return a.min - b.min; });
-        var moq = Math.max(1, parseInt($('input[name="min_order_quantity"]').val(), 10) || 0);
+        var moq = Math.max({{ \App\Models\Product::MIN_QUANTITY }}, parseInt($('input[name="min_order_quantity"]').val(), 10) || 0);
         for(var i = 0; i < tiers.length; i++){
             var tier = tiers[i], next = tiers[i + 1];
             if(tier.max > 0 && tier.max < moq){ return 'the tier ending at ' + tier.max + ' pcs is below the minimum order quantity (' + moq + ') and could never be ordered.'; }

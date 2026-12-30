@@ -44,23 +44,17 @@
     </div>
   </section>
 
-  {{-- Round icons with their name curved over the top (client's design, 2 Dec 2026) --}}
+  {{-- Round icons, the client's own pictures with the name drawn in them (30 Dec 2026) --}}
   <nav class="mh-shortcuts" aria-label="Shortcuts">
     @foreach([
-      ['Customer Portal', route('corporate.portal'), 'bi-person-gear'],
-      ['Annual Membership', '/annual-corporate-membership', 'bi-person-vcard'],
-      ['Budget Planner', route('planner.index'), 'bi-database'],
-      ['Compare Products', route('compare.products'), 'bi-boxes'],
-      ['Order Tracking', route('track.form'), 'bi-box-seam'],
-      ['Product Like', route('collections.all'), 'bi-box2-heart'],
-    ] as [$label, $url, $icon])
-      <a href="{{ $url }}" aria-label="{{ $label }}">
-        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-          <path id="mhArc{{ $loop->index }}" d="M 13 72 A 47 47 0 0 1 107 72" fill="none"/>
-          <text><textPath href="#mhArc{{ $loop->index }}" startOffset="50%" text-anchor="middle">{{ $label }}</textPath></text>
-        </svg>
-        <span class="mh-shortcut-icon"><i class="bi {{ $icon }}"></i></span>
-      </a>
+      ['Tier Pricing', url('search?list=all'), 'tier-pricing'],
+      ['Budget Planner', route('planner.index'), 'budget-planner'],
+      ['Compare Products', route('compare.products'), 'compare-products'],
+      ['Order Tracking', route('track.form'), 'order-tracking'],
+      ['Customer Portal', route('corporate.portal'), 'customer-portal'],
+      ['Free Branding', route('web.branding-methods'), 'free-branding'],
+    ] as [$label, $url, $picture])
+      <a href="{{ $url }}"><img src="{{ asset('web_frontend/assets/images/home/shortcuts/' . $picture . '.png') }}" width="160" height="192" alt="{{ $label }}"></a>
     @endforeach
   </nav>
 
@@ -154,10 +148,11 @@
     @include('web_frontend.partials.home-category-section', ['section' => $section, 'n' => $i + 1])
     @if(!$loop->last && ($banner = $categoryBanners->get($i)))
       {{-- Lined up with the product cards of the sections above and below it --}}
-      <div class="mh-catsec-banner{{ $banner->link ? ' has-link' : '' }}">
+      <div class="mh-catsec-banner{{ $banner->link ? ' has-link' : '' }}{{ $banner->mobileImageUrl() ? '' : ' no-mobile' }}">
         @if($banner->link)<a href="{{ $banner->link }}" aria-label="{{ $banner->alt ?: 'View offer' }}">@endif
           <picture>
-            <source media="(max-width: 767px)" srcset="{{ resized_image_url($banner->mobileImageUrl() ?: $banner->imageUrl(), 1200) }}">
+            {{-- Phones show only the mobile banner; without one this banner is hidden there --}}
+            <source media="(max-width: 767px)" srcset="{{ $banner->mobileImageUrl() ? resized_image_url($banner->mobileImageUrl(), 1200) : \App\Models\PageBanner::EMPTY_PICTURE }}">
             {{-- Screens wider than the largest light copy get the original --}}
             <source media="(min-width: 1601px)" srcset="{{ $banner->imageUrl() }}">
             <img src="{{ resized_image_url($banner->imageUrl(), 1600) }}" alt="{{ $banner->alt ?: '' }}" loading="lazy">

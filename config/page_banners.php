@@ -19,7 +19,7 @@ return [
         'membership' => ['label' => 'Annual Contract', 'paths' => ['annual-corporate-membership']],
         'about' => ['label' => 'About Us', 'paths' => ['aboutus']],
         'contact' => ['label' => 'Contact Us', 'paths' => ['contactus']],
-        'policies' => ['label' => 'Policy pages', 'paths' => ['privacy-policy', 'return-policy', 'shippment-policy']],
+        'policies' => ['label' => 'Policy pages', 'paths' => ['privacy-policy', 'terms-and-conditions', 'cookie-policy', 'return-policy', 'shipping-policy']],
         'track-order' => ['label' => 'Track Order', 'paths' => ['track-order', 'track-order/*']],
         'cart' => ['label' => 'Cart and quote sent', 'paths' => ['cart', 'enquiry/success/*']],
         'request-quote' => ['label' => 'Request a Quote', 'paths' => ['request-quote']],

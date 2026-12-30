@@ -6,7 +6,7 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/order-progress.css') }}">
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/order-progress.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/order-progress.css')) }}">
 @endsection
 
 @section('content')
@@ -56,7 +56,13 @@
   </nav>
 </div>
 
-<section class="container-fluid px-4 px-xl-5 op"@if($mode === 'account') data-order-live="{{ route('customer.orders.live', $order->orderid) }}" data-live-page="{{ route('customer.orders.show', $order->orderid) }}" data-order-version="{{ $order->liveVersion(true) }}"@endif>
+{{-- Logged-in customers get the portal sidebar; email links and /track-order work without a login, so they don't --}}
+@if($mode === 'account')
+<div class="dashboard-wrapper op-portal">
+@include('web_frontend.partials.portal-sidebar', ['active' => 'orders'])
+<main class="content">
+@endif
+<section class="{{ $mode === 'account' ? '' : 'container-fluid px-4 px-xl-5 ' }}op"@if($mode === 'account') data-order-live="{{ route('customer.orders.live', $order->orderid) }}" data-live-page="{{ route('customer.orders.show', $order->orderid) }}" data-order-version="{{ $order->liveVersion(true) }}"@endif>
 
   @if(session('success'))
     <div class="op-flash ok" role="status"><i class="bi bi-check-circle-fill"></i>{{ session('success') }}</div>
@@ -173,41 +179,6 @@
     @endif
   @endforeach
 
-  {{-- Customer's own design / idea while a design or sample step is open --}}
-  @foreach($shareBox as $step => $url)
-    @php $sd = (array) optional($order->state($step))->data; @endphp
-    <section class="op-card op-share" id="share">
-      <div class="op-action-head">
-        <span class="op-action-icon soft"><i class="bi bi-lightbulb"></i></span>
-        <div>
-          <h2>Have your own design or idea?</h2>
-          <p>
-            @if(($sd['last_decision'] ?? null) === 'rejected')
-              You rejected version {{ $sd['round'] }}. Send us your design, logo files or a reference and we will use it for the next version.
-            @elseif(!empty($sd['round']))
-              We are working on version {{ (int) $sd['round'] + 1 }} of your {{ $step == 2 ? 'design' : 'sample' }}. Anything you send now goes straight to our team.
-            @else
-              We are preparing your {{ $step == 2 ? 'design mockup' : 'sample' }}. Share your artwork, logo files or a picture of what you have in mind.
-            @endif
-          </p>
-        </div>
-      </div>
-      <form method="POST" action="{{ $url }}" class="op-form" enctype="multipart/form-data">
-        @csrf
-        <input type="hidden" name="do" value="share">
-        @if($errors->any() && $errTarget === 'share')
-          <div class="op-flash bad" role="alert"><i class="bi bi-exclamation-circle-fill"></i>{{ $errors->first() }}</div>
-        @endif
-        <label for="idea{{ $step }}">Describe your idea <span>(optional if you attach files)</span></label>
-        <textarea id="idea{{ $step }}" name="message" rows="3" maxlength="5000" placeholder="e.g. Use our attached logo in white, centred on the lid">{{ session('form') === 'share' ? old('message') : '' }}</textarea>
-        <label for="ideafiles{{ $step }}" class="op-file-label">Files <span>(optional)</span></label>
-        <input id="ideafiles{{ $step }}" class="op-file" type="file" name="files[]" multiple accept="{{ $accept }}">
-        <small class="op-file-hint">{{ $fileHint }}</small>
-        <div class="op-btns"><button class="op-btn dark"><i class="bi bi-send"></i>Send to our team</button></div>
-      </form>
-    </section>
-  @endforeach
-
   @if($mode === 'track' && ($waitingStep || $rateOpen))
     <div class="op-flash info"><i class="bi bi-info-circle-fill"></i>
       <span>{{ $waitingStep ? 'We are waiting for your approval on ' . strtolower($steps[$waitingStep->step]['customer']) . '.' : 'Your order is complete and we would love your rating.' }}
@@ -233,7 +204,7 @@
                 case 'approval': if (!empty($d['round'])) { $detail = 'Version ' . $d['round'] . ($s === 'done' ? ' approved' : ($s === 'changes_requested' ? (($d['last_decision'] ?? '') === 'rejected' ? ' rejected: we are preparing a new version' : ': we are making your changes') : ($s === 'waiting_customer' ? ' sent for your approval' : ''))); } break;
                 case 'payment':
                   if ($s === 'done' && isset($d['amount'])) { $detail = 'AED ' . number_format($d['amount'], 2) . ' received ' . $fmt($d['paid_on'] ?? null); }
-                  elseif (($due = \App\Services\OrderWorkflow::amountDue($order, $n)) > 0) { $detail = 'AED ' . number_format($due, 2) . ' due'; }
+                  elseif ($s !== 'done' && ($due = \App\Services\OrderWorkflow::amountDue($order, $n)) > 0) { $detail = 'AED ' . number_format($due, 2) . ' due'; }
                   break;
                 case 'production': if ($s === 'done' && !empty($d['finished_on'])) { $detail = 'Finished ' . $fmt($d['finished_on']); } elseif (!empty($d['expected_finish'])) { $detail = 'Expected to finish ' . $fmt($d['expected_finish']); } break;
                 case 'checklist': if ($s === 'done' && !empty($d['packed_qty'])) { $detail = $d['packed_qty'] . ' pieces checked and packed'; } break;
@@ -242,16 +213,13 @@
               }
               $when = $s === 'done' ? optional($st->completed_at)->format('d M Y') : ($s !== 'not_started' ? 'Since ' . optional($st->started_at)->format('d M Y') : '');
             @endphp
-            <li class="{{ $s }} @if(!$finished && $n == $order->current_step) now @endif">
-              <span class="op-dot">@if($s === 'done')<i class="bi bi-check-lg"></i>@else{{ $n }}@endif</span>
+            <li class="{{ $s }} @if(!$finished && $n == $order->current_step) now @endif" @if(!$finished && $n == $order->current_step) aria-current="step" @endif>
+              <span class="op-dot">{{ $n }}</span>
               <div class="op-step-body">
-                <div class="op-step-top">
-                  <strong>{{ $def['customer'] }}</strong>
-                  <span class="op-pill {{ $s }}">{{ $labels[$s] }}</span>
-                </div>
-                @if($detail || $when)
-                  <p>{{ $detail }}@if($detail && $when) &middot; @endif<span class="op-when">{{ $when }}</span></p>
-                @endif
+                <strong>{{ $def['customer'] }}</strong><span class="visually-hidden">: {{ $labels[$s] }}</span>
+                @if($detail)<p>{{ $detail }}</p>@endif
+                @if($when)<p>{{ $s === 'done' ? 'Done ' : '' }}{{ $when }}</p>@endif
+                @if(in_array($s, ['waiting_customer', 'changes_requested']))<span class="op-pill {{ $s }}">{{ $labels[$s] }}</span>@endif
                 @if($mode === 'account' && ($stepInvoiceType = \App\Services\OrderInvoices::typeForStep($n)) && ($stepInvoice = $order->invoices->firstWhere('type', $stepInvoiceType)))
                   <a class="op-invoice" href="{{ route('customer.orders.invoice', [$order->orderid, $stepInvoice->number]) }}"><i class="bi bi-receipt"></i> View invoice {{ $stepInvoice->number }}</a>
                 @endif
@@ -260,6 +228,43 @@
           @endforeach
         </ol>
       </section>
+
+      {{-- Customer's own design / idea while a design or sample step is open --}}
+      <div class="op-share-slot" data-live="share">
+      @foreach($shareBox as $step => $url)
+        @php $sd = (array) optional($order->state($step))->data; @endphp
+        <section class="op-card op-share" id="share">
+          <div class="op-action-head">
+            <span class="op-action-icon soft"><i class="bi bi-lightbulb"></i></span>
+            <div>
+              <h2>Have your own design or idea?</h2>
+              <p>
+                @if(($sd['last_decision'] ?? null) === 'rejected')
+                  You rejected version {{ $sd['round'] }}. Send us your design, logo files or a reference and we will use it for the next version.
+                @elseif(!empty($sd['round']))
+                  We are working on version {{ (int) $sd['round'] + 1 }} of your {{ $step == 2 ? 'design' : 'sample' }}. Anything you send now goes straight to our team.
+                @else
+                  We are preparing your {{ $step == 2 ? 'design mockup' : 'sample' }}. Share your artwork, logo files or a picture of what you have in mind.
+                @endif
+              </p>
+            </div>
+          </div>
+          <form method="POST" action="{{ $url }}" class="op-form" enctype="multipart/form-data">
+            @csrf
+            <input type="hidden" name="do" value="share">
+            @if($errors->any() && $errTarget === 'share')
+              <div class="op-flash bad" role="alert"><i class="bi bi-exclamation-circle-fill"></i>{{ $errors->first() }}</div>
+            @endif
+            <label for="idea{{ $step }}">Describe your idea <span>(optional if you attach files)</span></label>
+            <textarea id="idea{{ $step }}" name="message" rows="3" maxlength="5000" placeholder="e.g. Use our attached logo in white, centred on the lid">{{ session('form') === 'share' ? old('message') : '' }}</textarea>
+            <label for="ideafiles{{ $step }}" class="op-file-label">Files <span>(optional)</span></label>
+            <input id="ideafiles{{ $step }}" class="op-file" type="file" name="files[]" multiple accept="{{ $accept }}">
+            <small class="op-file-hint">{{ $fileHint }}</small>
+            <div class="op-btns"><button class="op-btn dark"><i class="bi bi-send"></i>Send to our team</button></div>
+          </form>
+        </section>
+      @endforeach
+      </div>
 
       {{-- Timeline --}}
       <section class="op-card op-pad" data-live="updates">
@@ -339,6 +344,10 @@
     </aside>
   </div>
 </section>
+@if($mode === 'account')
+</main>
+</div>
+@endif
 @endsection
 
 @section('scripts')

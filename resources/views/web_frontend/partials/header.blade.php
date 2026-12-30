@@ -34,9 +34,9 @@
             <i class="bi bi-cart3"></i>
             <span class="cart-count" id="cartCount">{{ $cartItemCount ?? 0 }}</span>
           </button>
-          <a href="tel:+971557863450" class="phone-button">
+          <a href="tel:+971527861109" class="phone-button">
             <i class="bi bi-telephone"></i>
-            +971 55 786 3450
+            +971 52 786 1109
           </a>
         </div>
       </div>
