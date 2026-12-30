@@ -58,7 +58,7 @@
     @endforeach
   </nav>
 
-  {{-- The first 5 categories (HomeCategoryCard::HOME_LIMIT): one row on computers, slid or swiped on smaller screens --}}
+  {{-- Every online category in one row: it slides as the page scrolls on computers and tablets, and is swiped on phones --}}
   @if(count($categoryCards))
   <section class="mh-cats" id="homeCategories" aria-label="Search by Category">
     <div class="mh-cats-sticky">
