@@ -35,8 +35,9 @@
 </aside>
 
 <main class="content">
-  <section class="hero" style="min-height: 200px;">
-    <div style="width: 100%; text-align: center;">
+  <section class="hero portal-hero">
+    @include('web_frontend.partials.portal-hero-image')
+    <div>
       <h1>Account Settings</h1>
       <p>Update your profile and contact details.</p>
     </div>

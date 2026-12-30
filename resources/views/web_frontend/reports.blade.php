@@ -39,8 +39,9 @@
 </aside>
 
 <main class="content">
-  <section class="hero" style="min-height: 150px;">
-    <div style="width: 100%;">
+  <section class="hero portal-hero">
+    @include('web_frontend.partials.portal-hero-image')
+    <div>
       <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #6b7280;">
         <a href="{{ route('corporate.portal') }}" style="color: #6b7280; text-decoration: none;">Corporate Portal</a>
         <span style="margin: 0 8px;">›</span>
