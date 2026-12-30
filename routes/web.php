@@ -148,7 +148,7 @@ Route::get('privacy-policy', [App\Http\Controllers\Frontend\InfoPageController::
 Route::get('branding-methods', [App\Http\Controllers\Frontend\InfoPageController::class, 'brandingMethods'])->name('web.branding-methods');
 Route::get('faqs', [App\Http\Controllers\Frontend\InfoPageController::class, 'faqs'])->name('web.faqs');
 Route::get('sustainability', [App\Http\Controllers\Frontend\InfoPageController::class, 'sustainability'])->name('web.sustainability');
-Route::get('location', [App\Http\Controllers\Frontend\InfoPageController::class, 'location'])->name('web.location');
+Route::redirect('location', '/contactus', 301); // the Our Location page was removed
 // Terms, cookies, how to order, shipping and returns: config/policy_pages.php
 foreach (['terms-and-conditions', 'cookie-policy', 'how-to-order', 'shipping-policy', 'return-policy'] as $policyPage) {
     Route::get($policyPage, [App\Http\Controllers\Frontend\InfoPageController::class, 'policy'])->name('web.' . $policyPage);

@@ -127,16 +127,6 @@
 .ip-steps li::before { counter-increment: ip-step; content: counter(ip-step); position: absolute; left: 18px; top: 18px; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-weight: 800; color: #fff; background: var(--gold); border-radius: 50%; }
 .ip-steps li strong { display: block; margin-bottom: 4px; font-size: var(--fs-text); color: var(--ink); }
 
-/* Location */
-.ip-location { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0; background: #fff; }
-.ip-location-info { padding: 36px 5%; }
-.ip-location-info h2 { margin: 0 0 16px; font-size: var(--fs-title); font-weight: 800; }
-.ip-address { display: flex; gap: 14px; padding: 18px; margin-bottom: 18px; background: var(--cream); border-left: 4px solid var(--gold); }
-.ip-address i { font-size: 24px; color: var(--gold); }
-.ip-address strong { display: block; font-size: var(--fs-text); }
-.ip-address span { display: block; margin-top: 4px; font-size: var(--fs-text); line-height: 1.6; color: #3b4048; }
-.ip-map { min-height: 460px; border: 0; width: 100%; height: 100%; display: block; }
-
 /* CTA */
 .ip-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 34px 5%; color: #fff; background: linear-gradient(120deg, #15171a, #2b2416); }
 .ip-cta h2 { margin: 0 0 6px; font-size: var(--fs-title); font-weight: 800; color: #fff; }
@@ -144,19 +134,18 @@
 .ip-cta .ip-actions { margin: 0; }
 
 @media (max-width: 991px) {
-  .ip-faq-layout, .ip-policy-layout, .ip-location { grid-template-columns: 1fr; }
+  .ip-faq-layout, .ip-policy-layout { grid-template-columns: 1fr; }
   .ip-faq-nav { position: static; flex-direction: row; flex-wrap: wrap; }
   .ip-faq-nav a { border-left: 0; border-bottom: 3px solid transparent; }
   .ip-policy-toc { position: static; }
-  .ip-map { min-height: 340px; }
   .ip-cta { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 767px) {
   .ip-hero { padding: 38px 20px 34px; }
   .ip-hero h1 { font-size: var(--fs-title); }
   .ip-hero p { font-size: var(--fs-text); }
-  .ip-section, .ip-location-info, .ip-cta { padding: 26px 16px; }
-  .ip-head h2, .ip-location-info h2 { font-size: var(--fs-sub); }
+  .ip-section, .ip-cta { padding: 26px 16px; }
+  .ip-head h2 { font-size: var(--fs-sub); }
   .ip-faq summary { padding: 15px 16px; font-size: var(--fs-text); }
   .ip-faq-body { padding: 0 16px 16px; }
 }
