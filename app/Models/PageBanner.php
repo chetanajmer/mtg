@@ -26,6 +26,13 @@ class PageBanner extends Model
         return asset($this->image);
     }
 
+    /** Its real [width, height], so the page keeps the right space for it while it loads. */
+    public function imageSize()
+    {
+        $size = is_file(public_path($this->image)) ? @getimagesize(public_path($this->image)) : false;
+        return $size ? [$size[0], $size[1]] : [1920, 250];
+    }
+
     /** The picture for phones, or null when the banner has none (phones then show no banner). */
     public function mobileImageUrl()
     {

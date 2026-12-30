@@ -10,7 +10,8 @@
 /* Page banner: the strip under the header on every page except home (admin: Banners > Page Banners) */
 .mh-page-banner { position: relative; z-index: 1; overflow: hidden; background: #ececec; }
 .mh-page-banner a, .mh-page-banner picture, .mh-page-banner img { display: block; }
-.mh-page-banner img { width: 100%; height: auto; aspect-ratio: 1920 / 250; object-fit: cover; }
+/* The whole picture shows, in its own shape; only one taller than 1920 x 380 is trimmed, so the strip stays a strip */
+.mh-page-banner img { width: 100%; height: auto; max-height: 19.8vw; object-fit: cover; }
 
 /* The customer sidebar is taken out of the page flow, so short pages must still leave room for it above the footer */
 @media (min-width: 1051px) {
@@ -395,7 +396,7 @@
   /* A banner without a mobile picture is not shown on phones */
   .mh-page-banner.no-mobile, .mh-catsec-banner.no-mobile { display: none; }
   /* Mobile banner: a 3:1 strip across the screen. A taller picture (e.g. 800 x 400 with blurred bands above and below) is trimmed equally top and bottom, so no empty bands show */
-  .mh-page-banner.has-mobile img { height: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: center; }
+  .mh-page-banner.has-mobile img { height: auto; max-height: none; aspect-ratio: 3 / 1; object-fit: cover; object-position: center; }
   .mh-title { font-size: var(--fs-sub); gap: 12px; }
   .mh-title::before, .mh-title::after { width: 26px; }
   .mh-hero { min-height: 0; padding: 24px 16px 14px; }
