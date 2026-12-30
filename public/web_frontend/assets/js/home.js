@@ -357,7 +357,8 @@ document.addEventListener('DOMContentLoaded', function() {
     catsLayout();
   }
 
-  // Our Brands and Our Clientele: each row of logos moves in a never-ending loop
+  // Our Brands and Our Clientele: each row of logos moves in a never-ending loop. Every logo is in the row once: the one
+  // that leaves on the left goes to the end, so the same logo is never on the screen twice.
   document.querySelectorAll('.mh-logo-row').forEach(function(row) {
     const logos = Array.from(row.children);
     if (!logos.length) { return; }
@@ -371,27 +372,28 @@ document.addEventListener('DOMContentLoaded', function() {
     let width = 0; // of the first logo, kept so it isn't measured on every frame
     let lastFrame = null;
 
+    let space = 0; // extra space either side of each logo, when the logos alone don't fill the row
+
     // Each logo is as wide as its picture (plus the same small space either side), so widths differ
     function firstWidth() {
-      return row.children[0].getBoundingClientRect().width;
+      return row.children[0].getBoundingClientRect().width + space * 2;
     }
 
     function measure() {
       if (!near) { return; } // measured when it comes near the screen
-      const setWidth = logos.reduce(function(sum, logo) { return sum + logo.getBoundingClientRect().width; }, 0);
-      if (setWidth <= 0 || firstWidth() <= 0) { return; } // hidden or not loaded yet: try again later
-      ready = true;
-      // Enough copies that the row is always full, so no gap shows as it moves
-      let rounds = 0;
-      while (row.scrollWidth < row.clientWidth + setWidth && rounds++ < 20) {
-        logos.forEach(function(logo) {
-          const copy = logo.cloneNode(true);
-          copy.alt = '';
-          copy.removeAttribute('title');
-          copy.loading = 'eager';
-          row.appendChild(copy);
-        });
-      }
+      // Every picture has to be there first: their widths decide how the row is filled
+      if (!logos.every(function(logo) { return logo.complete; })) { return; }
+      const widths = logos.map(function(logo) { return logo.getBoundingClientRect().width; });
+      const setWidth = widths.reduce(function(sum, one) { return sum + one; }, 0);
+      const rowWidth = row.clientWidth;
+      if (setWidth <= 0 || rowWidth <= 0) { return; } // hidden: try again later
+      // One or two logos stand still in the middle; three or more are spread so the row is full while one of them leaves
+      const still = logos.length < 3;
+      const missing = rowWidth + Math.max.apply(null, widths) - setWidth;
+      space = still ? 0 : Math.max(0, Math.ceil(missing / (2 * (logos.length - 1))));
+      row.classList.toggle('is-still', still);
+      row.style.setProperty('--space', space + 'px');
+      ready = !still;
       width = firstWidth();
     }
 
@@ -406,7 +408,10 @@ document.addEventListener('DOMContentLoaded', function() {
       row.style.setProperty('--shift', (-offset) + 'px');
     }
 
-    logos.forEach(function(logo) { logo.addEventListener('load', measure); });
+    logos.forEach(function(logo) {
+      logo.addEventListener('load', measure);
+      logo.addEventListener('error', measure);
+    });
 
     function frame(now) {
       const seconds = lastFrame === null ? 0 : Math.min((now - lastFrame) / 1000, 0.05);
@@ -427,6 +432,7 @@ document.addEventListener('DOMContentLoaded', function() {
     watchNear(row, function(isNear) {
       near = isNear;
       if (!near) { return; }
+      logos.forEach(function(logo) { logo.loading = 'eager'; }); // also the ones still outside the row
       measure();
       if (!reducedMotion && !moving) {
         moving = true;

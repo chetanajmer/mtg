@@ -183,8 +183,9 @@
 .mh-logos .mh-title { font-size: var(--fs-title); }
 .mh-logos-single { grid-template-columns: minmax(0, 1fr); }
 .mh-logos.mh-logos-single > div { padding: 0; border-right: 0; }
-.mh-logo-row { --shift: 0px; display: flex; min-width: 0; overflow: hidden; align-items: center; margin-top: 26px; padding: 6px 0; }
-.mh-logo-row img { display: block; flex: none; width: auto; max-width: 136px; height: 30px; transform: translateX(var(--shift)); padding: 0 15px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: .7; transition: opacity .2s, filter .2s; }
+.mh-logo-row { --shift: 0px; --space: 0px; display: flex; min-width: 0; overflow: hidden; align-items: center; margin-top: 26px; padding: 6px 0; }
+.mh-logo-row img { display: block; flex: none; width: auto; max-width: 136px; height: 30px; transform: translateX(var(--shift)); margin: 0 var(--space); padding: 0 15px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: .7; transition: opacity .2s, filter .2s; }
+.mh-logo-row.is-still { justify-content: center; }
 .mh-logo-row img:hover { filter: none; opacity: 1; }
 
 /* Why choose us: three points either side of a picture, black round icons like the shortcuts under the hero */
