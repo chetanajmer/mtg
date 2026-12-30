@@ -125,7 +125,7 @@ body.mtg-boxed .dashboard-wrapper .company { height: auto; min-height: 79px; mar
 body.mtg-boxed .dashboard-wrapper .sidebar nav { flex: 1 1 auto; padding: 10px 6px; }
 body.mtg-boxed .dashboard-wrapper .help { margin-top: 0; }
 body.mtg-boxed .dashboard-wrapper .help .help-link { display: flex; align-items: center; justify-content: center; }
-body.mtg-boxed .dashboard-wrapper .help .help-call { grid-column: 1 / -1; text-align: center; font-size: 10px; color: #687181; text-decoration: none; }
+body.mtg-boxed .dashboard-wrapper .help .help-call { grid-column: 1 / -1; text-align: center; font-size: var(--fs-small); color: #687181; text-decoration: none; }
 body.mtg-boxed .branding-assets-page > div:has(> .assets-grid) { padding: 14px 16px 16px; }
 body.mtg-boxed .dashboard-wrapper .content { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--mb-gap); margin: 0; padding: 0; }
 body.mtg-boxed .dashboard-wrapper .content > * { margin-top: 0 !important; margin-bottom: 0 !important; }

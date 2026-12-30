@@ -35,19 +35,22 @@ return [
             ['Bulk Order Capabilities', 'Solutions for corporate events and large-scale campaigns.'],
             ['Customer-Focused Service', 'Dedicated support from enquiry to delivery.'],
         ],
-        // Pages the site doesn't have yet (Jobs, E-Catalog, Blogs) point to the closest page that exists; change the url when the page is ready.
+        // 4 pages per column. The others are kept below, commented out: swap one in to show it again.
         'columns' => [
             'Company Info' => [
-                ['About Us', 'aboutus'], ['Sustainability', 'sustainability'], ['Privacy Policy', 'privacy-policy'], ['Jobs', 'contactus'], ['Contact Us', 'contactus'],
-                ['Annual Contract', 'annual-corporate-membership'], ['Exhibition Events', 'events'], ['Terms & Conditions', 'terms-and-conditions'], ['Cookie Policy', 'cookie-policy'],
+                ['Our Locations', 'location'], ['Annual Contract', 'annual-corporate-membership'], ['Exhibition Events', 'events'], ['Privacy Policy', 'privacy-policy'],
+                // ['About Us', 'aboutus'], ['Contact Us', 'contactus'], ['Sustainability', 'sustainability'],
+                // No page of its own yet: ['Jobs', 'contactus'],
             ],
             'Products' => [
-                ['Home', '/'], ['E-Catalog', 'search?list=all'], ['Products', 'search?list=all'], ['Brands', 'brands'], ['Branding Methods', 'branding-methods'],
-                ['Best Sellers', 'search?list=best-sellers'], ['New Arrivals', 'search?list=new'], ['Budget Planner', 'corporate-gifting-budget-planner'], ['Compare Products', 'compare-products'],
+                ['New Arrivals', 'search?list=new'], ['Featured Products', 'search?list=featured'], ['Compare Products', 'compare-products'], ['Budget Planner', 'corporate-gifting-budget-planner'],
+                // ['Products', 'search?list=all'], ['Best Sellers', 'search?list=best-sellers'], ['Brands', 'brands'], ['Branding Methods', 'branding-methods'], ['Home', '/'],
+                // No page of its own yet: ['E-Catalog', 'search?list=all'],
             ],
             'Support' => [
-                ['FAQs', 'faqs'], ['Our Locations', 'location'], ['Blogs', 'aboutus'],
-                ['Track Your Order', 'track-order'], ['How to Order', 'how-to-order'], ['Shipping & Delivery', 'shipping-policy'], ['Returns & Replacements', 'return-policy'],
+                ['How to Order', 'how-to-order'], ['Request a Quote', 'request-quote'], ['My Orders', 'orders'], ['Terms & Conditions', 'terms-and-conditions'],
+                // ['FAQs', 'faqs'], ['Track Your Order', 'track-order'], ['Shipping & Delivery', 'shipping-policy'], ['Returns & Replacements', 'return-policy'], ['Cookie Policy', 'cookie-policy'],
+                // No page of its own yet: ['Blogs', 'aboutus'],
             ],
         ],
     ],

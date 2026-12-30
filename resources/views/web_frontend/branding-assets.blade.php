@@ -41,7 +41,7 @@
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 0 44px 0 16px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: var(--text);
   background: #fff;
   outline: none;
@@ -68,7 +68,7 @@
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 0 40px 0 16px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: var(--text);
   background: #fff;
   outline: none;
@@ -97,7 +97,7 @@
   color: #fff;
   border: none;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-text);
   font-weight: 700;
   cursor: pointer;
   transition: all .2s;
@@ -178,7 +178,7 @@
   border: none;
   background: none;
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: var(--text);
   transition: all 0.2s ease;
   display: flex;
@@ -256,7 +256,7 @@
   padding: 16px;
 }
 .asset-name {
-  font-size: 15px;
+  font-size: var(--fs-text);
   font-weight: 700;
   color: var(--ink);
   margin: 0 0 8px;
@@ -265,7 +265,7 @@
   text-overflow: ellipsis;
 }
 .asset-meta {
-  font-size: 12px;
+  font-size: var(--fs-small);
   color: var(--muted);
   margin-bottom: 16px;
 }
@@ -285,7 +285,7 @@
   border-radius: 5px;
   background: #fff;
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
   transition: all .2s;
@@ -305,7 +305,7 @@
   color: #fff;
   border: none;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
   transition: all .2s;
@@ -344,7 +344,7 @@
   margin-bottom: 24px;
 }
 .branding-modal-header h3 {
-  font-size: 20px;
+  font-size: var(--fs-sub);
   font-weight: 700;
   color: var(--ink);
   margin: 0;
@@ -361,7 +361,7 @@
 }
 .form-group label {
   display: block;
-  font-size: 13px;
+  font-size: var(--fs-text);
   font-weight: 600;
   color: var(--ink);
   margin-bottom: 8px;
@@ -373,7 +373,7 @@
   border: 1px solid #d0d0d0 !important;
   border-radius: 5px;
   padding: 0 16px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: var(--text);
   background: #fff;
   outline: none;
@@ -429,14 +429,14 @@
 }
 
 .upload-title {
-  font-size: 14px;
+  font-size: var(--fs-text);
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 4px;
 }
 
 .upload-subtitle {
-  font-size: 12px;
+  font-size: var(--fs-small);
   color: #6b7280;
   margin: 0;
 }
@@ -446,7 +446,7 @@
   padding: 8px 12px;
   background: #fff;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #374151;
   display: none;
 }
@@ -467,7 +467,7 @@
   border-radius: 5px;
   background: #fff !important;
   color: var(--text) !important;
-  font-size: 14px;
+  font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
 }
@@ -478,7 +478,7 @@
   color: #fff !important;
   border: none;
   border-radius: 5px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
 }
@@ -508,13 +508,13 @@
   color: var(--gold);
 }
 .empty-state h3 {
-  font-size: 20px;
+  font-size: var(--fs-sub);
   font-weight: 700;
   color: var(--ink);
   margin: 0 0 8px;
 }
 .empty-state p {
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: var(--muted);
   margin: 0;
 }
@@ -579,7 +579,7 @@
 
   <section class="hero" style="min-height: 150px;">
     <div style="width: 100%;">
-      <nav style="margin-bottom: 10px; font-size: 14px; color: #6b7280;">
+      <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #6b7280;">
         <a href="{{ route('corporate.portal') }}" style="color: #6b7280; text-decoration: none;">Corporate Portal</a>
         <span style="margin: 0 8px;">›</span>
         <span style="color: #374151;">Branding Assets</span>
@@ -668,7 +668,7 @@
         <!-- Branding Options Section -->
         @if($brandingOptions->count() > 0)
           <div style="margin-top: 40px;">
-            <h2 style="font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 20px;">Branding Options</h2>
+            <h2 style="font-size: var(--fs-sub); font-weight: 700; color: var(--ink); margin-bottom: 20px;">Branding Options</h2>
             <div class="assets-grid">
               @foreach($brandingOptions as $option)
                 <div class="asset-card">
@@ -831,7 +831,7 @@
 }
 
 .toaster-message {
-  font-size: 14px;
+  font-size: var(--fs-text);
   font-weight: 500;
 }
 </style>

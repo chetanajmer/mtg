@@ -8,9 +8,9 @@
 @section('styles')
 <style>
   .ab-hero { background: var(--light); border-bottom: 1px solid var(--border); padding: 64px 0 56px; }
-  .ab-eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8c5109; margin-bottom: 12px; }
-  .ab-hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.15; color: var(--black); margin: 0 0 16px; max-width: 760px; }
-  .ab-hero p { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 680px; margin: 0 0 26px; }
+  .ab-eyebrow { display: inline-block; font-size: var(--fs-text); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8c5109; margin-bottom: 12px; }
+  .ab-hero h1 { font-family: var(--font-head); font-size: var(--fs-title); line-height: 1.15; color: var(--black); margin: 0 0 16px; max-width: 760px; }
+  .ab-hero p { color: var(--muted); font-size: var(--fs-text); line-height: 1.6; max-width: 680px; margin: 0 0 26px; }
   .ab-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; margin: 0 8px 8px 0; }
   .ab-btn-dark { background: var(--black); color: #fff; }
   .ab-btn-dark:hover { color: #fff; opacity: .9; }
@@ -18,25 +18,25 @@
   .ab-btn-light:hover { color: var(--black); border-color: var(--black); }
   .ab-section { padding: 56px 0; }
   .ab-section + .ab-section { padding-top: 0; }
-  .ab-section h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 3vw, 30px); color: var(--black); margin: 0 0 8px; }
-  .ab-lead { color: var(--muted); font-size: 16px; max-width: 680px; margin: 0 0 28px; }
+  .ab-section h2 { font-family: var(--font-head); font-size: var(--fs-title); color: var(--black); margin: 0 0 8px; }
+  .ab-lead { color: var(--muted); font-size: var(--fs-text); max-width: 680px; margin: 0 0 28px; }
   .ab-card { height: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 22px; background: #fff; }
   .ab-card i { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 10px; background: #faf7f1; color: #8c5109; font-size: 22px; margin-bottom: 14px; }
-  .ab-card h3 { font-size: 17px; color: var(--black); margin: 0 0 8px; }
-  .ab-card p { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; }
+  .ab-card h3 { font-size: var(--fs-text); color: var(--black); margin: 0 0 8px; }
+  .ab-card p { color: var(--muted); font-size: var(--fs-text); line-height: 1.55; margin: 0; }
   .ab-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
   @media (max-width: 991px) { .ab-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 575px) { .ab-steps { grid-template-columns: 1fr; } }
   .ab-steps li { position: relative; border: 1px solid var(--border); border-radius: 10px; padding: 18px 18px 16px 62px; background: #fff; }
   .ab-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--black); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-  .ab-steps strong { display: block; color: var(--black); font-size: 15px; margin-bottom: 4px; }
-  .ab-steps span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .ab-steps strong { display: block; color: var(--black); font-size: var(--fs-text); margin-bottom: 4px; }
+  .ab-steps span { color: var(--muted); font-size: var(--fs-text); line-height: 1.5; }
   .ab-tile { display: block; text-decoration: none; color: var(--text); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; height: 100%; transition: box-shadow .2s; }
   .ab-tile:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); color: var(--text); }
   .ab-tile-img { aspect-ratio: 4 / 3; background: var(--light); display: flex; align-items: center; justify-content: center; }
   .ab-tile-img img { width: 100%; height: 100%; object-fit: contain; }
   .ab-tile-img .bi { font-size: 34px; color: var(--muted); }
-  .ab-tile strong { display: block; padding: 10px 12px; font-size: 14px; }
+  .ab-tile strong { display: block; padding: 10px 12px; font-size: var(--fs-text); }
   .ab-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px 28px; }
   .ab-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--text); line-height: 1.55; }
   .ab-list li i { color: #17752c; font-size: 20px; flex: 0 0 auto; margin-top: 1px; }

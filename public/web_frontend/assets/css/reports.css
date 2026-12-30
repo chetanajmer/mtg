@@ -25,7 +25,7 @@
   border-radius: 999px;
   color: #374151;
   background: #fff;
-  font-size: 13px;
+  font-size: var(--fs-text);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #6b7280;
   margin: 0;
 }
@@ -61,11 +61,11 @@
   padding: 6px 8px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: var(--fs-text);
 }
 
 .rp-range {
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #6b7280;
   margin: 8px 2px 14px;
 }
@@ -87,13 +87,13 @@
 .rp-cards small,
 .rp-cards span {
   display: block;
-  font-size: 12px;
+  font-size: var(--fs-small);
   color: #6b7280;
 }
 
 .rp-cards strong {
   display: block;
-  font-size: 22px;
+  font-size: var(--fs-sub);
   color: #15171a;
   margin: 6px 0 4px;
   white-space: nowrap;
@@ -113,7 +113,7 @@
 }
 
 .rp-panel h2 {
-  font-size: 16px;
+  font-size: var(--fs-sub);
   margin: 0 0 12px;
   color: #15171a;
 }
@@ -130,7 +130,7 @@
   align-items: center;
   gap: 10px;
   padding: 6px 0;
-  font-size: 13px;
+  font-size: var(--fs-text);
 }
 
 .rp-bar-label {
@@ -161,7 +161,7 @@
   display: block;
   font-weight: 400;
   color: #6b7280;
-  font-size: 11px;
+  font-size: var(--fs-small);
 }
 
 .rp-products {
@@ -172,7 +172,7 @@
 .rp-products li {
   padding: 7px 0;
   border-bottom: 1px solid #f0f2f4;
-  font-size: 13px;
+  font-size: var(--fs-text);
 }
 
 .rp-products li:last-child {
@@ -201,13 +201,13 @@
 
 .rp-products small {
   color: #6b7280;
-  font-size: 11px;
+  font-size: var(--fs-small);
 }
 
 .rp-empty-text,
 .rp-hint {
   color: #6b7280;
-  font-size: 13px;
+  font-size: var(--fs-text);
   margin: 0;
 }
 
@@ -254,7 +254,7 @@
 
 .rp-download-grid small {
   color: #6b7280;
-  font-size: 12px;
+  font-size: var(--fs-small);
   margin-top: 2px;
 }
 
@@ -265,7 +265,7 @@
 .rp-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--fs-text);
 }
 
 .rp-table th {
@@ -298,7 +298,7 @@
   border-radius: 999px;
   background: #f3f4f6;
   color: #374151;
-  font-size: 12px;
+  font-size: var(--fs-small);
 }
 
 .rp-empty {
@@ -328,7 +328,7 @@
 .dashboard-wrapper .help-call {
   grid-column: 1 / -1;
   text-align: center;
-  font-size: 10px;
+  font-size: var(--fs-small);
   color: #687181;
   text-decoration: none;
 }
@@ -345,7 +345,7 @@
 
 @media (max-width: 650px) {
   .rp-cards strong {
-    font-size: 17px;
+    font-size: var(--fs-text);
   }
   .rp-bars li {
     grid-template-columns: 60px 1fr 95px;

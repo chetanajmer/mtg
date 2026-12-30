@@ -1,0 +1,20 @@
+/* One set of fonts and text sizes for the whole website, taken from the footer. Every page uses these names,
+   so a change here changes the size or font everywhere. */
+:root {
+  --font-text: 'Nunito Sans', Arial, Helvetica, sans-serif;
+  --font-head: 'Playfair Display', Georgia, serif;
+  --fs-title: 30px; /* page and section titles, like the footer's main title */
+  --fs-sub: 20px;   /* smaller headings, like the footer's column names */
+  --fs-text: 15px;  /* all normal text */
+  --fs-small: 13px; /* labels, dates and badges */
+}
+@media (max-width: 1199px) { :root { --fs-title: 26px; --fs-sub: 18px; --fs-text: 14.5px; } }
+
+body { font-family: var(--font-text); font-size: var(--fs-text); }
+button, input, select, textarea { font-family: inherit; }
+:is(.mtg-page, .auth-body) :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-head); }
+
+/* Pages still on the old layout (Contact Us, brand pages): their stylesheet has its own font on every element */
+.old-page .mtg-page :is(div, p, a, li, span, strong, b, label, td, th, input, select, textarea, button) { font-family: var(--font-text); font-size: var(--fs-text); }
+.old-page .mtg-page :is(h1, h2) { font-size: var(--fs-title); }
+.old-page .mtg-page :is(h3, h4, h5, h6) { font-size: var(--fs-sub); }
