@@ -393,9 +393,11 @@ input {
   max-width: 440px;
 }
 
+/* Two by two on every screen: four in one row don't fit this column once a text is long */
 .feature-strip {
   display: grid;
-  grid-template-columns: 1.15fr 1.4fr 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 10px;
   border-bottom: 1px solid #e0e3e7;
   padding-bottom: 16px;
 }
@@ -410,10 +412,11 @@ input {
   color: #30343b;
 }
 
-.feature:first-child {
+.feature:nth-child(odd) {
   padding-left: 7px;
 }
 
+.feature:nth-child(even),
 .feature:last-child {
   border-right: 0;
 }
@@ -424,6 +427,8 @@ input {
 }
 
 .feature span {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--fs-small);
   line-height: 1.3;
 }
@@ -646,17 +651,24 @@ input {
   min-height: 600px;
 }
 
+/* The coin and title stay on one line; the savings label sits beside them, or under them where there is no room */
 .pricing-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
-  align-items: flex-start;
+  gap: 4px 10px;
+  align-items: center;
   padding: 0 2px 9px;
+}
+
+.pricing-header > div {
+  display: contents;
 }
 
 .pricing-header h2 {
   font-size: var(--fs-sub);
-  margin: 4px 0 6px;
+  margin: 4px 0;
+  white-space: nowrap;
   font-weight: 750;
 }
 
@@ -672,6 +684,8 @@ input {
 }
 
 .pricing-header p {
+  order: 1;
+  flex: 0 0 100%;
   color: #8a929e;
   margin: 0;
   font-size: var(--fs-text);
@@ -961,18 +975,6 @@ input {
   }
 }
 
-/* Three narrow columns: the four features go two by two */
-@media (min-width: 992px) and (max-width: 1199px) {
-  .feature-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 10px;
-  }
-
-  .feature:nth-child(2n) {
-    border-right: 0;
-  }
-}
-
 @media (max-width: 767px) {
   .header-main {
     gap: 12px;
@@ -1045,15 +1047,6 @@ input {
     font-size: var(--fs-title);
   }
 
-  .feature-strip {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 10px;
-  }
-
-  .feature:nth-child(2) {
-    border-right: 0;
-  }
-
   .product-buttons {
     grid-template-columns: 1fr;
   }
@@ -1072,14 +1065,6 @@ input {
   .minimum-text {
     padding: 0;
     margin-top: 5px;
-  }
-
-  .pricing-header {
-    flex-direction: column;
-  }
-
-  .save-pill {
-    align-self: flex-start;
   }
 
   .custom-quantity {

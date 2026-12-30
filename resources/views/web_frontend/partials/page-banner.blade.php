@@ -10,7 +10,7 @@
     @if($pageBanner->link)<a href="{{ $pageBanner->link }}">@endif
       <picture>
         <source media="(max-width: 767px)" srcset="{{ $pageBanner->mobileImageUrl() ? resized_image_url($pageBanner->mobileImageUrl(), 1200) : \App\Models\PageBanner::EMPTY_PICTURE }}">
-        <img src="{{ $pageBanner->imageUrl() }}" alt="{{ $pageBanner->alt ?: '' }}" width="1920" height="250" fetchpriority="high">
+        <img src="{{ $pageBanner->imageUrl() }}" alt="{{ $pageBanner->alt ?: '' }}" width="{{ $pageBanner->imageSize()[0] }}" height="{{ $pageBanner->imageSize()[1] }}" fetchpriority="high">
       </picture>
     @if($pageBanner->link)</a>@endif
   </div>

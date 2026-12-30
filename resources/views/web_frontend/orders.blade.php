@@ -38,10 +38,11 @@
 </aside>
 
 <main class="content">
-  <section class="hero" style="height:auto;min-height:140px;">
+  {{-- The same picture as the Dashboard's --}}
+  <section class="hero"><img src="{{ resized_image_url(asset('web_frontend/assets/images/Thoughtful-Gifts.png'), 1600) }}" alt="" fetchpriority="high">
     <div>
       <h1>My Orders</h1>
-      <p>Follow every order step by step, approve designs and samples, and see delivery details.</p>
+      <p style="max-width:420px">Follow every order step by step, approve designs and samples, and see delivery details.</p>
     </div>
   </section>
 
