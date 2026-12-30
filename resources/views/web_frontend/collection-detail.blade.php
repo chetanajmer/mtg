@@ -39,7 +39,7 @@
 <main class="content">
   <section class="hero" style="min-height: 150px;">
     <div style="width: 100%;">
-      <nav style="margin-bottom: 10px; font-size: 14px; color: #6b7280;">
+      <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #6b7280;">
         <a href="{{ route('corporate.portal') }}" style="color: #6b7280; text-decoration: none;">Corporate Portal</a>
         <span style="margin: 0 8px;">›</span>
         <a href="/collections-all" style="color: #6b7280; text-decoration: none;">Saved Collections</a>

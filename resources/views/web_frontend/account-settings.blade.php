@@ -81,7 +81,7 @@
           <div class="form-group">
             <label for="email">Email Address</label>
             <input type="email" id="email" value="{{ $user->email ?? '' }}" disabled style="background: #f3f4f6; color: #6b7280; cursor: not-allowed;">
-            <small style="color: #9ca3af; font-size: 12px; margin-top: 5px; display: block;">Email cannot be changed</small>
+            <small style="color: #9ca3af; font-size: var(--fs-small); margin-top: 5px; display: block;">Email cannot be changed</small>
           </div>
           <div class="form-group">
             <label for="mobile">Mobile</label>
@@ -100,7 +100,7 @@
               </div>
             @endif
             <input type="file" id="logo" name="logo" accept=".png,.jpg,.jpeg,.webp">
-            <small style="color: #6b7280; font-size: 12px; margin-top: 5px; display: block;">PNG, JPG or WebP, up to 2 MB. Shown on top of the menu on your order pages.</small>
+            <small style="color: #6b7280; font-size: var(--fs-small); margin-top: 5px; display: block;">PNG, JPG or WebP, up to 2 MB. Shown on top of the menu on your order pages.</small>
           </div>
           <div class="form-group">
             <label for="location">Location</label>

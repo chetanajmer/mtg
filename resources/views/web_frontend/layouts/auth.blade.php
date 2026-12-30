@@ -14,10 +14,12 @@
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   @yield('styles')
+  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/typography.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/typography.css')) }}">
 </head>
 
-<body class="mat-typography">
+<body class="mat-typography auth-body">
 @include('web_frontend.partials.site-loader')
 
 @yield('content')

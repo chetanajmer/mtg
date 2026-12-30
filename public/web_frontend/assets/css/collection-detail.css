@@ -20,7 +20,7 @@
 .btn {
   padding: 10px 20px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
   border: none;
@@ -61,7 +61,7 @@
 
 .btn-large {
   padding: 14px 28px;
-  font-size: 16px;
+  font-size: var(--fs-text);
 }
 
 .collection-summary {
@@ -76,13 +76,13 @@
 .summary-item small {
   display: block;
   color: #6b7280;
-  font-size: 12px;
+  font-size: var(--fs-small);
   margin-bottom: 4px;
 }
 
 .summary-item strong {
   color: #374151;
-  font-size: 18px;
+  font-size: var(--fs-sub);
 }
 
 .collection-items {
@@ -130,7 +130,7 @@
 
 .modal-header h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--fs-sub);
   color: #374151;
 }
 
@@ -165,7 +165,7 @@
   margin-bottom: 8px;
   font-weight: 600;
   color: #374151;
-  font-size: 14px;
+  font-size: var(--fs-text);
 }
 
 .form-group input,
@@ -174,7 +174,7 @@
   padding: 10px 12px;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   font-family: inherit;
 }
 
@@ -206,7 +206,7 @@
   padding: 14px 16px;
   text-align: left;
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #374151;
   background: #f9fafb;
   border-bottom: 1px solid #e5e7eb;
@@ -216,7 +216,7 @@
   padding: 14px 16px;
   border-bottom: 1px solid #f0f2f4;
   vertical-align: middle;
-  font-size: 14px;
+  font-size: var(--fs-text);
 }
 
 .cd-row.gone {
@@ -287,7 +287,7 @@
 .cd-note,
 .cd-warn {
   display: block;
-  font-size: 11px;
+  font-size: var(--fs-small);
   margin-top: 4px;
 }
 
@@ -307,7 +307,7 @@
   padding: 6px 10px;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--fs-small);
   white-space: nowrap;
 }
 
@@ -316,7 +316,7 @@
 }
 
 .cd-footnote {
-  font-size: 12px;
+  font-size: var(--fs-small);
   color: #6b7280;
   margin: 10px 2px 0;
 }
@@ -348,7 +348,7 @@
 
 .cd-error {
   color: #b42318;
-  font-size: 13px;
+  font-size: var(--fs-text);
   min-height: 18px;
   margin: -8px 0 0;
 }
@@ -396,11 +396,11 @@
   outline: none;
   flex: 1;
   min-width: 0;
-  font-size: 14px;
+  font-size: var(--fs-text);
 }
 
 .picker-status {
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #6b7280;
   margin: 10px 0 0;
 }
@@ -436,7 +436,7 @@
 .picker-info small {
   display: block;
   color: #6b7280;
-  font-size: 12px;
+  font-size: var(--fs-small);
   margin-top: 2px;
 }
 
@@ -491,7 +491,7 @@
 .dashboard-wrapper .help-call {
   grid-column: 1 / -1;
   text-align: center;
-  font-size: 10px;
+  font-size: var(--fs-small);
   color: #687181;
   text-decoration: none;
 }
@@ -505,7 +505,7 @@
   color: #fff;
   padding: 12px 18px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   max-width: calc(100% - 32px);
   opacity: 0;
   pointer-events: none;

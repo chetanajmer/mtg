@@ -20,7 +20,7 @@ $footer_categories=\App\Models\Category::where('is_active','online')->where('fea
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 @include('web_frontend.partials.site-chrome-head')
 </head>
-<body class="mtg-boxed">
+<body class="mtg-boxed old-page">
 @include('web_frontend.partials.site-loader')
 
 <div id="loading" style="display: none">

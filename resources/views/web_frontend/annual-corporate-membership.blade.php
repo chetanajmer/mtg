@@ -101,9 +101,9 @@
   <span class="mem-toast-bar" aria-hidden="true"></span>
 </div>
 <style>
-.mem-toast{overflow:hidden;align-items:center;border-color:#ead9b8;background:linear-gradient(135deg,#fffdf8 0%,#fbf3e3 100%);box-shadow:0 14px 40px rgba(138,95,26,.16),0 2px 6px rgba(0,0,0,.05);font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;width:min(380px,calc(100vw - 32px))}
+.mem-toast{overflow:hidden;align-items:center;border-color:#ead9b8;background:linear-gradient(135deg,#fffdf8 0%,#fbf3e3 100%);box-shadow:0 14px 40px rgba(138,95,26,.16),0 2px 6px rgba(0,0,0,.05);font-family:var(--font-text);width:min(380px,calc(100vw - 32px))}
 .mem-toast .toaster-icon{border-radius:14px;background:linear-gradient(135deg,#f3d48a,#a47624);box-shadow:0 6px 14px rgba(164,118,36,.3)}
-.mem-toast .toaster-message h4{color:#3d2a0e;font-size:15px}
+.mem-toast .toaster-message h4{color:#3d2a0e;font-size:var(--fs-text)}
 .mem-toast .toaster-message p{color:#7a6038}
 .mem-toast .toaster-close{align-self:flex-start;color:#a08455}
 .mem-toast .mem-toast-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#a47624,#f3d48a);transform-origin:left;transform:scaleX(0)}
@@ -203,3 +203,4 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('memToastClose').addEventListener('click', hidePlanToast);
 });
 </script>
+@endsection

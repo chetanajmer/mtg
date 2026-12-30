@@ -19,7 +19,7 @@
 }
 
 .hero-eyebrow {
-  font-size: 12px;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 2px;
   color: #c78113;
@@ -28,7 +28,7 @@
 }
 
 .hero-left h1 {
-  font-size: 48px;
+  font-size: var(--fs-title);
   font-weight: 700;
   color: #111;
   margin: 0 0 16px;
@@ -36,14 +36,14 @@
 }
 
 .hero-subheading {
-  font-size: 24px;
+  font-size: var(--fs-title);
   font-weight: 600;
   color: #111;
   margin: 0 0 20px;
 }
 
 .hero-description {
-  font-size: 16px;
+  font-size: var(--fs-text);
   color: #687180;
   margin: 0 0 32px;
   line-height: 1.6;
@@ -62,7 +62,7 @@
   color: white;
   padding: 14px 28px;
   border-radius: 6px;
-  font-size: 15px;
+  font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -82,7 +82,7 @@
   color: #111;
   padding: 14px 28px;
   border-radius: 6px;
-  font-size: 15px;
+  font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
@@ -105,13 +105,13 @@
 }
 
 .stat-number {
-  font-size: 28px;
+  font-size: var(--fs-title);
   font-weight: 700;
   color: #111;
 }
 
 .stat-label {
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #687180;
 }
 
@@ -150,7 +150,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   font-weight: 700;
   color: #111;
   letter-spacing: 4px;
@@ -169,7 +169,7 @@
 }
 
 .plans-eyebrow {
-  font-size: 12px;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 2px;
   color: #c78113;
@@ -178,14 +178,14 @@
 }
 
 .plans-header h2 {
-  font-size: 36px;
+  font-size: var(--fs-title);
   font-weight: 700;
   color: #111;
   margin: 0 0 12px;
 }
 
 .plans-subtitle {
-  font-size: 16px;
+  font-size: var(--fs-text);
   color: #687180;
   margin: 0;
 }
@@ -228,7 +228,7 @@
   color: white;
   padding: 6px 16px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -252,21 +252,21 @@
 }
 
 .plan-card h3 {
-  font-size: 24px;
+  font-size: var(--fs-title);
   font-weight: 700;
   color: #111;
   margin: 0 0 4px;
 }
 
 .plan-audience {
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #687180;
   margin-bottom: 12px;
   display: block;
 }
 
 .plan-description {
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: #4e5661;
   margin: 0 0 24px;
   line-height: 1.5;
@@ -290,12 +290,12 @@
 }
 
 .detail-label {
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #687180;
 }
 
 .detail-value {
-  font-size: 13px;
+  font-size: var(--fs-text);
   color: #111;
   font-weight: 600;
 }
@@ -317,13 +317,13 @@
 }
 
 .plan-price .price {
-  font-size: 32px;
+  font-size: var(--fs-title);
   font-weight: 700;
   color: #111;
 }
 
 .plan-price .period {
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: #687180;
 }
 
@@ -334,7 +334,7 @@
   color: white;
   padding: 14px 20px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
@@ -370,7 +370,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: #4e5661;
   font-weight: 500;
 }
@@ -432,14 +432,14 @@
 }
 
 .card-content h3 {
-  font-size: 18px;
+  font-size: var(--fs-sub);
   font-weight: 700;
   color: #111;
   margin: 0 0 8px;
 }
 
 .card-content p {
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: #687180;
   margin: 0;
   line-height: 1.5;
@@ -529,7 +529,7 @@
 }
 
 .cta-subtext {
-  font-size: 14px;
+  font-size: var(--fs-text);
   color: #687180;
   margin: 0;
 }
@@ -569,11 +569,11 @@
   }
 
   .hero-left h1 {
-    font-size: 32px;
+    font-size: var(--fs-title);
   }
 
   .hero-subheading {
-    font-size: 20px;
+    font-size: var(--fs-sub);
   }
 
   .hero-ctas {
