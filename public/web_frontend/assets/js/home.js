@@ -299,14 +299,14 @@ document.addEventListener('DOMContentLoaded', function() {
   // Category sections (partials/home-category-section)
   document.querySelectorAll('[data-home-carousel]').forEach(function(el) { setupCarousel(el.dataset.homeCarousel); });
 
-  // Search by Category: computers show all 5 in one row (home.css). On tablets the section stays in view while
-  // scrolling down moves the row sideways, start to end. On phones (or with reduced motion) the row is swiped.
+  // Search by Category: on computers and tablets the section stays in view while scrolling down moves the row
+  // sideways, first category to last. On phones, very low windows or with reduced motion the row is swiped.
   const cats = document.getElementById('homeCategories');
   if (cats) {
     const catsTrack = cats.querySelector('.mh-cats-track');
     const catsViewport = cats.querySelector('.mh-cats-viewport');
     const catsBar = cats.querySelector('.mh-cats-progress span');
-    const scrolly = window.matchMedia('(min-width: 768px) and (max-width: 1023.98px) and (prefers-reduced-motion: no-preference)');
+    const scrolly = window.matchMedia('(min-width: 768px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)');
     let distance = 0;
     let ticking = false;
 
