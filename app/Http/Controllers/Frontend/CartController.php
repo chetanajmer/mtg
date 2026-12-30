@@ -52,14 +52,18 @@ class CartController extends Controller
         foreach ($items as $item) {
             $product = $products->get($item->product_id);
             if ($product) {
-                $price = $product->priceForQuantity($item->quantity);
-                if ((float) $item->price !== $price) {
+                // A line from before a minimum went up follows the new minimum
+                $quantity = max((int) $item->quantity, $product->minOrderQuantity());
+                $price = $product->priceForQuantity($quantity);
+                if ((float) $item->price !== $price || (int) $item->quantity !== $quantity) {
+                    $item->quantity = $quantity;
                     $item->price = $price;
                     $item->save();
                 }
             }
             // The product's own main image (thumbnail / image1 / bulk image / MidOcean URL), or null if it has none.
-            // Set after the save above: it is for display only and has no column.
+            // Set after the save above: they are for display only and have no column.
+            $item->min_quantity = $product ? $product->minOrderQuantity() : 1;
             $item->image_url = $product ? $product->imageUrl() : null;
             $item->discount_percent = $product ? $product->discountPercent() : 0;
         }

@@ -107,6 +107,8 @@
 .ip-policy ul { padding-left: 20px; }
 .ip-policy li { margin: 6px 0; }
 .ip-policy strong { color: var(--ink); }
+.ip-policy :is(p, li) a { font-weight: 700; color: var(--gold-dark); text-decoration: underline; text-underline-offset: 3px; }
+.ip-policy :is(p, li) a:hover { color: var(--ink); }
 
 /* Brands */
 .ip-brand-logo { display: flex; align-items: center; justify-content: center; height: 150px; margin: -22px -22px 18px; background: var(--cream); border-bottom: 1px solid var(--line); }

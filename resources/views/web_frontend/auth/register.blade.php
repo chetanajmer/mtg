@@ -1,4 +1,4 @@
-@extends('web_frontend.layouts.auth')
+@extends('web_frontend.layouts.app')
 
 @section('title', 'Corporate Portal Register | More Than Giftz')
 @section('meta')
@@ -10,15 +10,15 @@
 @endsection
 
 @section('content')
-<div class="auth-fullpage">
-    <div class="auth-side">
-      <h2>Create Your <span class="auth-gold">Account</span></h2>
-      <p>Register to unlock exclusive offers, save your favourite corporate gifts and explore more for your business needs.</p>
-      <div class="auth-side-img">
-        <img src="{{ asset('web_frontend/assets/images/auth-side.webp') }}" alt="More Than Giftz branded gift set: bottle, notebook, mug and gift box" width="1254" height="1254">
-      </div>
+<div class="auth-fullpage auth-split">
+    <div class="auth-photo">
+      <img src="{{ asset('web_frontend/assets/images/auth-side.webp') }}" alt="More Than Giftz branded gift set: bottle, notebook, mug and gift box" width="1254" height="1254">
     </div>
     <div class="auth-form-side">
+      <div class="auth-head">
+        <h1>Create Your <span class="auth-gold">Account</span></h1>
+        <p>Register to unlock exclusive offers, save your favourite corporate gifts and explore more for your business needs.</p>
+      </div>
       @if(session('success'))
         <div class="auth-alert auth-alert-error" style="background:#e4f4e8;color:#17752c;border-color:#b7e2c1;">{{ session('success') }}</div>
       @endif
@@ -93,7 +93,7 @@
 
         <label class="auth-check auth-terms">
           <input type="checkbox" required>
-          <span>I agree to the <u>Terms &amp; Conditions</u> and <u>Privacy Policy</u></span>
+          <span>I agree to the <a href="{{ url('terms-and-conditions') }}" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="{{ url('privacy-policy') }}" target="_blank" rel="noopener">Privacy Policy</a></span>
         </label>
 
         <button type="submit" class="auth-submit">Create Account <i class="bi bi-arrow-right"></i></button>

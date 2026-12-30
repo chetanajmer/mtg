@@ -93,7 +93,9 @@
 .op-later { margin: 12px 0 0 !important; font-size: 13px !important; }
 .op-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--op-ink); text-decoration: underline; cursor: pointer; }
 .op-link:focus-visible { outline: 2px solid var(--op-gold); outline-offset: 2px; border-radius: 3px; }
-.op-share { padding: 22px 24px; margin-bottom: 16px; }
+.op-share { padding: 22px 24px; }
+.op-share + .op-share { margin-top: 8px; }
+.op-share-slot:not(:has(*)) { display: none; }
 .op-share p { margin: 0; color: var(--op-muted); font-size: 14px; }
 .op-share h2 { font-size: 18px; font-weight: 700; margin: 2px 0 4px; }
 .op-action-icon.soft { background: var(--op-gold-soft); color: var(--op-gold); }
@@ -121,25 +123,36 @@
 .op-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
 .op-main, .op-side { display: grid; gap: 16px; min-width: 0; }
 
-/* Steps */
-.op-steps { list-style: none; margin: 0; padding: 0; }
-.op-steps li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }
-.op-steps li:last-child { padding-bottom: 0; }
-.op-steps li:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px; background: var(--op-line); }
-.op-steps li.done:not(:last-child)::before { background: var(--op-done); }
-.op-dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: #fff; border: 2px solid var(--op-line); color: var(--op-muted); position: relative; z-index: 1; }
-.done .op-dot { background: var(--op-done); border-color: var(--op-done); color: #fff; font-size: 16px; }
-.in_progress .op-dot { border-color: var(--op-blue); color: var(--op-blue); }
-.waiting_customer .op-dot { background: var(--op-wait); border-color: var(--op-wait); color: #fff; }
-.changes_requested .op-dot { border-color: var(--op-bad); color: var(--op-bad); }
-.op-steps li.now .op-dot { box-shadow: 0 0 0 5px rgba(37, 99, 201, .12); }
-.op-steps li.now.waiting_customer .op-dot { box-shadow: 0 0 0 5px rgba(180, 83, 9, .15); }
-.op-step-body { padding-top: 6px; min-width: 0; }
-.op-step-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.op-step-top strong { font-size: 15px; }
-.not_started .op-step-top strong { color: var(--op-muted); font-weight: 600; }
-.op-step-body p { margin: 4px 0 0; font-size: 13px; color: var(--op-muted); overflow-wrap: anywhere; }
+/* Steps: one line down the middle, odd steps on the right, even ones on the left.
+   Black number = done or being worked on, bigger = the step the order is at, grey ring = still to come. */
+.op-steps { list-style: none; margin: 0 auto; padding: 4px 0; max-width: 720px; }
+.op-steps li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); column-gap: 14px; min-height: 58px; padding-bottom: 14px; }
+.op-steps li:last-child { min-height: 0; padding-bottom: 0; }
+.op-steps li:not(:last-child)::before { content: ""; position: absolute; left: calc(50% - .5px); top: 20px; bottom: -20px; width: 1px; background: #cfd5dd; }
+.op-dot { grid-column: 2; grid-row: 1; justify-self: center; margin-top: 5px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; background: #000; border: 1px solid #000; color: #fff; position: relative; z-index: 1; }
+.not_started .op-dot { background: #fff; border-color: #cfd5dd; color: var(--op-muted); }
+.op-steps li.now .op-dot { margin-top: 0; width: 40px; height: 40px; font-size: 16px; }
+.op-step-body { grid-column: 3; grid-row: 1; padding-top: 9px; min-width: 0; }
+.op-steps li:nth-child(even) .op-step-body { grid-column: 1; text-align: right; }
+.op-step-body strong { font-size: 15px; line-height: 1.4; font-weight: 600; }
+.now .op-step-body strong { font-weight: 700; }
+.not_started .op-step-body strong { color: #4b5563; }
+.op-step-body p { margin: 2px 0 0; font-size: 13px; color: var(--op-muted); overflow-wrap: anywhere; }
+.op-step-body .op-pill { margin-top: 5px; white-space: normal; }
 
+/* Portal sidebar on this page: company logo and name on top, then the menu, in one white column */
+.op-portal .op { padding-bottom: 0; }
+.op-portal .op-btn { height: auto; padding: 0 20px; font-size: 14px; border-radius: 10px; }
+.op-portal .portal-id { background: #fff; padding: 22px 14px 16px; text-align: center; }
+.op-portal .portal-id img { display: block; max-width: 130px; max-height: 110px; width: auto; height: auto; margin: 0 auto 12px; object-fit: contain; }
+.op-portal .portal-id strong { display: block; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.op-portal .portal-nologo { width: 110px; height: 92px; margin: 0 auto 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px dashed #b9c0ca; color: #4b5563; font-size: 12px; text-decoration: none; }
+.op-portal .portal-nologo i { font-size: 26px; color: #101419; }
+.op-portal a.portal-nologo:hover { border-color: #101419; color: #101419; }
+.op-portal .sidebar nav a { text-decoration: none; }
+.op-portal .sidebar nav a:not(.active):hover { background: #f3f4f6; }
+.op-portal .sidebar nav a.logout, .op-portal .sidebar nav a.logout > i { color: #dc3545; }
+body.mtg-boxed .dashboard-wrapper.op-portal .sidebar { gap: 0; background: #fff; }
 /* Timeline */
 .op-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .op-feed li { border: 1px solid var(--op-line); border-radius: 12px; padding: 14px 16px; }
@@ -209,7 +222,17 @@
   .opl-row { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr) auto; }
   .opl-go { display: none; }
 }
+@media (max-width: 1350px) {
+  .op-portal .op-grid { grid-template-columns: minmax(0, 1fr) 270px; }
+}
+@media (max-width: 1050px) {
+  .op-portal .portal-id { display: flex; align-items: center; gap: 12px; padding: 12px 14px 4px; text-align: left; }
+  .op-portal .portal-id img { max-width: 90px; max-height: 48px; margin: 0; }
+  .op-portal .portal-nologo { width: auto; height: auto; margin: 0; padding: 8px 10px; flex-direction: row; }
+  .op-portal .portal-nologo i { font-size: 16px; }
+}
 @media (max-width: 900px) {
+  .op-portal .op-grid { grid-template-columns: minmax(0, 1fr); }
   .op-grid { grid-template-columns: minmax(0, 1fr); }
   .op-head { grid-template-columns: minmax(0, 1fr); }
   .op-figs { align-self: start; }
@@ -219,6 +242,9 @@
   .op-pad, .op-action { padding: 18px 16px; }
   .op-head { padding: 20px 16px 16px; }
   .op-head h1 { font-size: 26px; }
+  .op-steps li { column-gap: 8px; }
+  .op-step-body strong { font-size: 14px; }
+  .op-step-body p { font-size: 12px; }
   .op-figs { gap: 18px; flex-wrap: wrap; }
   .op-figs b { font-size: 16px; }
   .op-files.big a { width: calc(50% - 6px); height: auto; aspect-ratio: 1; }

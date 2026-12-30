@@ -3,14 +3,16 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Frontend\CartController;
 use App\Models\Admin;
 use App\Models\Order;
 use App\Models\Product;
 use App\Services\OrderEditor;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 /**
- * Edit Order (Store Enquiries): change an order's products, quantities and discounts.
+ * Edit Order (Store Enquiries): change an order's customer and delivery details, products, quantities and discounts.
  */
 class OrderEditController extends Controller
 {
@@ -20,6 +22,8 @@ class OrderEditController extends Controller
 
         return view('backend.orders.edit', [
             'order' => $order,
+            'details' => OrderEditor::details($order),
+            'deliveryCharges' => CartController::DELIVERY_CHARGES,
             'lines' => OrderEditor::lines($order),
             'shipping' => $order->totals()['shipping'],
             'locked' => OrderEditor::lockedReason($order),
@@ -43,6 +47,16 @@ class OrderEditController extends Controller
         $order = Order::findOrFail($order);
         $data = $request->validate([
             'version' => 'required|string',
+            'details' => 'required|array',
+            'details.company' => 'required|string|max:191',
+            'details.address' => 'required|string|max:255',
+            'details.country_city' => 'required|string|max:191',
+            'details.delivery_emirate' => ['required', Rule::in(array_keys(CartController::DELIVERY_CHARGES))],
+            'details.vat_no' => 'nullable|string|max:100',
+            'details.event_name' => 'nullable|string|max:191',
+            'details.event_date' => 'nullable|date_format:Y-m-d',
+            'details.delivery_date' => 'nullable|date_format:Y-m-d',
+            'details.attn' => 'nullable|string|max:191',
             'lines' => 'present|array|max:200',
             'lines.*.id' => 'nullable|integer',
             'lines.*.product_id' => 'nullable|integer',
@@ -53,12 +67,16 @@ class OrderEditController extends Controller
             'removed' => 'nullable|array',
             'removed.*' => 'integer',
         ], [
+            'details.company.required' => 'Enter the company name.',
+            'details.address.required' => 'Enter the address.',
+            'details.country_city.required' => 'Enter the country / city.',
+            'details.delivery_emirate.*' => 'Choose the delivery emirate.',
             'lines.*.quantity.*' => 'Enter a quantity of 1 or more for every product.',
             'lines.*.price.*' => 'Enter a unit price for every product.',
             'lines.*.discount.*' => 'The discount must be between 0 and 100%.',
-        ]);
+        ], collect(OrderEditor::DETAILS)->mapWithKeys(function ($label, $field) { return ['details.' . $field => $label]; })->all());
 
-        $order = $editor->save($order, $data['lines'], $data['removed'] ?? [], $data['version'], Admin::find(session('admin_id')));
+        $order = $editor->save($order, $data['lines'], $data['removed'] ?? [], $data['version'], Admin::find(session('admin_id')), $data['details']);
         $request->session()->flash('success', 'Order saved. Order total: AED ' . number_format($order->total, 2) . '.');
 
         return response()->json(['redirect' => route('orders.edit', $order->id)]);

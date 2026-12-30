@@ -56,6 +56,7 @@
 .qc-stepper .qty-btn:hover { background: #f3f3f3; }
 .qc-stepper .qty-input { width: 46px; height: 32px; border: 0; border-left: 1px solid #ddd; border-right: 1px solid #ddd; text-align: center; font-size: .85rem; -moz-appearance: textfield; }
 .qc-stepper .qty-input::-webkit-inner-spin-button, .qc-stepper .qty-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.qc-min { display: block; margin-top: 4px; font-size: .75rem; color: #6a6e75; }
 .qc-del { text-align: center; }
 .qc-delete { border: 0; background: none; color: #e05252; font-size: 1.1rem; padding: 4px 8px; }
 .qc-delete:hover { color: #b52b2b; }

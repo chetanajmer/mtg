@@ -146,7 +146,7 @@ class CompareController extends Controller
                 'slug' => $product->slug,
                 'tier_pricing' => $tierPrices,
                 'base_price' => $referencePrice,
-                'display_price' => $product->displayPrice(), // price when no tier matches (same as the cart)
+                'display_price' => $product->priceWithoutTier(), // price when no tier matches (same as the cart)
                 'moq' => $product->minOrderQuantity(),
                 'selected_quantity' => $selectedQuantity,
                 'unit_price' => $unitPrice,

@@ -15,7 +15,7 @@ class PageBannerController extends Controller
     private const IMAGE_RULE = 'image|mimes:jpg,jpeg,png,webp|max:4096';
 
     private const MESSAGES = [
-        'images.required' => 'Please choose at least one banner picture.',
+        'images.required_without' => 'Please choose a desktop banner, a mobile banner, or both.',
         'images.max' => 'Please upload up to 20 banners at a time.',
         'images.*.image' => 'Each banner must be a picture.',
         'images.*.mimes' => 'Banners must be JPG, PNG or WEBP files.',
@@ -49,13 +49,16 @@ class PageBannerController extends Controller
     {
         $data = $request->validate([
             'page' => ['required', Rule::in(array_keys(config('page_banners.pages')))],
-            'images' => 'required|array|max:20',
+            'images' => 'required_without:mobile_image|array|max:20',
             'images.*' => 'required|' . self::IMAGE_RULE . self::sizeRule($request->input('page'), 'desktop'),
             'mobile_image' => 'nullable|' . self::IMAGE_RULE . self::sizeRule($request->input('page'), 'mobile'),
             'alt' => 'nullable|string|max:150',
             'link' => ['nullable', 'string', 'max:255', 'regex:#^(/|https://)#'],
         ], self::MESSAGES + self::sizeMessages($request->input('page')));
 
+        if (!$request->hasFile('images')) {
+            return $this->addMobileOnly($request, $data['page']);
+        }
         if ($request->hasFile('mobile_image') && count($request->file('images')) > 1) {
             return back()->withInput()->withErrors(['mobile_image' => 'Add a mobile banner together with one banner at a time, or add it later in the list below.']);
         }
@@ -76,6 +79,22 @@ class PageBannerController extends Controller
 
         return redirect()->route('page-banners.index', ['page' => $data['page']])
             ->with('success', $n . ' banner' . ($n === 1 ? '' : 's') . ' added to ' . config('page_banners.pages')[$data['page']]['label'] . '.');
+    }
+
+    /** A mobile banner chosen without a desktop one goes to the page's first banner that has none. */
+    private function addMobileOnly(Request $request, $page)
+    {
+        $banner = PageBanner::where('page', $page)->whereNull('mobile_image')->orderByDesc('is_active')->ordered()->first();
+        if (!$banner) {
+            return back()->withInput()->withErrors(['mobile_image' => PageBanner::where('page', $page)->exists()
+                ? 'Every banner on this page already has a mobile banner. Replace one in the list below.'
+                : 'This page has no banner yet. Choose the desktop banner together with the mobile banner.']);
+        }
+        $banner->mobile_image = $this->saveImage($request->file('mobile_image'));
+        $banner->save();
+
+        return redirect()->route('page-banners.index', ['page' => $page])
+            ->with('success', 'Mobile banner added to this page\'s banner. Phones show it now; computers keep the desktop banner.');
     }
 
     public function update(Request $request, $id)

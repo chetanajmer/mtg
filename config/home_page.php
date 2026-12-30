@@ -15,7 +15,7 @@ return [
         ['label' => 'Under 1-10', 'url' => 'search?list=under-10'],
         ['label' => 'Under 10-50', 'url' => 'search?list=10-50'],
         ['label' => 'Above 50', 'url' => 'search?list=above-50'],
-        ['label' => 'Sale', 'url' => 'search?list=sale'],
+        // Hidden for now, remove the slashes to show it again: ['label' => 'Sale', 'url' => 'search?list=sale'],
     ],
     // The black top bar's language, currency and offers: admin Setup & Config > Header Top Bar (header_topbar_items)
 
@@ -39,12 +39,15 @@ return [
         'columns' => [
             'Company Info' => [
                 ['About Us', 'aboutus'], ['Sustainability', 'sustainability'], ['Privacy Policy', 'privacy-policy'], ['Jobs', 'contactus'], ['Contact Us', 'contactus'],
+                ['Annual Contract', 'annual-corporate-membership'], ['Exhibition Events', 'events'], ['Terms & Conditions', 'terms-and-conditions'], ['Cookie Policy', 'cookie-policy'],
             ],
             'Products' => [
                 ['Home', '/'], ['E-Catalog', 'search?list=all'], ['Products', 'search?list=all'], ['Brands', 'brands'], ['Branding Methods', 'branding-methods'],
+                ['Best Sellers', 'search?list=best-sellers'], ['New Arrivals', 'search?list=new'], ['Budget Planner', 'corporate-gifting-budget-planner'], ['Compare Products', 'compare-products'],
             ],
             'Support' => [
                 ['FAQs', 'faqs'], ['Our Locations', 'location'], ['Blogs', 'aboutus'],
+                ['Track Your Order', 'track-order'], ['How to Order', 'how-to-order'], ['Shipping & Delivery', 'shipping-policy'], ['Returns & Replacements', 'return-policy'],
             ],
         ],
     ],

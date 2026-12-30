@@ -45,24 +45,59 @@ class CategoryController extends Controller
   // Category pictures must be exactly these sizes (the category page banner is a 1920 x 300 strip)
   const THUMB_SIZE = [520, 520];
   const BANNER_SIZE = [1920, 300];
+  const MOBILE_BANNER_SIZE = [900, 450]; // phones
 
   private function validatePictures(Request $request)
   {
     [$tw, $th] = self::THUMB_SIZE;
     [$bw, $bh] = self::BANNER_SIZE;
+    [$mw, $mh] = self::MOBILE_BANNER_SIZE;
     $request->validate([
       'thumbs' => "nullable|image|mimes:jpg,jpeg,png,webp|max:5120|dimensions:width=$tw,height=$th",
       'bannerimage' => "nullable|image|mimes:jpg,jpeg,png,webp|max:5120|dimensions:width=$bw,height=$bh",
+      'mobile_bannerimage' => "nullable|image|mimes:jpg,jpeg,png,webp|max:5120|dimensions:width=$mw,height=$mh",
     ], [
       'thumbs.dimensions' => "Category Thumbnail Image must be exactly {$tw} x {$th} px.",
-      'bannerimage.dimensions' => "Category Banner must be exactly {$bw} x {$bh} px.",
+      'bannerimage.dimensions' => "Desktop Banner must be exactly {$bw} x {$bh} px.",
       'thumbs.image' => 'Category Thumbnail Image must be a picture (JPG, PNG or WEBP).',
-      'bannerimage.image' => 'Category Banner must be a picture (JPG, PNG or WEBP).',
+      'bannerimage.image' => 'Desktop Banner must be a picture (JPG, PNG or WEBP).',
       'thumbs.mimes' => 'Category Thumbnail Image must be JPG, PNG or WEBP.',
-      'bannerimage.mimes' => 'Category Banner must be JPG, PNG or WEBP.',
+      'bannerimage.mimes' => 'Desktop Banner must be JPG, PNG or WEBP.',
       'thumbs.max' => 'Category Thumbnail Image must be 5 MB or smaller.',
-      'bannerimage.max' => 'Category Banner must be 5 MB or smaller.',
+      'bannerimage.max' => 'Desktop Banner must be 5 MB or smaller.',
+      'mobile_bannerimage.dimensions' => "Mobile Banner must be exactly {$mw} x {$mh} px.",
+      'mobile_bannerimage.image' => 'Mobile Banner must be a picture (JPG, PNG or WEBP).',
+      'mobile_bannerimage.mimes' => 'Mobile Banner must be JPG, PNG or WEBP.',
+      'mobile_bannerimage.max' => 'Mobile Banner must be 5 MB or smaller.',
     ]);
+  }
+
+  /** Saves the banners chosen in the form (desktop and phone) and removes the files they replace, or those ticked for removal. */
+  private function saveBanners(Request $request, Category $category)
+  {
+    foreach (['bannerimage', 'mobile_bannerimage'] as $field) {
+      if (!$request->hasFile($field) && !$request->boolean('remove_' . $field)) {
+        continue;
+      }
+      $old = $category->$field;
+      $name = null;
+      if ($request->hasFile($field)) {
+        // Already checked to be exactly the right size, so it is stored as uploaded
+        $name = Str::random(20) . '.' . $request->file($field)->extension();
+        $request->file($field)->move(public_path('upload/category/'), $name);
+      }
+      $category->$field = $name;
+      $category->save();
+      $this->deletePicture($old);
+    }
+  }
+
+  private function deletePicture($name)
+  {
+    $path = public_path('upload/category/' . basename((string) $name));
+    if ($name && is_file($path)) {
+      unlink($path);
+    }
   }
 
 	public function add(Request $request)
@@ -93,18 +128,8 @@ class CategoryController extends Controller
       $imagedata->move(public_path('upload/category/'),$imageName);
     }
 
-	  $image1=$request->bannerimage;
-    $randomstr=Str::random(4);
-    if(!empty($image1))
-    {
-      $imageName1 = $randomstr.'-1'.'.'.$request->bannerimage->extension();
-      $item->bannerimage=$imageName1;
-      // Already checked to be exactly 1920 x 300, so it is stored as uploaded
-      $image1->move(public_path('upload/category/'), $imageName1);
-    }
-
-    
     $item->save();
+    $this->saveBanners($request, $item);
 	  $request->session()->flash('success','Added Successfully !');
     return Redirect::to('listcategory');
   }
@@ -157,27 +182,9 @@ class CategoryController extends Controller
         ->update(['image1' => $imageName]);
 	  }
 
-    $image1=$request->bannerimage;
-    $randomstr=Str::random(4);
-    if(!empty($image1))
-    {
-      if(!empty($request->oldbannerimage))
-      {
-        $image_path=public_path("upload/category/".basename($request->oldbannerimage));
-        if(is_file($image_path))
-        {
-          unlink($image_path);
-        }
-      }
-      $imageName1 = $randomstr.'-1'.'.'.$request->bannerimage->extension();
-      // Already checked to be exactly 1920 x 300, so it is stored as uploaded
-      $image1->move(public_path('upload/category/'), $imageName1);
-      DB::table('categories')
-            ->where('slug',$slug)
-            ->update(['bannerimage' => $imageName1]);
-    } 
-
-    
+    if ($category = Category::find($id)) {
+      $this->saveBanners($request, $category);
+    }
 
     $request->session()->flash('success','Saved Succesfully!');
     return Redirect::to('listcategory');
@@ -211,6 +218,7 @@ class CategoryController extends Controller
           unlink($bannerimage);
         } 
       }
+      $this->deletePicture($record['mobile_bannerimage']);
       DB::table('categories')->where('id',$id)->delete();
       session()->flash('success','Deleted Successfully!');
       return Redirect::to('listcategory');

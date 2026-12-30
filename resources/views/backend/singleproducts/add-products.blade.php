@@ -787,6 +787,7 @@ window.location.href = "{{url('/admin')}}";</script>
                         <label>Minimum Order Quantity</label>
 
                         <input type="number" min="0" class="form-control" name="min_order_quantity" placeholder="e.g : 50">
+                        <span class="help-block"><small>At least {{ \App\Models\Product::MIN_QUANTITY }} pieces. A smaller number, or none, is saved as {{ \App\Models\Product::MIN_QUANTITY }}.</small></span>
 
                       </div>
 

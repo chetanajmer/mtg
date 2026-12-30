@@ -418,7 +418,14 @@ class UsersController extends Controller
             'region' => 'nullable|string|max:100',
             'pincode' => 'nullable|string|max:20',
             'country' => 'nullable|string|max:100',
+            'logo' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
         ]);
+
+        $oldLogo = DB::table('storeusers')->where('id', $userid)->value('logo');
+        $logo = $request->boolean('remove_logo') ? null : $oldLogo;
+        if ($request->hasFile('logo')) {
+            $logo = $request->file('logo')->store('company-logos', 'public');
+        }
 
         DB::table('storeusers')
             ->where('id', $userid)
@@ -426,6 +433,7 @@ class UsersController extends Controller
                 'fname' => $request->fname,
                 'lname' => $request->lname,
                 'company' => $request->company,
+                'logo' => $logo,
                 'mobile' => $request->mobile,
                 'location' => $request->location,
                 'address' => $request->address,
@@ -435,6 +443,10 @@ class UsersController extends Controller
                 'pincode' => $request->pincode,
                 'country' => $request->country,
             ]);
+
+        if ($oldLogo && $oldLogo !== $logo) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($oldLogo);
+        }
 
         session()->put('fullname', trim($request->fname . ' ' . $request->lname));
 

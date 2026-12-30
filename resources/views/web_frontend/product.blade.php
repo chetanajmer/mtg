@@ -11,7 +11,7 @@
 @endsection
 
 @section('content')
-    <!-- BREADCRUMB: Home > category > subcategory > product, each linked to its page -->
+    <!-- BREADCRUMB: Home > category > subcategory (the product name is not repeated here), each linked to its page -->
     @php
       $crumbCategory = \App\Models\Category::where('id', $product->category)->where('is_active', 'online')->first();
       $crumbSub = $crumbCategory && $product->subcategory
@@ -21,14 +21,13 @@
     {{-- The breadcrumb on the left, the shortcut buttons (same as the category pages) on the right --}}
     <div class="container-fluid px-4 px-xl-5 pd-crumb-bar">
       <nav class="breadcrumb-row" aria-label="Breadcrumb">
-        <a href="{{ url('/') }}">Home</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <a href="{{ url('/') }}">Home</a>
         @if($crumbCategory)
-          <a href="{{ url('category/' . $crumbCategory->slug) }}" title="{{ $crumbCategory->catname }}">{{ $crumbCategory->catname }}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i><a href="{{ url('category/' . $crumbCategory->slug) }}" title="{{ $crumbCategory->catname }}">{{ $crumbCategory->catname }}</a>
         @endif
         @if($crumbSub)
-          <a href="{{ url('category/' . $crumbCategory->slug) }}?sub={{ urlencode($crumbSub->slug) }}" title="{{ $crumbSub->catname }}">{{ $crumbSub->catname }}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i><a href="{{ url('category/' . $crumbCategory->slug) }}?sub={{ urlencode($crumbSub->slug) }}" title="{{ $crumbSub->catname }}">{{ $crumbSub->catname }}</a>
         @endif
-        <span aria-current="page" title="{{ $product->name }}">{{ $product->name }}</span>
       </nav>
       @include('web_frontend.partials.shop-tools')
       @php $imageError = $errors->first('photo') ?: session('image_search_error'); @endphp
@@ -56,7 +55,7 @@
                   <span id="likeCount">{{ $product->likes_count }}</span>
                 </button>
                 <button type="button" class="gallery-action" id="shareButton" aria-label="Share this product" title="Share"><i class="bi bi-send" aria-hidden="true"></i></button>
-                <button type="button" class="gallery-action" data-save-collection="{{ $product->id }}" data-quantity="{{ max(1, (int) $product->min_order_quantity) }}" data-name="{{ $product->name }}" aria-label="Save {{ $product->name }} to a collection" title="Save to Collection"><i class="bi bi-bookmark" aria-hidden="true"></i></button>
+                <button type="button" class="gallery-action" data-save-collection="{{ $product->id }}" data-quantity="{{ $product->minOrderQuantity() }}" data-name="{{ $product->name }}" aria-label="Save {{ $product->name }} to a collection" title="Save to Collection"><i class="bi bi-bookmark" aria-hidden="true"></i></button>
               </div>
               <button class="gallery-arrow arrow-left" data-gallery="prev" aria-label="Previous image">
                 <i class="bi bi-chevron-left"></i>
@@ -363,7 +362,7 @@
 
             @php
               // The quantity starts at, and can't go below, this product's MOQ
-              $moq = max(1, (int) $product->min_order_quantity);
+              $moq = $product->minOrderQuantity();
               $moqUnit = $product->moq_unit ?: 'Pieces';
               $startUnitPrice = $product->priceForQuantity($moq);
               $moqShort = stripos($moqUnit, 'piece') === 0 ? 'pcs' : strtolower($moqUnit);
@@ -398,7 +397,8 @@
           <aside class="pricing-card">
             @if(count($tier_prices) > 0)
             @php
-              // Savings are measured against the first tier; quantities below it pay the normal price
+              // Savings are measured against the first tier; quantities below it pay priceWithoutTier()
+              $lowPrice = $product->priceWithoutTier();
               $firstTier = $tier_prices->first();
               $saveUpTo = round((($firstTier->price - $tier_prices->min('price')) / $firstTier->price) * 100);
             @endphp
@@ -422,15 +422,16 @@
                   </tr>
                 </thead>
                 <tbody>
-                  @if($moq < $firstTier->min_qty)
-                    <tr><td>{{ $moq }} - {{ $firstTier->min_qty - 1 }}</td><td>AED {{ number_format($product->displayPrice(), 2) }}</td><td>–</td></tr>
+                  {{-- The same price as the first tier: that tier's row starts at the minimum instead --}}
+                  @if($moq < $firstTier->min_qty && $lowPrice > $firstTier->price)
+                    <tr><td>{{ $moq }} - {{ $firstTier->min_qty - 1 }}</td><td>AED {{ number_format($lowPrice, 2) }}</td><td>–</td></tr>
                   @endif
                   @foreach($tier_prices as $tier)
                     @php
                       $savings = round((($firstTier->price - $tier->price) / $firstTier->price) * 100);
                     @endphp
                     <tr>
-                      <td>{{ max($tier->min_qty, $moq) }} - {{ $tier->max_qty ?: 'Unlimited' }}</td>
+                      <td>{{ $loop->first && $lowPrice <= $firstTier->price ? $moq : max($tier->min_qty, $moq) }} - {{ $tier->max_qty ?: 'Unlimited' }}</td>
                       <td>AED {{ number_format($tier->price, 2) }}</td>
                       <td>{{ $savings > 0 ? $savings . '%' : '–' }}</td>
                     </tr>
@@ -556,7 +557,6 @@
           <div class="detail-panel" id="reviews">
             @if($product->reviews_enabled == 'yes' && $product->review_count > 0)
             <div class="details-copy">
-              <h3>Customer Reviews</h3>
               <div class="rating-summary">
                 <div class="stars">
                   @for($i=1; $i<=5; $i++)
@@ -574,7 +574,7 @@
               <p>Based on {{ $product->review_count ?? 0 }} reviews</p>
             </div>
             @else
-            <div class="placeholder-panel"><h3>Reviews</h3><p>No reviews yet. Be the first to review this product!</p></div>
+            <div class="placeholder-panel"><p>No reviews yet. Be the first to review this product!</p></div>
             @endif
           </div>
         </div>
@@ -821,7 +821,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const quantityInput = document.getElementById('quantity');
     const moq = {{ $moq }};
     const moqUnit = @json($moqUnit);
-    const basePrice = {{ $product->displayPrice() }};
+    const basePrice = {{ $product->priceWithoutTier() }};
     // Same rule as Product::priceForQuantity() on the server
     const tiers = @json(collect($tier_prices)->map(function ($t) { return ['min' => (int) $t->min_qty, 'max' => $t->max_qty ? (int) $t->max_qty : null, 'price' => (float) $t->price]; })->values());
 

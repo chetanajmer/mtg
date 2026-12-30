@@ -1,4 +1,4 @@
-@extends('web_frontend.layouts.auth')
+@extends('web_frontend.layouts.app')
 
 @section('title', 'Corporate Portal Login | More Than Giftz')
 @section('meta')
@@ -10,15 +10,15 @@
 @endsection
 
 @section('content')
-<div class="auth-fullpage">
-    <div class="auth-side">
-      <h2>Welcome Back</h2>
-      <p>Login to continue your corporate journey</p>
-      <div class="auth-side-img">
-        <img src="{{ asset('web_frontend/assets/images/auth-side.webp') }}" alt="More Than Giftz branded gift set: bottle, notebook, mug and gift box" width="1254" height="1254">
-      </div>
+<div class="auth-fullpage auth-split">
+    <div class="auth-photo">
+      <img src="{{ asset('web_frontend/assets/images/auth-side.webp') }}" alt="More Than Giftz branded gift set: bottle, notebook, mug and gift box" width="1254" height="1254">
     </div>
     <div class="auth-form-side">
+      <div class="auth-head">
+        <h1>Welcome Back</h1>
+        <p>Login to continue your corporate journey</p>
+      </div>
       @if(session('success'))
         <div class="auth-alert auth-alert-error" style="background:#e4f4e8;color:#17752c;border-color:#b7e2c1;">{{ session('success') }}</div>
       @endif

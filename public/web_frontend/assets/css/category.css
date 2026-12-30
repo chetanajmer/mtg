@@ -5,6 +5,7 @@
 /* Banner */
 .cp-hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1920 / 300; min-height: 250px; padding: 14px 3% 14px 7%; overflow: hidden; background: #f6eadd; }
 .cp-hero-banner { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.cp-hero-picture { display: contents; }
 .cp-hero-text, .cp-hero-bar { position: relative; z-index: 1; }
 .cp-hero-text { display: flex; flex: 1 1 auto; flex-direction: column; }
 .cp-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; color: #55585e; }
@@ -102,7 +103,7 @@
   .cp-hero { display: grid; grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; min-height: 0; padding: 0; }
   .cp-hero-banner { position: static; grid-area: 1 / 1; display: block; width: 100%; height: 100%; }
   .cp-hero-text { grid-area: 1 / 1; min-height: max(190px, 15.625vw); padding: 14px 24px 16px; }
-  .cp-hero-banner + .cp-hero-text { background: linear-gradient(90deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, 0) 75%); }
+  .cp-hero-picture + .cp-hero-text { background: linear-gradient(90deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, 0) 75%); }
   .cp-hero p { max-width: 560px; }
   .cp-hero-bar { margin: 0; padding: 10px 24px; background: #fff; border-bottom: 1px solid #efeeec; }
   .cp-highlights { margin: 0 0 0 -9px; }
@@ -116,7 +117,8 @@
 
 @media (max-width: 767px) {
   .cp-hero-text { min-height: 170px; padding: 14px 16px; }
-  .cp-hero-banner + .cp-hero-text { background: linear-gradient(90deg, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .7) 60%, rgba(255, 255, 255, .35) 100%); }
+  .cp-hero.has-mobile .cp-hero-text { min-height: 50vw; } /* the phone banner is 900 x 450 */
+  .cp-hero-picture + .cp-hero-text { background: linear-gradient(90deg, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .7) 60%, rgba(255, 255, 255, .35) 100%); }
   .cp-hero-bar { flex-direction: column; align-items: stretch; padding: 8px 16px 12px; }
   .cp-highlights { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
   .cp-search { flex: none; min-width: 0; }

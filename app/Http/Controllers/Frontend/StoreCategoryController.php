@@ -121,6 +121,7 @@ class StoreCategoryController extends Controller
             'products' => $products,
             'design' => $design,
             'banner' => $this->bannerUrl($category, $design),
+            'mobileBanner' => $this->mobileBannerUrl($category),
             'groups' => $groups,
             'filters' => $filters,
             'chosen' => $chosen,
@@ -168,6 +169,14 @@ class StoreCategoryController extends Controller
         }
 
         return null;
+    }
+
+    // The banner for phones uploaded in the admin panel, or null (phones then show the wide one)
+    private function mobileBannerUrl($category)
+    {
+        $name = $category->mobile_bannerimage;
+
+        return $name && is_file(public_path('upload/category/' . $name)) ? asset('upload/category/' . $name) : null;
     }
 
     // What each filter can offer, taken from the products in this category. Each is value => label.

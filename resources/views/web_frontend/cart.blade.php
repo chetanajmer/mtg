@@ -123,9 +123,10 @@
           <div class="qc-cell qc-qty" data-label="Quantity">
             <div class="qc-stepper">
               <button type="button" class="qty-btn minus" aria-label="Fewer" onclick="changeQuantity({{ $item->id }}, -1)">−</button>
-              <input type="number" class="qty-input" value="{{ $item->quantity }}" min="1" aria-label="Quantity of {{ $item->name }}" onchange="setQuantity({{ $item->id }}, this.value)">
+              <input type="number" class="qty-input" value="{{ $item->quantity }}" min="{{ $item->min_quantity }}" aria-label="Quantity of {{ $item->name }}" onchange="setQuantity({{ $item->id }}, this.value)">
               <button type="button" class="qty-btn plus" aria-label="More" onclick="changeQuantity({{ $item->id }}, 1)">+</button>
             </div>
+            <small class="qc-min">Minimum {{ $item->min_quantity }} pcs</small>
           </div>
           <div class="qc-cell qc-unit" data-label="Unit Price">AED {{ number_format($item->price, 2) }}</div>
           <div class="qc-cell qc-total" data-label="Total Price">AED {{ number_format($item->price * $item->quantity, 2) }}</div>
@@ -356,7 +357,7 @@
 
         <label class="auth-check auth-terms">
           <input type="checkbox" required>
-          <span>I agree to the <u>Terms &amp; Conditions</u> and <u>Privacy Policy</u></span>
+          <span>I agree to the <a href="{{ url('terms-and-conditions') }}" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="{{ url('privacy-policy') }}" target="_blank" rel="noopener">Privacy Policy</a></span>
         </label>
 
         <button type="submit" class="auth-submit">Create Account <i class="bi bi-arrow-right"></i></button>
@@ -458,7 +459,7 @@ if (deliverySelect) {
 function changeQuantity(itemId, delta) {
   const input = document.querySelector('.qc-row[data-item="' + itemId + '"] .qty-input');
   const newQty = (parseInt(input && input.value) || 1) + delta;
-  if (newQty < 1) return;
+  if (newQty < (parseInt(input && input.min) || 1)) return;
   if (input) input.value = newQty;
   setQuantity(itemId, newQty);
 }
@@ -469,7 +470,8 @@ function setQuantity(itemId, quantity) {
   const row = document.querySelector('.qc-row[data-item="' + itemId + '"]');
   const input = row && row.querySelector('.qty-input');
   let qty = parseInt(quantity);
-  if (!qty || qty < 1) { qty = 1; if (input) input.value = 1; }
+  const least = parseInt(input && input.min) || 1; // the product's minimum order quantity
+  if (!qty || qty < least) { qty = least; if (input) input.value = least; }
 
   // Quick clicks on + or - send one request, a moment after the last click
   clearTimeout(qtyTimers[itemId]);

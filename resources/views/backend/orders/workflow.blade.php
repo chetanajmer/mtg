@@ -118,6 +118,10 @@
 .ow-checks { display: grid; gap: 6px; }
 .ow-checks label { display: flex; gap: 8px; align-items: center; font-weight: 400; color: var(--ow-ink); font-size: 14px; }
 .ow-checks input { width: auto; }
+.ow-edit-total { margin-bottom: 18px; }
+.ow-edit-total summary { display: inline-block; list-style: none; }
+.ow-edit-total summary::-webkit-details-marker { display: none; }
+.ow-edit-total .ow-form { margin: 12px 0 0; }
 .ow-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
 .ow-btn { border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 600; cursor: pointer; font: inherit; font-weight: 600; }
 .ow-btn.primary { background: var(--ow-ink); color: #fff; }
@@ -142,6 +146,17 @@ a.ow-btn { display: inline-block; text-decoration: none; }
 .ow-meta { font-size: 12px; color: var(--ow-muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .ow-vis { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--ow-bg); }
 .ow-vis.customer { background: var(--ow-accent-soft); color: #7a4d0f; }
+/* Edit Order entries: one row per product or field, old value struck through */
+.ow-edit { margin-top: 6px; }
+.ow-edit ul { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--ow-line); border-radius: 8px; }
+.ow-edit li { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; padding: 9px 12px; border-top: 1px solid var(--ow-line); }
+.ow-edit li:first-child { border-top: 0; }
+.ow-edit li.total { background: var(--ow-bg); border-radius: 0 0 8px 8px; }
+.ow-edit-name { min-width: 0; color: var(--ow-ink); overflow-wrap: anywhere; }
+.ow-edit-what { flex: none; max-width: 60%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 16px; color: var(--ow-muted); font-variant-numeric: tabular-nums; }
+.ow-edit-what b, .ow-edit li.total .ow-edit-name { color: var(--ow-ink); font-weight: 600; }
+.ow-edit-what i { font-style: normal; }
+@media (max-width: 700px) { .ow-edit li { flex-direction: column; } .ow-edit-what { max-width: none; justify-content: flex-start; } }
 .ow-files { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .ow-files a { display: block; width: 72px; height: 72px; border: 1px solid var(--ow-line); border-radius: 8px; overflow: hidden; font-size: 11px; text-align: center; line-height: 72px; text-decoration: none; background: var(--ow-bg); }
 .ow-files img { width: 100%; height: 100%; object-fit: cover; }
@@ -228,6 +243,26 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                 @endphp
                 @if($facts)
                     <div class="ow-facts">@foreach($facts as $k => $v)<div><small>{{ $k }}</small><b>{{ $v }}</b></div>@endforeach</div>
+                @endif
+
+                {{-- Step 1, already confirmed: the total can still be corrected until a payment or invoice is recorded --}}
+                @if($type === 'review' && $current->state === 'done')
+                    @php $totalLocked = \App\Services\OrderEditor::lockedReason($order); @endphp
+                    @if($totalLocked)
+                        <div class="ow-alert info">{{ $totalLocked }}</div>
+                    @else
+                        <details class="ow-edit-total" @if($formErr === 'total') open @endif>
+                            <summary class="ow-btn primary">Edit confirmed total</summary>
+                            <form class="ow-form" method="POST" action="{{ route('orders.act', [$order->id, $selected, 'total']) }}">@csrf
+                                <p style="margin:0 0 10px;color:#7a5200">Enter the new total including VAT. The line prices and the payment amounts follow it; a discount or delivery charge becomes part of this total.</p>
+                                <div class="ow-fields">
+                                    <div class="ow-field"><label for="new_total">New total (AED)</label><input id="new_total" name="confirmed_total" type="number" step="0.01" min="0.01" required value="{{ $formErr === 'total' ? old('confirmed_total') : $order->total }}"></div>
+                                    <div class="ow-field full"><label for="msg_total">Reason or message (optional)</label><textarea id="msg_total" name="message">{{ $formErr === 'total' ? old('message') : '' }}</textarea></div>
+                                </div>
+                                <div class="ow-actions"><label><input type="checkbox" name="tell_customer" value="1" @checked($formErr === 'total' && old('tell_customer'))> Tell the customer (email and order page)</label><button class="ow-btn good">Save total</button></div>
+                            </form>
+                        </details>
+                    @endif
                 @endif
 
                 @if($type === 'approval' && $current->state === 'changes_requested' && ($data['last_decision'] ?? null) === 'rejected')
@@ -454,7 +489,27 @@ a.ow-btn { display: inline-block; text-decoration: none; }
                                 @if($showAll && $ev->step)<span>Step {{ $ev->step }}</span>@endif
                                 <span class="ow-vis {{ $ev->visibility }}">{{ $ev->visibility === 'customer' ? 'Customer can see' : 'Staff only' }}</span>
                             </div>
-                            <div style="margin-top:4px; white-space:pre-line">{{ $ev->message }}</div>
+                            @if($edit = $ev->editList())
+                                <div class="ow-edit">
+                                    <b>Order edited</b>
+                                    <ul>
+                                        @foreach($edit['rows'] as $row)
+                                            <li>
+                                                <span class="ow-edit-name">{{ $row['title'] }}</span>
+                                                <span class="ow-edit-what">
+                                                    @foreach($row['changes'] as [$what, $was, $now])<span>{{ $what }} @if($now !== '')<s>{{ $was }}</s> <i aria-hidden="true">→</i><span class="sr-only"> to </span> <b>{{ $now }}</b>@endif</span>@endforeach
+                                                    @if($row['text'])<span>{{ $row['text'] }}</span>@endif
+                                                </span>
+                                            </li>
+                                        @endforeach
+                                        @if($edit['total'])
+                                            <li class="total"><span class="ow-edit-name">Order total</span><span class="ow-edit-what"><span><s>AED {{ $edit['total'][0] }}</s> <i aria-hidden="true">→</i><span class="sr-only"> to </span> <b>AED {{ $edit['total'][1] }}</b></span></span></li>
+                                        @endif
+                                    </ul>
+                                </div>
+                            @else
+                                <div style="margin-top:4px; white-space:pre-line">{{ $ev->message }}</div>
+                            @endif
                             @if($ev->files)
                                 <div class="ow-files">
                                     @foreach($ev->files as $f)

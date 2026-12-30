@@ -30,6 +30,12 @@ class InfoPageController extends Controller
         return view('web_frontend.info.privacy-policy');
     }
 
+    /** Terms, cookies, how to order, shipping and returns: the page of config/policy_pages.php at this address. */
+    public function policy(\Illuminate\Http\Request $request)
+    {
+        return view('web_frontend.info.policy', ['page' => config('policy_pages')[$request->path()] ?? abort(404)]);
+    }
+
     /** Brands: the names on the admin Branding Options page (/branding-options), each linking to its products. */
     public function brands()
     {
