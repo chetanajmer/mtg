@@ -16,7 +16,8 @@ class Category extends Model
      */
     public static function pictureUrl($id, $image1)
     {
-        $card = HomeCategoryCard::where('category_id', $id)->first();
-        return HomeCategoryCard::pictureFor($card, (object) ['image1' => $image1]);
+        // All cards in one query, not one per row of the list
+        $cards = once(function () { return HomeCategoryCard::orderByDesc('id')->get()->keyBy('category_id'); });
+        return HomeCategoryCard::pictureFor($cards->get($id), (object) ['image1' => $image1]);
     }
 }

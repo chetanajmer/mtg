@@ -133,7 +133,7 @@
       <tr><td>VAT {{ $vatPercent }}%</td><td class="num">{{ $money($d['vat'] ?? 0) }}</td></tr>
       <tr class="grand"><td>Order total</td><td class="num">{{ $money($d['total'] ?? 0) }}</td></tr>
       @if($isBalance)
-        <tr class="received"><td>Advance received {{ !empty($a['paid_on']) ? '(' . $date($a['paid_on']) . ')' : '' }}</td><td class="num">&minus; {{ $money($a['amount'] ?? 0) }}</td></tr>
+        <tr class="received"><td>Advance received {{ !empty($a['paid_on']) && !empty($a['method']) ? '(' . $date($a['paid_on']) . ')' : '' }}</td><td class="num">&minus; {{ $money($a['amount'] ?? 0) }}</td></tr>
         <tr class="received"><td>Balance received ({{ $date($p['paid_on'] ?? null) }})</td><td class="num">&minus; {{ $money($p['amount'] ?? 0) }}</td></tr>
         <tr class="balance"><td>{{ $fullyPaid ? 'Amount outstanding' : 'Still outstanding' }}</td><td class="num">{{ $money($outstanding) }}</td></tr>
       @else
@@ -143,14 +143,14 @@
     </table>
 
     <div class="payment">
-      <div><span class="label">Received on</span><b>{{ $date($p['paid_on'] ?? null) }}</b></div>
-      <div><span class="label">Method</span><b>{{ $p['method'] ?: '-' }}</b></div>
+      <div><span class="label">{{ empty($p['method']) ? 'Invoice date' : 'Received on' }}</span><b>{{ $date($p['paid_on'] ?? null) }}</b></div>
+      @if(!empty($p['method']))<div><span class="label">Method</span><b>{{ $p['method'] }}</b></div>@endif
       <div><span class="label">Reference</span><b>{{ $p['reference'] ?: '-' }}</b></div>
       <div><span class="label">Amount</span><b>{{ $money($p['amount'] ?? 0) }}</b></div>
     </div>
 
     @if($isBalance && !empty($a['reference']))
-      <p class="note muted">Advance payment: {{ $money($a['amount'] ?? 0) }} received {{ $date($a['paid_on'] ?? null) }} ({{ $a['method'] ?: '-' }}, ref {{ $a['reference'] }}).</p>
+      <p class="note muted">Advance payment: {{ $money($a['amount'] ?? 0) }} received {{ !empty($a['method']) ? $date($a['paid_on'] ?? null) . ' (' . $a['method'] . ', ref ' . $a['reference'] . ')' : '(ref ' . $a['reference'] . ')' }}.</p>
     @endif
     @if(abs(($p['amount'] ?? 0) - ($d['due'] ?? 0)) >= 0.01 && ($d['due'] ?? 0) > 0)
       <p class="note muted">The 50% {{ $isBalance ? 'balance' : 'advance' }} due was {{ $money($d['due']) }}; {{ $money($p['amount'] ?? 0) }} was received. The figures above use the amounts actually received.</p>

@@ -114,9 +114,11 @@ window.location.href = "{{url('/admin')}}";</script>
 
 
                                                 @if(count($items_array)>0)
+                                                @php $productCounts=\App\Models\Product::selectRaw('`subcategory`+0 as k, count(*) as n')->groupBy('k')->pluck('n','k'); @endphp
+                                                @php $categoriesById=\App\Models\Category::get(['id','catname'])->keyBy('id'); @endphp
                                                 @foreach($items_array as $items)
                                                   @php
-                                                    $product_count=App\Models\Product::where('subcategory',$items->id)->get();
+                                                    $product_count=$productCounts[$items->id] ?? 0;
                                                   @endphp
                                                 <tr>
 
@@ -134,7 +136,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                     <td>
                                                          @if(!empty($items->catid))
                                                           @php
-                                                            $cat_data=\App\Models\Category::where('id',$items->catid)->first();
+                                                            $cat_data=$categoriesById->get((int)$items->catid);
                                                           @endphp
 
                                                           @if(!empty($cat_data))
@@ -143,7 +145,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                         @endif 
 
                                                       {{$items->catname}}
-                                                      /&nbsp;<span class="label label-pink">{{count($product_count)}}</span>
+                                                      /&nbsp;<span class="label label-pink">{{$product_count}}</span>
                                                     </td>
 
                                                     <td>{{$items->ranking}}</td>

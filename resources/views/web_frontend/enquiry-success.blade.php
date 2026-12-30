@@ -27,7 +27,7 @@
   <div class="es-card">
     <!-- LEFT IMAGE -->
     <div class="es-hero">
-      <img src="{{ asset('web_frontend/assets/images/home/why-gift.jpg') }}" alt="">
+      <img src="{{ resized_image_url(asset('web_frontend/assets/images/home/why-gift.jpg'), 1200) }}" alt="">
     </div>
 
     <!-- CENTER MESSAGE -->

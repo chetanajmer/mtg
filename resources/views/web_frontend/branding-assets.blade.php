@@ -634,7 +634,7 @@
                 </div>
                 <div class="asset-preview">
                   @if(in_array(strtolower($asset->file_type), ['png', 'jpg', 'jpeg', 'webp']))
-                    <img src="{{ $asset->file_url }}" alt="{{ $asset->asset_name }}">
+                    <img src="{{ $asset->file_url }}" alt="{{ $asset->asset_name }}" loading="lazy">
                   @else
                     <i class="bi bi-file-earmark document-icon {{ strtolower($asset->file_type) }}"></i>
                   @endif
@@ -674,7 +674,7 @@
                 <div class="asset-card">
                   <div class="asset-preview">
                     @if($option->image)
-                      <img src="{{ asset('upload/branding_options/' . $option->image) }}" alt="{{ $option->name }}">
+                      <img src="{{ resized_image_url(asset('upload/branding_options/' . $option->image), 400) }}" alt="{{ $option->name }}" loading="lazy">
                     @else
                       <i class="bi bi-file-earmark document-icon"></i>
                     @endif

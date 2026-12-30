@@ -26,8 +26,8 @@ class SubcategoryController extends Controller
       foreach($columns as $column)
       {
         $query->orWhere($column, 'LIKE', '%' . $search . '%');
-        $items_array = $query->orderBy('id')->get();
       }
+      $items_array = $query->orderBy('id')->get();
     }
     else
     {

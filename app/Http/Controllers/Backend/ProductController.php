@@ -166,9 +166,7 @@ class ProductController extends Controller
 
     {
 
-      $data=Product::all();
-
-      $count=count($data);
+      $count=Product::count();
 
       $start_product=Product_setting::where('id','1')->first();
 
@@ -268,9 +266,7 @@ class ProductController extends Controller
 
        // echo"<pre>";print_r($_POST);die; 
 
-       $data=Product::all();
-
-       $count=count($data); 
+       $count=Product::count(); 
 
        $start_product=Product_setting::where('id','1')->first();
 
@@ -1868,8 +1864,8 @@ class ProductController extends Controller
         foreach($columns as $column)
         {
           $query->orWhere($column, 'LIKE', '%' . $search_name . '%');
-          $items_array = $query->paginate(30);
         }
+        $items_array = $query->paginate(30);
       }
       else
       {
@@ -2814,9 +2810,7 @@ class ProductController extends Controller
 
     {
 
-        $data=Product::all();
-
-        $count=count($data);
+        $count=Product::count();
 
         $start_product=Product_setting::where('id','1')->first();
 
@@ -3310,9 +3304,7 @@ class ProductController extends Controller
 
        $sitename=$settings->site_name;
 
-       $data=Product::all();
-
-       $count=count($data); 
+       $count=Product::count(); 
 
        $start_product=Product_setting::where('id','1')->first();
 
@@ -4182,8 +4174,8 @@ class ProductController extends Controller
         foreach($columns as $column)
         {
           $query->orWhere($column, 'LIKE', '%' . $search_name . '%');
-          $items_array = $query->paginate(30);
         }
+        $items_array = $query->paginate(30);
       }
       else
       {
@@ -4243,8 +4235,8 @@ class ProductController extends Controller
         foreach($columns as $column)
         {
           $query->orWhere($column, 'LIKE', '%' . $search_name . '%');
-          $items_array = $query->paginate(30);
         }
+        $items_array = $query->paginate(30);
       }
       else
       {

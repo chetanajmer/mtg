@@ -203,7 +203,7 @@
                 case 'review': if ($s === 'done' && isset($d['confirmed_total'])) { $detail = 'Confirmed for AED ' . number_format($d['confirmed_total'], 2); } break;
                 case 'approval': if (!empty($d['round'])) { $detail = 'Version ' . $d['round'] . ($s === 'done' ? ' approved' : ($s === 'changes_requested' ? (($d['last_decision'] ?? '') === 'rejected' ? ' rejected: we are preparing a new version' : ': we are making your changes') : ($s === 'waiting_customer' ? ' sent for your approval' : ''))); } break;
                 case 'payment':
-                  if ($s === 'done' && isset($d['amount'])) { $detail = 'AED ' . number_format($d['amount'], 2) . ' received ' . $fmt($d['paid_on'] ?? null); }
+                  if ($s === 'done' && isset($d['amount'])) { $detail = 'AED ' . number_format($d['amount'], 2) . ' received' . (empty($d['method']) ? '' : ' ' . $fmt($d['paid_on'] ?? null)); }
                   elseif ($s !== 'done' && ($due = \App\Services\OrderWorkflow::amountDue($order, $n)) > 0) { $detail = 'AED ' . number_format($due, 2) . ' due'; }
                   break;
                 case 'production': if ($s === 'done' && !empty($d['finished_on'])) { $detail = 'Finished ' . $fmt($d['finished_on']); } elseif (!empty($d['expected_finish'])) { $detail = 'Expected to finish ' . $fmt($d['expected_finish']); } break;
@@ -284,7 +284,7 @@
                   <div class="op-files">
                     @foreach($ev->files as $f)
                       <a href="{{ asset('storage/' . $f) }}" target="_blank" rel="noopener" title="{{ basename($f) }}" @if(!$isImage($f) && $fileIcon($f)[1] !== 'PDF') download @endif>
-                        @if($isImage($f))<img src="{{ asset('storage/' . $f) }}" alt="Attachment">@else<span><i class="bi {{ $fileIcon($f)[0] }}"></i>{{ $fileIcon($f)[1] }}</span>@endif
+                        @if($isImage($f))<img src="{{ asset('storage/' . $f) }}" alt="Attachment" loading="lazy">@else<span><i class="bi {{ $fileIcon($f)[0] }}"></i>{{ $fileIcon($f)[1] }}</span>@endif
                       </a>
                     @endforeach
                   </div>
@@ -321,7 +321,7 @@
         <ul class="op-items">
           @foreach($order->items as $item)
             <li>
-              <span class="op-thumb">@if($item->thumbnail)<img src="{{ asset('upload/product/thumbnail/' . $item->thumbnail) }}" alt="" onerror="this.remove()">@endif<i class="bi bi-gift"></i></span>
+              <span class="op-thumb">@if($item->thumbnail)<img src="{{ resized_image_url(asset('upload/product/thumbnail/' . $item->thumbnail), 240) }}" loading="lazy" alt="" onerror="this.remove()">@endif<i class="bi bi-gift"></i></span>
               <div><strong>{{ $item->name }}</strong><small>{{ (int) $item->quantity }} pcs @if($item->color) &middot; {{ $item->color }}@endif</small></div>
             </li>
           @endforeach

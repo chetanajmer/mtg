@@ -18,9 +18,9 @@
 
   @unless(request()->is('/'))
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/style.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/style.css')) }}">
-  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/wishlist.css') }}?v={{ @filemtime(public_path('web_frontend/assets/css/wishlist.css')) }}">
-  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/membership.css') }}?v={{ @filemtime(public_path('web_frontend/assets/css/membership.css')) }}">
-  <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/corporate-gifting-planner.css') }}?v={{ @filemtime(public_path('web_frontend/assets/css/corporate-gifting-planner.css')) }}">
+  {{-- Speed: joined into one file (App\Support\AdminAssets::siteCss); a changed file makes a new one --}}
+  @foreach(\App\Support\AdminAssets::siteCss('site', ['style.css', 'wishlist.css', 'membership.css', 'corporate-gifting-planner.css']) as $url)
+  <link rel="stylesheet" href="{{ $url }}">
+  @endforeach
   @endunless
   @yield('styles')

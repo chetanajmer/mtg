@@ -76,6 +76,7 @@ $email=session()->get('admin_email');
                 </tr>
               </thead>
               <tbody>
+                @php $categoriesById=App\Models\Portfolio_category::get()->keyBy('id'); $subcategoriesById=App\Models\Portfolio_subcategory::get()->keyBy('id'); @endphp
                 @foreach($items_array as $items)
                   <tr>
                   @if(!empty($items->logo))
@@ -87,11 +88,11 @@ $email=session()->get('admin_email');
                   @endif
                   <td>{{$items->name}}</td>
                   @php
-                    $category=App\Models\Portfolio_category::where('id',$items->category)->first();
+                    $category=$categoriesById->get((int)$items->category);
                   @endphp
                   <td>{{ optional($category)->name ?? 'No Category' }}</td>
                   @php
-                    $subcategory=App\Models\Portfolio_subcategory::where('id',$items->subcategory)->first();
+                    $subcategory=$subcategoriesById->get((int)$items->subcategory);
                   @endphp
                   <td>
                     @if(!empty($subcategory))

@@ -623,7 +623,8 @@ class HomepageController extends Controller
 
 	public function cart_order(Request $request)
 	{
-		$items_array=Cartorder::orderbyDesc('id')->get()->unique('orderid');
+		// The newest line of each order, chosen by the database instead of reading every line
+		$items_array=Cartorder::whereIn('id',Cartorder::selectRaw('max(id)')->groupBy('orderid'))->orderbyDesc('id')->get();
 		return view('backend.orders.list',compact('items_array'));
 	}
 

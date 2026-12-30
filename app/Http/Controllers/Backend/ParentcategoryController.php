@@ -27,8 +27,8 @@ class ParentcategoryController extends Controller
             foreach($columns as $column)
             {
               $query->orWhere($column, 'LIKE', '%' . $search . '%');
-              $items_array = $query->orderBy('id')->paginate(10);
             }
+            $items_array = $query->orderBy('id')->paginate(10);
         }
         else
         {
