@@ -1,5 +1,7 @@
-// The homepage's AI shopping assistant. The hero search sends its question to /assistant/ask and shows the
-// answer, with product cards, in a chat panel. If the assistant isn't available the normal search runs instead.
+// The homepage's AI shopping assistant. A question in the hero search ("Do you deliver to Oman?") goes to
+// /assistant/ask and its answer, with product cards, is shown in a chat panel. Product names and other short
+// searches open the normal search results, as does everything when the assistant isn't available: the form
+// then has no data-assistant (home.blade.php).
 document.addEventListener('DOMContentLoaded', function() {
   const heroForm = document.querySelector('.mh-hero form[data-assistant]');
   const panel = document.getElementById('shopAssistant');
@@ -162,10 +164,15 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   }
 
+  // Asks something, rather than naming a product
+  function isQuestion(text) {
+    return /\?\s*$/.test(text) || /^(what|which|how|when|where|why|who|do|does|can|could|is|are|suggest|recommend|help)\s/i.test(text);
+  }
+
   heroForm.addEventListener('submit', function(e) {
-    e.preventDefault();
     const question = heroInput.value.trim();
-    if (!question) { return; }
+    if (!isQuestion(question)) { return; } // the normal search
+    e.preventDefault();
     // A question from the hero always starts a new chat
     log.innerHTML = '';
     fresh = true;

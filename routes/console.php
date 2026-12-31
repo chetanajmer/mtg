@@ -14,6 +14,13 @@ use Illuminate\Support\Facades\Artisan;
 |
 */
 
+// Prepares every product photo for "Search with a picture". Searches do this for new photos by themselves, a few seconds at a time
+Artisan::command('products:photo-index', function (\App\Services\ImageMatch $match) {
+    $this->info('Reading the product photos...');
+    $result = $match->index($match->productPhotos());
+    $this->info($result['made'] . ' photos added, ' . count($result['photos']) . ' ready in total.');
+})->purpose('Prepare the product photos for picture search');
+
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');

@@ -152,11 +152,12 @@ class HomepageController extends Controller
 			['photo'=>'required|image|mimes:jpg,jpeg,png,webp|max:8192'],
 			['photo.required'=>'Please choose a photo of the product.','photo.image'=>'Please choose a photo (JPG, PNG or WEBP).','photo.mimes'=>'Please choose a photo (JPG, PNG or WEBP).','photo.max'=>'The photo must be 8 MB or smaller.']
 		);
-		$ids=$match->closest($request->file('photo')->getRealPath())->pluck('id')->all();
-		if(!$ids) {
+		$found=$match->closest($request->file('photo')->getRealPath());
+		if(!$found) {
 			return back()->with('image_search_error','We could not read that photo. Please try another picture.');
 		}
-		session()->put('image_search_ids',$ids);
+		session()->put('image_search_ids',$found['ids']);
+		session()->put('image_search_same',$found['same']);
 		return redirect()->route('home.search',['image'=>1]);
 	}
 
@@ -177,14 +178,18 @@ class HomepageController extends Controller
 			$mostLikedCount=(int)$listed->max('likes_count');
 			$page=\Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
 			$products=new \Illuminate\Pagination\LengthAwarePaginator($listed->forPage($page,24)->values(),$listed->count(),24,$page,['path'=>$request->url(),'query'=>$request->query()]);
-			$heading='Products like your picture';
+			// The products with this very photo come first; without one, say so instead of passing the closest ones off as it
+			$same=(int)session('image_search_same');
+			$heading=$same ? 'We found your product' : 'Products like your picture';
+			$note=$same ? ($all->count()>$same ? 'Your product is first, followed by similar ones.' : null) : ($all->count() ? 'This exact product is not in our catalogue. These look the most like it.' : null);
 			$keep=['image'=>1];
-			return view('web_frontend.search-results',compact('products','query','heading','mostLikedCount','filters','chosen','keep'));
+			return view('web_frontend.search-results',compact('products','query','heading','note','mostLikedCount','filters','chosen','keep'));
 		}
 		// Price lists use the price the product card shows (the price per piece at the minimum order quantity), checked after loading below
 		$priceBands=['under-10'=>[0,10],'10-50'=>[10,50],'above-50'=>[50,null]];
 
 		$products=Product::where('is_active','online');
+		$closestTo=null;
 		if($list)
 		{
 			if($list==='best-sellers') { $products->where('most_selling','online'); }
@@ -206,13 +211,30 @@ class HomepageController extends Controller
 			}
 			else
 			{
-				$products->matchingWords($words,!(clone $products)->matchingWords($words,false)->exists());
+				$found=(clone $products)->matchingWords($words,false)->exists() || (clone $products)->matchingWords($words,true)->exists();
+				$giftWords=Product::giftWords($words);
+				if(!$found && $giftWords)
+				{
+					// A whole sentence (typed or spoken): only the words that name a gift; then products with some of them, most words first
+					$words=$giftWords;
+					$found=(clone $products)->matchingWords($words,true)->exists();
+					$closestTo=$found ? null : $words;
+				}
+				$products->matchingWords($words,!(clone $products)->matchingWords($words,false,!$closestTo)->exists(),!$closestTo);
 			}
 		}
 
 		// Every match, then the search filters (category, price, brand, colour) on top
 		// New Arrivals: the same products as the home page row (flagged ones first, then the latest), as few are flagged
 		$all=($list==='new' || $newOnly) ? $this->newArrivals() : $products->orderByDesc('likes_count')->orderByDesc('id')->get();
+		if($closestTo)
+		{
+			$hits=function($product) use ($closestTo) {
+				$text=mb_strtolower($product->name.' '.$product->ai_tags.' '.$product->occasion_tags.' '.$product->preferences);
+				return count(array_filter($closestTo,function($word) use ($text) { return mb_strpos($text,mb_strtolower($word))!==false; }));
+			};
+			$all=$all->sortByDesc($hits)->values(); // equal ones keep their order
+		}
 		if(isset($priceBands[$list]))
 		{
 			// More than "from", up to and including "to": AED 10.00 is under 10, AED 50.00 is 10 to 50
@@ -234,7 +256,8 @@ class HomepageController extends Controller
 		// What the filters keep in the address: the search words or the product list
 		$keep=array_filter(['q'=>$query,'list'=>$list,'new'=>$newOnly ? 1 : null],function($value){ return $value!==null && $value!==''; });
 
-		return view('web_frontend.search-results',compact('products','query','heading','mostLikedCount','filters','chosen','keep'));
+		$note=$closestTo && $all->count() ? 'Nothing matches every word, so these are the closest gifts.' : null;
+		return view('web_frontend.search-results',compact('products','query','heading','note','mostLikedCount','filters','chosen','keep'));
 	}
 
 	public function product($slug)

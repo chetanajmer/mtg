@@ -26,8 +26,8 @@
     @endphp
     <h1>{{ $heading }}</h1>
     @unless($emptySearch)
-      <p class="mh-results-count">{{ $products->total() }} {{ $products->total() === 1 ? 'product' : 'products' }}</p>
-    @endunless
+      <p class="mh-results-count">{{ $products->total() }} {{ $products->total() === 1 ? 'product' : 'products' }}{{ $note ? '. ' . $note : '' }}</p>
+    @endunless
     </div>
     @if($shownFilters)
       {{-- Filters made from what this search found; any change reloads the results (script below) --}}
@@ -79,6 +79,9 @@
         @if($emptySearch)
           <h2>What are you looking for?</h2>
           <p>Type a product, occasion or material in the search above, or start with one of these.</p>
+        @elseif($query === '' && isset($keep['image']))
+          <h2>This product is not in our catalogue</h2>
+          <p>Try a clear photo of just the product on a plain background, or type its name in the search above.</p>
         @else
           <h2>No gifts matched &ldquo;{{ $query }}&rdquo;</h2>
           <p>Check the spelling or try a simpler word. You could also start with one of these.</p>

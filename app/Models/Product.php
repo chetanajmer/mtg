@@ -44,7 +44,9 @@ class Product extends Model
      */
     public static function searchWords($text)
     {
-        $words = array_filter(explode(' ', trim(preg_replace('/\s+/u', ' ', mb_substr((string) $text, 0, 100)))));
+        $words = explode(' ', trim(preg_replace('/\s+/u', ' ', mb_substr((string) $text, 0, 100))));
+        // Without the full stop, question mark or quotes around a word (voice search writes "Water bottle.")
+        $words = array_filter(array_map(function ($word) { return preg_replace('/^[.,;:!?"\'()]+|[.,;:!?"\'()]+$/u', '', $word); }, $words), 'strlen');
 
         return array_values(array_map(function ($word) {
             if (mb_strlen($word) <= 3 || !preg_match('/s$/iu', $word) || preg_match('/ss$/iu', $word)) {
@@ -58,6 +60,17 @@ class Product extends Model
             }
             return mb_substr($word, 0, -1); // bottles -> bottle
         }, $words));
+    }
+
+    /** The search words that name a gift: "show me a blue bottle for my team" -> blue, bottle, team. */
+    public static function giftWords(array $words)
+    {
+        $small = ['a', 'an', 'the', 'i', 'we', 'me', 'my', 'our', 'us', 'you', 'your', 'is', 'are', 'am', 'do', 'have', 'can', 'could', 'would', 'like',
+            'some', 'any', 'all', 'of', 'to', 'in', 'on', 'for', 'with', 'and', 'or', 'that', 'this', 'it', 'please', 'show', 'find', 'search', 'give', 'get',
+            'want', 'need', 'looking', 'look', 'buy', 'what', 'which', 'where', 'product', 'item', 'hi', 'hello',
+            'mujhe', 'mujhko', 'chahiye', 'dikhao', 'dikha', 'do', 'ka', 'ke', 'ki', 'hai', 'liye', 'koi', 'karo', 'aur'];
+
+        return array_values(array_filter($words, function ($word) use ($small) { return !in_array(mb_strtolower($word), $small, true); }));
     }
 
     /**
