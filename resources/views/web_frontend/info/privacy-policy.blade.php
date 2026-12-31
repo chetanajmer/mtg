@@ -23,16 +23,30 @@
     'contact' => 'Contact Us',
   ];
   $n = 0;
+  // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are in the black box
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
+  $hero = [
+    'icon' => 'bi-shield-lock',
+    'eyebrow' => 'Legal',
+    'title' => 'Privacy Policy',
+    'intro' => 'How we collect, use, store, disclose, and safeguard the personal and corporate information you share with us.',
+    'effective' => 'December 2026',
+  ];
 @endphp
+
+@if($pageBanner)
+@section('banner_text')
+  @include('web_frontend.info._hero-text', $hero)
+@endsection
+@endif
 
 @section('content')
 <main class="ip-page">
+  @if(!$pageBanner)
   <section class="ip-hero">
-    <span class="ip-eyebrow"><i class="bi bi-shield-lock" aria-hidden="true"></i> Legal</span>
-    <h1>Privacy Policy</h1>
-    <p>How we collect, use, store, disclose, and safeguard the personal and corporate information you share with us.</p>
-    <div class="ip-meta">Effective Date: December 2026 &nbsp;·&nbsp; Website: morethangiftz.com</div>
+    @include('web_frontend.info._hero-text', $hero)
   </section>
+  @endif
 
   <section class="ip-section">
     <div class="ip-policy-layout">
