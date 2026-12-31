@@ -3,12 +3,12 @@
 :root {
   --font-text: 'Nunito Sans', Arial, Helvetica, sans-serif;
   --font-head: 'Playfair Display', Georgia, serif;
-  --fs-title: 30px; /* page and section titles, like the footer's main title */
-  --fs-sub: 20px;   /* smaller headings, like the footer's column names */
-  --fs-text: 15px;  /* all normal text */
-  --fs-small: 13px; /* labels, dates and badges */
+  --fs-title: 26px; /* page and section titles, like the footer's main title */
+  --fs-sub: 18px;   /* smaller headings, like the footer's column names */
+  --fs-text: 14px;  /* all normal text */
+  --fs-small: 12px; /* labels, dates and badges */
 }
-@media (max-width: 1199px) { :root { --fs-title: 26px; --fs-sub: 18px; --fs-text: 14.5px; } }
+@media (max-width: 1199px) { :root { --fs-title: 24px; --fs-sub: 17px; } }
 
 body { font-family: var(--font-text); font-size: var(--fs-text); }
 button, input, select, textarea { font-family: inherit; }
