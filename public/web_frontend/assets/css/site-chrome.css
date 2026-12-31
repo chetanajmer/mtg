@@ -44,7 +44,7 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-search-panel:focus-within { border-color: #c07f12; }
 .mh-cart { position: relative; }
 .mh-cart-count { position: absolute; top: -9px; left: 15px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #d93636; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; color: #fff; }
-.mh-whatsapp { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; background: #000; border-radius: 4px; color: #fff !important; font-size: 15px; font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
+.mh-whatsapp { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; background: #000; border-radius: 4px; color: #fff !important; font-size: 14px; font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
 .mh-whatsapp i { font-size: 19px; }
 .mh-whatsapp:hover { background: #2b2d31; }
 
@@ -53,16 +53,16 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-logo img { display: block; width: 100%; } /* the picture has its own dark padding (box colour matches it); the logo inside fills about two-thirds of the box, as in the design */
 
 /* Black bar: categories and product lists */
-.mh-nav { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 4% 0 2.3%; background: #000; font-size: 15px; font-weight: 700; letter-spacing: .3px; }
+.mh-nav { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 4% 0 2.3%; background: #000; font-size: 14px; font-weight: 700; letter-spacing: .3px; }
 .mh-nav-side { display: flex; align-items: center; gap: 40px; }
 .mh-nav-right { gap: 40px; }
 .mh-nav a { color: #fff; white-space: nowrap; }
 .mh-nav a:hover, .mh-nav a:focus-visible, .mh-nav a.active { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .mh-categories { position: relative; color: #fff; }
-.mh-categories summary { display: flex; align-items: center; gap: 16px; cursor: pointer; list-style: none; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+.mh-categories summary { display: flex; align-items: center; gap: 16px; cursor: pointer; list-style: none; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
 .mh-categories summary::-webkit-details-marker { display: none; }
 .mh-categories summary i { font-size: 28px; line-height: 1; }
-.mh-categories-list { position: absolute; top: calc(100% + 18px); left: 0; z-index: 40; width: 290px; background: #fff; border-radius: 4px; box-shadow: 0 14px 30px rgba(0, 0, 0, .25); font-family: 'Nunito Sans', Arial, sans-serif; font-size: 14px; }
+.mh-categories-list { position: absolute; top: calc(100% + 18px); left: 0; z-index: 40; width: 290px; background: #fff; border-radius: 4px; box-shadow: 0 14px 30px rgba(0, 0, 0, .25); font-family: 'Nunito Sans', Arial, sans-serif; font-size: 13.5px; }
 .mh-categories-list a { padding: 8px 10px; border-radius: 3px; font-weight: 600; color: #15171a; white-space: normal; }
 .mh-categories-list a:hover { background: #f1f2f3; color: #15171a; text-decoration: none; }
 .mh-categories-scroll { max-height: 70vh; overflow-y: auto; padding: 8px; }
@@ -84,13 +84,13 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-footer h3, .mh-footer h4 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: #fff; text-transform: none; letter-spacing: 0; text-align: left; }
 .mh-footer a { color: #fff; }
 .mh-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.mh-footer-about h3 { max-width: 560px; font-size: 30px; line-height: 1.1; }
-.mh-footer-points { margin: 36px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 300; line-height: 1.35; color: #f2f2f2; }
+.mh-footer-about h3 { max-width: 560px; font-size: 26px; line-height: 1.1; }
+.mh-footer-points { margin: 36px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 300; line-height: 1.35; color: #f2f2f2; }
 .mh-footer-points li { position: relative; padding-left: 16px; }
 .mh-footer-points li::before { content: '•'; position: absolute; left: 0; }
 .mh-footer-row { display: flex; align-items: center; gap: 22px; margin-top: 36px; padding-left: 20px; }
 .mh-footer-row + .mh-footer-row { margin-top: 26px; }
-.mh-footer-label { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 700; white-space: nowrap; }
+.mh-footer-label { font-family: 'Playfair Display', Georgia, serif; font-size: 17.5px; font-weight: 700; white-space: nowrap; }
 .mh-socials { display: flex; align-items: center; gap: 26px; font-size: 23px; }
 .mh-socials a, .mh-socials span { color: #fff; line-height: 1; }
 .mh-pay { display: flex; align-items: center; gap: 12px; color: #fff; }
@@ -102,19 +102,19 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* The right side sits close together; the newsletter drops to the bottom so it lines up with the payment row on the left */
 .mh-footer-side { display: flex; flex-direction: column; }
 .mh-footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 20px; border-bottom: 2px solid #fff; }
-.mh-footer-col h4 { margin-bottom: 10px; font-size: 20px; }
-.mh-footer-col a { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 300; line-height: 1.35; }
+.mh-footer-col h4 { margin-bottom: 10px; font-size: 18px; }
+.mh-footer-col a { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 300; line-height: 1.35; }
 .mh-footer-contact { margin: 20px 0 0; padding: 0 0 0 18px; list-style: none; }
-.mh-footer-contact li { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; font-size: 17.5px; font-weight: 300; }
+.mh-footer-contact li { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; font-size: 16px; font-weight: 300; }
 .mh-footer-contact li > i { width: 28px; font-size: 23px; text-align: center; }
-.mh-footer-wa { font-size: 18px; }
+.mh-footer-wa { font-size: 17px; }
 .mh-footer-news { margin-top: auto; padding-top: 20px; }
-.mh-footer-news h4 { margin-bottom: 14px; font-size: 20px; }
+.mh-footer-news h4 { margin-bottom: 14px; font-size: 18px; }
 .mh-footer-news form { display: flex; height: 50px; overflow: hidden; background: #fff; border: 1px solid #fff; border-radius: 4px; }
-.mh-footer-news input { flex: 1 1 auto; min-width: 0; padding: 0 16px; background: #fff; border: 0; outline: 0; font-family: inherit; font-size: 15.5px; font-weight: 300; color: #15171a; }
-.mh-footer-news button { flex: none; padding: 0 24px; background: #000; border: 0; border-left: 1px solid #fff; color: #fff; font-family: inherit; font-size: 16.5px; font-weight: 400; cursor: pointer; }
+.mh-footer-news input { flex: 1 1 auto; min-width: 0; padding: 0 16px; background: #fff; border: 0; outline: 0; font-family: inherit; font-size: 14.5px; font-weight: 300; color: #15171a; }
+.mh-footer-news button { flex: none; padding: 0 24px; background: #000; border: 0; border-left: 1px solid #fff; color: #fff; font-family: inherit; font-size: 15px; font-weight: 400; cursor: pointer; }
 .mh-footer-news button:hover { background: #2b2d31; }
-.mh-news-msg { margin: 10px 0 0 !important; font-size: 14px; color: #f0cd86; }
+.mh-news-msg { margin: 10px 0 0 !important; font-size: 13.5px; color: #f0cd86; }
 
 /* The logo box hangs below the header and overlaps the top of the banner or first box, as in the design */
 @media (min-width: 1400px) { .mh-hero-center { top: 13%; } }
@@ -126,11 +126,11 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 1399px) {
   .mh-links { gap: 20px; font-size: 13px; }
   .mh-account { gap: 24px; }
-  .mh-whatsapp { padding: 0 13px; font-size: 14px; }
+  .mh-whatsapp { padding: 0 13px; font-size: 13.5px; }
   .mh-logo { width: 156px; height: 150px; }
-  .mh-nav { font-size: 14.5px; }
+  .mh-nav { font-size: 13.5px; }
   .mh-nav-side, .mh-nav-right { gap: 30px; }
-  .mh-categories summary { font-size: 19px; }
+  .mh-categories summary { font-size: 17.5px; }
 }
 @media (max-width: 1199px) {
   .mh-topbar { padding: 0 2%; font-size: 12px; }
@@ -139,17 +139,17 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-links { gap: 14px; font-size: 13px; }
   .mh-account { gap: 16px; }
   .mh-account-link { font-size: 13px; }
-  .mh-whatsapp { height: 38px; padding: 0 12px; gap: 8px; font-size: 14px; }
+  .mh-whatsapp { height: 38px; padding: 0 12px; gap: 8px; font-size: 13.5px; }
   .mh-logo { width: 140px; height: 140px; }
   .mh-nav { min-height: 48px; font-size: 13.5px; }
   .mh-nav-side, .mh-nav-right { gap: 22px; }
-  .mh-categories summary { font-size: 20px; gap: 10px; }
+  .mh-categories summary { font-size: 18px; gap: 10px; }
   .mh-categories summary i { font-size: 28px; }
-  .mh-footer-about h3 { font-size: 26px; }
-  .mh-footer-points { font-size: 14.5px; }
-  .mh-footer-col h4 { font-size: 18px; }
-  .mh-footer-col a { font-size: 14.5px; }
-  .mh-footer-contact li { font-size: 16px; }
+  .mh-footer-about h3 { font-size: 24px; }
+  .mh-footer-points { font-size: 13.5px; }
+  .mh-footer-col h4 { font-size: 17px; }
+  .mh-footer-col a { font-size: 13.5px; }
+  .mh-footer-contact li { font-size: 15px; }
 }
 /* Between 1200 and 1549px the centred logo box leaves less room: the menu items sit closer so none goes under it */
 @media (min-width: 1400px) and (max-width: 1549px) {
@@ -161,7 +161,7 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 1200px) and (max-width: 1299px) {
   .mh-nav { font-size: 13.5px; }
   .mh-nav-side, .mh-nav-right { gap: 15px; }
-  .mh-categories summary { font-size: 18px; gap: 10px; }
+  .mh-categories summary { font-size: 17px; gap: 10px; }
 }
 /* Up to 1199px the logo sits at the left and the menu scrolls sideways: a centred logo would cover menu items */
 @media (max-width: 1199px) {
@@ -206,25 +206,25 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-logo { left: 12px; top: 37px; width: 76px; height: 92px; }
   .mh-logo img { width: 100%; }
   .mh-main { min-height: 104px; }
-  .mh-nav { padding: 0 12px; font-size: 14px; }
+  .mh-nav { padding: 0 12px; font-size: 13.5px; }
   /* The product links scroll sideways: a fade at the right edge shows there is more */
   .mh-nav::after { content: ''; position: sticky; right: -12px; flex: 0 0 36px; align-self: stretch; margin-left: -36px; background: linear-gradient(to right, rgba(0, 0, 0, 0), #000); pointer-events: none; }
-  .mh-categories summary { font-size: 17px; }
+  .mh-categories summary { font-size: 16px; }
   .mh-categories summary i { font-size: 24px; }
   .mh-footer { padding: 32px 16px; }
-  .mh-footer-about h3 { font-size: 22px; }
-  .mh-footer-points { margin-top: 22px; font-size: 14px; }
+  .mh-footer-about h3 { font-size: 21px; }
+  .mh-footer-points { margin-top: 22px; font-size: 13.5px; }
   .mh-footer-row { flex-wrap: wrap; gap: 14px; padding-left: 0; }
-  .mh-footer-label { font-size: 17px; }
+  .mh-footer-label { font-size: 16px; }
   .mh-socials { gap: 20px; font-size: 21px; }
   .mh-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
-  .mh-footer-col h4 { font-size: 17px; margin-bottom: 10px; }
-  .mh-footer-col a { font-size: 14px; }
+  .mh-footer-col h4 { font-size: 16px; margin-bottom: 10px; }
+  .mh-footer-col a { font-size: 13.5px; }
   .mh-footer-contact { padding-left: 0; }
-  .mh-footer-contact li { gap: 14px; font-size: 15px; word-break: break-all; }
-  .mh-footer-news h4 { font-size: 17px; }
-  .mh-footer-news input { font-size: 15px; }
-  .mh-footer-news button { padding: 0 16px; font-size: 15px; }
+  .mh-footer-contact li { gap: 14px; font-size: 14px; word-break: break-all; }
+  .mh-footer-news h4 { font-size: 16px; }
+  .mh-footer-news input { font-size: 14px; }
+  .mh-footer-news button { padding: 0 16px; font-size: 14px; }
 }
 
 /* Page links, the same on every list page (see partials/pagination.blade.php) */
