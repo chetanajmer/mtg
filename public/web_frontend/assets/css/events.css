@@ -16,6 +16,13 @@
 .ev-hero-stats strong { display: block; font-size: var(--fs-title); font-weight: 800; line-height: 1; color: #f3d39a; }
 .ev-hero-stats span { display: block; margin-top: 6px; font-size: var(--fs-small); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
 
+/* The same words on the page banner (home.css: .mh-page-banner-text) */
+.mh-page-banner-text .ev-eyebrow { margin-bottom: 8px; padding: 4px 11px; color: #8c5109; background: #fdf6e9; border-color: #e6c48d; }
+.mh-page-banner-text .ev-eyebrow ~ p { max-width: 480px; margin-bottom: 12px; }
+.ev-banner-counts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ev-banner-counts span { padding: 5px 12px; font-size: var(--fs-small); font-weight: 600; color: #4b5057; background: #fff; border: 1px solid #dfe3e8; border-radius: 6px; }
+.ev-banner-counts strong { margin-right: 3px; font-size: var(--fs-text); font-weight: 800; color: #15171a; }
+
 /* Section headings */
 .ev-section { display: flex; flex-direction: column; gap: 8px; }
 .ev-head { display: flex; align-items: center; gap: 18px; padding: 18px 4px 8px; }
