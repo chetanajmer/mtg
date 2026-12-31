@@ -784,22 +784,6 @@ reader.readAsDataURL(this.files[0]);
 
 
 
-document.getElementById("files3").onchange = function () {
-
-var reader = new FileReader();
-
-reader.onload = function (e) {
-
-document.getElementById("imagepreview3").src = e.target.result;
-
-};
-
-reader.readAsDataURL(this.files[0]);
-
-};
-
-
-
 </script>
 
 
