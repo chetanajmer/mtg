@@ -20,15 +20,29 @@
     ['Debossing', 'bi-layers', 'Genuine leather, PU leather notebooks, folios, wallets, rigid gift boxes', 'Blind (no ink) or Metallic Foil (Gold/Silver)', 'Deep, tactile recessed impression pressed into the surface'],
     ['Pad Printing', 'bi-vector-pen', 'Pens, USB drives, mugs, stress balls, curved tech & odd-shaped items', '1 to 4 solid Pantone-matched spot colors', 'Smooth, clean ink transfer that conforms to curved surfaces'],
   ];
+
+  // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are in the black box
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
+  $hero = [
+    'icon' => 'bi-brush',
+    'eyebrow' => 'Branding Methods',
+    'title' => 'Custom Corporate Branding Methods',
+    'intro' => 'Precision logo application engineered for every surface—from stainless steel drinkware and executive PU leather to apparel and bespoke gift boxes.',
+  ];
 @endphp
+@if($pageBanner)
+@section('banner_text')
+  @include('web_frontend.info._hero-text', $hero)
+@endsection
+@endif
 
 @section('content')
 <main class="ip-page">
+  @if(!$pageBanner)
   <section class="ip-hero">
-    <span class="ip-eyebrow"><i class="bi bi-brush" aria-hidden="true"></i> Branding Methods</span>
-    <h1>Custom Corporate Branding Methods</h1>
-    <p>Precision logo application engineered for every surface—from stainless steel drinkware and executive PU leather to apparel and bespoke gift boxes.</p>
+    @include('web_frontend.info._hero-text', $hero)
   </section>
+  @endif
 
   <section class="ip-section">
     <p class="ip-lead">The right branding technique turns a standard corporate giveaway into a lasting brand asset. At More Than Giftz, we match your logo’s color complexity, order quantity, and product material to the ideal production method—ensuring sharp detail, color accuracy, and long-term durability across every piece.</p>
