@@ -9,6 +9,20 @@
 <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/about-page.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/about-page.css')) }}">
 @endsection
 
+@php
+  // With a banner (admin: Banners > Page Banners) the title, text and buttons are on it; without one they are the first section
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
+@endphp
+@if($pageBanner)
+@section('banner_text')
+        @if($content['hero_eyebrow'])<span class="ab-eyebrow">{{ $content['hero_eyebrow'] }}</span>@endif
+        <h1>{{ $content['hero_title'] }}</h1>
+        <p>{{ $content['hero_text'] }}</p>
+        <a href="{{ url('/') }}#categories" class="ab-btn ab-btn-dark">Browse products <i class="bi bi-arrow-right"></i></a>
+        <a href="{{ route('custom-order.create') }}" class="ab-btn ab-btn-light">Request a quote</a>
+@endsection
+@endif
+
 @section('content')
 @php
   $company = config('company');
@@ -18,6 +32,7 @@
   $cardIcons = ['bi-gift', 'bi-brush', 'bi-tags', 'bi-people'];
 @endphp
 
+@if(!$pageBanner)
 <section class="ab-hero">
   <div class="container">
     <div class="{{ $heroImage ? 'ab-hero-grid' : '' }}">
@@ -34,6 +49,7 @@
     </div>
   </div>
 </section>
+@endif
 
 <section class="ab-section">
   <div class="container">
