@@ -17,6 +17,13 @@
 .mh-page-banner-text .bulk .ico{flex:none;width:32px;height:32px;fill:none;stroke:#15171a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .mh-page-banner-text .bulk h3{margin:0 0 3px;font-size:var(--fs-text);font-weight:800;color:#15171a}
 .mh-page-banner-text .bulk p{margin:0;line-height:1.35}
+@media(min-width:1200px){
+ .mh-page-banner-text .eyebrow{margin-bottom:4px}
+ .mh-page-banner-text .eyebrow ~ p{margin-bottom:7px;line-height:1.3}
+ .mh-page-banner-text .bulk{padding:5px 16px}
+ .mh-page-banner-text .bulk h3{margin-bottom:0}
+ .mh-page-banner-text .bulk p{line-height:1.25}
+}
 </style>
 @endsection
 
