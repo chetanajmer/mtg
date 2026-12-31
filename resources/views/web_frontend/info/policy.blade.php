@@ -9,16 +9,25 @@
 <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/info-pages.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/info-pages.css')) }}">
 @endsection
 
+@php
+  // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are in the black box
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
+  $hero = \Illuminate\Support\Arr::only($page, ['icon', 'eyebrow', 'title', 'intro', 'effective']);
+@endphp
+
+@if($pageBanner)
+@section('banner_text')
+  @include('web_frontend.info._hero-text', $hero)
+@endsection
+@endif
+
 @section('content')
 <main class="ip-page">
+  @if(!$pageBanner)
   <section class="ip-hero">
-    <span class="ip-eyebrow"><i class="bi {{ $page['icon'] }}" aria-hidden="true"></i> {{ $page['eyebrow'] }}</span>
-    <h1>{{ $page['title'] }}</h1>
-    <p>{{ $page['intro'] }}</p>
-    @if(!empty($page['effective']))
-      <div class="ip-meta">Effective Date: {{ $page['effective'] }} &nbsp;·&nbsp; Website: morethangiftz.com</div>
-    @endif
+    @include('web_frontend.info._hero-text', $hero)
   </section>
+  @endif
 
   <section class="ip-section">
     <div class="ip-policy-layout">

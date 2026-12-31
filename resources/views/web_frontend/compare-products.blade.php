@@ -2,6 +2,29 @@
 
 @section('title', 'Compare Corporate Gifts')
 
+@php
+  // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are on the page's own picture
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
+@endphp
+
+@if($pageBanner)
+@section('styles')
+<style>
+/* The title, text and savings box on the page banner (home.css: .mh-page-banner-text) */
+.mh-page-banner-text .eyebrow{margin-bottom:8px;font-size:var(--fs-small);font-weight:800;letter-spacing:3px;color:#15171a}
+.mh-page-banner-text .eyebrow ~ p{max-width:500px;margin-bottom:12px}
+.mh-page-banner-text .bulk{display:flex;align-items:center;gap:16px;box-sizing:border-box;width:466px;max-width:100%;padding:9px 16px;background:rgba(255,255,255,.88);border:1px solid #e7dfd5;border-radius:6px}
+.mh-page-banner-text .bulk .ico{flex:none;width:32px;height:32px;fill:none;stroke:#15171a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mh-page-banner-text .bulk h3{margin:0 0 3px;font-size:var(--fs-text);font-weight:800;color:#15171a}
+.mh-page-banner-text .bulk p{margin:0;line-height:1.35}
+</style>
+@endsection
+
+@section('banner_text')
+  @include('web_frontend.partials.compare-hero-text')
+@endsection
+@endif
+
 @section('content')
 <style>
 /* Compare Gifts, in the site's look (same type, colours and buttons as the Budget Planner and home page).
@@ -218,18 +241,14 @@
 
 <div class="compare-body">
 <main class="wrap">
+  @if(!$pageBanner)
   <section class="hero">
     <img class="compare-hero-art" src="{{ asset('web_frontend/assets/images/compare-hero-v4.webp') }}" width="2000" height="688" alt="">
     <div class="hero-text">
-      <div class="eyebrow">COMPARE. PLAN. SAVE MORE.</div>
-      <h1>Compare Corporate Gifts</h1>
-      <p>Compare features, pricing and bulk savings across multiple products to find the best fit for your team.</p>
-      <div class="bulk">
-        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9"/><rect x="9.5" y="7" width="5" height="14"/><rect x="16" y="3" width="5" height="18"/></svg>
-        <div><h3>Bulk Save Comparison</h3><p>See real cost-per-unit at different quantities and choose the best value for your budget.</p></div>
-      </div>
+      @include('web_frontend.partials.compare-hero-text')
     </div>
   </section>
+  @endif
 
   <div class="scroll">
   <section class="cmp">

@@ -13,6 +13,10 @@
 .ip-hero h1 { max-width: 820px; margin: 16px 0 12px; font-size: var(--fs-title); font-weight: 800; line-height: 1.12; color: #fff; }
 .ip-hero p { max-width: 760px; margin: 0; font-size: var(--fs-text); line-height: 1.7; color: rgba(255, 255, 255, .8); }
 .ip-hero .ip-meta { margin-top: 16px; font-size: var(--fs-text); color: rgba(255, 255, 255, .6); }
+/* The same words on the page banner (home.css: .mh-page-banner-text) */
+.mh-page-banner-text .ip-eyebrow { margin-bottom: 8px; padding: 4px 11px; color: #8c5109; background: #fdf6e9; border-color: #e6c48d; }
+.mh-page-banner-text .ip-eyebrow ~ p { max-width: 480px; margin-bottom: 10px; }
+.mh-page-banner-text .ip-meta { font-size: var(--fs-small); color: #5d636b; }
 
 /* Sections */
 .ip-section { padding: 36px 5%; background: #fff; }
