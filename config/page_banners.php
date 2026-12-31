@@ -18,6 +18,7 @@ return [
         'planner' => ['label' => 'Budget Planner', 'paths' => ['corporate-gifting-budget-planner']],
         'membership' => ['label' => 'Annual Contract', 'paths' => ['annual-corporate-membership']],
         'about' => ['label' => 'About Us', 'paths' => ['aboutus']],
+        'sustainability' => ['label' => 'Sustainability', 'paths' => ['sustainability']],
         'contact' => ['label' => 'Contact Us', 'paths' => ['contactus']],
         'events' => ['label' => 'Exhibition Events', 'paths' => ['events']],
         'branding-methods' => ['label' => 'Branding Methods', 'paths' => ['branding-methods']],

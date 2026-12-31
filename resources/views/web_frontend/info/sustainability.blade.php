@@ -14,18 +14,24 @@
     $words = \App\Http\Controllers\Frontend\StoreCategoryController::MATERIALS[$label] ?? [];
     return $words[0] ?? $label;
   };
+  // With a banner (admin: Banners > Page Banners) the title, text and button are on it; without one they are the first section
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
 @endphp
+@if($pageBanner)
+@section('banner_text')
+  @include('web_frontend.info._sustainability-hero-text')
+@endsection
+@endif
 
 @section('content')
 {{-- Same design as About Us (about-page.css) --}}
+@if(!$pageBanner)
 <section class="ab-hero">
   <div class="container">
-    <span class="ab-eyebrow">Sustainability</span>
-    <h1>Shaping the future of corporate gifting</h1>
-    <p>A gift says something about the company that gives it. We help you choose gifts made from lower-impact materials, built to be used for years, so your brand shows care for people and the planet.</p>
-    <a href="#ipMaterials" class="ab-btn ab-btn-dark">Explore eco materials <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    @include('web_frontend.info._sustainability-hero-text')
   </div>
 </section>
+@endif
 
 <section class="ab-section">
   <div class="container">
