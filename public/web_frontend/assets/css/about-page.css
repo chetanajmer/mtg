@@ -71,7 +71,9 @@
 @media (min-width: 1200px) {
   .mh-page-banner.has-text { display: flex; align-items: center; min-height: 19.8vw; }
   .mh-page-banner.has-text img { position: absolute; inset: 0; height: 100%; max-height: none; object-position: right center; }
-  /* White behind the text, fading out before the picture's right half */
-  .mh-page-banner.has-text::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #fff 0, rgba(255, 255, 255, .86) 34%, rgba(255, 255, 255, 0) 54%); pointer-events: none; }
   .mh-page-banner-text { position: relative; z-index: 2; box-sizing: border-box; width: 50%; max-width: 680px; padding: 24px 0 16px 4%; }
+}
+/* Narrow desktops: the text reaches the picture's shelves, so those (not the outline logo on the left) are faded behind it */
+@media (min-width: 1200px) and (max-width: 1340px) {
+  .mh-page-banner.has-text::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, .85) 42%, rgba(255, 255, 255, .85) 48%, rgba(255, 255, 255, 0) 56%); pointer-events: none; }
 }
