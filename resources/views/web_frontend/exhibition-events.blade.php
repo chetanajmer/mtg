@@ -22,12 +22,33 @@
   };
   $featured = $current->first();
   $others = $current->slice(1);
+  $counts = [
+    'On now' => $current->where(fn ($e) => $e->status() === 'live')->count(),
+    'Upcoming' => $current->where(fn ($e) => $e->status() === 'upcoming')->count(),
+    'Past events' => $past->count(),
+  ];
+  // With a banner (admin: Banners > Page Banners) the title, text and counts are on it; without one they are in the black box
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
 @endphp
+
+@if($pageBanner)
+@section('banner_text')
+  <span class="ev-eyebrow"><i class="bi bi-calendar-event" aria-hidden="true"></i> Meet us in person</span>
+  <h1>Exhibition Events</h1>
+  <p>See our latest corporate gifts up close, try the branding options and talk to our team at the exhibitions and trade shows we take part in.</p>
+  <div class="ev-banner-counts">
+    @foreach($counts as $label => $count)
+      <span><strong>{{ $count }}</strong> {{ $label }}</span>
+    @endforeach
+  </div>
+@endsection
+@endif
 
 @section('content')
 <main class="ev-page">
 
   {{-- Hero --}}
+  @if(!$pageBanner)
   <section class="ev-hero">
     <div class="ev-hero-text">
       <span class="ev-eyebrow"><i class="bi bi-calendar-event" aria-hidden="true"></i> Meet us in person</span>
@@ -35,11 +56,12 @@
       <p>See our latest corporate gifts up close, try the branding options and talk to our team at the exhibitions and trade shows we take part in.</p>
     </div>
     <div class="ev-hero-stats">
-      <div><strong>{{ $current->where(fn ($e) => $e->status() === 'live')->count() }}</strong><span>On now</span></div>
-      <div><strong>{{ $current->where(fn ($e) => $e->status() === 'upcoming')->count() }}</strong><span>Upcoming</span></div>
-      <div><strong>{{ $past->count() }}</strong><span>Past events</span></div>
+      @foreach($counts as $label => $count)
+        <div><strong>{{ $count }}</strong><span>{{ $label }}</span></div>
+      @endforeach
     </div>
   </section>
+  @endif
 
   {{-- On now and upcoming --}}
   <section class="ev-section" aria-labelledby="evUpcoming">

@@ -12,6 +12,25 @@
 .mh-page-banner a, .mh-page-banner picture, .mh-page-banner img { display: block; }
 /* The whole picture shows, in its own shape; only one taller than 1920 x 380 is trimmed, so the strip stays a strip */
 .mh-page-banner img { width: 100%; height: auto; max-height: 19.8vw; object-fit: cover; }
+/* The title, text and buttons on the page banner. Phones and tablets: the picture on top, the text right under it in the same box */
+.mh-page-banner.has-text { background: #fff; }
+.mh-page-banner-text { padding: 22px max(16px, 2%) 16px; }
+.mh-page-banner-text h1 { margin: 0 0 10px; font-family: var(--font-head); font-size: var(--fs-title); font-weight: 700; line-height: 1.15; color: var(--black); }
+.mh-page-banner-text p { max-width: 570px; margin: 0 0 16px; font-size: var(--fs-text); line-height: 1.55; color: #4b5057; }
+@media (max-width: 767px) {
+  .mh-page-banner.has-text.no-mobile { display: block; }
+  .mh-page-banner.has-text.no-mobile picture { display: none; }
+}
+/* Every banner with text has the same height (that of a 1920 x 380 picture). A lower picture fills it and is trimmed at the
+   sides, mostly on the right, so the outline logo on its left stays */
+@media (min-width: 768px) {
+  .mh-page-banner.has-text img { aspect-ratio: 1920 / 380; object-position: 20% center; }
+}
+@media (min-width: 1200px) {
+  .mh-page-banner.has-text { display: flex; align-items: center; min-height: 19.8vw; }
+  .mh-page-banner.has-text img { position: absolute; inset: 0; height: 100%; max-height: none; }
+  .mh-page-banner-text { position: relative; z-index: 2; box-sizing: border-box; width: 50%; max-width: 680px; padding: 14px 0 14px 4%; }
+}
 
 /* The customer sidebar is taken out of the page flow, so short pages must still leave room for it above the footer */
 @media (min-width: 1051px) {

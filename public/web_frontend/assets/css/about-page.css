@@ -57,22 +57,8 @@
 .ab-link:hover { color: var(--black); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
 .ab-link i { flex: 0 0 auto; display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 10px; background: #faf7f1; color: #8c5109; font-size: 18px; }
 
-/* The title, text and buttons on the page banner. Phones and tablets: the picture on top, the text right under it in the same box */
-.mh-page-banner.has-text { background: #fff; }
-.mh-page-banner-text { padding: 22px max(16px, 2%) 16px; }
 .mh-page-banner-text .ab-eyebrow { margin-bottom: 8px; }
-.mh-page-banner-text h1 { margin: 0 0 10px; font-family: var(--font-head); font-size: var(--fs-title); font-weight: 700; line-height: 1.15; color: var(--black); }
-.mh-page-banner-text p { max-width: 570px; margin: 0 0 16px; font-size: var(--fs-text); line-height: 1.55; color: #4b5057; }
 .mh-page-banner-text a.ab-btn { display: inline-flex; font-size: var(--fs-text); }
-@media (max-width: 767px) {
-  .mh-page-banner.has-text.no-mobile { display: block; }
-  .mh-page-banner.has-text.no-mobile picture { display: none; }
-}
-@media (min-width: 1200px) {
-  .mh-page-banner.has-text { display: flex; align-items: center; min-height: 19.8vw; }
-  .mh-page-banner.has-text img { position: absolute; inset: 0; height: 100%; max-height: none; object-position: right center; }
-  .mh-page-banner-text { position: relative; z-index: 2; box-sizing: border-box; width: 50%; max-width: 680px; padding: 24px 0 16px 4%; }
-}
 /* Narrow desktops: the text reaches the picture's shelves, so those (not the outline logo on the left) are faded behind it */
 @media (min-width: 1200px) and (max-width: 1340px) {
   .mh-page-banner.has-text::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, .85) 42%, rgba(255, 255, 255, .85) 48%, rgba(255, 255, 255, 0) 56%); pointer-events: none; }
