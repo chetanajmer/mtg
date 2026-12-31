@@ -59,6 +59,14 @@
 
 .mh-page-banner-text .ab-eyebrow { margin-bottom: 8px; }
 .mh-page-banner-text a.ab-btn { display: inline-flex; font-size: var(--fs-text); }
+/* Computers: compact, so the text fits the strip */
+@media (min-width: 1200px) {
+  .mh-page-banner-text .ab-eyebrow { margin-bottom: 4px; }
+  .mh-page-banner-text a.ab-btn { margin-bottom: 0; padding: 7px 18px; }
+}
+@media (min-width: 1200px) and (max-width: 1340px) {
+  .mh-page-banner .mh-page-banner-text h1 { font-size: 24px; } /* the title stays on one line */
+}
 /* Narrow desktops: the text reaches the picture's shelves, so those (not the outline logo on the left) are faded behind it */
 @media (min-width: 1200px) and (max-width: 1340px) {
   .mh-page-banner.has-text::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, .85) 42%, rgba(255, 255, 255, .85) 48%, rgba(255, 255, 255, 0) 56%); pointer-events: none; }

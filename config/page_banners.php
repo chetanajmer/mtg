@@ -34,8 +34,8 @@ return [
         'account-settings' => ['label' => 'Portal: Account Settings', 'paths' => ['corporate-account-settings']],
     ],
 
-    // Shown to the admin: the strip is this shape on a desktop screen (1498 x 195 in the client's design)
-    'recommended_size' => '1920 x 250 px',
+    // Shown to the admin: every page's strip has this shape on a desktop screen (home.css: .mh-page-banner)
+    'recommended_size' => '1920 x 300 px',
     'recommended_mobile_size' => '900 x 300 px', // optional picture for phones (3:1); a taller one is trimmed top and bottom
     // Pages whose banners must be exactly this size (width, height in px), checked in the admin form and on the server
     'exact_sizes' => [
