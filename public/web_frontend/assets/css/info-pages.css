@@ -1,20 +1,20 @@
 /* Information pages: Branding Methods, FAQs, Privacy Policy, Brands, Sustainability, Location (InfoPageController).
    White boxes on the boxed layout's grey, square corners, brand ink and gold. */
-.ip-page { --ink: #15171a; --gold: #c78113; --gold-dark: #9a6b16; --cream: #fbf5ea; --muted: #687180; --line: #e2e5e8;
+.ip-page { --ink: #15171a; --gold: #6f7378; --gold-dark: #6f7378; --cream: #f5f6f7; --muted: #687180; --line: #e2e5e8;
   display: flex; flex-direction: column; gap: 8px; color: var(--ink); }
 .ip-page h1, .ip-page h2, .ip-page h3 { color: var(--ink); }
 
 /* Hero */
 .ip-hero { position: relative; padding: 54px 5% 50px; overflow: hidden; color: #fff;
-  background: radial-gradient(circle at 85% 20%, rgba(199, 129, 19, .35), transparent 45%), linear-gradient(120deg, #15171a 0%, #23262b 60%, #3a2c13 100%); }
-.ip-hero::after { content: ""; position: absolute; right: -60px; bottom: -80px; width: 260px; height: 260px; border: 38px solid rgba(199, 129, 19, .18); border-radius: 50%; pointer-events: none; }
+  background: radial-gradient(circle at 85% 20%, rgba(111, 115, 120, .35), transparent 45%), linear-gradient(120deg, #15171a 0%, #23262b 60%, #2c2e30 100%); }
+.ip-hero::after { content: ""; position: absolute; right: -60px; bottom: -80px; width: 260px; height: 260px; border: 38px solid rgba(111, 115, 120, .18); border-radius: 50%; pointer-events: none; }
 .ip-hero > * { position: relative; z-index: 1; }
-.ip-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: var(--fs-small); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #f3d39a; background: rgba(199, 129, 19, .16); border: 1px solid rgba(199, 129, 19, .4); }
+.ip-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: var(--fs-small); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #d5d7d9; background: rgba(111, 115, 120, .16); border: 1px solid rgba(111, 115, 120, .4); }
 .ip-hero h1 { max-width: 820px; margin: 16px 0 12px; font-size: var(--fs-title); font-weight: 800; line-height: 1.12; color: #fff; }
 .ip-hero p { max-width: 760px; margin: 0; font-size: var(--fs-text); line-height: 1.7; color: rgba(255, 255, 255, .8); }
 .ip-hero .ip-meta { margin-top: 16px; font-size: var(--fs-text); color: rgba(255, 255, 255, .6); }
 /* The same words on the page banner (home.css: .mh-page-banner-text) */
-.mh-page-banner-text .ip-eyebrow { margin-bottom: 8px; padding: 4px 11px; color: #8c5109; background: #fdf6e9; border-color: #e6c48d; }
+.mh-page-banner-text .ip-eyebrow { margin-bottom: 8px; padding: 4px 11px; color: #5d5f61; background: #f6f7f8; border-color: #c7c9cb; }
 .mh-page-banner-text .ip-eyebrow ~ p { max-width: 480px; margin-bottom: 10px; }
 .mh-page-banner-text .ip-meta { font-size: var(--fs-small); color: #5d636b; }
 
@@ -132,7 +132,7 @@
 .ip-steps li strong { display: block; margin-bottom: 4px; font-size: var(--fs-text); color: var(--ink); }
 
 /* CTA */
-.ip-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 34px 5%; color: #fff; background: linear-gradient(120deg, #15171a, #2b2416); }
+.ip-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 34px 5%; color: #fff; background: linear-gradient(120deg, #15171a, #232527); }
 .ip-cta h2 { margin: 0 0 6px; font-size: var(--fs-title); font-weight: 800; color: #fff; }
 .ip-cta p { margin: 0; color: rgba(255, 255, 255, .75); }
 .ip-cta .ip-actions { margin: 0; }

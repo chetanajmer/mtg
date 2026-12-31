@@ -6,8 +6,8 @@
   --op-line: #e3e7ec;
   --op-bg: #f5f6f8;
   --op-dark: #15171a;
-  --op-gold: #c78113;
-  --op-gold-soft: #fff7e9;
+  --op-gold: #6f7378;
+  --op-gold-soft: #f7f8f9;
   --op-done: #17752c;
   --op-done-soft: #e4f4e8;
   --op-blue: #2563c9;
@@ -156,7 +156,7 @@ body.mtg-boxed .dashboard-wrapper.op-portal .sidebar { gap: 0; background: #fff;
 /* Timeline */
 .op-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .op-feed li { border: 1px solid var(--op-line); border-radius: 12px; padding: 14px 16px; }
-.op-feed li.mine { background: var(--op-gold-soft); border-color: #f1dfbf; }
+.op-feed li.mine { background: var(--op-gold-soft); border-color: #dfe1e3; }
 .op-feed-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
 .op-feed-top strong { font-size: var(--fs-text); }
 .op-feed time { font-size: var(--fs-small); color: var(--op-muted); }
@@ -188,7 +188,7 @@ body.mtg-boxed .dashboard-wrapper.op-portal .sidebar { gap: 0; background: #fff;
 .ot-intro p { margin: 0; color: #c8cdd4; line-height: 1.6; }
 .ot-intro ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
 .ot-intro li { display: flex; gap: 12px; align-items: flex-start; color: #e6e8eb; font-size: var(--fs-text); line-height: 1.5; }
-.ot-intro li i { color: var(--op-gold); font-size: 18px; }
+.ot-intro li i { color: #b9bcc1; font-size: 18px; }
 .ot-form { padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; }
 .ot-form h2 { font-size: var(--fs-sub); font-weight: 700; margin: 0 0 6px; }
 .ot-form > p { color: var(--op-muted); margin: 0 0 22px; font-size: var(--fs-text); }

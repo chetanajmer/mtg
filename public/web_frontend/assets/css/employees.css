@@ -14,13 +14,14 @@
 .em-panel { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px; margin-bottom: 12px; }
 .em-panel h2 { font-size: var(--fs-sub); margin: 0 0 10px; color: #15171a; display: flex; align-items: center; gap: 8px; }
 .em-hint { color: #6b7280; font-size: var(--fs-text); margin: 6px 0 0; }
-.em-hint a { color: #8c5109; }
+.em-hint a { color: #5d5f61; }
+.em-hint a:hover { color: #15171a; }
 
 .em-upcoming ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
-.em-upcoming li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #f0e6d6; background: #fffcf7; border-radius: 8px; }
+.em-upcoming li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e6e7e8; background: #fbfcfd; border-radius: 8px; }
 .em-upcoming strong, .em-upcoming small { display: block; }
 .em-upcoming small { color: #6b7280; font-size: var(--fs-small); }
-.em-when { flex: 0 0 auto; min-width: 54px; text-align: center; font-weight: 700; color: #8c5109; font-size: var(--fs-text); }
+.em-when { flex: 0 0 auto; min-width: 54px; text-align: center; font-weight: 700; color: #5d5f61; font-size: var(--fs-text); }
 
 .em-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .em-search { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 260px; flex-wrap: wrap; margin: 0; }
@@ -75,7 +76,7 @@
 .em-empty > i { display: block; font-size: 48px; color: #d1d5db; } /* only the big icon, not the one inside the button */
 .em-empty .em-btn { margin-top: 4px; }
 .em-empty h2 { justify-content: center; margin-top: 8px; }
-.em-empty a { color: #8c5109; }
+.em-empty a { color: #5d5f61; }
 
 .em-modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
 .em-modal-box { background: #fff; border-radius: 8px; width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; margin: 0; }

@@ -10,7 +10,7 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 .gallery-action { min-width: 38px; height: 38px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 19px; background: #fff; color: #17191d; font-size: var(--fs-text); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); cursor: pointer; transition: color .15s; }
 .gallery-action span { font-size: var(--fs-text); font-weight: 700; }
 .gallery-action:hover, .like-button.liked { color: #c62839; }
-.gallery-action:focus-visible { outline: 2px solid #9a6b16; outline-offset: 2px; }
+.gallery-action:focus-visible { outline: 2px solid #6f7378; outline-offset: 2px; }
 .gallery-action:disabled { opacity: .7; }
 
 /* The whole picture shows, square, on white (product photos come on white; cover cut them off) */
@@ -20,7 +20,7 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 /* The main picture is a button that opens the pop-up */
 .gallery-zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .gallery-zoom > img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 24px; }
-.gallery-zoom:focus-visible { outline: 2px solid #9a6b16; outline-offset: -3px; }
+.gallery-zoom:focus-visible { outline: 2px solid #6f7378; outline-offset: -3px; }
 
 /* Two rows of thumbnails, three across; over six scroll sideways (the arrows also step through them), no scrollbar */
 .product-gallery .thumbnail-row { display: grid; grid-template-columns: repeat(var(--thumb-columns, 3), calc((100% - 16px) / 3)); gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
@@ -33,10 +33,10 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 .video-button i { font-size: 17px; }
 
 /* Request a Sample: a link that switches on, then Add to Quote across the box */
-.sample-link { margin-top: 16px; padding: 0; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: #9a6b16; font-size: var(--fs-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sample-link { margin-top: 16px; padding: 0; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: #6f7378; font-size: var(--fs-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .sample-link i { font-size: 16px; }
 .sample-link.selected { color: #176b2b; }
-.sample-link:focus-visible { outline: 2px solid #9a6b16; outline-offset: 3px; }
+.sample-link:focus-visible { outline: 2px solid #6f7378; outline-offset: 3px; }
 .quote-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .quote-button-full { flex: 0 1 260px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: var(--fs-text); }
 .quote-whatsapp { flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #25d366; color: #fff; font-size: var(--fs-sub); text-decoration: none; }
@@ -65,12 +65,12 @@ body.mtg-boxed .mtg-page > .container-fluid:has(> .details-card) { padding-left:
 .pd-crumb-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
 .pd-crumb-bar .breadcrumb-row { flex: 1 1 auto; min-width: 0; }
 .shop-tools { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 6px 0; list-style: none; }
-.shop-tools li { display: flex; align-items: center; padding: 0 12px; border-right: 1px solid #dcd6cc; }
+.shop-tools li { display: flex; align-items: center; padding: 0 12px; border-right: 1px solid #d5d7d9; }
 .shop-tools li:first-child { padding-left: 0; }
 .shop-tools li:last-child { padding-right: 0; border-right: 0; }
 .shop-tools form { margin: 0; }
 .shop-tools a, .shop-tools label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-text); font-weight: 700; color: #15171a; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.shop-tools i { font-size: 16px; line-height: 1; color: #9a6b16; }
+.shop-tools i { font-size: 16px; line-height: 1; color: #6f7378; }
 .shop-tools a:hover, .shop-tools label:hover, .shop-tools a:focus-visible, .shop-tools label:focus-within { color: #15171a; }
 .shop-tools label.is-busy { opacity: .6; pointer-events: none; }
 .shop-tools-error { flex: 1 0 100%; margin: 0 0 10px; font-size: var(--fs-text); font-weight: 700; color: #b42318; text-align: right; }
@@ -113,9 +113,9 @@ body.mtg-boxed .pd-related .mh-arrivals-head { margin: 0 56px 16px; }
 /* Product video: a gold "Watch Video" badge on the main picture, and a pop-up player */
 .pd-video-badge { position: absolute; left: 14px; bottom: 14px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; font-size: var(--fs-text); font-weight: 600; color: #fff; background: #15171a; border: 0; border-radius: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); cursor: pointer; transition: transform .15s, background .15s; }
 .pd-video-badge:hover, .pd-video-badge:focus-visible { background: #2a2d31; transform: translateY(-1px); }
-.pd-video-badge-icon { position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: 18px; color: #fff; background: #c78113; border-radius: 50%; }
+.pd-video-badge-icon { position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: 18px; color: #fff; background: #6f7378; border-radius: 50%; }
 /* A ring pulses out of the play button so the eye finds it */
-.pd-video-badge-icon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #c78113; animation: pdVideoPulse 1.8s ease-out infinite; }
+.pd-video-badge-icon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #6f7378; animation: pdVideoPulse 1.8s ease-out infinite; }
 @keyframes pdVideoPulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
 
 
@@ -123,7 +123,7 @@ body.mtg-boxed .pd-related .mh-arrivals-head { margin: 0 56px 16px; }
 .pd-video-dialog::backdrop { background: rgba(10, 10, 12, .78); }
 .pd-video-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; font-size: var(--fs-text); }
 .pd-video-head strong { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.pd-video-head i { color: #c78113; }
+.pd-video-head i { color: #6f7378; }
 .pd-video-close { flex: none; width: 36px; height: 36px; font-size: 16px; color: #fff; background: rgba(255, 255, 255, .1); border: 0; border-radius: 50%; cursor: pointer; }
 .pd-video-close:hover { background: rgba(255, 255, 255, .22); }
 .pd-video-frame { aspect-ratio: 16 / 9; max-height: calc(92vh - 56px); background: #000; }

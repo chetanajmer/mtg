@@ -102,8 +102,8 @@
 }
 
 .collection-preview .no-img {
-  background: #faf7f1;
-  color: #8c5109;
+  background: #f6f7f8;
+  color: #5d5f61;
   font-size: var(--fs-sub);
 }
 
@@ -115,7 +115,7 @@
 
 .collection-preview .no-img small {
   font-size: var(--fs-small);
-  color: #8a6a3b;
+  color: #6d6f71;
 }
 
 .collection-body {
@@ -335,7 +335,7 @@
 }
 
 .empty-state p a {
-  color: #8c5109;
+  color: #5d5f61;
 }
 
 .pagination {

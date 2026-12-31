@@ -66,7 +66,7 @@ a {
 a:hover, a:focus {
   outline: none;
   text-decoration: none;
-  color:#fed700;
+  color:#15171a;
 }
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
@@ -647,10 +647,10 @@ input[type="radio"]{
   color: #b6b6b6;
 }
 .pagination li a:hover,.pagination li span:hover,.pagination li.active span,.pagination li.active a{
-  color: #fed700;
+  color: #15171a;
 }
 .pagination li a i:hover{
-   color: #fed700;
+   color: #15171a;
 }
 .pagination li:first-of-type span,.pagination li:first-of-type a,.pagination li:last-of-type a,.pagination li:last-of-type span{
   font-size: 0;
@@ -676,7 +676,7 @@ input[type="radio"]{
   font-family: FontAwesome;
 }
 .pagination li:last-of-type:hover:after,.pagination li:first-of-type:hover:after{
- color: #fed700;
+ color: #15171a;
 }
 .sub_heading{
   display: block;
@@ -716,12 +716,12 @@ input[type="radio"]{
 }
 .category_heading {
     display: block;
-    background-color: #ffd200;
+    background-color: #6f7378;
     border-radius: 5px;
     margin: 10px 0;
     padding: 10px 40px 10px 10px;
     text-decoration: none;
-    color: #000;
+    color: #fff;
     font-size: 14px;
     font-weight: 600;
     -webkit-transition: all 0.2s linear;
@@ -861,8 +861,8 @@ input[type="radio"]{
   background-color:transparent;
 }
 .checkbox_list input:checked ~ .checkmark {
-  background-color: #fed700;
-  border-color: #fed700;
+  background-color: #6f7378;
+  border-color: #6f7378;
 }
 .checkmark:after {
   content: "";
@@ -893,7 +893,7 @@ input[type="radio"]{
   margin-right: 10px;
 }
 .toolbar_icon a.active{
-  color: #fed700; 
+  color: #6f7378; 
 }
 .toolbar_sort{
   display: flex;
@@ -1056,9 +1056,9 @@ input[type="radio"]{
 
 
 .cart_btn{
-  color: #000;
+  color: #fff;
   padding: 0 20px;
-  background-color: #fed700;
+  background-color: #6f7378;
   font-size: 14px;
   text-transform: uppercase;
   cursor: pointer;
@@ -1072,9 +1072,9 @@ input[type="radio"]{
   border-radius: 7px;
 }
 .cart_btn:hover,.cart_btn:focus{
-  color: #fed700;
-  border-color: #fed700;
-  background-color: #fff;
+  color: #fff;
+  border-color: #15171a;
+  background-color: #15171a;
 }
 .number{
   display: flex;
@@ -1099,7 +1099,7 @@ input[type="radio"]{
   color: #b5b5b5;
 }
 .number span:hover{
-  color: #fed700;
+  color: #15171a;
 }
 .number_row{
   justify-content: flex-start;
@@ -1257,7 +1257,7 @@ body.open-it, body.callopen-it {
     display: block;
 }
 .product_searchlist li:hover .product_info span,.product_searchlist li:hover strong{
-  color: #fed700;
+  color: #15171a;
 }
 .suggestion_name{
   text-align: left;

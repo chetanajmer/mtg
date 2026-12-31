@@ -147,7 +147,7 @@
 .rp-bar span {
   display: block;
   height: 100%;
-  background: #c9a46a;
+  background: #6f7378;
   border-radius: 6px;
 }
 
@@ -239,7 +239,7 @@
 
 .rp-download-grid a > i:first-child {
   font-size: 22px;
-  color: #8c5109;
+  color: #5d5f61;
 }
 
 .rp-download-grid a > span {
@@ -284,7 +284,7 @@
 }
 
 .rp-table a {
-  color: #8c5109;
+  color: #5d5f61;
   font-weight: 600;
 }
 
@@ -313,7 +313,7 @@
 }
 
 .rp-empty a {
-  color: #8c5109;
+  color: #5d5f61;
 }
 
 /* Sidebar help box links */

@@ -8,7 +8,7 @@
   .qc > *:not(.qp) { display: none !important; }
   .qp { display: block !important; padding: 12mm 13mm 10mm; color: #1d1f23; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; }
   .qp * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .qp h2 { margin: 0 0 6px; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; color: #9a6b16; }
+  .qp h2 { margin: 0 0 6px; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; color: #6f7378; }
 
   .qp-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 12px; border-bottom: 2px solid #15171a; }
   .qp-logo { width: 34mm; height: auto; display: block; }

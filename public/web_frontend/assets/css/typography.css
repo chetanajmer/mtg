@@ -18,3 +18,10 @@ button, input, select, textarea { font-family: inherit; }
 .old-page .mtg-page :is(div, p, a, li, span, strong, b, label, td, th, input, select, textarea, button) { font-family: var(--font-text); font-size: var(--fs-text); }
 .old-page .mtg-page :is(h1, h2) { font-size: var(--fs-title); }
 .old-page .mtg-page :is(h3, h4, h5, h6) { font-size: var(--fs-sub); }
+
+/* The website's grey (it was gold until 31 Dec 2026): links, buttons and icons turn black under the mouse */
+@media (hover: hover) {
+  :is(.mtg-page, .auth-body) :is(.auth-submit, .cart_btn, .add_to_cart, .bp-btn-gold):hover { background: #15171a; border-color: #15171a; color: #fff; }
+  :is(.mtg-page, .auth-body) :is(.auth-switch a, .auth-link, .auth-google, .sample-link, .ev-link, .bp-example-try, .ip-faq summary):hover { color: #15171a; }
+  :is(.mtg-page, .auth-body) :is(.auth-google, .sample-link, .ev-link, .bp-example-try, .bp-occasion, .bp-mode, .ip-contact a, .ip-card-link, .shop-tools a, .shop-tools label):hover :is(i, span) { color: #15171a; }
+}

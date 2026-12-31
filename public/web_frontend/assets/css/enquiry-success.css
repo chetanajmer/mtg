@@ -48,7 +48,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 18px;
-  box-shadow: 0 0 0 8px #f3e7d3;
+  box-shadow: 0 0 0 8px #e7e8e9;
 }
 
 .es-eyebrow {
@@ -57,7 +57,7 @@
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #9a6b16;
+  color: #6f7378;
 }
 
 .es-message h1 {
@@ -102,7 +102,7 @@
 
 .es-chip i {
   font-size: 20px;
-  color: #9a6b16;
+  color: #6f7378;
 }
 
 .es-chip small {
@@ -142,7 +142,7 @@
 
 .es-summary-head a {
   font-size: var(--fs-small);
-  color: #9a6b16;
+  color: #6f7378;
   border: 1px solid #15171a;
   border-radius: 6px;
   padding: 4px 8px;
@@ -278,8 +278,8 @@
   height: 52px;
   margin: 0 auto 12px;
   border-radius: 50%;
-  background: #f7efe0;
-  color: #9a6b16;
+  background: #eff0f1;
+  color: #6f7378;
   font-size: 22px;
   display: flex;
   align-items: center;
@@ -319,7 +319,7 @@
 
 .es-help-head i {
   font-size: 24px;
-  color: #9a6b16;
+  color: #6f7378;
 }
 
 .es-help-head strong {

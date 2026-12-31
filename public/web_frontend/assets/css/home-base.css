@@ -4,7 +4,7 @@
  * still loads the full one. If a Bootstrap class (row, btn, d-flex...) is ever used on the home page, put the
  * full file back in partials/head.blade.php.
  */
-:root{--bs-body-font-family:var(--bs-font-sans-serif);--bs-font-sans-serif:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--bs-body-font-size:1rem;--bs-body-font-weight:400;--bs-body-line-height:1.5;--bs-body-color:#212529;--bs-body-bg:#fff;--bs-border-width:1px;--bs-heading-color:inherit;--bs-highlight-color:#212529;--bs-highlight-bg:#fff3cd;--bs-link-color-rgb:13,110,253;--bs-link-hover-color-rgb:10,88,202;--bs-font-monospace:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--bs-code-color:#d63384;--bs-secondary-color:rgba(33, 37, 41, 0.75)}
+:root{--bs-body-font-family:var(--bs-font-sans-serif);--bs-font-sans-serif:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--bs-body-font-size:1rem;--bs-body-font-weight:400;--bs-body-line-height:1.5;--bs-body-color:#212529;--bs-body-bg:#fff;--bs-border-width:1px;--bs-heading-color:inherit;--bs-highlight-color:#212529;--bs-highlight-bg:#f2f3f4;--bs-link-color-rgb:13,110,253;--bs-link-hover-color-rgb:10,88,202;--bs-font-monospace:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--bs-code-color:#d63384;--bs-secondary-color:rgba(33, 37, 41, 0.75)}
 *,::after,::before{box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}
 body{margin:0;font-family:var(--bs-body-font-family);font-size:var(--bs-body-font-size);font-weight:var(--bs-body-font-weight);line-height:var(--bs-body-line-height);color:var(--bs-body-color);text-align:var(--bs-body-text-align);background-color:var(--bs-body-bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -82,7 +82,7 @@ progress{vertical-align:baseline}
 [hidden]{display:none!important}
 
 /* The only rules of style.css the home page uses (its other rules are for other pages) */
-:root { --black: #111214; --text: #16181c; --muted: #667080; --border: #dfe3e8; --light: #f4f5f6; --green: #17752c; --green-light: #e4f4e8; --gold: #c78113; --orange-bg: #fff7e9; }
+:root { --black: #111214; --text: #16181c; --muted: #667080; --border: #dfe3e8; --light: #f4f5f6; --green: #17752c; --green-light: #e4f4e8; --gold: #6f7378; --orange-bg: #f7f8f9; }
 body { margin: 0; color: var(--text); background: #fff; font-family: var(--font-text); font-size: var(--fs-text); }
 a { color: inherit; text-decoration: none; }
 button, input { font-family: inherit; }

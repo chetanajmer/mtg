@@ -1,6 +1,6 @@
 /* About Us and Sustainability: one design */
 .ab-hero { background: var(--light); border-bottom: 1px solid var(--border); padding: 64px 0 56px; }
-.ab-eyebrow { display: inline-block; font-size: var(--fs-text); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8c5109; margin-bottom: 12px; }
+.ab-eyebrow { display: inline-block; font-size: var(--fs-text); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #5d5f61; margin-bottom: 12px; }
 .ab-hero h1 { font-family: var(--font-head); font-size: var(--fs-title); line-height: 1.15; color: var(--black); margin: 0 0 16px; max-width: 760px; }
 .ab-hero p { color: var(--muted); font-size: var(--fs-text); line-height: 1.6; max-width: 680px; margin: 0 0 26px; }
 .ab-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; margin: 0 8px 8px 0; }
@@ -13,7 +13,7 @@
 .ab-section h2 { font-family: var(--font-head); font-size: var(--fs-title); color: var(--black); margin: 0 0 8px; }
 .ab-lead { color: var(--muted); font-size: var(--fs-text); max-width: 680px; margin: 0 0 28px; }
 .ab-card { height: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 22px; background: #fff; }
-.ab-card i { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 10px; background: #faf7f1; color: #8c5109; font-size: 22px; margin-bottom: 14px; }
+.ab-card i { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 10px; background: #f6f7f8; color: #5d5f61; font-size: 22px; margin-bottom: 14px; }
 .ab-card h3 { font-size: var(--fs-text); color: var(--black); margin: 0 0 8px; }
 .ab-card p { color: var(--muted); font-size: var(--fs-text); line-height: 1.55; margin: 0; }
 .ab-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
@@ -55,7 +55,7 @@
 .ab-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
 .ab-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 0; background: #fff; color: var(--black); font-size: var(--fs-text); font-weight: 600; text-decoration: none; transition: box-shadow .2s; }
 .ab-link:hover { color: var(--black); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-.ab-link i { flex: 0 0 auto; display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 10px; background: #faf7f1; color: #8c5109; font-size: 18px; }
+.ab-link i { flex: 0 0 auto; display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 10px; background: #f6f7f8; color: #5d5f61; font-size: 18px; }
 
 .mh-page-banner-text .ab-eyebrow { margin-bottom: 8px; }
 .mh-page-banner-text a.ab-btn { display: inline-flex; font-size: var(--fs-text); }

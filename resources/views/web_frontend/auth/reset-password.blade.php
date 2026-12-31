@@ -48,7 +48,7 @@
         <div class="auth-divider"><span>OR</span></div>
 
         <a href="{{ route('corporate.login') }}" class="auth-google">
-          <i class="bi bi-box-arrow-in-right" style="font-size: 18px; color: #b28c46;"></i>
+          <i class="bi bi-box-arrow-in-right" style="font-size: 18px; color: #6f7378;"></i>
           Back to Login
         </a>
       </form>

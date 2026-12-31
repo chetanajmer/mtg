@@ -19,7 +19,7 @@
   .ta-btn { margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 6px; background: #15171a; color: #fff; font-weight: 600; font-size: var(--fs-text); cursor: pointer; }
   .ta-err { background: #fdecea; color: #b42318; border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-size: var(--fs-text); }
   .ta-role { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e8effb; color: #2563c9; font-weight: 600; font-size: var(--fs-text); }
-  .ta-card a { color: #8c5109; }
+  .ta-card a { color: #5d5f61; }
 </style>
 <div class="ta-wrap">
   <div class="ta-card">

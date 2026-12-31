@@ -9,11 +9,11 @@
 <style>
 /* Colours of the rest of the portal (style.css) */
 .branding-assets-page {
-  --gold: #b98a35;
-  --gold-dark: #9a6b16;
-  --gold-text: #9a6b16;
-  --cream: #fbf5ea;
-  --cream-border: #e2c07a;
+  --gold: #6f7378;
+  --gold-dark: #6f7378;
+  --gold-text: #6f7378;
+  --cream: #f5f6f7;
+  --cream-border: #c2c4c6;
   --ink: #111214;
   --text: #16181c;
   --muted: #667080;
@@ -418,8 +418,8 @@
 }
 
 .file-upload-area.dragover {
-  background: #f6ecd9;
-  border-color: #7d5a16;
+  background: #ecedee;
+  border-color: #5e6062;
 }
 
 .upload-icon {

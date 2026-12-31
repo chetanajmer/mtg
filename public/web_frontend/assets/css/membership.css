@@ -22,7 +22,7 @@
   font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 2px;
-  color: #c78113;
+  color: #6f7378;
   margin-bottom: 16px;
   display: block;
 }
@@ -172,7 +172,7 @@
   font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 2px;
-  color: #c78113;
+  color: #6f7378;
   margin-bottom: 12px;
   display: block;
 }
@@ -215,8 +215,8 @@
 }
 
 .plan-card.featured {
-  border: 2px solid #c78113;
-  background: linear-gradient(180deg, #fff7e9 0%, white 100%);
+  border: 2px solid #6f7378;
+  background: linear-gradient(180deg, #f7f8f9 0%, white 100%);
 }
 
 .featured-badge {
@@ -224,7 +224,7 @@
   top: -12px;
   left: 50%;
   transform: translateX(-50%);
-  background: #c78113;
+  background: #6f7378;
   color: white;
   padding: 6px 16px;
   border-radius: 20px;
@@ -247,8 +247,8 @@
 }
 
 .plan-card.gold .plan-icon {
-  background: #fff7e9;
-  color: #c78113;
+  background: #f7f8f9;
+  color: #6f7378;
 }
 
 .plan-card h3 {
@@ -345,7 +345,7 @@
 }
 
 .btn-select-plan.btn-gold {
-  background: #c78113;
+  background: #6f7378;
 }
 
 .btn-select-plan.btn-gold:hover {

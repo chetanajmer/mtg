@@ -12,7 +12,7 @@
     + '.mtg-dlg.show{opacity:1}'
     + '.mtg-dlg-box{position:relative;width:100%;max-width:420px;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.25);padding:28px 26px 22px;text-align:center;font-family:"Nunito Sans",Arial,Helvetica,sans-serif;color:#15171a;transform:translateY(12px) scale(.97);transition:transform .18s ease}'
     + '.mtg-dlg.show .mtg-dlg-box{transform:none}'
-    + '.mtg-dlg-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:#f6efe2;color:#b08a3e}'
+    + '.mtg-dlg-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:#eff0f1;color:#6f7378}'
     + '.mtg-dlg.danger .mtg-dlg-icon{background:#fdecec;color:#d64545}'
     + '.mtg-dlg-title{margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:700}'
     + '.mtg-dlg-text{margin:0 0 22px;font-size:15px;line-height:1.55;color:#5b5f66}'

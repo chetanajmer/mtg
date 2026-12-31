@@ -48,7 +48,7 @@
 	font-size: 12px;
 }
 .account_info li a:hover,.dropdown_item .dropdown-toggle:hover{
-	color: #fed700;
+	color: #15171a;
 }
 .banner_section{
 	position: relative;
@@ -97,11 +97,11 @@
 }
 .header_search button:hover{
 	color: #fff;
-	background-color: #fed700;
+	background-color: #15171a;
 }
 .nav_section{
 	padding: 5px 0;
-	background-color: #fed700;
+	background-color: #6f7378;
 }
 .category_menu{
 	width: 290px;
@@ -125,7 +125,7 @@
 	font-family: 'CenturyGothic-Bold';
 }
 .menubar_icon:hover{
-	color: #fed700;
+	color: #15171a;
 }
 .nav_row{
 	display: flex;
@@ -277,7 +277,7 @@
 	padding: 50px 0 20px 0;
 }
 .banner_cat_menu{
-	background-color: #fed700;
+	background-color: #6f7378;
 	padding: 20px;
 	position: absolute;
 	left: 0;
@@ -369,7 +369,7 @@
 	text-transform: uppercase;
 }
 .leftcategory_menu li a:hover,.dropdown_submenu li a:hover{
-	color: #fed700;
+	color: #15171a;
 }
 .heading_submenu{
 	background-color: #fff;
@@ -446,7 +446,7 @@
 	margin:0 0 30px 0;
 }
 .newsletter_section{
-	background-color: #fed700;
+	background-color: #6f7378;
 	padding: 30px 0;
 }
 .newsletter_form{
@@ -523,11 +523,11 @@
    margin:0px 10px 0 0;
 }
 .social_icon li a:hover{
-	background-color: #fed700;
+	background-color: #15171a;
 	color: #fff;
 }
 .footer_menu li a:hover,.call_detail a:hover,.footer_catlink li a:hover,.copyright_section a:hover{
-	color: #fed700;
+	color: #fff;
 }
 .footer_catlink li{
 	line-height: 14px;
@@ -601,7 +601,7 @@
 	visibility: visible;
 }
 .product_list:hover{
-	border-color: #fed700;
+	border-color: #15171a;
 }
 .product_list .product_name{
    text-transform: uppercase;
@@ -613,7 +613,7 @@
 	border:0;
 }
 .product_list .product_name:hover,.product_list:hover .product_name{
-	color: #fed700;
+	color: #15171a;
 }
 .product-list .product_list{
   text-align: left;
@@ -873,7 +873,7 @@
 	margin-left: 0;
 }*/
 .breadcrumb_menu li a:hover{
-	color: #fed700;
+	color: #15171a;
 }
 .mobile_banner,.mobileslider,.mobilemenu{
 	display: none;

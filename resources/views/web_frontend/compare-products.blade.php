@@ -13,7 +13,7 @@
 /* The title, text and savings box on the page banner (home.css: .mh-page-banner-text) */
 .mh-page-banner-text .eyebrow{margin-bottom:8px;font-size:var(--fs-small);font-weight:800;letter-spacing:3px;color:#15171a}
 .mh-page-banner-text .eyebrow ~ p{max-width:500px;margin-bottom:12px}
-.mh-page-banner-text .bulk{display:flex;align-items:center;gap:16px;box-sizing:border-box;width:466px;max-width:100%;padding:9px 16px;background:rgba(255,255,255,.88);border:1px solid #e7dfd5;border-radius:6px}
+.mh-page-banner-text .bulk{display:flex;align-items:center;gap:16px;box-sizing:border-box;width:466px;max-width:100%;padding:9px 16px;background:rgba(255,255,255,.88);border:1px solid #dee0e2;border-radius:6px}
 .mh-page-banner-text .bulk .ico{flex:none;width:32px;height:32px;fill:none;stroke:#15171a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .mh-page-banner-text .bulk h3{margin:0 0 3px;font-size:var(--fs-text);font-weight:800;color:#15171a}
 .mh-page-banner-text .bulk p{margin:0;line-height:1.35}
@@ -36,7 +36,7 @@
 <style>
 /* Compare Gifts, in the site's look (same type, colours and buttons as the Budget Planner and home page).
    Everything is scoped to .compare-body so nothing here reaches the header or footer. */
-.compare-body{--ink:#15171a;--text:#2b2d31;--sub:#4b4f56;--muted:#6a6e75;--line:#e5e6e8;--field:#d7d9dc;--gold:#b98a35;--gold-text:#9a6b16;--gold-soft:#fbf5ea;--gold-line:#e2c07a;--warm:#f6f1ed;--panel:#f9f9f9;--green:#17752c;--green-soft:#e4f4e8;
+.compare-body{--ink:#15171a;--text:#2b2d31;--sub:#4b4f56;--muted:#6a6e75;--line:#e5e6e8;--field:#d7d9dc;--gold:#6f7378;--gold-text:#6f7378;--gold-soft:#f5f6f7;--gold-line:#c2c4c6;--warm:#f1f2f3;--panel:#f9f9f9;--green:#17752c;--green-soft:#e4f4e8;
   font-family:var(--font-text);color:var(--ink);background:#fff;font-size:var(--fs-text)}
 .compare-body *,.compare-body *::before,.compare-body *::after{box-sizing:border-box;margin:0;padding:0}
 .compare-body a{color:inherit;text-decoration:none}
@@ -53,7 +53,7 @@
 .compare-body .eyebrow{display:block;margin-bottom:10px;font-size:var(--fs-small);font-weight:800;letter-spacing:3px;color:var(--ink)}
 .compare-body h1{margin:0 0 10px;font-size:var(--fs-title);font-weight:800;line-height:1;letter-spacing:-1.4px;color:#0d0e10}
 .compare-body .hero p{max-width:520px;margin:0;font-size:var(--fs-text);line-height:1.17;color:#3d4148}
-.compare-body .bulk{display:flex;align-items:center;gap:18px;width:466px;max-width:100%;margin-top:14px;padding:10px 16px;background:rgba(255,255,255,.82);border:1px solid #e7dfd5;border-radius:6px}
+.compare-body .bulk{display:flex;align-items:center;gap:18px;width:466px;max-width:100%;margin-top:14px;padding:10px 16px;background:rgba(255,255,255,.82);border:1px solid #dee0e2;border-radius:6px}
 .compare-body .bulk .ico{font-size:34px;stroke-width:1.6;color:var(--ink)}
 .compare-body .bulk h3{margin-bottom:4px;font-size:var(--fs-text);font-weight:800;color:var(--ink)}
 .compare-body .bulk p{margin:0;font-size:var(--fs-text);line-height:1.35;color:var(--sub)}
@@ -97,7 +97,7 @@
 .compare-body .pimg{position:relative;display:grid;place-items:center;flex:none;width:98px;height:158px;background:#f1f2f3;border-radius:5px;overflow:hidden}
 .compare-body .pimg img{width:100%;height:100%;object-fit:cover}
 .compare-body a.pimg{text-decoration:none;cursor:pointer}
-.compare-body .cmp-noimg{color:#b9a27a;font-size:var(--fs-text);line-height:1}
+.compare-body .cmp-noimg{color:#a3a5a7;font-size:var(--fs-text);line-height:1}
 .compare-body .pimg .cmp-noimg{font-size:var(--fs-title)}
 .compare-body .pi{min-width:0}
 .compare-body .pi h3{margin-bottom:6px;font-size:var(--fs-text);font-weight:800;line-height:1.25}
@@ -108,7 +108,7 @@
 .compare-body .bottle:before{content:"";position:absolute;top:-18px;left:7px;width:36px;height:18px;border:5px solid #111;border-bottom:0;border-radius:12px 12px 0 0}
 .compare-body .bottle:after{content:"";position:absolute;top:-6px;left:2px;right:2px;height:8px;background:#111;border-radius:3px}
 .compare-body .speaker{display:grid;place-items:center;width:78px;height:96px;background:repeating-linear-gradient(45deg,#2a2a2a 0 2px,#161616 2px 4px);border:3px solid #111;border-radius:12px;color:#ddd;font-weight:800;font-size:var(--fs-small)}
-.compare-body .note{position:relative;display:grid;place-items:center;width:84px;height:132px;background:#161616;border-radius:3px 6px 6px 3px;box-shadow:inset 6px 0 0 #000;color:#d9c9a0;font-size:var(--fs-small);line-height:1.25;text-align:center}
+.compare-body .note{position:relative;display:grid;place-items:center;width:84px;height:132px;background:#161616;border-radius:3px 6px 6px 3px;box-shadow:inset 6px 0 0 #000;color:#c8cacc;font-size:var(--fs-small);line-height:1.25;text-align:center}
 .compare-body .pen{position:absolute;right:-6px;top:30px;z-index:2;width:5px;height:96px;background:#111;border-radius:3px;transform:rotate(3deg)}
 .compare-body .pimg.nb{background:#ececec;overflow:visible}
 .compare-body .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:5px;font-size:var(--fs-small);font-weight:700}
@@ -224,12 +224,12 @@
 .ct-toast .toaster-icon i{font-size:19px;color:#fff}
 .ct-toast[data-type="success"] .toaster-icon{background:#17752c}
 .ct-toast[data-type="error"] .toaster-icon{background:#b42318}
-.ct-toast[data-type="info"] .toaster-icon{background:#9a6b16}
+.ct-toast[data-type="info"] .toaster-icon{background:#6f7378}
 .ct-toast .toaster-message h4{margin:0 0 3px;font-size:var(--fs-text);font-weight:800;color:#15171a}
 .ct-toast .toaster-message p{margin:0;font-size:var(--fs-text);line-height:1.45;color:#4b4f56}
 .ct-toast .toaster-close{display:grid;place-items:center;align-self:flex-start;width:28px;height:28px;margin:-4px -6px 0 0;border-radius:50%;color:#6a6e75;font-size:18px}
 .ct-toast .toaster-close:hover{background:#f1f2f3;color:#15171a}
-.ct-toast .ct-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#b98a35;transform:scaleX(0);transform-origin:left}
+.ct-toast .ct-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#6f7378;transform:scaleX(0);transform-origin:left}
 .ct-toast[data-type="success"] .ct-bar{background:#17752c}
 .ct-toast[data-type="error"] .ct-bar{background:#b42318}
 .ct-toast.show .ct-bar{animation:ctBar var(--ct-time,3.5s) linear forwards}

@@ -142,7 +142,7 @@
 .tab.active {
   color: #111;
   font-weight: 600;
-  border-bottom-color: #c78113;
+  border-bottom-color: #6f7378;
 }
 
 /* Wishlist Grid */
@@ -624,15 +624,15 @@
 
 /* Order Panel */
 .order-panel {
-  background: #fff7e9;
-  border-color: #fd7e14;
+  background: #f7f8f9;
+  border-color: #6f7378;
   text-align: center;
 }
 
 .order-icon {
   width: 48px;
   height: 48px;
-  background: #fd7e14;
+  background: #6f7378;
   border-radius: 50%;
   display: flex;
   align-items: center;

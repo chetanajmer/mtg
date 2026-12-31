@@ -1,6 +1,6 @@
 /* Annual Contract (corporate membership) page, in the site's look: same type, colours and buttons as the
    Budget Planner and home page. Everything is scoped to .membership-wrapper. */
-.membership-wrapper{--ink:#15171a;--text:#2b2d31;--sub:#4b4f56;--muted:#6a6e75;--line:#e5e6e8;--gold:#b98a35;--gold-text:#9a6b16;--gold-soft:#fbf5ea;--warm:#f6f1ed;--panel:#f9f9f9;
+.membership-wrapper{--ink:#15171a;--text:#2b2d31;--sub:#4b4f56;--muted:#6a6e75;--line:#e5e6e8;--gold:#6f7378;--gold-text:#6f7378;--gold-soft:#f5f6f7;--warm:#f1f2f3;--panel:#f9f9f9;
   font-family:var(--font-text);color:var(--ink);background:#fff;font-size:var(--fs-text);line-height:1.5}
 .membership-wrapper *{box-sizing:border-box;margin:0;padding:0}
 .membership-wrapper a{color:inherit;text-decoration:none}
@@ -22,7 +22,7 @@
 .membership-wrapper .btn.light{background:rgba(255,255,255,.7);color:var(--ink)}
 .membership-wrapper .btn.light:hover{background:var(--ink);color:#fff}
 .membership-wrapper .stats{display:flex}
-.membership-wrapper .stats div{padding:0 24px;border-left:1px solid #dcd5cd}
+.membership-wrapper .stats div{padding:0 24px;border-left:1px solid #d4d6d8}
 .membership-wrapper .stats div:first-child{padding-left:0;border:0}
 .membership-wrapper .stats b{display:block;margin-bottom:2px;font-size:var(--fs-sub);font-weight:800}
 .membership-wrapper .stats span{font-size:var(--fs-text);color:#3d4148}
@@ -37,8 +37,8 @@
 .membership-wrapper .grid{display:grid;grid-template-columns:repeat(var(--plans,3),minmax(0,1fr));gap:15px;max-width:calc(var(--plans,3) * 400px);margin-left:auto;margin-right:auto;text-align:left}
 .membership-wrapper .plan{position:relative;padding:14px 16px 18px;background:#fff;border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .membership-wrapper .plan:hover{border-color:#15171a}
-.membership-wrapper .plan.selected{border:2px solid var(--gold) !important;background:linear-gradient(180deg,#fffdf9 0,#fff 100%) !important;box-shadow:0 2px 6px rgba(120,85,20,.12)}
-.membership-wrapper .plan.gold{border-color:#d6ad63;background:linear-gradient(180deg,#fffdf9 0,#fff 100%)}
+.membership-wrapper .plan.selected{border:2px solid var(--gold) !important;background:linear-gradient(180deg,#fffdf9 0,#fff 100%) !important;box-shadow:0 2px 6px rgba(89,91,93,.12)}
+.membership-wrapper .plan.gold{border-color:#b1b3b5;background:linear-gradient(180deg,#fffdf9 0,#fff 100%)}
 .membership-wrapper .badge{position:absolute;top:-11px;left:50%;padding:4px 14px;background:var(--gold-text);border-radius:4px;color:#fff;font-size:var(--fs-small);font-weight:800;letter-spacing:1px;white-space:nowrap;transform:translateX(-50%);pointer-events:none}
 .membership-wrapper .head{display:flex;align-items:center;gap:18px;min-height:96px;margin-bottom:16px}
 .membership-wrapper .medal{position:relative;flex:none;width:72px;height:92px}
@@ -94,7 +94,7 @@
   .membership-wrapper .grid,.membership-wrapper .two{grid-template-columns:1fr}
   .membership-wrapper .strip{grid-template-columns:repeat(2,1fr);row-gap:16px}
   .membership-wrapper .tag{display:none}
-  .membership-wrapper .hero{min-height:0;padding-bottom:30px;background-image:linear-gradient(90deg,rgba(248,240,230,.94) 0%,rgba(248,240,230,.82) 55%,rgba(248,240,230,.25) 100%),url('/web_frontend/assets/images/membership-hero.webp');background-position:center,right center}
+  .membership-wrapper .hero{min-height:0;padding-bottom:30px;background-image:linear-gradient(90deg,rgba(240,241,242,.94) 0%,rgba(240,241,242,.82) 55%,rgba(240,241,242,.25) 100%),url('/web_frontend/assets/images/membership-hero.webp');background-position:center,right center}
   .membership-wrapper .hero h1{font-size:var(--fs-title)}
   .membership-wrapper .stats{flex-wrap:wrap;row-gap:12px}
   /* Info cards and benefits read left-aligned (the plans section centres its text) */
@@ -106,7 +106,7 @@
   .membership-wrapper .wrap{padding:0 16px}
 
   /* Hero: soft light overlay so the text stays readable over the photo */
-  .membership-wrapper .hero{min-height:0;padding-bottom:28px;background-image:linear-gradient(180deg,rgba(248,240,230,.92) 0%,rgba(248,240,230,.85) 60%,rgba(248,240,230,.6) 100%),url('/web_frontend/assets/images/membership-hero.webp');background-position:center,70% center}
+  .membership-wrapper .hero{min-height:0;padding-bottom:28px;background-image:linear-gradient(180deg,rgba(240,241,242,.92) 0%,rgba(240,241,242,.85) 60%,rgba(240,241,242,.6) 100%),url('/web_frontend/assets/images/membership-hero.webp');background-position:center,70% center}
   .membership-wrapper .hero-in{padding:26px 16px 0}
   .membership-wrapper .eyebrow{font-size:var(--fs-small);letter-spacing:1.8px}
   .membership-wrapper .hero h1{font-size:var(--fs-title);line-height:1.05;letter-spacing:-.6px;margin:12px 0 10px}
@@ -115,7 +115,7 @@
   .membership-wrapper .btns{flex-direction:column;gap:10px;margin:20px 0 22px}
   .membership-wrapper .btns .btn{width:100%;height:44px;justify-content:center;font-size:var(--fs-text)}
   .membership-wrapper .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:rgba(255,255,255,.7);border-radius:8px;padding:12px 4px}
-  .membership-wrapper .stats div,.membership-wrapper .stats div:first-child{padding:0 6px;border-left:1px solid #d8d0c4;text-align:center}
+  .membership-wrapper .stats div,.membership-wrapper .stats div:first-child{padding:0 6px;border-left:1px solid #cfd1d3;text-align:center}
   .membership-wrapper .stats div:first-child{border:0}
   .membership-wrapper .stats b{font-size:var(--fs-text)}
   .membership-wrapper .stats span{font-size:var(--fs-small);line-height:1.25;display:block}
@@ -138,8 +138,8 @@
   /* Benefits: 2 per row, icon on the left */
   .membership-wrapper .strip{padding:14px 0;row-gap:0}
   .membership-wrapper .strip div,.membership-wrapper .strip div:first-child{gap:10px;padding:12px 12px;border:0;font-size:var(--fs-small)}
-  .membership-wrapper .strip div:nth-child(even){border-left:1px solid #dcd9d4}
-  .membership-wrapper .strip div:nth-child(n+3){border-top:1px solid #e7e4df}
+  .membership-wrapper .strip div:nth-child(even){border-left:1px solid #d7d9db}
+  .membership-wrapper .strip div:nth-child(n+3){border-top:1px solid #e3e4e5}
   .membership-wrapper .strip svg{width:24px;height:24px}
 
   /* Info cards: icon + text, toggle/calendar on the right */
