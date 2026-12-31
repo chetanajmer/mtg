@@ -48,6 +48,8 @@ window.location.href = "{{url('/admin')}}";</script>
                             <h4 class="m-t-0 m-b-15">{{ $pages[$page]['label'] }}</h4>
                             @if($page === 'home-categories')
                                 <p class="pb-note">Shown on the <b>home page</b> between the category product sections (Categories list &gt; Home Section). The 1st banner goes after the 1st section and the 2nd after the 2nd, in a new order on every visit. With none switched on, no banner is shown.</p>
+                            @elseif($page === 'portal')
+                                <p class="pb-note">Shown in the heading of <b>every page of the customer portal</b>: Dashboard, Orders, Addresses, Branding Assets, Saved Collections, Employees, Reports and Account Settings. Only one banner is shown: the newest one switched on. To change it, add a new one or replace the picture below. The page's title is written on the left side, so keep that side of the picture light.</p>
                             @elseif($page !== 'default' && $banners->where('is_active', true)->isEmpty())
                                 <p class="pb-note">No banners switched on here, so this page shows the Default banners (or no strip if there are none).</p>
                             @endif
@@ -86,7 +88,7 @@ window.location.href = "{{url('/admin')}}";</script>
                             @if($deskSize || $mobSize)
                             <p class="pb-note" style="color:#9a6b16;"><b>Required size on this page:</b>{{ $deskSize ? ' desktop banner exactly ' . $deskSize[0] . ' x ' . $deskSize[1] . ' px' : '' }}{{ $deskSize && $mobSize ? ',' : '' }}{{ $mobSize ? ' mobile banner exactly ' . $mobSize[0] . ' x ' . $mobSize[1] . ' px' : '' }}. A picture of any other size is not accepted, when adding or replacing.</p>
                             @endif
-                            <p class="pb-note">Computers show the desktop banner and phones show the mobile banner. Without a mobile banner, phones show no banner at all. To give a banner you already added a mobile one, choose only the mobile banner here and press Add banners, or choose it in the list below and press Save.</p>
+                            <p class="pb-note">Computers show the desktop banner and phones show the mobile banner. {{ $page === 'portal' ? 'Without a mobile banner, phones show the desktop one, lightly, behind the title.' : 'Without a mobile banner, phones show no banner at all.' }} To give a banner you already added a mobile one, choose only the mobile banner here and press Add banners, or choose it in the list below and press Save.</p>
                             <p class="pb-note">JPG, PNG or WEBP, up to 4 MB each. Best size {{ config('page_banners.recommended_size') }}: a wide strip. <b>Mobile banner:</b> best size {{ config('page_banners.recommended_mobile_size') }}. Phones show it as a 3:1 strip across the screen; a taller picture is trimmed equally at the top and bottom.</p>
 
                             <div class="table-responsive">
@@ -115,7 +117,7 @@ window.location.href = "{{url('/admin')}}";</script>
                                                 @if($banner->mobileImageUrl())
                                                     <a href="{{ $banner->mobileImageUrl() }}" target="_blank" rel="noopener"><img class="pb-mthumb" src="{{ $banner->mobileImageUrl() }}" alt=""></a>
                                                 @else
-                                                    <span class="pb-none">None: not shown on phones</span>
+                                                    <span class="pb-none">{{ $page === 'portal' ? 'None: phones show the desktop one' : 'None: not shown on phones' }}</span>
                                                 @endif
                                                 <input form="{{ $form }}" type="file" name="mobile_image" class="form-control input-sm" accept=".jpg,.jpeg,.png,.webp" {{ $mobAttr }} aria-label="{{ $banner->mobile_image ? 'Replace the mobile banner' : 'Add a mobile banner' }}">
                                                 @if($banner->mobile_image)

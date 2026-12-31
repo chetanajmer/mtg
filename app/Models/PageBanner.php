@@ -68,6 +68,12 @@ class PageBanner extends Model
         return 'default';
     }
 
+    /** The customer portal's one banner: the newest one switched on. Null when the admin has added none. */
+    public static function portal()
+    {
+        return self::where('page', 'portal')->where('is_active', true)->latest('id')->first();
+    }
+
     /**
      * The banner for this visit: one of the page's switched-on banners (or the Default ones), never the same
      * one twice in a row for this visitor when there is more than one. Null shows no strip.
@@ -79,6 +85,9 @@ class PageBanner extends Model
             return null;
         }
         $page = self::pageFor($request);
+        if (config('page_banners.pages.' . $page . '.strip') === false) {
+            return null; // its banner is part of the page itself
+        }
         $banners = self::where('page', $page)->where('is_active', true)->get();
         if ($banners->isEmpty() && $page !== 'default') {
             $page = 'default';

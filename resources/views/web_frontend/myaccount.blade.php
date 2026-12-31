@@ -6,7 +6,7 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/myaccount.css') }}">
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/myaccount.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/myaccount.css')) }}">
 @endsection
 
 @section('content')
@@ -44,7 +44,7 @@
   <div class="help"><i class="bi bi-headset"></i><div><strong>Need Help?</strong><p>Your dedicated account manager is here.</p></div><a class="outline full" href="mailto:{{ config('company.email') }}?subject=Help%20with%20my%20account">Contact Us <i class="bi bi-arrow-right"></i></a><a class="help-call" href="tel:+971527861109"><i class="bi bi-telephone"></i> +971 52 786 1109</a></div>
 </aside>
 <main class="content">
-  <section class="hero"><img src="{{ resized_image_url(asset('web_frontend/assets/images/Thoughtful-Gifts.png'), 1600) }}" alt="" fetchpriority="high"><div><h1>Welcome back, {{ $userName }}!</h1><p>Manage your corporate gifting, all in one place.</p></div></section>
+  <section class="hero portal-hero">@include('web_frontend.partials.portal-hero-image')<div><h1>Welcome back, {{ $userName }}!</h1><p>Manage your corporate gifting, all in one place.</p></div></section>
   <section class="stats">
     <article class="stat"><div class="stat-icon"><i class="bi bi-box-seam"></i></div><div><small>Total Orders</small><strong>{{ number_format($stats['orders']) }}</strong><b class="muted">{{ number_format($stats['ordersThisYear']) }} this year</b><small><a href="/orders">View all orders</a></small></div></article>
     <article class="stat"><div class="stat-icon"><i class="bi bi-gift"></i></div><div><small>Items Delivered</small><strong>{{ number_format($stats['itemsDelivered']) }}</strong><b class="muted">{{ $plural($stats['ordersDelivered'], 'order') }}</b><small>delivered to you</small></div></article>

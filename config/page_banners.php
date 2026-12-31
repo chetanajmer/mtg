@@ -26,14 +26,11 @@ return [
         'track-order' => ['label' => 'Track Order', 'paths' => ['track-order', 'track-order/*']],
         'cart' => ['label' => 'Cart and quote sent', 'paths' => ['cart', 'enquiry/success/*']],
         'request-quote' => ['label' => 'Request a Quote', 'paths' => ['request-quote']],
-        'dashboard' => ['label' => 'Portal: Dashboard', 'paths' => ['corporate-portal']],
-        'orders' => ['label' => 'Portal: Orders and order details', 'paths' => ['orders', 'orders/*']],
-        'addresses' => ['label' => 'Portal: Addresses', 'paths' => ['corporate-addresses']],
-        'branding-assets' => ['label' => 'Portal: Branding Assets', 'paths' => ['branding-assets', 'branding-assets/*']],
-        'collections' => ['label' => 'Portal: Saved Collections', 'paths' => ['collections-all', 'collections/*']],
-        'employees' => ['label' => 'Portal: Employees', 'paths' => ['corporate-employees', 'corporate-employees/*']],
-        'reports' => ['label' => 'Portal: Reports', 'paths' => ['corporate-reports', 'corporate-reports/*']],
-        'account-settings' => ['label' => 'Portal: Account Settings', 'paths' => ['corporate-account-settings']],
+        // Not a strip either: one banner in the heading of every page of the customer portal (partials/portal-hero-image.blade.php)
+        'portal' => ['label' => 'Customer Portal (one banner for all its pages)', 'strip' => false, 'paths' => [
+            'corporate-portal', 'orders', 'orders/*', 'corporate-addresses', 'branding-assets', 'branding-assets/*', 'collections-all', 'collections/*',
+            'corporate-employees', 'corporate-employees/*', 'corporate-reports', 'corporate-reports/*', 'corporate-account-settings',
+        ]],
     ],
 
     // Shown to the admin: every page's strip has this shape on a desktop screen (home.css: .mh-page-banner)

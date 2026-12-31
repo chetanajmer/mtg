@@ -39,7 +39,7 @@
 
 <main class="content">
   {{-- The same picture as the Dashboard's --}}
-  <section class="hero"><img src="{{ resized_image_url(asset('web_frontend/assets/images/Thoughtful-Gifts.png'), 1600) }}" alt="" fetchpriority="high">
+  <section class="hero portal-hero">@include('web_frontend.partials.portal-hero-image')
     <div>
       <h1>My Orders</h1>
       <p style="max-width:420px">Follow every order step by step, approve designs and samples, and see delivery details.</p>
