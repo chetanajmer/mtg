@@ -21,6 +21,11 @@ class SliderController extends Controller
     public function addslider(Request $request)
 
    	{	
+			// Opening this address directly, or a form without a picture, must not make an empty slider
+			if(!$request->isMethod('post') || !$request->hasFile('image1'))
+			{
+				return Redirect::to('show-slider')->with('error','Please choose a desktop slider picture first.');
+			}
    			$slider =new Slider;    
 			$slider->slidername=$request->get('slidername');	
 			$slider->pagelink=$request->get('pagelink');

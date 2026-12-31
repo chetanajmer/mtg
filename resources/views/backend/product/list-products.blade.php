@@ -357,6 +357,7 @@ $.ajax({
 <script>
 function deletemyproduct($slug)
 {
+  if (!confirm('Delete this product? This cannot be undone.')) return;
   var search_brand=$('#brand').val();
   var search_category=$('#categoryonproduct_select').val();
   var search_subcategory=$('#subcategoryonproduct_select').val();
