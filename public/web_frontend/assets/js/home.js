@@ -63,6 +63,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  // A message left by the last page, e.g. a photo that couldn't be read
+  if (toastBox && toastBox.dataset.message) { toast(toastBox.dataset.message); }
+
   // Things that arrive later
   document.querySelectorAll('[data-soon]').forEach(function(button) {
     button.addEventListener('click', function() { toast(this.dataset.soon); });
@@ -77,21 +80,91 @@ document.addEventListener('DOMContentLoaded', function() {
   const voiceButton = document.getElementById('voiceSearch');
   if (voiceButton) {
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let listening = null;
     if (!Recognition) {
       voiceButton.addEventListener('click', function() { toast('Voice search isn\'t available in this browser.'); });
     } else {
       voiceButton.addEventListener('click', function() {
+        if (listening) { listening.stop(); return; } // a second press ends it
         const recognition = new Recognition();
-        recognition.onstart = function() { voiceButton.classList.add('listening'); };
-        recognition.onend = function() { voiceButton.classList.remove('listening'); };
-        recognition.onerror = function() { toast('We couldn\'t hear that. Please try again or type your search.'); };
+        recognition.lang = 'en-US'; // product names are in English
+        recognition.interimResults = true; // the words appear while they are spoken
+        recognition.onstart = function() {
+          listening = recognition;
+          voiceButton.classList.add('listening');
+          toast('Listening... say what you are looking for.');
+        };
+        recognition.onend = function() {
+          listening = null;
+          voiceButton.classList.remove('listening');
+        };
+        recognition.onerror = function(event) {
+          if (event.error === 'aborted') { return; }
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            toast('Please allow the microphone for this website, then try again.');
+          } else if (event.error === 'audio-capture') {
+            toast('No microphone was found on this device.');
+          } else if (event.error === 'network') {
+            toast('Voice search needs an internet connection. Please type your search.');
+          } else {
+            toast('We couldn\'t hear that. Please try again or type your search.');
+          }
+        };
         recognition.onresult = function(event) {
-          searchInput.value = event.results[0][0].transcript;
-          searchInput.form.submit();
+          const words = Array.from(event.results).map(function(result) { return result[0].transcript; }).join('').trim();
+          searchInput.value = words.slice(0, 100);
+          if (words && event.results[event.results.length - 1].isFinal) { searchInput.form.requestSubmit(); }
         };
         recognition.start();
       });
     }
+  }
+
+  // Search with a picture: made smaller first (phone photos are large), then sent to find the product
+  const photoForm = document.getElementById('homePhotoForm');
+  if (photoForm) {
+    const photoInput = photoForm.elements.photo;
+    const photoButtons = document.querySelectorAll('[data-photo-search]');
+    const photoBusy = function(busy) {
+      photoButtons.forEach(function(button) { button.disabled = busy; });
+    };
+    photoButtons.forEach(function(button) {
+      button.addEventListener('click', function() { photoInput.click(); });
+    });
+    photoInput.addEventListener('change', async function() {
+      const file = photoInput.files[0];
+      if (!file) { return; }
+      photoBusy(true);
+      toast('Looking for your product...');
+      let ready = /^image\/(jpeg|png|webp)$/.test(file.type) && file.size <= 8 * 1024 * 1024;
+      try {
+        const picture = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const scale = Math.min(1, 1000 / Math.max(picture.width, picture.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(picture.width * scale));
+        canvas.height = Math.max(1, Math.round(picture.height * scale));
+        const pen = canvas.getContext('2d');
+        pen.fillStyle = '#fff'; // see-through pictures get a white background
+        pen.fillRect(0, 0, canvas.width, canvas.height);
+        pen.drawImage(picture, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise(function(done) { canvas.toBlob(done, 'image/jpeg', 0.9); });
+        const small = new DataTransfer();
+        small.items.add(new File([blob], 'photo.jpg', { type: 'image/jpeg' }));
+        photoInput.files = small.files;
+        ready = true;
+      } catch (e) { /* the browser can't open it: send the picture as it is, if the server can read it */ }
+      if (ready) {
+        photoForm.submit();
+      } else {
+        photoForm.reset();
+        photoBusy(false);
+        toast('Please choose a photo (JPG, PNG or WEBP) of 8 MB or smaller.');
+      }
+    });
+    // Back from the results: ready for another picture
+    window.addEventListener('pageshow', function(event) {
+      if (event.persisted) { photoForm.reset(); photoBusy(false); }
+    });
   }
 
   // New arrivals: every few seconds the row slides on by a full set of cards (5 on a

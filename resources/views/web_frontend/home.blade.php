@@ -28,17 +28,23 @@
       <span class="mh-eyebrow">CORPORATE GIFTING SOLUTIONS</span>
       <h1>Where should we <em>begin?</em></h1>
       <p>Discover, compare and find the perfect corporate gifts with AI</p>
-      <form class="mh-search" action="{{ route('home.search') }}" method="get" role="search" data-assistant="{{ route('assistant.ask') }}">
+      {{-- Words and voice open the search results. A question ("Do you deliver to Oman?") goes to the AI assistant, for logged-in customers when it is set up --}}
+      <form class="mh-search" action="{{ route('home.search') }}" method="get" role="search" @if(session('userid') && app(\App\Services\ShopAssistant::class)->enabled()) data-assistant="{{ route('assistant.ask') }}" @endif>
         <span class="mh-search-ai">Ai<i class="bi bi-stars"></i></span>
         <input type="search" id="homeSearch" name="q" placeholder="Ask anything related to Gifts..." aria-label="Ask anything related to gifts" maxlength="100" required>
         <button type="button" class="mh-search-tool" id="voiceSearch" aria-label="Search by voice"><i class="bi bi-mic"></i></button>
-        <button type="button" class="mh-search-tool" data-soon="Searching with a picture arrives with our AI search." aria-label="Search with a picture"><i class="bi bi-image"></i></button>
+        <button type="button" class="mh-search-tool" data-photo-search aria-label="Search with a picture"><i class="bi bi-image"></i></button>
         <button type="submit" class="mh-search-go" aria-label="Search"><i class="bi bi-search"></i></button>
+      </form>
+      {{-- Search with a picture: sent as soon as one is picked (home.js) --}}
+      <form id="homePhotoForm" action="{{ route('search.image') }}" method="post" enctype="multipart/form-data" hidden>
+        @csrf
+        <input type="file" name="photo" accept="image/*" aria-label="Picture of the product">
       </form>
     </div>
     <div class="mh-hints">
       <button type="button" data-focus-search><i class="bi bi-translate"></i> Search in any Language</button>
-      <button type="button" data-soon="Searching with a picture arrives with our AI search."><i class="bi bi-camera"></i> Search with Product Pics</button>
+      <button type="button" data-photo-search><i class="bi bi-camera"></i> Search with Product Pics</button>
       <a href="{{ route('planner.index') }}"><img class="mh-hint-img" src="{{ asset('web_frontend/assets/images/home/icon-budget-dirham.png') }}" width="27" height="27" alt="" aria-hidden="true"> Search with your Budget</a>
       <a href="{{ $ordersUrl }}"><i class="bi bi-boxes"></i> Track your Order with Invoice no.</a>
     </div>
@@ -202,7 +208,7 @@
     </div>
   </section>
 
-  <div class="mh-toast" id="homeToast" role="status" hidden></div>
+  <div class="mh-toast" id="homeToast" role="status" data-message="{{ $errors->first('photo') ?: session('image_search_error') }}" hidden></div>
 
   {{-- AI shopping assistant: opens when the hero search is used (shop-assistant.js) --}}
   <div class="mh-ai" id="shopAssistant" role="dialog" aria-modal="true" aria-labelledby="shopAssistantTitle" hidden>
