@@ -5,7 +5,7 @@
   <meta name="description" content="Discover, compare and find the perfect corporate gifts. Branded gifts, bulk orders and custom logos for companies across the UAE and GCC.">
   @php
     // The top picture in a size that fits the screen, asked for at once instead of after home.css has loaded
-    $heroPic = asset('web_frontend/assets/images/home/hero-office.webp');
+    $heroPic = asset('web_frontend/assets/images/home/hero-gifts.webp');
     $heroSizes = [800 => resized_image_url($heroPic, 800), 1200 => resized_image_url($heroPic, 1200), 1600 => resized_image_url($heroPic, 1600)];
   @endphp
   {{-- Same screen widths as the rules below, so each screen downloads only one of them --}}

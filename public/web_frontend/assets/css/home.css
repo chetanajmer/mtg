@@ -36,8 +36,8 @@
 }
 
 /* Hero (client's design, 2 Dec 2026): dimmed picture, white text, a dark see-through search bar */
-.mh-hero { position: relative; aspect-ratio: 3 / 1; min-height: 300px; overflow: hidden; background: #3a3b3d url('../images/home/hero-office.webp') center 60% / cover no-repeat; }
-.mh-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 20, 22, .42) 0%, rgba(20, 20, 22, .36) 55%, rgba(20, 20, 22, .68) 100%); }
+.mh-hero { position: relative; aspect-ratio: 3 / 1; min-height: 300px; overflow: hidden; background: #3a3b3d url('../images/home/hero-gifts.webp') center 60% / cover no-repeat; }
+.mh-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 20, 22, .54) 0%, rgba(20, 20, 22, .48) 55%, rgba(20, 20, 22, .68) 100%); }
 
 .mh-hero-center { position: absolute; top: 13%; left: 12.5%; right: 12.5%; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .mh-eyebrow { margin-bottom: 6px; font-family: var(--font-head); font-size: var(--fs-small); font-weight: 600; letter-spacing: 2px; color: #fff; white-space: nowrap; }
