@@ -16,13 +16,13 @@
   align-items: center;
   padding: 20px;
   background: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e7e7e7;
 }
 
 .address-header h3 {
   margin: 0;
   font-size: var(--fs-sub);
-  color: #374151;
+  color: #404040;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -56,18 +56,18 @@
 .address-item label {
   min-width: 120px;
   font-weight: 600;
-  color: #6b7280;
+  color: #727272;
   font-size: var(--fs-text);
 }
 
 .address-item span {
-  color: #374151;
+  color: #404040;
   font-size: var(--fs-text);
 }
 
 .address-actions {
   padding: 20px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #e7e7e7;
   display: flex;
   justify-content: flex-end;
 }
@@ -99,7 +99,7 @@
 }
 
 .btn-primary:hover {
-  background: #2d3035;
+  background: #000;
 }
 
 /* Modal Styles */
@@ -130,13 +130,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e7e7e7;
 }
 
 .modal-header h2 {
   margin: 0;
   font-size: var(--fs-sub);
-  color: #374151;
+  color: #404040;
 }
 
 .close-btn {
@@ -144,7 +144,7 @@
   border: none;
   font-size: 28px;
   cursor: pointer;
-  color: #6b7280;
+  color: #727272;
   padding: 0;
   width: 30px;
   height: 30px;
@@ -154,7 +154,7 @@
 }
 
 .close-btn:hover {
-  color: #374151;
+  color: #404040;
 }
 
 .modal-body {
@@ -169,14 +169,14 @@
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
-  color: #374151;
+  color: #404040;
   font-size: var(--fs-text);
 }
 
 .form-group input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e7e7e7;
   border-radius: 6px;
   font-size: var(--fs-text);
 }
@@ -208,22 +208,22 @@
 }
 
 .alert-success {
-  background: #e4f4e8;
-  color: #17752c;
-  border: 1px solid #b7e2c1;
+  background: #eeeeee;
+  color: #15171a;
+  border: 1px solid #d7d9dc;
 }
 
 .alert-danger {
-  background: #fdecea;
-  color: #b02a2a;
-  border: 1px solid #f5c6c2;
+  background: #f1f2f3;
+  color: #15171a;
+  border: 1px solid #d7d9dc;
 }
 
 /* Saved addresses grid */
 .saved-heading {
   margin: 30px 0 0;
   font-size: var(--fs-sub);
-  color: #374151;
+  color: #404040;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -241,8 +241,8 @@
 }
 
 .address-card.selected {
-  border: 2px solid #17752c;
-  box-shadow: 0 0 0 3px rgba(23, 117, 44, 0.12);
+  border: 2px solid #15171a;
+  box-shadow: 0 0 0 3px rgba(21, 23, 26, 0.12);
 }
 
 .address-actions {
@@ -260,7 +260,7 @@
   gap: 8px;
   font-size: var(--fs-text);
   font-weight: 600;
-  color: #374151;
+  color: #404040;
   cursor: pointer;
   margin: 0;
 }
@@ -272,8 +272,8 @@
 
 .btn-icon-danger {
   background: transparent;
-  border: 1px solid #dc3545;
-  color: #dc3545;
+  border: 1px solid #15171a;
+  color: #15171a;
   border-radius: 6px;
   padding: 8px 12px;
   font-size: 15px;
@@ -282,21 +282,21 @@
 }
 
 .btn-icon-danger:hover {
-  background: #dc3545;
+  background: #15171a;
   color: #fff;
 }
 
 .add-address-card {
-  border: 2px dashed #c3cad2;
+  border: 2px dashed #c9c9c9;
   border-radius: 8px;
-  background: #fafbfc;
+  background: #fff;
   min-height: 220px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #5c6572;
+  color: #15171a;
   font-size: var(--fs-text);
   font-weight: 600;
   cursor: pointer;
@@ -314,7 +314,7 @@
 }
 
 .no-addresses {
-  color: #6b7280;
+  color: #727272;
   font-size: var(--fs-text);
   margin: 0;
   align-self: center;

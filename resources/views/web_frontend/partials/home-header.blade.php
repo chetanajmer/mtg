@@ -19,7 +19,7 @@
       @endforeach
     </div>
     <div class="mh-topbar-right">
-      <a href="{{ $ordersUrl }}"><i class="bi bi-geo-alt-fill"></i> Track Order</a>
+      <a href="{{ route('track.form') }}"><i class="bi bi-geo-alt-fill"></i> Track Order</a>
       @if(count($supplyCountries ?? []))
       <div class="mh-supplies">
         <span>Supplies to:</span>
@@ -39,15 +39,15 @@
   <div class="mh-main">
     <nav class="mh-links" aria-label="Company">
       <a href="{{ url('aboutus') }}" class="{{ request()->is('aboutus') ? 'active' : '' }}">About us</a>
-      <a href="{{ route('branding-assets.index') }}" class="{{ request()->is('branding-assets*') ? 'active' : '' }}">Branding</a>
+      <a href="{{ route('web.branding-methods') }}" class="{{ request()->is('branding-methods') ? 'active' : '' }}">Branding Methods</a>
       {{-- Hidden from the menu for now: <a href="/annual-corporate-membership" class="{{ request()->is('annual-corporate-membership') ? 'active' : '' }}">Annual Contract</a> --}}
-      <a href="{{ $ordersUrl }}" class="{{ request()->is('orders') || request()->is('track-order*') ? 'active' : '' }}">Track your Order</a>
+      <a href="{{ route('track.form') }}" class="{{ request()->is('track-order*') ? 'active' : '' }}">Track your Order</a>
     </nav>
     <div class="mh-account">
       {{-- Product search: opens a field under the button (home.js focuses it; outside click or Esc closes it) --}}
       <details class="mh-search-menu">
         <summary class="mh-account-link" aria-label="Search products"><i class="bi bi-search"></i> Search</summary>
-        <form class="mh-search-panel" action="{{ route('home.search') }}" method="get" role="search">
+        <form class="site-search mh-search-panel" action="{{ route('home.search') }}" method="get" role="search">
           <input type="search" name="q" placeholder="Search gifts, e.g. bottles, notebooks..." aria-label="Search products" maxlength="100" required value="{{ request()->routeIs('home.search') ? request('q') : '' }}">
           <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
         </form>

@@ -26,7 +26,6 @@
   // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are in the black box
   $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
   $hero = [
-    'icon' => 'bi-shield-lock',
     'eyebrow' => 'Legal',
     'title' => 'Privacy Policy',
     'intro' => 'How we collect, use, store, disclose, and safeguard the personal and corporate information you share with us.',

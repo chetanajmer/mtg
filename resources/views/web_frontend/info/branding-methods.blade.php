@@ -24,7 +24,6 @@
   // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are in the black box
   $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
   $hero = [
-    'icon' => 'bi-brush',
     'eyebrow' => 'Branding Methods',
     'title' => 'Custom Corporate Branding Methods',
     'intro' => 'Precision logo application engineered for every surface—from stainless steel drinkware and executive PU leather to apparel and bespoke gift boxes.',

@@ -11,44 +11,22 @@
   gap: 12px 16px;
 }
 
-.search-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  padding: 8px 14px;
-  border-radius: 6px;
+.collections-search {
   flex: 1;
   min-width: 220px;
   max-width: 400px;
   margin: 0;
 }
 
-.search-box:focus-within {
-  border-color: #15171a;
-}
-
-.search-box i {
-  color: #6b7280;
-}
-
-.search-box input {
-  border: none;
-  background: transparent;
-  flex: 1;
-  min-width: 0;
-  font-size: var(--fs-text);
-  outline: none;
-}
-
 .search-clear {
-  color: #6b7280;
+  color: #727272;
   display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
 }
 
 .collections-count {
-  color: #6b7280;
+  color: #727272;
   font-size: var(--fs-text);
   margin-right: auto;
 }
@@ -157,13 +135,13 @@
   border: none;
   cursor: pointer;
   padding: 4px 6px;
-  color: #6b7280;
+  color: #727272;
   border-radius: 4px;
   transition: background 0.3s;
 }
 
 .collection-menu:hover {
-  background: #e5e7eb;
+  background: #e7e7e7;
 }
 
 .collection-dropdown {
@@ -173,7 +151,7 @@
   background: #fff;
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e7e7e7;
   min-width: 170px;
   z-index: 10;
 }
@@ -183,7 +161,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  color: #374151;
+  color: #404040;
   text-decoration: none;
   font-size: var(--fs-text);
   transition: background 0.3s;
@@ -194,12 +172,12 @@
 }
 
 .collection-dropdown a.danger {
-  color: #b42318;
+  color: #15171a;
 }
 
 .collection-desc {
   margin: 0 0 12px 0;
-  color: #6b7280;
+  color: #727272;
   font-size: var(--fs-text);
   line-height: 1.5;
   display: -webkit-box;
@@ -217,7 +195,7 @@
   flex-wrap: wrap;
   gap: 6px 14px;
   font-size: var(--fs-small);
-  color: #6b7280;
+  color: #727272;
 }
 
 .collection-stats span {
@@ -236,7 +214,7 @@
 
 .collection-value small {
   font-size: var(--fs-small);
-  color: #6b7280;
+  color: #727272;
 }
 
 .collection-value strong {
@@ -292,7 +270,7 @@
 }
 
 .btn-primary:hover {
-  background: #2d3035;
+  background: #000;
 }
 
 .btn-outline {
@@ -318,19 +296,19 @@
 
 .empty-state > i {
   font-size: 44px;
-  color: #d1d5db;
+  color: #d4d4d4;
   margin-bottom: 8px;
   display: inline-block;
 }
 
 .empty-state h2 {
-  color: #374151;
+  color: #404040;
   margin-bottom: 10px;
   font-size: var(--fs-sub);
 }
 
 .empty-state p {
-  color: #6b7280;
+  color: #727272;
   margin-bottom: 16px;
 }
 
@@ -349,10 +327,10 @@
 .pagination a,
 .pagination span {
   padding: 8px 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e7e7e7;
   border-radius: 6px;
   text-decoration: none;
-  color: #374151;
+  color: #404040;
   transition: all 0.3s;
 }
 
@@ -381,7 +359,7 @@
   grid-column: 1 / -1;
   text-align: center;
   font-size: var(--fs-small);
-  color: #687181;
+  color: #707070;
   text-decoration: none;
 }
 
@@ -411,7 +389,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 18px 20px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e7e7e7;
 }
 
 .cl-modal-header h2 {
@@ -426,7 +404,7 @@
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
-  color: #6b7280;
+  color: #727272;
 }
 
 .cl-modal-body {
@@ -437,20 +415,20 @@
   display: block;
   margin-bottom: 6px;
   font-weight: 600;
-  color: #374151;
+  color: #404040;
   font-size: var(--fs-text);
 }
 
 .cl-modal-body label span {
   font-weight: 400;
-  color: #6b7280;
+  color: #727272;
 }
 
 .cl-modal-body input,
 .cl-modal-body textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d4d4d4;
   border-radius: 6px;
   font-size: var(--fs-text);
   font-family: inherit;
@@ -465,7 +443,7 @@
 }
 
 .cl-error {
-  color: #b42318;
+  color: #15171a;
   font-size: var(--fs-text);
   min-height: 18px;
   margin: -6px 0 8px;
@@ -502,14 +480,14 @@
 }
 
 .cl-toast.error {
-  background: #b42318;
+  background: #15171a;
 }
 
 @media (max-width: 650px) {
   .collections-toolbar {
     padding: 14px;
   }
-  .search-box {
+  .collections-search {
     max-width: none;
     flex-basis: 100%;
   }

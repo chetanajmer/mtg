@@ -12,7 +12,7 @@
 @php
   // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are in the black box
   $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
-  $hero = \Illuminate\Support\Arr::only($page, ['icon', 'eyebrow', 'title', 'intro', 'effective']);
+  $hero = \Illuminate\Support\Arr::only($page, ['eyebrow', 'title', 'intro', 'effective']);
 @endphp
 
 @if($pageBanner)

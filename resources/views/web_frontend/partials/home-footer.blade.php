@@ -3,11 +3,12 @@
   $settings = rescue(function () { return \App\Models\General_setting::find(1); }, null, false);
   $footer = config('home_page.footer');
   $socials = [
-    ['Facebook', 'bi-facebook', optional($settings)->facebook],
-    ['Instagram', 'bi-instagram', optional($settings)->instagram],
-    ['LinkedIn', 'bi-linkedin', optional($settings)->linkedin],
-    ['YouTube', 'bi-youtube', optional($settings)->youtube],
-    ['TikTok', 'bi-tiktok', config('company.tiktok')],
+    // Each icon sits in the same white circle, so all are one size (Facebook and LinkedIn: only the letters)
+    ['Facebook', '<svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>', optional($settings)->facebook],
+    ['Instagram', '<i class="bi bi-instagram"></i>', optional($settings)->instagram],
+    ['LinkedIn', '<svg viewBox="0 0 448 448"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>', optional($settings)->linkedin],
+    ['YouTube', '<i class="bi bi-youtube"></i>', optional($settings)->youtube],
+    ['TikTok', '<i class="bi bi-tiktok"></i>', config('company.tiktok')],
   ];
   $email = config('company.email');
   $landline = config('company.landline');
@@ -26,19 +27,20 @@
       <div class="mh-socials">
         @foreach($socials as [$name, $icon, $link])
           @if($link)
-            <a href="{{ $link }}" target="_blank" rel="noopener" aria-label="{{ $name }}"><i class="bi {{ $icon }}"></i></a>
+            <a href="{{ $link }}" target="_blank" rel="noopener" aria-label="{{ $name }}">{!! $icon !!}</a>
           @else
-            <span aria-hidden="true"><i class="bi {{ $icon }}"></i></span>
+            <span aria-hidden="true">{!! $icon !!}</span>
           @endif
         @endforeach
       </div>
     </div>
     <div class="mh-footer-row">
       <span class="mh-footer-label">We Accept :</span>
-      <div class="mh-pay" aria-label="Visa, Mastercard and bank transfer">
+      <div class="mh-pay" aria-label="Visa, Mastercard, bank transfer and cash">
         <svg viewBox="0 0 44 26" aria-hidden="true"><rect x="1" y="1" width="42" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><text x="22" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="900" font-style="italic" fill="currentColor">VISA</text></svg>
         <svg viewBox="0 0 44 26" aria-hidden="true"><rect x="1" y="1" width="42" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="13" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="26" cy="13" r="6.5" fill="currentColor"/></svg>
         <span class="mh-pay-bank"><i class="bi bi-bank"></i><span>BANK<small>TRANSFER</small></span></span>
+        <img class="mh-pay-cash" src="{{ asset('web_frontend/assets/images/pay-cash.png') }}" alt="Cash" width="227" height="104">
       </div>
     </div>
   </div>
@@ -68,4 +70,6 @@
       <p class="mh-news-msg" id="newsletterMsg" role="status" hidden></p>
     </div>
   </div>
+
+  <p class="mh-footer-copy">&copy; {{ date('Y') }} More Than Giftz. All Rights Reserved.</p>
 </footer>

@@ -20,7 +20,7 @@
     </div>
     <div class="auth-form-side">
       @if(session('success'))
-        <div class="auth-alert auth-alert-error" style="background:#e4f4e8;color:#17752c;border-color:#b7e2c1;">{{ session('success') }}</div>
+        <div class="auth-alert auth-alert-error" style="background:#eeeeee;color:#15171a;border-color:#d7d9dc;">{{ session('success') }}</div>
       @endif
       @if(session('error'))
         <div class="auth-alert auth-alert-error">{{ session('error') }}</div>
@@ -46,7 +46,7 @@
         <div class="auth-divider"><span>OR</span></div>
 
         <a href="{{ route('corporate.login') }}" class="auth-google">
-          <i class="bi bi-box-arrow-in-right" style="font-size: 18px; color: #6f7378;"></i>
+          <i class="bi bi-box-arrow-in-right" style="font-size: 18px; color: #15171a;"></i>
           Back to Login
         </a>
 

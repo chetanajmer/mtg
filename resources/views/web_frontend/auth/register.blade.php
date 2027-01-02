@@ -10,9 +10,9 @@
 @endsection
 
 @section('content')
-<div class="auth-fullpage auth-split">
+<div class="auth-fullpage auth-plain auth-split">
     <div class="auth-photo">
-      <img src="{{ asset('web_frontend/assets/images/auth-side.webp') }}" alt="More Than Giftz branded gift set: bottle, notebook, mug and gift box" width="1254" height="1254">
+      <img src="{{ asset('web_frontend/assets/images/auth-portal.webp') }}" alt="Customer Portal: dashboard, orders, addresses, branding assets, saved collections and budget planner" width="1250" height="1250">
     </div>
     <div class="auth-form-side">
       <div class="auth-head">
@@ -20,7 +20,7 @@
         <p>Register to unlock exclusive offers, save your favourite corporate gifts and explore more for your business needs.</p>
       </div>
       @if(session('success'))
-        <div class="auth-alert auth-alert-error" style="background:#e4f4e8;color:#17752c;border-color:#b7e2c1;">{{ session('success') }}</div>
+        <div class="auth-alert auth-alert-error" style="background:#eeeeee;color:#15171a;border-color:#d7d9dc;">{{ session('success') }}</div>
       @endif
       @if(session('error'))
         <div class="auth-alert auth-alert-error">{{ session('error') }}</div>

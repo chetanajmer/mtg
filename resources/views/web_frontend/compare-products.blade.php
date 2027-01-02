@@ -10,16 +10,12 @@
 @if($pageBanner)
 @section('styles')
 <style>
-/* The title, text and savings box on the page banner (home.css: .mh-page-banner-text) */
-.mh-page-banner-text .eyebrow{margin-bottom:8px;font-size:var(--fs-small);font-weight:800;letter-spacing:3px;color:#15171a}
-.mh-page-banner-text .eyebrow ~ p{max-width:500px;margin-bottom:12px}
+/* The savings box on the page banner (home.css: .mh-page-banner-text) */
 .mh-page-banner-text .bulk{display:flex;align-items:center;gap:16px;box-sizing:border-box;width:466px;max-width:100%;padding:9px 16px;background:rgba(255,255,255,.88);border:1px solid #dee0e2;border-radius:6px}
 .mh-page-banner-text .bulk .ico{flex:none;width:32px;height:32px;fill:none;stroke:#15171a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .mh-page-banner-text .bulk h3{margin:0 0 3px;font-size:var(--fs-text);font-weight:800;color:#15171a}
 .mh-page-banner-text .bulk p{margin:0;line-height:1.35}
 @media(min-width:1200px){
- .mh-page-banner-text .eyebrow{margin-bottom:4px}
- .mh-page-banner-text .eyebrow ~ p{margin-bottom:7px;line-height:1.3}
  .mh-page-banner-text .bulk{padding:5px 16px}
  .mh-page-banner-text .bulk h3{margin-bottom:0}
  .mh-page-banner-text .bulk p{line-height:1.25}
@@ -36,7 +32,7 @@
 <style>
 /* Compare Gifts, in the site's look (same type, colours and buttons as the Budget Planner and home page).
    Everything is scoped to .compare-body so nothing here reaches the header or footer. */
-.compare-body{--ink:#15171a;--text:#2b2d31;--sub:#4b4f56;--muted:#6a6e75;--line:#e5e6e8;--field:#d7d9dc;--gold:#6f7378;--gold-text:#6f7378;--gold-soft:#f5f6f7;--gold-line:#c2c4c6;--warm:#f1f2f3;--panel:#f9f9f9;--green:#17752c;--green-soft:#e4f4e8;
+.compare-body{--ink:#15171a;--text:#2d2d2d;--sub:#4f4f4f;--muted:#6e6e6e;--line:#e5e6e8;--field:#d7d9dc;--gold:#15171a;--gold-text:#15171a;--gold-soft:#f5f6f7;--gold-line:#c2c4c6;--warm:#f1f2f3;--panel:#f9f9f9;--green:#15171a;--green-soft:#eeeeee;
   font-family:var(--font-text);color:var(--ink);background:#fff;font-size:var(--fs-text)}
 .compare-body *,.compare-body *::before,.compare-body *::after{box-sizing:border-box;margin:0;padding:0}
 .compare-body a{color:inherit;text-decoration:none}
@@ -46,14 +42,15 @@
 
 /* Hero: full width, flush under the header; the products sit on the right of the picture */
 .compare-body .wrap{padding:0 32px}
-.compare-body .hero{position:relative;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1920/300;min-height:250px;margin:0 -32px;overflow:hidden;background:var(--warm)}
+.compare-body .hero{position:relative;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1920/300;min-height:min-content;margin:0 -32px;overflow:hidden;background:var(--warm)}
 /* Same size as the category page banner (1920 x 300 strip); the picture fills it, products kept in view */
 .compare-body .compare-hero-art{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:right 55%}
-.compare-body .hero-text{position:relative;z-index:1;max-width:min(610px,43%);padding:14px 35px}
-.compare-body .eyebrow{display:block;margin-bottom:10px;font-size:var(--fs-small);font-weight:800;letter-spacing:3px;color:var(--ink)}
-.compare-body h1{margin:0 0 10px;font-size:var(--fs-title);font-weight:800;line-height:1;letter-spacing:-1.4px;color:#0d0e10}
-.compare-body .hero p{max-width:520px;margin:0;font-size:var(--fs-text);line-height:1.17;color:#3d4148}
-.compare-body .bulk{display:flex;align-items:center;gap:18px;width:466px;max-width:100%;margin-top:14px;padding:10px 16px;background:rgba(255,255,255,.82);border:1px solid #dee0e2;border-radius:6px}
+.compare-body .hero + .cp-hero-bar{margin-top:calc(-1 * var(--mb-gap, 0px))}
+.compare-body .hero-text{position:relative;z-index:1;max-width:min(680px,50%);padding:6px 0 6px 4%}
+.compare-body .eyebrow{display:block;margin-bottom:4px;font-size:var(--fs-text);font-weight:700;letter-spacing:1px;color:#5d5f61}
+.compare-body h1{margin:0 0 6px;font-size:var(--fs-title);font-weight:700;line-height:1.1;color:#15171a}
+.compare-body .hero p{max-width:500px;margin:0;font-size:var(--fs-text);line-height:1.4;color:#4f4f4f}
+.compare-body .bulk{display:flex;align-items:center;gap:18px;width:466px;max-width:100%;margin-top:8px;padding:6px 16px;background:rgba(255,255,255,.82);border:1px solid #dee0e2;border-radius:6px}
 .compare-body .bulk .ico{font-size:34px;stroke-width:1.6;color:var(--ink)}
 .compare-body .bulk h3{margin-bottom:4px;font-size:var(--fs-text);font-weight:800;color:var(--ink)}
 .compare-body .bulk p{margin:0;font-size:var(--fs-text);line-height:1.35;color:var(--sub)}
@@ -69,15 +66,16 @@
 .compare-body .card{padding:14px 14px 12px;background:#fff;border:1px solid var(--line);border-radius:6px}
 .compare-body .sel h4{font-size:var(--fs-text);font-weight:800;color:var(--ink)}
 .compare-body .sel small{display:block;margin:2px 0 11px;font-size:var(--fs-text);color:var(--muted)}
-.compare-body .sbox{display:flex;align-items:center;gap:8px;height:38px;margin-bottom:8px;padding:0 12px;border:1px solid var(--field);border-radius:6px;font-size:var(--fs-text);color:var(--muted)}
+.compare-body .sbox{margin-bottom:8px}
 /* 5 products visible (41px row + 6px gap each), the rest scroll */
 .compare-body #productList{max-height:229px;overflow-y:auto;padding-right:4px}
 .compare-body #productList::-webkit-scrollbar{width:6px}
-.compare-body #productList::-webkit-scrollbar-thumb{background:#c9ccd0;border-radius:3px}
-.compare-body .opt{display:flex;align-items:center;gap:14px;min-height:41px;margin-bottom:6px;padding:4px 6px;line-height:1.3;border-radius:5px;font-size:var(--fs-text);cursor:pointer}
+.compare-body #productList::-webkit-scrollbar-thumb{background:#cccccc;border-radius:3px}
+.compare-body .opt{display:flex;align-items:center;gap:14px;min-height:41px;padding:7px 6px;line-height:1.3;border-bottom:1px solid var(--line);font-size:var(--fs-text);cursor:pointer}
+.compare-body .opt:last-child{border-bottom:0}
 .compare-body .opt:hover{background:var(--panel)}
 .compare-body .opt.on{background:var(--gold-soft)}
-.compare-body .cb{display:grid;place-items:center;flex:none;width:17px;height:17px;background:#fff;border:1.5px solid #9a9ea4;border-radius:3px}
+.compare-body .cb{display:grid;place-items:center;flex:none;width:17px;height:17px;background:#fff;border:1.5px solid #9d9d9d;border-radius:3px}
 .compare-body .on .cb{background:var(--ink);border-color:var(--ink);color:#fff}
 .compare-body .cb svg{display:none;width:12px;height:12px;stroke-width:3}
 .compare-body .on .cb svg{display:block}
@@ -157,7 +155,7 @@
 .compare-body .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:46px;padding:0 22px;background:#fff;border:1px solid var(--ink);border-radius:5px;color:var(--ink);font-size:var(--fs-text);font-weight:700}
 .compare-body .btn:hover{background:var(--ink);color:#fff}
 .compare-body .btn.dark{padding:0 34px;background:var(--ink);color:#fff}
-.compare-body .btn.dark:hover{background:#33363b;border-color:#33363b}
+.compare-body .btn.dark:hover{background:#000;border-color:#000}
 .compare-body .btn svg{font-size:18px}
 
 @media(max-width:1100px){
@@ -209,9 +207,8 @@
  .compare-body .btn,.compare-body .btn.dark{width:100%;justify-content:center;height:auto;min-height:46px;padding:10px 16px;text-align:center}
 }
 @media(max-width:480px){
- .compare-body h1{font-size:var(--fs-title);letter-spacing:-.6px}
+ .compare-body h1{font-size:var(--fs-title)}
  .compare-body .hero p{font-size:var(--fs-text)}
- .compare-body .eyebrow{font-size:var(--fs-small);letter-spacing:1.6px}
  .compare-body .pi h3{font-size:var(--fs-text)}
  .compare-body .pi p{font-size:var(--fs-text)}
 }
@@ -222,20 +219,20 @@
 .ct-toast.leaving{transform:translateX(calc(100% + 40px));opacity:0}
 .ct-toast .toaster-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;background:#15171a;border-radius:50%}
 .ct-toast .toaster-icon i{font-size:19px;color:#fff}
-.ct-toast[data-type="success"] .toaster-icon{background:#17752c}
-.ct-toast[data-type="error"] .toaster-icon{background:#b42318}
-.ct-toast[data-type="info"] .toaster-icon{background:#6f7378}
+.ct-toast[data-type="success"] .toaster-icon{background:#15171a}
+.ct-toast[data-type="error"] .toaster-icon{background:#15171a}
+.ct-toast[data-type="info"] .toaster-icon{background:#15171a}
 .ct-toast .toaster-message h4{margin:0 0 3px;font-size:var(--fs-text);font-weight:800;color:#15171a}
-.ct-toast .toaster-message p{margin:0;font-size:var(--fs-text);line-height:1.45;color:#4b4f56}
-.ct-toast .toaster-close{display:grid;place-items:center;align-self:flex-start;width:28px;height:28px;margin:-4px -6px 0 0;border-radius:50%;color:#6a6e75;font-size:18px}
+.ct-toast .toaster-message p{margin:0;font-size:var(--fs-text);line-height:1.45;color:#4f4f4f}
+.ct-toast .toaster-close{display:grid;place-items:center;align-self:flex-start;width:28px;height:28px;margin:-4px -6px 0 0;border-radius:50%;color:#6e6e6e;font-size:18px}
 .ct-toast .toaster-close:hover{background:#f1f2f3;color:#15171a}
-.ct-toast .ct-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#6f7378;transform:scaleX(0);transform-origin:left}
-.ct-toast[data-type="success"] .ct-bar{background:#17752c}
-.ct-toast[data-type="error"] .ct-bar{background:#b42318}
+.ct-toast .ct-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#15171a;transform:scaleX(0);transform-origin:left}
+.ct-toast[data-type="success"] .ct-bar{background:#15171a}
+.ct-toast[data-type="error"] .ct-bar{background:#15171a}
 .ct-toast.show .ct-bar{animation:ctBar var(--ct-time,3.5s) linear forwards}
 .ct-toast:hover .ct-bar{animation-play-state:paused}
 .ct-toast .ct-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 14px;background:#15171a;border-radius:5px;color:#fff;font-size:var(--fs-text);font-weight:700;text-decoration:none}
-.ct-toast .ct-link:hover{background:#33363b;color:#fff}
+.ct-toast .ct-link:hover{background:#000;color:#fff}
 .ct-toast .ct-link[hidden]{display:none}
 /* Header cart badge bump when products are added */
 .cart-count.bump{animation:cartBump .5s ease}
@@ -257,13 +254,26 @@
   </section>
   @endif
 
+  {{-- The same row as under the banner of category pages; the search opens the search results --}}
+  <div class="cp-hero-bar">
+    @include('web_frontend.partials.shop-tools', ['class' => 'cp-highlights'])
+    <form class="site-search cp-search" action="{{ route('home.search') }}" method="get" role="search">
+      <input type="search" name="q" placeholder="Search gifts, e.g. bottles, notebooks..." aria-label="Search all gifts" maxlength="100" required>
+      <button type="submit" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  @php $imageError = $errors->first('photo') ?: session('image_search_error') ?: session('error'); @endphp
+  @if($imageError)
+    <p class="cp-image-error" role="alert">{{ $imageError }}</p>
+  @endif
+
   <div class="scroll">
   <section class="cmp">
     <div class="card sel">
       <h4>Select Products to Compare</h4><small>(up to 3)</small>
-      <div class="sbox">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input type="text" id="productSearch" placeholder="Search products..." style="border:none;background:transparent;outline:none;width:100%;font-size:var(--fs-small);color:#333;">
+      <div class="site-search sbox">
+        <input type="text" id="productSearch" placeholder="Search products..." aria-label="Search products">
+        <label for="productSearch"><i class="bi bi-search" aria-hidden="true"></i></label>
       </div>
       <div id="productList" class="loading">Loading products</div>
     </div>
@@ -565,7 +575,7 @@ function renderPricingTable() {
             const price = prices[i];
             const text = price === null
                 ? `<span style="color:#999;font-size:var(--fs-text);">Min. ${product.moq} pcs</span>`
-                : `AED ${price.toFixed(2)}${price === best ? '<span style="color:#1d6b2a;font-size:var(--fs-small);font-weight:600;margin-left:8px;">Lowest</span>' : ''}`;
+                : `AED ${price.toFixed(2)}${price === best ? '<span style="color:#15171a;font-size:var(--fs-small);font-weight:600;margin-left:8px;">Lowest</span>' : ''}`;
             html += `<div class="${cls}" onclick="selectQuantity(${row.min})">${text}</div>`;
         });
     });

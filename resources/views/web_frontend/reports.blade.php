@@ -33,7 +33,7 @@
     <a class="active" href="{{ route('corporate.reports') }}"><i class="bi bi-bar-chart-line"></i>Reports</a>
     <a href="{{ route('planner.index') }}"><i class="bi bi-calculator"></i>Budget Planner</a>
     <a href="/corporate-account-settings"><i class="bi bi-gear"></i>Account Settings</a>
-    <a href="{{ route('corporate.logout') }}" style="color: #dc3545;"><i class="bi bi-box-arrow-right"></i>Logout</a>
+    <a href="{{ route('corporate.logout') }}" style="color: #15171a;"><i class="bi bi-box-arrow-right"></i>Logout</a>
   </nav>
   <div class="help"><i class="bi bi-headset"></i><div><strong>Need Help?</strong><p>Your dedicated account manager is here.</p></div><a class="outline full help-link" href="mailto:{{ config('company.email') }}?subject=Help%20with%20my%20account">Contact Us <i class="bi bi-arrow-right"></i></a><a class="help-call" href="tel:+971527861109"><i class="bi bi-telephone"></i> +971 52 786 1109</a></div>
 </aside>
@@ -42,10 +42,10 @@
   <section class="hero portal-hero">
     @include('web_frontend.partials.portal-hero-image')
     <div>
-      <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #6b7280;">
-        <a href="{{ route('corporate.portal') }}" style="color: #6b7280; text-decoration: none;">Corporate Portal</a>
+      <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #727272;">
+        <a href="{{ route('corporate.portal') }}" style="color: #727272; text-decoration: none;">Corporate Portal</a>
         <span style="margin: 0 8px;">›</span>
-        <span style="color: #374151;">Reports</span>
+        <span style="color: #404040;">Reports</span>
       </nav>
       <h1>Reports</h1>
       <p>Your orders, spending and approvals at a glance, with downloads for your records.</p>

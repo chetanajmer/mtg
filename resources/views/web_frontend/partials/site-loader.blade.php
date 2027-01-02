@@ -14,7 +14,7 @@
   .mtg-loader-art svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; }
   .mtg-loader-art path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
   .mtg-white { stroke: #fff; }
-  .mtg-gold { stroke: #8d9096; }
+  .mtg-gold { stroke: #909090; }
   .mtg-loader-boxes path { animation: mtgDraw .6s ease-out calc(var(--i) * 55ms) forwards, mtgErase .5s ease-in 1.55s forwards; }
   .mtg-loader-word path { stroke: #fff; stroke-width: 1.6; animation: mtgDraw .65s ease-in-out calc(1.6s + var(--i) * 18ms) forwards; }
   .mtg-loader-word { animation: mtgFadeOut .3s ease 2.5s forwards; }

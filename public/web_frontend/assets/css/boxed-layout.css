@@ -64,7 +64,7 @@ body.mtg-boxed .mtg-page :is(section, article, aside, .card, .panel, .stat, .her
    Buttons, fields, pills, chips, badges, icons, dots and step markers keep their own shape. */
 body.mtg-boxed .mtg-page :is(article, section, aside, li, form, details, table, fieldset, .opl-row, .rp-download-grid > a, .asset-logo, .asset-doc,
   [class*="card"], [class*="panel"], [class*="box"], [class*="-row"], [class*="item"], [class*="empty"], [class*="tile"],
-  [class*="preview"], [class*="summary"], [class*="toolbar"], [class*="filter"], [class*="gallery"], [class*="quantity"], [class*="modal-content"]):not([class*="btn"]):not([class*="icon"]):not([class*="pill"]):not([class*="badge"]):not([class*="chip"]):not([class*="dot"]):not([class*="avatar"]):not([class*="tag"]):not([class*="check"]):not([class*="step"]):not([class*="swatch"]):not(input):not(button):not(select):not(textarea):not(.mh-search) {
+  [class*="preview"], [class*="summary"], [class*="toolbar"], [class*="filter"], [class*="gallery"], [class*="quantity"], [class*="modal-content"]):not([class*="btn"]):not([class*="icon"]):not([class*="pill"]):not([class*="badge"]):not([class*="chip"]):not([class*="dot"]):not([class*="avatar"]):not([class*="tag"]):not([class*="check"]):not([class*="step"]):not([class*="swatch"]):not(input):not(button):not(select):not(textarea):not(.mh-search):not(.site-search) {
   border-radius: 0 !important;
 }
 
@@ -104,7 +104,7 @@ body.mtg-boxed .mh-logos > div, body.mtg-boxed .mh-logos > div:first-child, body
 body.mtg-boxed .mh-logo-row { margin-top: 16px; padding: 22px 0; background: var(--mb-box); }
 
 /* Why choose us: one wide picture box, heading on the picture, see-through rounded points either side (home.css) */
-body.mtg-boxed #homePage .mh-why { padding: 0; background: #2b2d31; }
+body.mtg-boxed #homePage .mh-why { padding: 0; background: #2d2d2d; }
 body.mtg-boxed #homePage .mh-why .mh-why-item { border-radius: 14px !important; }
 
 @media (max-width: 991px) {
@@ -125,7 +125,7 @@ body.mtg-boxed .dashboard-wrapper .company { height: auto; min-height: 79px; mar
 body.mtg-boxed .dashboard-wrapper .sidebar nav { flex: 1 1 auto; padding: 10px 6px; }
 body.mtg-boxed .dashboard-wrapper .help { margin-top: 0; }
 body.mtg-boxed .dashboard-wrapper .help .help-link { display: flex; align-items: center; justify-content: center; }
-body.mtg-boxed .dashboard-wrapper .help .help-call { grid-column: 1 / -1; text-align: center; font-size: var(--fs-small); color: #687181; text-decoration: none; }
+body.mtg-boxed .dashboard-wrapper .help .help-call { grid-column: 1 / -1; text-align: center; font-size: var(--fs-small); color: #707070; text-decoration: none; }
 body.mtg-boxed .branding-assets-page > div:has(> .assets-grid) { padding: 14px 16px 16px; }
 body.mtg-boxed .dashboard-wrapper .content { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--mb-gap); margin: 0; padding: 0; }
 body.mtg-boxed .dashboard-wrapper .content > * { margin-top: 0 !important; margin-bottom: 0 !important; }

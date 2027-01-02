@@ -31,7 +31,7 @@
     <a href="{{ route('corporate.reports') }}"><i class="bi bi-bar-chart-line"></i>Reports</a>
     <a href="{{ route('planner.index') }}"><i class="bi bi-calculator"></i>Budget Planner</a>
     <a href="/corporate-account-settings"><i class="bi bi-gear"></i>Account Settings</a>
-    <a href="{{ route('corporate.logout') }}" style="color: #dc3545;"><i class="bi bi-box-arrow-right"></i>Logout</a>
+    <a href="{{ route('corporate.logout') }}" style="color: #15171a;"><i class="bi bi-box-arrow-right"></i>Logout</a>
   </nav>
   <div class="help"><i class="bi bi-headset"></i><div><strong>Need Help?</strong><p>Your dedicated account manager is here.</p></div><a class="outline full help-link" href="mailto:{{ config('company.email') }}?subject=Help%20with%20my%20account">Contact Us <i class="bi bi-arrow-right"></i></a><a class="help-call" href="tel:+971527861109"><i class="bi bi-telephone"></i> +971 52 786 1109</a></div>
 </aside>
@@ -40,12 +40,12 @@
   <section class="hero portal-hero is-named">
     @include('web_frontend.partials.portal-hero-image')
     <div>
-      <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #6b7280;">
-        <a href="{{ route('corporate.portal') }}" style="color: #6b7280; text-decoration: none;">Corporate Portal</a>
+      <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #727272;">
+        <a href="{{ route('corporate.portal') }}" style="color: #727272; text-decoration: none;">Corporate Portal</a>
         <span style="margin: 0 8px;">›</span>
-        <a href="/collections-all" style="color: #6b7280; text-decoration: none;">Saved Collections</a>
+        <a href="/collections-all" style="color: #727272; text-decoration: none;">Saved Collections</a>
         <span style="margin: 0 8px;">›</span>
-        <span style="color: #374151;">{{ $collection->name }}</span>
+        <span style="color: #404040;">{{ $collection->name }}</span>
       </nav>
       <h1>{{ $collection->name }}</h1>
       @if($collection->description)<p>{{ $collection->description }}</p>@endif
@@ -162,9 +162,9 @@
       <button type="button" class="close-btn" onclick="closePicker()" aria-label="Close">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="picker-search">
-        <i class="bi bi-search"></i>
+      <div class="site-search">
         <input type="search" id="productSearch" placeholder="Search all products by name or model number" autocomplete="off" aria-label="Search products">
+        <label for="productSearch"><i class="bi bi-search" aria-hidden="true"></i></label>
       </div>
       <p class="picker-status" id="pickerStatus" role="status"></p>
       <div class="products-list" id="productsList"></div>

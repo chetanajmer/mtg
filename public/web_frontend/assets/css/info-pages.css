@@ -1,22 +1,18 @@
 /* Information pages: Branding Methods, FAQs, Privacy Policy, Brands, Sustainability, Location (InfoPageController).
    White boxes on the boxed layout's grey, square corners, brand ink and gold. */
-.ip-page { --ink: #15171a; --gold: #6f7378; --gold-dark: #6f7378; --cream: #f5f6f7; --muted: #687180; --line: #e2e5e8;
+.ip-page { --ink: #15171a; --gold: #15171a; --gold-dark: #15171a; --cream: #f5f6f7; --muted: #707070; --line: #e4e4e4;
   display: flex; flex-direction: column; gap: 8px; color: var(--ink); }
 .ip-page h1, .ip-page h2, .ip-page h3 { color: var(--ink); }
 
-/* Hero */
-.ip-hero { position: relative; padding: 54px 5% 50px; overflow: hidden; color: #fff;
-  background: radial-gradient(circle at 85% 20%, rgba(111, 115, 120, .35), transparent 45%), linear-gradient(120deg, #15171a 0%, #23262b 60%, #2c2e30 100%); }
-.ip-hero::after { content: ""; position: absolute; right: -60px; bottom: -80px; width: 260px; height: 260px; border: 38px solid rgba(111, 115, 120, .18); border-radius: 50%; pointer-events: none; }
-.ip-hero > * { position: relative; z-index: 1; }
-.ip-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: var(--fs-small); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #d5d7d9; background: rgba(111, 115, 120, .16); border: 1px solid rgba(111, 115, 120, .4); }
-.ip-hero h1 { max-width: 820px; margin: 16px 0 12px; font-size: var(--fs-title); font-weight: 800; line-height: 1.12; color: #fff; }
-.ip-hero p { max-width: 760px; margin: 0; font-size: var(--fs-text); line-height: 1.7; color: rgba(255, 255, 255, .8); }
-.ip-hero .ip-meta { margin-top: 16px; font-size: var(--fs-text); color: rgba(255, 255, 255, .6); }
+/* Hero: the title and text when the page has no banner. Looks like the banner text of About Us, on white */
+.ip-hero { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; min-height: 15.625vw; padding: 24px 4%; background: #fff; }
+.mh-page-banner + .mtg-page .ip-hero { min-height: 0; } /* a banner is above it already (Brands) */
+.ip-eyebrow { display: block; width: auto; margin: 0 0 8px; padding: 0; font-size: var(--fs-text); font-weight: 700; line-height: 1.5; letter-spacing: 1px; text-transform: uppercase; color: #5d5f61; }
+.ip-hero h1 { max-width: 820px; margin: 0 0 6px; font-size: var(--fs-title); font-weight: 700; line-height: 1.15; }
+.ip-hero p { max-width: 570px; margin: 0; font-size: var(--fs-text); line-height: 1.5; color: #4f4f4f; }
+.ip-hero .ip-meta { margin-top: 10px; font-size: var(--fs-small); color: #626262; }
 /* The same words on the page banner (home.css: .mh-page-banner-text) */
-.mh-page-banner-text .ip-eyebrow { margin-bottom: 8px; padding: 4px 11px; color: #5d5f61; background: #f6f7f8; border-color: #c7c9cb; }
-.mh-page-banner-text .ip-eyebrow ~ p { max-width: 480px; margin-bottom: 10px; }
-.mh-page-banner-text .ip-meta { font-size: var(--fs-small); color: #5d636b; }
+.mh-page-banner-text .ip-meta { font-size: var(--fs-small); color: #626262; }
 
 /* Sections */
 .ip-section { padding: 36px 5%; background: #fff; }
@@ -24,14 +20,14 @@
 .ip-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
 .ip-head h2 { margin: 0; font-size: var(--fs-title); font-weight: 800; line-height: 1.2; }
 .ip-head-line { flex: 1; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
-.ip-lead { max-width: 900px; margin: 0 0 6px; font-size: var(--fs-text); line-height: 1.75; color: #3b4048; }
+.ip-lead { max-width: 900px; margin: 0 0 6px; font-size: var(--fs-text); line-height: 1.75; color: #3f3f3f; }
 .ip-muted { color: var(--muted); }
 
 /* Buttons */
 .ip-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; font-size: var(--fs-text); font-weight: 700; color: #fff; background: var(--ink); border: 1px solid var(--ink); text-decoration: none; transition: background .2s, color .2s; }
-.ip-btn:hover { color: #fff; background: #3d3f43; border-color: #3d3f43; }
-.ip-btn.is-gold { background: var(--gold); border-color: var(--gold); }
-.ip-btn.is-gold:hover { background: var(--ink); border-color: var(--ink); }
+.ip-btn:hover { color: #fff; background: #000; border-color: #000; }
+.ip-btn.is-gold { color: var(--ink); background: #fff; border-color: #fff; } /* on the black band */
+.ip-btn.is-gold:hover { color: var(--ink); background: #ececec; border-color: #ececec; }
 .ip-btn.is-ghost { color: var(--ink); background: #fff; border-color: var(--line); }
 .ip-btn.is-ghost:hover { color: var(--ink); border-color: var(--ink); background: #fff; }
 .ip-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -41,17 +37,17 @@
 .ip-card { display: flex; flex-direction: column; padding: 22px; background: #fff; border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s, transform .2s; }
 .ip-card:hover { border-color: var(--ink); box-shadow: 0 12px 28px rgba(21, 23, 26, .08); transform: translateY(-2px); }
 .ip-card h3 { margin: 0 0 8px; font-size: var(--fs-sub); font-weight: 800; }
-.ip-card p { margin: 0; font-size: var(--fs-text); line-height: 1.65; color: #4a5059; }
+.ip-card p { margin: 0; font-size: var(--fs-text); line-height: 1.65; color: #4f4f4f; }
 .ip-icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 14px; font-size: 21px; color: var(--gold); background: var(--cream); border-radius: 50%; }
 
 /* Branding Methods: comparison matrix */
 .ip-matrix-wrap { overflow-x: auto; border: 1px solid var(--line); }
 .ip-matrix { width: 100%; min-width: 820px; border-collapse: collapse; font-size: var(--fs-text); }
 .ip-matrix thead th { padding: 14px 16px; text-align: left; font-size: var(--fs-small); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--ink); }
-.ip-matrix td { padding: 16px; vertical-align: top; line-height: 1.55; color: #3b4048; border-top: 1px solid var(--line); }
+.ip-matrix td { padding: 16px; vertical-align: top; line-height: 1.55; color: #3f3f3f; border-top: 1px solid var(--line); }
 .ip-matrix tbody th { padding: 16px; text-align: left; vertical-align: top; font-weight: 800; color: var(--ink); background: #fff; border-top: 1px solid var(--line); }
-.ip-matrix tbody tr:nth-child(even) th { background: #fcfaf6; }
-.ip-matrix tbody tr:nth-child(even) td { background: #fcfaf6; }
+.ip-matrix tbody tr:nth-child(even) th { background: #fafafa; }
+.ip-matrix tbody tr:nth-child(even) td { background: #fafafa; }
 .ip-matrix tbody tr:hover td { background: var(--cream); }
 .ip-method { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; }
 .ip-method img, .ip-method .ip-method-dot { flex: none; width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 2px solid var(--cream); }
@@ -67,12 +63,12 @@
 .ip-method-card dl { margin: 0; padding: 16px 20px 20px; }
 .ip-method-card dt { margin-top: 10px; font-size: var(--fs-small); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-dark); }
 .ip-method-card dt:first-child { margin-top: 0; }
-.ip-method-card dd { margin: 3px 0 0; font-size: var(--fs-text); line-height: 1.55; color: #3b4048; }
+.ip-method-card dd { margin: 3px 0 0; font-size: var(--fs-text); line-height: 1.55; color: #3f3f3f; }
 
 /* FAQs */
 .ip-faq-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
 .ip-faq-nav { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 4px; }
-.ip-faq-nav a { padding: 10px 14px; font-size: var(--fs-text); font-weight: 600; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; background: #fafafa; }
+.ip-faq-nav a { padding: 10px 14px; font-size: var(--fs-text); font-weight: 600; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; background: #fff; }
 .ip-faq-nav a:hover { border-left-color: var(--ink); background: #f5f5f6; color: var(--ink); }
 .ip-faq-group { margin-bottom: 30px; scroll-margin-top: 110px; }
 .ip-faq-group h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: var(--fs-sub); font-weight: 800; }
@@ -84,7 +80,7 @@
 .ip-faq summary::after { content: "+"; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; font-size: 20px; font-weight: 400; color: var(--gold-dark); border: 1px solid var(--line); border-radius: 50%; transition: transform .2s; }
 .ip-faq[open] summary::after { content: "\2212"; color: #fff; background: var(--gold); border-color: var(--gold); }
 .ip-faq[open] summary { color: var(--gold-dark); }
-.ip-faq-body { padding: 0 20px 18px; font-size: var(--fs-text); line-height: 1.75; color: #3b4048; }
+.ip-faq-body { padding: 0 20px 18px; font-size: var(--fs-text); line-height: 1.75; color: #3f3f3f; }
 .ip-faq-body p { margin: 0 0 10px; }
 .ip-faq-body p:last-child { margin-bottom: 0; }
 .ip-faq-body strong { color: var(--ink); }
@@ -107,7 +103,7 @@
 .ip-policy-toc a:hover { color: var(--ink); }
 .ip-policy section { margin-bottom: 30px; scroll-margin-top: 110px; }
 .ip-policy h2 { margin: 0 0 12px; padding-bottom: 8px; font-size: var(--fs-sub); font-weight: 800; border-bottom: 2px solid var(--cream); }
-.ip-policy p, .ip-policy li { font-size: var(--fs-text); line-height: 1.8; color: #3b4048; }
+.ip-policy p, .ip-policy li { font-size: var(--fs-text); line-height: 1.8; color: #3f3f3f; }
 .ip-policy ul { padding-left: 20px; }
 .ip-policy li { margin: 6px 0; }
 .ip-policy strong { color: var(--ink); }
@@ -124,10 +120,10 @@
 /* Sustainability */
 .ip-materials { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
 .ip-material { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-size: var(--fs-text); font-weight: 700; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); transition: border-color .2s, background .2s; }
-.ip-material i { font-size: 18px; color: #3f7d4e; }
-.ip-material:hover { color: var(--ink); border-color: #3f7d4e; background: #f3f8f2; }
+.ip-material i { font-size: 18px; color: #15171a; }
+.ip-material:hover { color: var(--ink); border-color: #15171a; background: #f6f6f6; }
 .ip-steps { counter-reset: ip-step; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-.ip-steps li { position: relative; padding: 20px 20px 20px 66px; list-style: none; background: #fff; border: 1px solid var(--line); font-size: var(--fs-text); line-height: 1.6; color: #3b4048; }
+.ip-steps li { position: relative; padding: 20px 20px 20px 66px; list-style: none; background: #fff; border: 1px solid var(--line); font-size: var(--fs-text); line-height: 1.6; color: #3f3f3f; }
 .ip-steps li::before { counter-increment: ip-step; content: counter(ip-step); position: absolute; left: 18px; top: 18px; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-weight: 800; color: #fff; background: var(--gold); border-radius: 50%; }
 .ip-steps li strong { display: block; margin-bottom: 4px; font-size: var(--fs-text); color: var(--ink); }
 
@@ -145,9 +141,6 @@
   .ip-cta { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 767px) {
-  .ip-hero { padding: 38px 20px 34px; }
-  .ip-hero h1 { font-size: var(--fs-title); }
-  .ip-hero p { font-size: var(--fs-text); }
   .ip-section, .ip-cta { padding: 26px 16px; }
   .ip-head h2 { font-size: var(--fs-sub); }
   .ip-faq summary { padding: 15px 16px; font-size: var(--fs-text); }
@@ -161,7 +154,7 @@
   .ip-matrix :is(tbody, tr, tbody th) { display: block; }
   .ip-matrix tbody tr { padding: 14px; border-top: 1px solid var(--line); }
   .ip-matrix tbody tr:first-child { border-top: 0; }
-  .ip-matrix tbody tr:nth-child(even) { background: #fcfaf6; }
+  .ip-matrix tbody tr:nth-child(even) { background: #fafafa; }
   .ip-matrix tbody th { padding: 0 0 8px; border: 0; background: none; }
   .ip-matrix td { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 4px 0; border: 0; }
   .ip-matrix td::before { content: attr(data-label); font-weight: 700; color: var(--ink); }

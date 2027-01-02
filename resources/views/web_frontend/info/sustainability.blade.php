@@ -16,7 +16,7 @@
   };
   // With a banner (admin: Banners > Page Banners) the title, text and button are on it; without one they are the first section
   $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
-  $bannerWhole = true; // the strip takes the shape of the picture, so its top and bottom are not cut
+  $bannerWhole = true; // the strip has the same size as on every page; the picture is shown whole inside it, so its top and bottom are not cut
 @endphp
 @if($pageBanner)
 @section('banner_text')

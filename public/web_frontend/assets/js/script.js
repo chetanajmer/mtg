@@ -164,7 +164,7 @@ function updateCartCount() {
 
 function showNotification(message) {
   const notification = document.createElement('div');
-  notification.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #22c55e; color: white; padding: 12px 24px; border-radius: 8px; z-index: 1000; animation: slideIn 0.3s ease;';
+  notification.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #15171a; color: white; padding: 12px 24px; border-radius: 8px; z-index: 1000; animation: slideIn 0.3s ease;';
   notification.textContent = message;
   document.body.appendChild(notification);
 

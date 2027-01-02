@@ -1,5 +1,5 @@
-{{-- Title and text of a policy page or Branding Methods: on the page banner, or in the black box when there is no banner --}}
-<span class="ip-eyebrow"><i class="bi {{ $icon }}" aria-hidden="true"></i> {{ $eyebrow }}</span>
+{{-- Title and text of a policy page or Branding Methods: on the page banner, or in a white box when there is no banner --}}
+@if(!empty($eyebrow))<span class="ip-eyebrow">{{ $eyebrow }}</span>@endif
 <h1>{{ $title }}</h1>
 <p>{{ $intro }}</p>
 @if(!empty($effective))

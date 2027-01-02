@@ -9,15 +9,15 @@
 <style>
 /* Colours of the rest of the portal (style.css); the popups are outside the page's main area */
 .branding-assets-page, .branding-modal {
-  --gold: #6f7378;
-  --gold-dark: #6f7378;
-  --gold-text: #6f7378;
+  --gold: #15171a;
+  --gold-dark: #15171a;
+  --gold-text: #15171a;
   --cream: #f5f6f7;
   --cream-border: #c2c4c6;
   --ink: #111214;
-  --text: #16181c;
-  --muted: #667080;
-  --line: #dfe3e8;
+  --text: #181818;
+  --muted: #6f6f6f;
+  --line: #e2e2e2;
   --line-soft: #f4f5f6;
   color: var(--text);
 }
@@ -33,30 +33,6 @@
 .search-input {
   flex: 1;
   min-width: 200px;
-  position: relative;
-}
-.search-input input {
-  width: 100%;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 0 44px 0 16px;
-  font-size: var(--fs-text);
-  color: var(--text);
-  background: #fff;
-  outline: none;
-  transition: border-color .2s;
-}
-.search-input input:focus {
-  border-color: var(--gold);
-}
-.search-input i {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  font-size: 18px;
 }
 
 .filter-select {
@@ -103,7 +79,7 @@
   transition: all .2s;
 }
 .btn-upload:hover {
-  background: #33363b;
+  background: #000;
 }
 .btn-upload i {
   font-size: 18px;
@@ -213,16 +189,16 @@
   border-color: var(--ink) !important;
 }
 .asset-card .dropdown-item[data-action="delete"] {
-  color: #b42318 !important;
+  color: #15171a !important;
   background-color: #fff !important;
-  border: 1px solid #f1c4c0 !important;
+  border: 1px solid #d7d9dc !important;
 }
 .asset-card .dropdown-item[data-action="delete"] i {
-  color: #b42318 !important;
+  color: #15171a !important;
 }
 .asset-card .dropdown-item[data-action="delete"]:hover {
-  background-color: #fdecea !important;
-  border-color: #b42318 !important;
+  background-color: #f1f2f3 !important;
+  border-color: #15171a !important;
 }
 .asset-card .dropdown-divider {
   height: 1px;
@@ -248,9 +224,9 @@
   font-size: 64px;
   color: var(--muted);
 }
-.asset-preview .document-icon.pdf { color: #dc3545; }
-.asset-preview .document-icon.ai { color: #ff6b00; }
-.asset-preview .document-icon.svg { color: #0d6efd; }
+.asset-preview .document-icon.pdf { color: #15171a; }
+.asset-preview .document-icon.ai { color: #15171a; }
+.asset-preview .document-icon.svg { color: #15171a; }
 
 .asset-details {
   padding: 16px;
@@ -311,7 +287,7 @@
   transition: all .2s;
 }
 .btn-download:hover {
-  background: #33363b;
+  background: #000;
 }
 
 /* Modal */
@@ -403,7 +379,7 @@
 .file-upload-area {
   border: 2px dashed var(--gold);
   border-left: 4px solid var(--gold);
-  background: #fffdf9;
+  background: #fdfdfd;
   border-radius: 8px;
   padding: 20px 16px;
   text-align: center;
@@ -437,7 +413,7 @@
 
 .upload-subtitle {
   font-size: var(--fs-small);
-  color: #6b7280;
+  color: #727272;
   margin: 0;
 }
 
@@ -447,7 +423,7 @@
   background: #fff;
   border-radius: 5px;
   font-size: var(--fs-text);
-  color: #374151;
+  color: #404040;
   display: none;
 }
 
@@ -483,7 +459,7 @@
   cursor: pointer;
 }
 .btn-save:hover {
-  background: #33363b !important;
+  background: #000 !important;
 }
 
 /* Empty State */
@@ -524,6 +500,9 @@
   .branding-toolbar {
     flex-direction: column;
     align-items: stretch;
+  }
+  .search-input {
+    flex: none;
   }
   .search-input,
   .filter-select {
@@ -570,7 +549,7 @@
     <a href="{{ route('corporate.reports') }}"><i class="bi bi-bar-chart-line"></i>Reports</a>
     <a href="{{ route('planner.index') }}"><i class="bi bi-calculator"></i>Budget Planner</a>
     <a href="/corporate-account-settings"><i class="bi bi-gear"></i>Account Settings</a>
-    <a href="{{ route('corporate.logout') }}" style="color: #dc3545;"><i class="bi bi-box-arrow-right"></i>Logout</a>
+    <a href="{{ route('corporate.logout') }}" style="color: #15171a;"><i class="bi bi-box-arrow-right"></i>Logout</a>
   </nav>
   <div class="help"><i class="bi bi-headset"></i><div><strong>Need Help?</strong><p>Your dedicated account manager is here.</p></div><a class="outline full help-link" href="mailto:{{ config('company.email') }}?subject=Help%20with%20my%20account">Contact Us <i class="bi bi-arrow-right"></i></a><a class="help-call" href="tel:+971527861109"><i class="bi bi-telephone"></i> +971 52 786 1109</a></div>
 </aside>
@@ -580,10 +559,10 @@
   <section class="hero portal-hero">
     @include('web_frontend.partials.portal-hero-image')
     <div>
-      <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #6b7280;">
-        <a href="{{ route('corporate.portal') }}" style="color: #6b7280; text-decoration: none;">Corporate Portal</a>
+      <nav style="margin-bottom: 10px; font-size: var(--fs-text); color: #727272;">
+        <a href="{{ route('corporate.portal') }}" style="color: #727272; text-decoration: none;">Corporate Portal</a>
         <span style="margin: 0 8px;">›</span>
-        <span style="color: #374151;">Branding Assets</span>
+        <span style="color: #404040;">Branding Assets</span>
       </nav>
       <h1>Branding Assets</h1>
       <p>Keep your logos, brand guidelines and artwork in one place, ready for your next order.</p>
@@ -592,9 +571,9 @@
 
         <!-- Search and Filter Toolbar -->
         <div class="branding-toolbar">
-          <div class="search-input">
-            <input type="text" id="searchAssets" placeholder="Search by name..." value="{{ request('search') }}">
-            <i class="bi bi-search"></i>
+          <div class="site-search search-input">
+            <input type="text" id="searchAssets" placeholder="Search by name..." value="{{ request('search') }}" aria-label="Search branding assets">
+            <label for="searchAssets"><i class="bi bi-search" aria-hidden="true"></i></label>
           </div>
           <div class="filter-select filter-select-wrapper">
             <select id="filterType">
@@ -816,7 +795,7 @@
 }
 
 .toaster-content {
-  background: #28a745;
+  background: #15171a;
   color: white;
   padding: 16px 24px;
   border-radius: 8px;

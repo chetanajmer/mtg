@@ -26,7 +26,7 @@
           </div>
           @if(session()->has('userid'))
             <a href="{{ route('corporate.portal') }}" class="icon-button" aria-label="Dashboard" title="Dashboard"><i class="bi bi-person-circle"></i></a>
-            <a href="{{ route('corporate.logout') }}" class="icon-button" aria-label="Logout" title="Logout" style="color: #dc3545;"><i class="bi bi-box-arrow-right"></i></a>
+            <a href="{{ route('corporate.logout') }}" class="icon-button" aria-label="Logout" title="Logout" style="color: #15171a;"><i class="bi bi-box-arrow-right"></i></a>
           @else
             <a href="{{ route('corporate.login') }}" class="icon-button" aria-label="Login" title="Login"><i class="bi bi-person"></i></a>
           @endif

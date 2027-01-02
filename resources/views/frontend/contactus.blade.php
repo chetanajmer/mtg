@@ -29,7 +29,6 @@
            <i class="fa fa-map-marker" aria-hidden="true"></i>
            <strong>Address</strong>
            </div>
-           <strong class="company_name">MEEM 53 GENERAL TRADING LLC</strong>
            <p>Office 201, Al Safa Commercial Building <br>Opp Burjuman Mall, Bur Dubai - Dubai - UAE</p>
            <a href="https://maps.app.goo.gl/ukbPcsrStV4keWPz9" target="_blank" rel="noopener" style="text-decoration:underline">View on Google Maps</a>
          </div>

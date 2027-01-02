@@ -15,7 +15,7 @@
     box-sizing: border-box;
 }
 ::selection {
-    background: #263045;
+    background: #2f2f2f;
     color: #fff;
     text-shadow: none;
 }
@@ -116,14 +116,14 @@ h2 {
     position: relative;
     letter-spacing: 0.5px;
     text-transform: uppercase; 
-    background-color: #f34331;
+    background-color: #15171a;
     display: inline-block;
     padding: 15px 10px 10px 15px;
     min-width: 275px;
 }
 h2 span{
   font-size:30px;
-  color: #006cc7; 
+  color: #15171a; 
   font-weight: bold; 
   letter-spacing: 1px;
 }
@@ -200,7 +200,7 @@ label{
 	display: block;
 }
 sup{
-	color: #7d002c;
+	color: #15171a;
 	font-size: 20px;
     vertical-align: top;
 }
@@ -218,7 +218,7 @@ input[type="text"], input[type="email"],input[type="number"], input[type="passwo
 }
 /*input[type="submit"]{
     color: #fff;
-    background-color:#84d3f8;
+    background-color:#d7d9dc;
     font-size: 14px;
     display: inline-block;
     height: 30px;
@@ -227,7 +227,7 @@ input[type="text"], input[type="email"],input[type="number"], input[type="passwo
     padding: 0 15px;
     transition: all .2s ease-in-out;
     font-weight: 600;
-    border: 0px #84d3f8 solid;
+    border: 0px #d7d9dc solid;
     border-radius: 3px;
     cursor: pointer;
 }
@@ -257,7 +257,7 @@ input[type="radio"]{
 }
 /*.btn{
     color:#fff;
-    background-color:#22aee3;
+    background-color:#15171a;
     font-size: 16px;
     display: inline-block;
     height: 40px;
@@ -266,7 +266,7 @@ input[type="radio"]{
     padding: 0 20px;
     transition: all .2s ease-in-out;
     font-weight: normal;
-    border: 1px #22aee3 solid;
+    border: 1px #15171a solid;
     position: relative;
     z-index: 10;
     border-radius: 3px;
@@ -274,7 +274,7 @@ input[type="radio"]{
     text-transform: uppercase;
 }
 .btn:hover{
-  color: #22aee3;
+  color: #15171a;
   background-color:#fff;
   opacity: 0.8;
 }*/
@@ -283,7 +283,7 @@ input[type="radio"]{
     height: 60px;
     border-radius: 60px;
     display: block;
-    background-color: #0dc152;
+    background-color: #15171a;
     text-align: center;
     vertical-align: middle;
     position: fixed;
@@ -301,7 +301,7 @@ input[type="radio"]{
   width: 30px; 
   height: 30px;
   /*border-radius: 100%;*/
-  border: 15px solid #0dc152;
+  border: 15px solid #15171a;
   position: absolute;
   z-index: -1;
   top: 50%;
@@ -348,7 +348,7 @@ input[type="radio"]{
 .product_id{
     font-weight: bold;
     font-size: 16px;
-    color: #ff3a26;
+    color: #15171a;
     display: block;
     margin: 10px 0 0 0;
 }
@@ -367,13 +367,13 @@ input[type="radio"]{
   display: inline-block;
 }
 .list_item:hover .product_name{
-  color: #ff3a26;
+  color: #15171a;
 }
 
 .tab_section{
   margin: 30px 0 0 0;
   background-color: #fff;
-  box-shadow: 0 2px 10px rgba(172, 208, 241, 0.2);
+  box-shadow: 0 2px 10px rgba(215, 217, 220, 0.2);
 }
 .tabs {
     margin:0;
@@ -449,7 +449,7 @@ input[type="radio"]{
 }
 .top_arrow:hover,.top_arrow:focus{
   color: #fff;
-  background-color: #357bc0;
+  background-color: #15171a;
 }
 .top_arrow.show{
   opacity: 1;
@@ -529,7 +529,7 @@ input[type="radio"]{
 
 }
 .set a.active{
-  background-color:#3399cc;
+  background-color:#15171a;
   color: #fff;
   opacity: 0.80;
 }
@@ -552,20 +552,20 @@ input[type="radio"]{
   font-size: 15px;
 }*/
 /*.alert-success {
-    color: #3c763d;
-    background-color: #dff0d8;
+    color: #15171a;
+    background-color: #f1f2f3;
 }
 .alert-info {
-    color: #31708f;
-    background-color: #d9edf7;
+    color: #15171a;
+    background-color: #f1f2f3;
 }
 .alert-warning {
-    color: #8a6d3b;
-    background-color: #fcf8e3;
+    color: #15171a;
+    background-color: #f1f2f3;
 }
 .alert-danger {
-    color: #a94442;
-    background-color: #f2dede;
+    color: #15171a;
+    background-color: #f1f2f3;
 }
 .alert .btn{
   margin: 0;
@@ -603,7 +603,7 @@ input[type="radio"]{
   background-color: #ccc;
 }*/
 .btn_bar input:checked ~ .checkmark {
-  background-color: #2196F3;
+  background-color: #15171a;
 }
 
 .btn_bar input:checked ~ .checkmark:after {
@@ -716,7 +716,7 @@ input[type="radio"]{
 }
 .category_heading {
     display: block;
-    background-color: #6f7378;
+    background-color: #15171a;
     border-radius: 5px;
     margin: 10px 0;
     padding: 10px 40px 10px 10px;
@@ -790,7 +790,7 @@ input[type="radio"]{
 }
 .accordion__body .btn_bar input:checked ~ .checkmark {
     background-color: transparent;
-     border-color: #22aee3;
+     border-color: #15171a;
 }
 
 .accordion__body {
@@ -861,8 +861,8 @@ input[type="radio"]{
   background-color:transparent;
 }
 .checkbox_list input:checked ~ .checkmark {
-  background-color: #6f7378;
-  border-color: #6f7378;
+  background-color: #15171a;
+  border-color: #15171a;
 }
 .checkmark:after {
   content: "";
@@ -893,7 +893,7 @@ input[type="radio"]{
   margin-right: 10px;
 }
 .toolbar_icon a.active{
-  color: #6f7378; 
+  color: #15171a; 
 }
 .toolbar_sort{
   display: flex;
@@ -1058,7 +1058,7 @@ input[type="radio"]{
 .cart_btn{
   color: #fff;
   padding: 0 20px;
-  background-color: #6f7378;
+  background-color: #15171a;
   font-size: 14px;
   text-transform: uppercase;
   cursor: pointer;
@@ -1177,7 +1177,7 @@ body.open-it, body.callopen-it {
     box-shadow: 0 2px 3px rgba(0,0,0,0.15);
 }
 .btnsclose:hover{
-  color: #d2ac67;
+  color: #15171a;
 }
 .callsidecard .innercallwrap, .menuside .innercallwrap{
     position: relative;

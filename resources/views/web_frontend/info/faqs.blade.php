@@ -40,15 +40,27 @@
       $schema[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(preg_replace('/\s+/', ' ', strip_tags($a)))]];
     }
   }
+  // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are in the dark box
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
+  $hero = [
+    'title' => 'Frequently Asked Questions',
+    'intro' => 'Everything you need to know about ordering, branding, pricing, samples, and delivery across the UAE & GCC.',
+  ];
 @endphp
+
+@if($pageBanner)
+@section('banner_text')
+  @include('web_frontend.info._hero-text', $hero)
+@endsection
+@endif
 
 @section('content')
 <main class="ip-page">
+  @if(!$pageBanner)
   <section class="ip-hero">
-    <span class="ip-eyebrow"><i class="bi bi-question-circle" aria-hidden="true"></i> Help Centre</span>
-    <h1>Frequently Asked Questions</h1>
-    <p>Everything you need to know about ordering, branding, pricing, samples, and delivery across the UAE &amp; GCC.</p>
+    @include('web_frontend.info._hero-text', $hero)
   </section>
+  @endif
 
   <section class="ip-section">
     <div class="ip-faq-layout">

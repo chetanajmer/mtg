@@ -11,14 +11,14 @@
   .ta-wrap { max-width: 480px; margin: 40px auto 60px; padding: 0 16px; }
   .ta-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.12); padding: 28px 24px; }
   .ta-card h1 { font-size: var(--fs-title); margin: 0 0 8px; }
-  .ta-card p { color: #4b5563; }
-  .ta-card label { display: block; font-weight: 600; font-size: var(--fs-text); margin: 14px 0 6px; color: #374151; }
-  .ta-card input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: var(--fs-text); }
-  .ta-card input[readonly] { background: #f3f4f6; color: #6b7280; }
+  .ta-card p { color: #545454; }
+  .ta-card label { display: block; font-weight: 600; font-size: var(--fs-text); margin: 14px 0 6px; color: #404040; }
+  .ta-card input { width: 100%; padding: 10px 12px; border: 1px solid #d4d4d4; border-radius: 6px; font-size: var(--fs-text); }
+  .ta-card input[readonly] { background: #f3f4f6; color: #727272; }
   .ta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .ta-btn { margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 6px; background: #15171a; color: #fff; font-weight: 600; font-size: var(--fs-text); cursor: pointer; }
-  .ta-err { background: #fdecea; color: #b42318; border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-size: var(--fs-text); }
-  .ta-role { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e8effb; color: #2563c9; font-weight: 600; font-size: var(--fs-text); }
+  .ta-err { background: #f1f2f3; color: #15171a; border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-size: var(--fs-text); }
+  .ta-role { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #f1f2f3; color: #15171a; font-weight: 600; font-size: var(--fs-text); }
   .ta-card a { color: #5d5f61; }
 </style>
 <div class="ta-wrap">

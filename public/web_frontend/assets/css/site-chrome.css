@@ -37,16 +37,21 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-search-menu > summary { list-style: none; cursor: pointer; }
 .mh-search-menu > summary::-webkit-details-marker { display: none; }
 .mh-search-menu[open] > summary { text-decoration: underline; text-underline-offset: 6px; }
-.mh-search-panel { position: absolute; top: calc(100% + 14px); right: 0; z-index: 40; display: flex; align-items: center; gap: 6px; width: 360px; max-width: calc(100vw - 24px); padding: 5px 5px 5px 16px; background: #fff; border: 1.5px solid #d9dbdd; border-radius: 26px; box-shadow: 0 10px 28px rgba(42, 44, 46, .18); }
-.mh-search-panel input { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0; background: transparent; border: 0; outline: 0; font-family: inherit; font-size: 14.5px; color: #15171a; }
-.mh-search-panel button { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 36px; padding: 0; background: #6f7378; border: 0; border-radius: 18px; font-size: 15px; color: #fff; cursor: pointer; }
-.mh-search-panel button:hover { background: #15171a; }
-.mh-search-panel:focus-within { border-color: #6f7378; }
+.mh-search-panel { position: absolute; top: calc(100% + 14px); right: 0; z-index: 40; width: 360px; max-width: calc(100vw - 24px); box-shadow: 0 10px 28px rgba(42, 44, 46, .18); }
+/* The one search box of the whole website (header, search results, categories, portal lists, Compare): white field, black button on the
+   right. Lists that filter while typing have a label there instead of a button. Only the home page's big "Ai" search has its own look.
+   (The class is doubled so that page styles loaded later do not change it.) */
+.site-search.site-search { display: flex; align-items: stretch; box-sizing: border-box; height: 40px; overflow: hidden; background: #fff; border: 1px solid #d2d4d6; border-radius: 6px; }
+.site-search.site-search:focus-within { border-color: #15171a; }
+.site-search.site-search input { flex: 1 1 auto; width: auto; min-width: 0; height: auto; margin: 0; padding: 0 12px; font-family: inherit; font-size: var(--fs-text); color: #15171a; background: none; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
+.site-search.site-search :is(button, label) { display: flex; align-items: center; justify-content: center; flex: none; width: 42px; height: auto; margin: 0; padding: 0; font-size: var(--fs-text); color: #fff; background: #15171a; border: 0; border-radius: 0; cursor: pointer; }
+.site-search.site-search :is(button, label):hover { background: #000; }
+.site-search.site-search button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
 .mh-cart { position: relative; }
-.mh-cart-count { position: absolute; top: -9px; left: 15px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #d93636; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; color: #fff; }
+.mh-cart-count { position: absolute; top: -9px; left: 15px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #15171a; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; color: #fff; }
 .mh-whatsapp { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; background: #000; border-radius: 4px; color: #fff !important; font-size: 14px; font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
 .mh-whatsapp i { font-size: 19px; }
-.mh-whatsapp:hover { background: #2b2d31; }
+.mh-whatsapp:hover { background: #000; }
 
 /* Logo box, hanging over both bars */
 .mh-logo { position: absolute; top: 30px; left: 50%; z-index: 20; display: flex; align-items: center; justify-content: center; width: 170px; height: 160px; transform: translateX(-50%); background: #080808; }
@@ -68,19 +73,19 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-categories-scroll { max-height: 70vh; overflow-y: auto; padding: 8px; }
 .mh-categories-item { display: flex; align-items: center; border-radius: 3px; }
 .mh-categories-item > a { flex: 1; min-width: 0; }
-.mh-subcats-toggle { flex: none; width: 34px; height: 34px; padding: 0; background: none; border: 0; border-radius: 3px; font-size: 12px; color: #6b7280; cursor: pointer; }
+.mh-subcats-toggle { flex: none; width: 34px; height: 34px; padding: 0; background: none; border: 0; border-radius: 3px; font-size: 12px; color: #727272; cursor: pointer; }
 .mh-subcats a { display: block; }
 /* Beside the list, as tall as it: placed against .mh-categories-list, so the scrolling list does not cut it off.
    The short delays let the mouse cross other categories on its way to the panel. */
 @media (min-width: 992px) {
-  .mh-subcats { position: absolute; top: 0; left: 100%; visibility: hidden; opacity: 0; width: 270px; min-height: 100%; max-height: 70vh; overflow-y: auto; padding: 8px; background: #fff; border-left: 1px solid #e5e7eb; border-radius: 0 4px 4px 0; box-shadow: 14px 14px 30px rgba(0, 0, 0, .2); transition: visibility 0s .15s, opacity 0s .15s; }
+  .mh-subcats { position: absolute; top: 0; left: 100%; visibility: hidden; opacity: 0; width: 270px; min-height: 100%; max-height: 70vh; overflow-y: auto; padding: 8px; background: #fff; border-left: 1px solid #e7e7e7; border-radius: 0 4px 4px 0; box-shadow: 14px 14px 30px rgba(0, 0, 0, .2); transition: visibility 0s .15s, opacity 0s .15s; }
   .mh-categories-item:focus-within > .mh-subcats { visibility: visible; opacity: 1; }
   .mh-categories-item:hover > .mh-subcats { z-index: 1; visibility: visible; opacity: 1; }
   .mh-categories-item:hover, .mh-categories-item:focus-within { background: #f1f2f3; }
 }
 
 /* ---------- Footer ---------- */
-.mh-footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5%; padding: 58px 4.2% 46px; background: #000; color: #fff; }
+.mh-footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5%; padding: 58px 4.2% 18px; background: #000; color: #fff; }
 .mh-footer h3, .mh-footer h4 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: #fff; text-transform: none; letter-spacing: 0; text-align: left; }
 .mh-footer a { color: #fff; }
 .mh-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
@@ -91,8 +96,13 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-footer-row { display: flex; align-items: center; gap: 22px; margin-top: 36px; padding-left: 20px; }
 .mh-footer-row + .mh-footer-row { margin-top: 26px; }
 .mh-footer-label { font-family: 'Playfair Display', Georgia, serif; font-size: 17.5px; font-weight: 700; white-space: nowrap; }
-.mh-socials { display: flex; align-items: center; gap: 26px; font-size: 23px; }
-.mh-socials a, .mh-socials span { color: #fff; line-height: 1; }
+.mh-socials { display: flex; align-items: center; gap: 14px; }
+.mh-socials > * { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; background: #fff; border-radius: 50%; color: #000; line-height: 1; }
+.mh-socials > a, .mh-socials > a:hover { color: #000; text-decoration: none; }
+.mh-socials > a:hover { background: #d9d9d9; }
+.mh-socials i { font-size: 17px; line-height: 1; }
+.mh-socials i::before { display: block; vertical-align: 0; }
+.mh-socials svg { display: block; width: 16px; height: 16px; fill: currentColor; }
 .mh-pay { display: flex; align-items: center; gap: 12px; color: #fff; }
 .mh-pay svg { display: block; width: 44px; height: 26px; }
 .mh-pay-bank { display: flex; align-items: center; gap: 6px; font-size: 26px; }
@@ -113,7 +123,11 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mh-footer-news form { display: flex; height: 50px; overflow: hidden; background: #fff; border: 1px solid #fff; border-radius: 4px; }
 .mh-footer-news input { flex: 1 1 auto; min-width: 0; padding: 0 16px; background: #fff; border: 0; outline: 0; font-family: inherit; font-size: 14.5px; font-weight: 300; color: #15171a; }
 .mh-footer-news button { flex: none; padding: 0 24px; background: #000; border: 0; border-left: 1px solid #fff; color: #fff; font-family: inherit; font-size: 15px; font-weight: 400; cursor: pointer; }
-.mh-footer-news button:hover { background: #2b2d31; }
+.mh-footer-news button:hover { background: #000; }
+.mh-pay-cash { display: block; flex: none; width: auto; height: 26px; }
+/* Copyright line across the bottom */
+.mh-footer { row-gap: 36px; }
+.mh-footer-copy { grid-column: 1 / -1; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .25); font-size: 14px; line-height: 1.4; text-align: center; color: #fff; }
 .mh-news-msg { margin: 10px 0 0 !important; font-size: 13.5px; color: #cfd1d3; }
 
 /* The logo box hangs below the header and overlaps the top of the banner or first box, as in the design */
@@ -179,12 +193,12 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-categories-item { flex-wrap: wrap; }
   .mh-subcats-toggle { width: 44px; height: 38px; font-size: 14px; }
   .mh-subcats-toggle i { display: block; transition: transform .15s; }
-  .mh-subcats { display: none; flex: 0 0 calc(100% - 12px); margin: 0 0 6px 12px; padding-left: 8px; border-left: 2px solid #e5e7eb; }
+  .mh-subcats { display: none; flex: 0 0 calc(100% - 12px); margin: 0 0 6px 12px; padding-left: 8px; border-left: 2px solid #e7e7e7; }
   .mh-categories-item.open > .mh-subcats { display: block; }
   .mh-categories-item.open > .mh-subcats-toggle i { transform: rotate(90deg); }
 }
 @media (max-width: 991px) {
-  .mh-footer { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 40px 24px; }
+  .mh-footer { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 40px 24px 18px; }
 }
 @media (max-width: 767px) {
   .mh-topbar { padding: 6px 12px; }
@@ -195,14 +209,14 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-account-link i { font-size: 22px; }
   /* The search field spans the screen under the header; 16px text stops phones zooming in */
   .mh-search-panel { position: fixed; top: auto; left: 12px; right: 12px; width: auto; max-width: none; margin-top: 12px; }
-  .mh-search-panel input { font-size: 16px; }
   /* WhatsApp as a round icon like the others; the number stays readable to screen readers */
   /* gap and letter-spacing 0: the hidden number still counts as an item and its letter spacing kept some width, pushing the icon off centre */
   .mh-whatsapp { flex: none; justify-content: center; gap: 0; width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 0; letter-spacing: 0; }
   .mh-whatsapp i { display: block; font-size: 18px; line-height: 1; }
   .mh-whatsapp i::before { display: block; vertical-align: 0; }
   /* The company links wrap onto a second line instead of running off the edge */
-  .mh-links { flex-wrap: wrap; gap: 4px 16px; overflow: visible; font-size: 12.5px; }
+  .mh-links { flex-wrap: wrap; gap: 4px 11px; overflow: visible; font-size: 12px; letter-spacing: 0; }
+  .mh-links a { font-size: inherit; } /* Contact Us has its own size on every link */
   .mh-logo { left: 12px; top: 37px; width: 76px; height: 92px; }
   .mh-logo img { width: 100%; }
   .mh-main { min-height: 104px; }
@@ -211,12 +225,13 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mh-nav::after { content: ''; position: sticky; right: -12px; flex: 0 0 36px; align-self: stretch; margin-left: -36px; background: linear-gradient(to right, rgba(0, 0, 0, 0), #000); pointer-events: none; }
   .mh-categories summary { font-size: 16px; }
   .mh-categories summary i { font-size: 24px; }
-  .mh-footer { padding: 32px 16px; }
+  .mh-footer { padding: 32px 16px 16px; }
   .mh-footer-about h3 { font-size: 21px; }
   .mh-footer-points { margin-top: 22px; font-size: 13.5px; }
   .mh-footer-row { flex-wrap: wrap; gap: 14px; padding-left: 0; }
   .mh-footer-label { font-size: 16px; }
-  .mh-socials { gap: 20px; font-size: 21px; }
+  .mh-socials { gap: 12px; }
+  .mh-pay { gap: 9px; }
   .mh-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
   .mh-footer-col h4 { font-size: 16px; margin-bottom: 10px; }
   .mh-footer-col a { font-size: 13.5px; }
@@ -233,3 +248,26 @@ a.mh-offer:hover { text-decoration: underline; text-underline-offset: 4px; }
 .cp-pages a:first-child, .cp-pages a:last-child { background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; }
 .cp-pages a.active { color: #fff; background: #15171a; border-radius: 6px; }
 .cp-pages a.disabled { color: #b8babd; pointer-events: none; }
+
+/* The white row under the banner of category pages and Compare: the shop buttons (partials/shop-tools) and the search box.
+   Doubled classes: the Compare page resets the margins of everything inside it. */
+.cp-hero-bar .cp-highlights { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0 0 0 -9px; padding: 0; list-style: none; }
+.cp-highlights li { display: flex; align-items: center; gap: 6px; padding: 5px 9px; font-size: var(--fs-small); font-weight: 800; color: #15171a; border-right: 1px solid #c3c5c7; }
+.cp-highlights li:last-child { border-right: 0; }
+.cp-highlights i { font-size: 18px; line-height: 1; }
+/* The highlights are links (and the image search picker) */
+.cp-highlights form { margin: 0; }
+.cp-highlights a, .cp-highlights label { display: flex; align-items: center; gap: 6px; margin: 0; font: inherit; color: inherit; text-decoration: none; cursor: pointer; }
+.cp-highlights a:hover, .cp-highlights label:hover, .cp-highlights a:focus-visible, .cp-highlights label:focus-within { color: #15171a; }
+.cp-highlights label.is-busy { opacity: .6; pointer-events: none; }
+.cp-image-error { position: relative; z-index: 1; margin: 6px 24px 0; font-size: var(--fs-text); font-weight: 700; color: #15171a; }
+/* The buttons on the left, the search box on the right */
+.cp-hero-bar.cp-hero-bar { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 4%; background: #fff; border-bottom: 1px solid #efeeec; }
+.cp-search { flex: 0 1 340px; min-width: 220px; }
+@media (max-width: 767px) {
+  .cp-hero-bar.cp-hero-bar { flex-direction: column; align-items: stretch; padding: 8px 16px 12px; }
+  .cp-hero-bar .cp-highlights { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+  .cp-search { flex: none; min-width: 0; }
+  .cp-image-error { margin: 6px 16px 0; }
+  .cp-highlights li { padding: 5px 0; border-right: 0; }
+}

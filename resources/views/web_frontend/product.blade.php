@@ -920,7 +920,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // type: 'ok' (green), 'info' (gold, e.g. already in the quote) or 'error' (red); link = optional "View Quote" link
     function showQuoteMessage(message, type, link) {
-        const colours = { ok: '#22c55e', info: '#6f7378', error: '#dc2626' };
+        const colours = { ok: '#15171a', info: '#15171a', error: '#15171a' };
         document.querySelectorAll('.quote-note').forEach(function (n) { n.remove(); });
         const note = document.createElement('div');
         note.className = 'quote-note';

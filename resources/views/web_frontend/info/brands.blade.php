@@ -11,7 +11,7 @@
 @section('content')
 <main class="ip-page">
   <section class="ip-hero">
-    <span class="ip-eyebrow"><i class="bi bi-award" aria-hidden="true"></i> Our Brands</span>
+    <span class="ip-eyebrow">Our Brands</span>
     <h1>Brands that make every gift count</h1>
     <p>A great brand sparks joy, says thank you and builds trust. Browse our gifts by brand and find the right match for your team, clients and events.</p>
   </section>

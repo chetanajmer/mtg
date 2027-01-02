@@ -20,20 +20,24 @@
       'end' => $end->format('Ymd'),
     ]);
   };
-  $featured = $current->first();
-  $others = $current->slice(1);
+  $live = $current->filter(fn ($e) => $e->status() === 'live');
+  $upcoming = $current->filter(fn ($e) => $e->status() === 'upcoming');
+  $groups = [
+    ['Happening now', 'Visit us today', $live, true],
+    ['Coming up next', 'Save the date', $upcoming, false],
+  ];
   $counts = [
-    'On now' => $current->where(fn ($e) => $e->status() === 'live')->count(),
-    'Upcoming' => $current->where(fn ($e) => $e->status() === 'upcoming')->count(),
+    'On now' => $live->count(),
+    'Upcoming' => $upcoming->count(),
     'Past events' => $past->count(),
   ];
-  // With a banner (admin: Banners > Page Banners) the title, text and counts are on it; without one they are in the black box
+  // With a banner (admin: Banners > Page Banners) the title, text and counts are on it; without one they are in a white box
   $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
 @endphp
 
 @if($pageBanner)
 @section('banner_text')
-  <span class="ev-eyebrow"><i class="bi bi-calendar-event" aria-hidden="true"></i> Meet us in person</span>
+  <span class="ev-eyebrow">Meet us in person</span>
   <h1>Exhibition Events</h1>
   <p>See our latest corporate gifts up close, try the branding options and talk to our team at the exhibitions and trade shows we take part in.</p>
   <div class="ev-banner-counts">
@@ -51,7 +55,7 @@
   @if(!$pageBanner)
   <section class="ev-hero">
     <div class="ev-hero-text">
-      <span class="ev-eyebrow"><i class="bi bi-calendar-event" aria-hidden="true"></i> Meet us in person</span>
+      <span class="ev-eyebrow">Meet us in person</span>
       <h1>Exhibition Events</h1>
       <p>See our latest corporate gifts up close, try the branding options and talk to our team at the exhibitions and trade shows we take part in.</p>
     </div>
@@ -62,64 +66,6 @@
     </div>
   </section>
   @endif
-
-  {{-- On now and upcoming --}}
-  <section class="ev-section" aria-labelledby="evUpcoming">
-    <div class="ev-head">
-      <h2 id="evUpcoming">Upcoming &amp; Ongoing</h2>
-      <span class="ev-head-line" aria-hidden="true"></span>
-    </div>
-
-    @if($featured)
-      <article class="ev-featured">
-        <div class="ev-featured-media">
-          @if($featured->imageUrl())
-            <img src="{{ resized_image_url($featured->imageUrl(), 1200) }}" alt="{{ $featured->name }}">
-          @else
-            <div class="ev-placeholder"><i class="bi bi-calendar2-week" aria-hidden="true"></i></div>
-          @endif
-          <span class="ev-badge ev-badge-{{ $featured->status() }}">{{ $featured->whenLabel() }}</span>
-        </div>
-        <div class="ev-featured-body">
-          <span class="ev-kicker">{{ $featured->status() === 'live' ? 'Happening now' : 'Next event' }}</span>
-          <h3>{{ $featured->name }}</h3>
-          <p class="ev-date"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ $featured->dateRange() }}</p>
-          @if($featured->status() === 'upcoming')
-            <div class="ev-countdown" data-start="{{ $featured->start_date->format('Y-m-d') }}" aria-label="Time until the event starts">
-              <div><strong data-unit="days">{{ $featured->daysToStart() }}</strong><span>Days</span></div>
-              <div><strong data-unit="hours">00</strong><span>Hours</span></div>
-              <div><strong data-unit="minutes">00</strong><span>Minutes</span></div>
-            </div>
-          @else
-            <p class="ev-live-note"><span class="ev-dot" aria-hidden="true"></span> Visit us today — the event runs until {{ ($featured->end_date ?: $featured->start_date)->format('j M Y') }}.</p>
-          @endif
-          <div class="ev-actions">
-            @if($featured->start_date)
-              <button type="button" class="ev-btn ev-btn-dark" data-calendar='{{ $calendar($featured) }}'><i class="bi bi-calendar-plus" aria-hidden="true"></i> Add to calendar</button>
-            @endif
-            @if($whatsappDigits)
-              <a class="ev-btn ev-btn-light" href="https://wa.me/{{ $whatsappDigits }}?text={{ rawurlencode('Hello, I would like to meet your team at ' . $featured->name . '.') }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Book a meeting</a>
-            @endif
-          </div>
-        </div>
-      </article>
-
-      @if($others->count())
-        <div class="ev-grid">
-          @foreach($others as $event)
-            @include('web_frontend.partials.event-card', ['event' => $event, 'calendar' => $calendar])
-          @endforeach
-        </div>
-      @endif
-    @else
-      <div class="ev-empty">
-        <i class="bi bi-calendar-x" aria-hidden="true"></i>
-        <h3>No upcoming events right now</h3>
-        <p>New exhibitions are added here as soon as they are confirmed. Meanwhile, our team is happy to show you samples.</p>
-        <a class="ev-btn ev-btn-dark" href="{{ route('custom-order.create') }}">Request a Quote</a>
-      </div>
-    @endif
-  </section>
 
   {{-- Yearly calendar: the big exhibitions by month, with tags (admin: Products > Exhibition Calendar) --}}
   @if($yearCalendar->count())
@@ -169,6 +115,37 @@
     </section>
   @endif
 
+  {{-- On now and upcoming: two named groups, every event as the same kind of row --}}
+  <section class="ev-section" aria-labelledby="evUpcoming" id="upcoming">
+    <div class="ev-head">
+      <h2 id="evUpcoming">Upcoming &amp; Ongoing</h2>
+      <span class="ev-head-line" aria-hidden="true"></span>
+    </div>
+
+    @foreach($groups as [$title, $hint, $events, $isLive])
+      @if($events->count())
+        <div class="ev-group">
+          <div class="ev-group-head{{ $isLive ? ' is-live' : '' }}">
+            <h3>{{ $title }}</h3>
+            <span>{{ $hint }}</span>
+          </div>
+          @foreach($events as $event)
+            @include('web_frontend.partials.event-row', ['event' => $event])
+          @endforeach
+        </div>
+      @endif
+    @endforeach
+
+    @if($current->isEmpty())
+      <div class="ev-empty">
+        <i class="bi bi-calendar-x" aria-hidden="true"></i>
+        <h3>No upcoming events right now</h3>
+        <p>New exhibitions are added here as soon as they are confirmed. Meanwhile, our team is happy to show you samples.</p>
+        <a class="ev-btn ev-btn-dark" href="{{ route('custom-order.create') }}">Request a Quote</a>
+      </div>
+    @endif
+  </section>
+
   {{-- Past --}}
   @if($past->count())
     <section class="ev-section" aria-labelledby="evPast">
@@ -176,9 +153,9 @@
         <h2 id="evPast">Past Events</h2>
         <span class="ev-head-line" aria-hidden="true"></span>
       </div>
-      <div class="ev-grid ev-grid-past">
+      <div class="ev-past-list">
         @foreach($past as $event)
-          @include('web_frontend.partials.event-card', ['event' => $event, 'calendar' => null])
+          @include('web_frontend.partials.event-card', ['event' => $event])
         @endforeach
       </div>
     </section>
@@ -217,21 +194,6 @@ document.querySelectorAll('.ev-cal-tag').forEach(function (button) {
 </script>
 <script>
 (function () {
-    // Countdown to the next event (counts to midnight of its first day, site time)
-    var box = document.querySelector('.ev-countdown');
-    if (box) {
-        var start = new Date(box.dataset.start + 'T00:00:00');
-        var tick = function () {
-            var left = Math.max(0, start - new Date());
-            var units = { days: Math.floor(left / 864e5), hours: Math.floor(left / 36e5) % 24, minutes: Math.floor(left / 6e4) % 60 };
-            Object.keys(units).forEach(function (unit) {
-                box.querySelector('[data-unit="' + unit + '"]').textContent = String(units[unit]).padStart(2, '0');
-            });
-        };
-        tick();
-        setInterval(tick, 30000);
-    }
-
     // Add to calendar: downloads a small .ics file the phone or computer calendar opens
     document.querySelectorAll('[data-calendar]').forEach(function (button) {
         button.addEventListener('click', function () {

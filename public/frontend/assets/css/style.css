@@ -79,7 +79,7 @@
    padding: 0 20px;
 }
 .header_search button{
-   background-color: #fac55f;
+   background-color: #d7d9dc;
    display: flex;
    padding:20px;
    border:0;
@@ -101,7 +101,7 @@
 }
 .nav_section{
 	padding: 5px 0;
-	background-color: #6f7378;
+	background-color: #15171a;
 }
 .category_menu{
 	width: 290px;
@@ -238,7 +238,7 @@
 .minicart-icon {
     width: 24px;
     height: 22px;
-    border: 2px solid #222529;
+    border: 2px solid #252525;
     border-radius: 0 0 5px 5px;
     position: relative;
     display: block;
@@ -277,7 +277,7 @@
 	padding: 50px 0 20px 0;
 }
 .banner_cat_menu{
-	background-color: #6f7378;
+	background-color: #15171a;
 	padding: 20px;
 	position: absolute;
 	left: 0;
@@ -446,7 +446,7 @@
 	margin:0 0 30px 0;
 }
 .newsletter_section{
-	background-color: #6f7378;
+	background-color: #15171a;
 	padding: 30px 0;
 }
 .newsletter_form{
@@ -768,7 +768,7 @@
 .cartproduct_img img{
 	max-width: 100px;
 	border-radius: 10px;
-	border:1px #dee2e6 solid;
+	border:1px #e1e1e1 solid;
 	margin-right: 15px;
 }
 .cartproduct_img .product_name{
@@ -784,7 +784,7 @@
 }
 .cart_table .number input[type="text"]{
   /*background-color: #eeeeee;*/
-  border:1px #dee2e6 solid;
+  border:1px #e1e1e1 solid;
   height: 51px;
   line-height: 50px;
   width: 50px;
@@ -797,7 +797,7 @@
 	justify-content: center;
 }
 .cart_table .number span{
-	border:1px #dee2e6 solid;
+	border:1px #e1e1e1 solid;
 	position: absolute;
 	top: 0;
 	left: 49px;

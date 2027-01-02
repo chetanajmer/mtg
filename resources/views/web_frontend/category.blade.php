@@ -51,7 +51,7 @@
     <div class="cp-hero-bar">
     @include('web_frontend.partials.shop-tools', ['class' => 'cp-highlights'])
     {{-- Searches this category; part of the filters form so the chosen filters, sort and subcategory stay --}}
-    <div class="cp-search" role="search">
+    <div class="site-search cp-search" role="search">
       <input type="search" name="q" value="{{ $search }}" form="categoryFilters" placeholder="Search in {{ $pageTitle }}" aria-label="Search in {{ $pageTitle }}" maxlength="100">
       <button type="submit" form="categoryFilters" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
     </div>

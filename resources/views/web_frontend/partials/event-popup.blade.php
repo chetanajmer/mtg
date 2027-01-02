@@ -36,7 +36,7 @@
       @endforeach
     </ul>
     <div class="evp-actions">
-      <a class="ev-btn ev-btn-gold" href="{{ route('web.events') }}"><i class="bi bi-calendar-event" aria-hidden="true"></i> View Events</a>
+      <a class="ev-btn ev-btn-gold" href="{{ route('web.events') }}#upcoming"><i class="bi bi-calendar-event" aria-hidden="true"></i> View Events</a>
       <button type="button" class="ev-btn ev-btn-light" data-evp-close>Maybe later</button>
     </div>
   </div>

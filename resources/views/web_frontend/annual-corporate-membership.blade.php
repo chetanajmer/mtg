@@ -69,7 +69,7 @@
 
     <div class="two">
       <div class="info">
-        <div class="circ"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6f7378" stroke-width="1.8"><path d="M20 8a8 8 0 0 0-14-2M4 4v3h3M4 16a8 8 0 0 0 14 2m2 2v-3h-3"/></svg></div>
+        <div class="circ"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#15171a" stroke-width="1.8"><path d="M20 8a8 8 0 0 0-14-2M4 4v3h3M4 16a8 8 0 0 0 14 2m2 2v-3h-3"/></svg></div>
         <div><h4>Auto-Renewal</h4><p>Keep enjoying uninterrupted benefits. Your membership auto-renews annually, so you never miss out on savings.</p></div>
         <label class="toggle-switch">
           <input type="checkbox" id="autoRenewal" checked>
@@ -79,7 +79,7 @@
       <div class="info">
         <div class="circ"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.6"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v4c0 2 3.5 3 8 3s8-1 8-3V6M4 10v4c0 2 3.5 3 8 3s8-1 8-3v-4M4 14v4c0 2 3.5 3 8 3s8-1 8-3v-4"/></svg></div>
         <div><h4>Credit Rollover</h4><p>Unused annual budget rolls over to the next year (As per your plan benefits). No value goes to waste.</p></div>
-        <div class="cal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6f7378" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></div>
+        <div class="cal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#15171a" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></div>
       </div>
     </div>
 
@@ -101,12 +101,12 @@
   <span class="mem-toast-bar" aria-hidden="true"></span>
 </div>
 <style>
-.mem-toast{overflow:hidden;align-items:center;border-color:#d9dbdd;background:linear-gradient(135deg,#fffdf8 0%,#f3f4f5 100%);box-shadow:0 14px 40px rgba(101,103,105,.16),0 2px 6px rgba(0,0,0,.05);font-family:var(--font-text);width:min(380px,calc(100vw - 32px))}
-.mem-toast .toaster-icon{border-radius:14px;background:linear-gradient(135deg,#d5d7d9,#6f7378);box-shadow:0 6px 14px rgba(111,115,120,.3)}
+.mem-toast{overflow:hidden;align-items:center;border-color:#d9dbdd;background:linear-gradient(135deg,#fdfdfd 0%,#f3f4f5 100%);box-shadow:0 14px 40px rgba(101,103,105,.16),0 2px 6px rgba(0,0,0,.05);font-family:var(--font-text);width:min(380px,calc(100vw - 32px))}
+.mem-toast .toaster-icon{border-radius:14px;background:linear-gradient(135deg,#d5d7d9,#15171a);box-shadow:0 6px 14px rgba(111,115,120,.3)}
 .mem-toast .toaster-message h4{color:#2c2e30;font-size:var(--fs-text)}
 .mem-toast .toaster-message p{color:#626466}
-.mem-toast .toaster-close{align-self:flex-start;color:#6f7378}
-.mem-toast .mem-toast-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#6f7378,#d5d7d9);transform-origin:left;transform:scaleX(0)}
+.mem-toast .toaster-close{align-self:flex-start;color:#15171a}
+.mem-toast .mem-toast-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#15171a,#d5d7d9);transform-origin:left;transform:scaleX(0)}
 .mem-toast.show .mem-toast-bar{animation:memToastBar 4s linear forwards}
 @keyframes memToastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(max-width:600px){.mem-toast{top:12px;right:16px;left:16px;width:auto;max-width:none;transform:translateY(-140%)}.mem-toast.show{transform:translateY(0)}}
