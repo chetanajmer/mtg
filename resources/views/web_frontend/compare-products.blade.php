@@ -190,7 +190,7 @@
  .compare-body .tbl>div{font-size:var(--fs-text);padding:0 8px;text-align:center}
  .compare-body .tbl>.q,.compare-body .tbl>.h.q,.compare-body .tbl>.sel.q{padding-left:10px;position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}
  .compare-body .tbl>.h.q{background:#f4f4f4}
- .compare-body .tbl>.sel.q{background:var(--gold);gap:5px}
+ .compare-body .tbl>.sel.q{background:#f5f6f7;gap:5px}
  .compare-body .tbl>.h{font-size:var(--fs-text);min-height:56px}
  .compare-body .tbl>div:not(.h){height:auto;min-height:40px;padding:5px 8px;flex-direction:column;line-height:1.25}
  .compare-body .tbl>div:not(.h).q{flex-direction:row}

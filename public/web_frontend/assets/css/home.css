@@ -28,6 +28,12 @@
   .mh-page-banner-text { position: relative; z-index: 2; box-sizing: border-box; width: 50%; max-width: 680px; padding: 6px 0 6px 4%; }
   .mh-page-banner-text h1 { margin-bottom: 6px; line-height: 1.1; }
   .mh-page-banner-text p { margin-bottom: 10px; line-height: 1.4; }
+  /* A picture much narrower than the strip (e.g. 900 x 300): shown whole beside the text instead of cut at the top and bottom */
+  .mh-page-banner.has-text.is-narrow img { left: auto; right: 0; width: auto; max-width: 52%; object-fit: contain; object-position: right center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
+  .mh-page-banner.has-text.is-narrow::before { content: none; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .mh-page-banner.has-text.is-narrow img { aspect-ratio: auto; }
 }
 
 /* The customer sidebar is taken out of the page flow, so short pages must still leave room for it above the footer */
@@ -184,7 +190,7 @@
 .mh-arrow-next { right: 0; }
 /* Each dot is an 8px dot in a 24px button, so it is easy to tap on a phone */
 .mh-dots { display: flex; justify-content: center; margin: 18px 0 -8px; }
-.mh-dots[hidden] { display: none; }
+.mh-dots[hidden], .mh-dots button[hidden] { display: none; }
 .mh-dots button { display: flex; align-items: center; justify-content: center; flex: 0 1 24px; min-width: 8px; height: 24px; padding: 0; background: none; border: 0; cursor: pointer; }
 .mh-dots button::before { content: ''; width: 8px; height: 8px; background: #d3d3d3; border-radius: 4px; transition: width .2s; }
 .mh-dots button:hover::before { background: #9a9a9a; }

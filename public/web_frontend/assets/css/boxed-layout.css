@@ -237,4 +237,15 @@ body.mtg-boxed .mh-page-banner + .mtg-page .membership-wrapper > .hero:first-of-
   body.mtg-boxed .mh-page-banner { margin-top: 0; }
   /* Sections drop Bootstrap's px-4 side padding on phones, so boxes use the screen width (only the 8px page edge remains) */
   body.mtg-boxed .mtg-page > .container-fluid:not(:has(> .breadcrumb-row)) { padding-left: 0 !important; padding-right: 0 !important; }
+  /* Easier to tap: small search fields and text buttons */
+  body.mtg-boxed :is(#collectionSearch, #productSearch) { min-height: 32px; }
+  body.mtg-boxed :is(.ev-link, .bp-example-try) { min-height: 32px; }
+  body.mtg-boxed .pricing-card { min-width: 0; max-width: 100%; }
+  body.mtg-boxed .address-actions { flex-wrap: wrap; padding: 14px 16px; }
+  body.mtg-boxed .address-actions .btn { flex: 1 1 auto; padding: 10px 14px; white-space: nowrap; }
+}
+/* iPhone and iPad zoom the page into any field whose text is smaller than 16px, and leave it zoomed */
+@supports (-webkit-touch-callout: none) {
+  body :is(input:not([type=checkbox], [type=radio], [type=file], [type=submit], [type=button]), select, textarea) { font-size: 16px !important; }
+  body :is(input, textarea)::placeholder { font-size: 14px; }
 }

@@ -140,6 +140,8 @@ document.addEventListener('DOMContentLoaded', function() {
       Array.from(dotsBox.children).forEach(function(dot, i) {
         dot.classList.toggle('active', i === page);
         dot.setAttribute('aria-current', i === page ? 'true' : 'false');
+        // Many sets on a phone: only the dots around the open one, so the row fits the screen
+        dot.hidden = pages > 12 && Math.abs(i - Math.min(Math.max(page, 4), pages - 5)) > 4;
       });
     }
 

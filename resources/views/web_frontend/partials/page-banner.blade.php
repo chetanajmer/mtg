@@ -7,7 +7,7 @@
 @if($pageBanner)
   {{-- Phones show only the mobile banner; without one the strip is hidden there, and the empty picture
        keeps them from downloading the wide one --}}
-  <div class="mh-page-banner{{ $pageBanner->mobileImageUrl() ? ' has-mobile' : ' no-mobile' }}{{ $__env->hasSection('banner_text') ? ' has-text' : '' }}">
+  <div class="mh-page-banner{{ $pageBanner->mobileImageUrl() ? ' has-mobile' : ' no-mobile' }}{{ $__env->hasSection('banner_text') ? ' has-text' : '' }}{{ $pageBanner->imageSize()[0] < 4 * $pageBanner->imageSize()[1] ? ' is-narrow' : '' }}">
     @if($pageBanner->link)<a href="{{ $pageBanner->link }}">@endif
       <picture>
         <source media="(max-width: 767px)" srcset="{{ $pageBanner->mobileImageUrl() ? resized_image_url($pageBanner->mobileImageUrl(), 1200) : \App\Models\PageBanner::EMPTY_PICTURE }}">

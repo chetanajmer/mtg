@@ -80,3 +80,12 @@
     });
   };
 })();
+
+/* Customer portal on phones: its menu is a row that slides sideways, so bring the open page's button into view */
+(function () {
+  var active = document.querySelector('.dashboard-wrapper .sidebar nav a.active');
+  var row = active && active.parentElement;
+  if (row && row.scrollWidth > row.clientWidth) {
+    row.scrollLeft += active.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - active.offsetWidth) / 2;
+  }
+})();

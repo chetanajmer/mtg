@@ -154,3 +154,15 @@
   .ip-faq-body { padding: 0 16px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .ip-card, .ip-faq summary::after { transition: none; } .ip-card:hover { transform: none; } }
+/* Phones: the comparison table as one block per method, so nothing is cut at the side */
+@media (max-width: 767px) {
+  .ip-matrix { display: block; min-width: 0; }
+  .ip-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ip-matrix :is(tbody, tr, tbody th) { display: block; }
+  .ip-matrix tbody tr { padding: 14px; border-top: 1px solid var(--line); }
+  .ip-matrix tbody tr:first-child { border-top: 0; }
+  .ip-matrix tbody tr:nth-child(even) { background: #fcfaf6; }
+  .ip-matrix tbody th { padding: 0 0 8px; border: 0; background: none; }
+  .ip-matrix td { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 4px 0; border: 0; }
+  .ip-matrix td::before { content: attr(data-label); font-weight: 700; color: var(--ink); }
+}

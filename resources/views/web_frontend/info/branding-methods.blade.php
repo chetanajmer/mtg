@@ -65,9 +65,9 @@
               <th scope="row">
                 <span class="ip-method">@if($picture)<img src="{{ $picture }}" alt="" loading="lazy">@else<span class="ip-method-dot"><i class="bi {{ $icon }}" aria-hidden="true"></i></span>@endif {{ $name }}</span>
               </th>
-              <td>{{ $materials }}</td>
-              <td>{{ $color }}</td>
-              <td>{{ $finish }}</td>
+              <td data-label="Best for">{{ $materials }}</td>
+              <td data-label="Colors">{{ $color }}</td>
+              <td data-label="Finish">{{ $finish }}</td>
             </tr>
           @endforeach
         </tbody>

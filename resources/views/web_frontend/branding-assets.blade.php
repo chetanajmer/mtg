@@ -7,8 +7,8 @@
 
 @section('styles')
 <style>
-/* Colours of the rest of the portal (style.css) */
-.branding-assets-page {
+/* Colours of the rest of the portal (style.css); the popups are outside the page's main area */
+.branding-assets-page, .branding-modal {
   --gold: #6f7378;
   --gold-dark: #6f7378;
   --gold-text: #6f7378;

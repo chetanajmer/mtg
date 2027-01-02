@@ -120,8 +120,9 @@
 
 @media (max-width: 767px) {
   .cp-hero-text { min-height: 170px; padding: 14px 16px; }
+  .cp-hero .cp-gold { color: inherit; } /* over the picture grey is hard to read */
   .cp-hero.has-mobile .cp-hero-text { min-height: 50vw; } /* the phone banner is 900 x 450 */
-  .cp-hero-picture + .cp-hero-text { background: linear-gradient(90deg, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .7) 60%, rgba(255, 255, 255, .35) 100%); }
+  .cp-hero-picture + .cp-hero-text { background: linear-gradient(90deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .84) 60%, rgba(255, 255, 255, .6) 100%); }
   .cp-hero-bar { flex-direction: column; align-items: stretch; padding: 8px 16px 12px; }
   .cp-highlights { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
   .cp-search { flex: none; min-width: 0; }

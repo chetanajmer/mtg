@@ -129,6 +129,7 @@
 }
 @media (max-width: 575px) {
   .qc-head h1 { font-size: var(--fs-sub); }
+  .qc-head h1 { flex: 1 1 auto; white-space: nowrap; }
   .qc-head h1 small { display: block; font-size: var(--fs-text); }
   .qc-field { flex-direction: column; align-items: stretch; gap: 2px; }
   .qc-desc { flex-direction: column; gap: 12px; }

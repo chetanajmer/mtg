@@ -114,7 +114,7 @@
   .ev-countdown div { flex: 1; min-width: 0; }
   .ev-grid { grid-template-columns: 1fr; }
   .ev-cta { flex-direction: column; align-items: flex-start; padding: 26px 22px; }
-  .ev-btn { flex: 1; }
+  .ev-btn { flex: 1 1 auto; padding: 0 14px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .ev-badge-live::before, .ev-dot { animation: none; } .ev-card { transition: none; } }
 

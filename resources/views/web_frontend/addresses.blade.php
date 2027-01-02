@@ -6,7 +6,7 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/addresses.css') }}">
+<link rel="stylesheet" href="{{ asset('web_frontend/assets/css/addresses.css') }}?v={{ filemtime(public_path('web_frontend/assets/css/addresses.css')) }}">
 @endsection
 
 @section('content')
