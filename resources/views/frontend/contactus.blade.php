@@ -30,7 +30,8 @@
            <strong>Address</strong>
            </div>
            <strong class="company_name">MEEM 53 GENERAL TRADING LLC</strong>
-           <p>Office No. 118, 1st Floor, <br>Sheikh Mohammed Bin Rashid Charity Establishment Building, <br>Al-MAMZAR Area, Dubai, UAE.</p>
+           <p>Office 201, Al Safa Commercial Building <br>Opp Burjuman Mall, Bur Dubai - Dubai - UAE</p>
+           <a href="https://maps.app.goo.gl/ukbPcsrStV4keWPz9" target="_blank" rel="noopener" style="text-decoration:underline">View on Google Maps</a>
          </div>
          <div class="default_div address-row">
           <div class="addrow">
@@ -68,7 +69,7 @@
          </form>
        </div>
        <div class="default_div contact-map">
-         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.2700909710634!2d55.398031715448866!3d25.19411253800725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f672c81924d0f%3A0xd9792dc36f3130d0!2sSheikh%20Mohamed%20Bin%20Rashid%20Charity%20Bldg!5e0!3m2!1sen!2sin!4v1640419718619!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+         <iframe title="Our office on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.5!2d55.3054033!3d25.2546162!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f432ecbe5e58f%3A0x80cbb7ce073d0d6a!2sAl%20Safa%20Commercial%20Building!5e0!3m2!1sen!2sae" allowfullscreen="" loading="lazy"></iframe>
        </div>
      </div>
    </div>
