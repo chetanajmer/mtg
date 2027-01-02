@@ -1,4 +1,5 @@
 @php
+  $mono = true; // black, white and light grey
   $itemCount = collect($items)->count();
   $qty = collect($items)->sum('quantity');
   $productNames = collect($items)->pluck('name')->filter()->take(3)->implode(', ') . ($itemCount > 3 ? ' +' . ($itemCount - 3) . ' more' : '');

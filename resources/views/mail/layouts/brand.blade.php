@@ -10,6 +10,7 @@
       'text'    => 'A customer has ...',   // short line under the heading
       'icon'    => '🎁',                    // shown in a circle on the right
     ]])
+  A view that sets $mono = true is black, white and light grey (the order and Contact Us emails); the others keep the orange design.
   Sections: title (subject-like name, used when there is no hero), preheader (inbox preview), content,
   closing (centred line under the content), signoff, reason (small print under the email).
 --}}
@@ -28,6 +29,12 @@
   ];
   $t = $themes[$variant] ?? $themes['light'];
   $dark = $variant === 'dark';
+  $mono = $mono ?? false;
+  if ($mono) {
+    $t = $dark
+      ? ['bg' => '#15171a', 'title' => '#ffffff', 'text' => '#d9d9d9', 'iconBg' => '#333333', 'iconFg' => '#ffffff']
+      : ['bg' => '#f3f3f3', 'title' => '#15171a', 'text' => '#4f4f4f', 'iconBg' => '#15171a', 'iconFg' => '#ffffff'];
+  }
 
   $settings = rescue(function () { return \App\Models\General_setting::find(1); }, null, false);
   $socials = array_filter([
@@ -40,6 +47,11 @@
 
   $font = "font-family:'Nunito Sans',Arial,Helvetica,sans-serif;";
   $orange = '#f26b1d';
+  $accent = !$mono ? $orange : ($dark ? '#bdbdbd' : '#6e6e6e'); // second line of the heading
+  $navy = $mono ? '#15171a' : '#0f1c2e';
+  $page = $mono ? '#ececec' : '#f3efeb';
+  $footerLine = $mono ? '#3d3d3d' : '#2a3b55';
+  $footerIcon = $mono ? '#ffffff' : $orange;
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -58,23 +70,23 @@
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background:#f3efeb;-webkit-text-size-adjust:100%;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f3efeb;">@yield('preheader')</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3efeb;">
+<body style="margin:0;padding:0;background:{{ $page }};-webkit-text-size-adjust:100%;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{{ $page }};">@yield('preheader')</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{{ $page }};">
     <tr>
       <td align="center" style="padding:24px 12px;">
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(21,23,26,.08);">
 
           {{-- Logo bar --}}
           <tr>
-            <td class="mtg-pad" style="background:{{ $dark ? '#0f1c2e' : $t['bg'] }};padding:22px 32px 6px;">
+            <td class="mtg-pad" style="background:{{ $dark ? $navy : $t['bg'] }};padding:22px 32px 6px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td valign="middle">
                     @include('mail.partials.logo', ['light' => $dark])
                   </td>
                   <td class="mtg-tagnav" align="right" valign="middle" style="{{ $font }}font-size:12px;font-weight:600;color:{{ $dark ? '#ffffff' : '#15171a' }};white-space:nowrap;">
-                    Gift <span style="color:{{ $orange }};">&bull;</span> Brand <span style="color:{{ $orange }};">&bull;</span> Inspire
+                    Gift <span style="color:{{ $accent }};">&bull;</span> Brand <span style="color:{{ $accent }};">&bull;</span> Inspire
                   </td>
                 </tr>
               </table>
@@ -89,7 +101,7 @@
                   <td valign="middle" style="{{ $font }}">
                     @if($hero)
                       <h1 class="mtg-hero-title" style="margin:0;{{ $font }}font-size:32px;line-height:1.15;font-weight:800;color:{{ $t['title'] }};">
-                        {{ $hero['title'] ?? '' }}@if(!empty($hero['accent']))<br><span style="color:{{ $orange }};">{{ $hero['accent'] }}</span>@endif
+                        {{ $hero['title'] ?? '' }}@if(!empty($hero['accent']))<br><span style="color:{{ $accent }};">{{ $hero['accent'] }}</span>@endif
                       </h1>
                       @if(!empty($hero['text']))
                         <p style="margin:12px 0 0;{{ $font }}font-size:15px;line-height:1.5;color:{{ $t['text'] }};">{{ $hero['text'] }}</p>
@@ -102,7 +114,7 @@
                     <td class="mtg-hero-icon" width="96" align="right" valign="middle">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                         <tr>
-                          <td align="center" valign="middle" width="84" height="84" style="width:84px;height:84px;border-radius:42px;background:{{ $t['iconBg'] }};{{ $font }}font-size:40px;line-height:84px;color:{{ $t['iconFg'] }};font-weight:800;">{!! $hero['icon'] !!}</td>
+                          <td align="center" valign="middle" width="84" height="84" style="width:84px;height:84px;border-radius:42px;background:{{ $t['iconBg'] }};{{ $font }}{{ $mono ? 'font-size:0;line-height:0;' : 'font-size:40px;line-height:84px;' }}color:{{ $t['iconFg'] }};font-weight:800;">@include('mail.partials.icon', ['glyph' => $hero['icon'], 'size' => 38, 'white' => true])</td>
                         </tr>
                       </table>
                     </td>
@@ -134,27 +146,27 @@
             </td>
           </tr>
 
-          {{-- Orange wave into the footer --}}
-          <tr><td style="height:6px;line-height:6px;font-size:0;background:{{ $orange }};background-image:linear-gradient(90deg,#f7a23b,{{ $orange }} 45%,#e2531a);">&nbsp;</td></tr>
+          {{-- Line above the footer --}}
+          <tr><td style="height:6px;line-height:6px;font-size:0;{{ $mono ? 'background:#cfcfcf;' : 'background:' . $orange . ';background-image:linear-gradient(90deg,#f7a23b,' . $orange . ' 45%,#e2531a);' }}">&nbsp;</td></tr>
 
           {{-- Footer --}}
           <tr>
-            <td class="mtg-pad" style="background:#0f1c2e;padding:20px 32px;">
+            <td class="mtg-pad" style="background:{{ $navy }};padding:20px 32px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td class="mtg-col" valign="middle" width="38%">
                     @include('mail.partials.logo', ['light' => true, 'small' => true])
                   </td>
-                  <td class="mtg-col" valign="middle" width="34%" style="{{ $font }}font-size:12px;line-height:1.8;color:#ffffff;border-left:1px solid #2a3b55;padding-left:14px;">
-                    <span style="color:{{ $orange }};">&#9993;</span>&nbsp; <a href="mailto:{{ $company['email'] }}" style="color:#ffffff;text-decoration:none;">{{ $company['email'] }}</a><br>
-                    <span style="color:{{ $orange }};">&#127760;</span>&nbsp; <a href="{{ $site }}" style="color:#ffffff;text-decoration:none;">{{ $company['website'] }}</a>
-                    @if(!empty($company['phone']))<br><span style="color:{{ $orange }};">&#9742;</span>&nbsp; <a href="tel:{{ preg_replace('/[^0-9+]/', '', $company['phone']) }}" style="color:#ffffff;text-decoration:none;">{{ $company['phone'] }}</a>@endif
+                  <td class="mtg-col" valign="middle" width="34%" style="{{ $font }}font-size:12px;line-height:1.8;color:#ffffff;border-left:1px solid {{ $footerLine }};padding-left:14px;">
+                    <span style="color:{{ $footerIcon }};">@include('mail.partials.icon', ['glyph' => '&#9993;', 'size' => 13, 'white' => true])</span>&nbsp; <a href="mailto:{{ $company['email'] }}" style="color:#ffffff;text-decoration:none;">{{ $company['email'] }}</a><br>
+                    <span style="color:{{ $footerIcon }};">@include('mail.partials.icon', ['glyph' => '&#127760;', 'size' => 13, 'white' => true])</span>&nbsp; <a href="{{ $site }}" style="color:#ffffff;text-decoration:none;">{{ $company['website'] }}</a>
+                    @if(!empty($company['phone']))<br><span style="color:{{ $footerIcon }};">@include('mail.partials.icon', ['glyph' => '&#9742;', 'size' => 13, 'white' => true])</span>&nbsp; <a href="tel:{{ preg_replace('/[^0-9+]/', '', $company['phone']) }}" style="color:#ffffff;text-decoration:none;">{{ $company['phone'] }}</a>@endif
                   </td>
                   @if($socials)
-                    <td class="mtg-col" valign="middle" align="right" style="{{ $font }}font-size:12px;color:#ffffff;border-left:1px solid #2a3b55;padding-left:14px;">
+                    <td class="mtg-col" valign="middle" align="right" style="{{ $font }}font-size:12px;color:#ffffff;border-left:1px solid {{ $footerLine }};padding-left:14px;">
                       <span style="display:block;margin-bottom:6px;">Follow Us:</span>
                       @foreach($socials as [$glyph, $url, $label])
-                        <a href="{{ $url }}" title="{{ $label }}" style="display:inline-block;width:24px;height:24px;line-height:24px;margin:0 0 0 4px;border-radius:12px;background:{{ $orange }};color:#ffffff;text-align:center;text-decoration:none;font-size:11px;font-weight:800;">{!! $glyph !!}</a>
+                        <a href="{{ $url }}" title="{{ $label }}" style="display:inline-block;width:24px;height:24px;line-height:24px;margin:0 0 0 4px;border-radius:12px;background:{{ $mono ? '#ffffff' : $orange }};color:{{ $mono ? '#15171a' : '#ffffff' }};text-align:center;text-decoration:none;font-size:11px;font-weight:800;">{!! $glyph !!}{!! $mono ? '&#xFE0E;' : '' !!}</a>
                       @endforeach
                     </td>
                   @endif

@@ -6,6 +6,7 @@
   'icon' => '&#9993;',
 ]])
 
+@php $mono = true; @endphp {{-- black, white and light grey --}}
 @section('title', 'New message from the contact form')
 @section('preheader', $name . ': ' . \Illuminate\Support\Str::limit($msg, 90))
 @section('reason', 'Sent from the Contact Us page of ' . config('company.name') . '. Reply to this email to answer the customer directly.')

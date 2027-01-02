@@ -63,11 +63,12 @@ class EmailTemplateController extends Controller
         $order = (object) ['orderid' => 10165, 'id' => 1, 'customer_name' => 'Sara Ahmed'];
         $orderUrl = url('/orders/10165');
         $items = collect([
-            (object) ['name' => 'Premium Vacuum Bottle', 'modelno' => 'MO9341', 'quantity' => 100, 'price' => 45.00],
-            (object) ['name' => 'A5 Notebook with 16GB USB', 'modelno' => 'MO6233', 'quantity' => 100, 'price' => 60.00],
+            (object) ['name' => 'Premium Vacuum Bottle', 'modelno' => 'MO9341', 'quantity' => 100, 'price' => 45.00, 'color_name' => 'Black', 'printing_technique' => 'Laser engraving', 'sample_requested' => false],
+            (object) ['name' => 'A5 Notebook with 16GB USB', 'modelno' => 'MO6233', 'quantity' => 100, 'price' => 60.00, 'color_name' => 'Black', 'printing_technique' => 'Laser engraving', 'sample_requested' => false],
         ]);
         $enquiry = (object) ['orderid' => 10165, 'name' => 'Sara Ahmed', 'email' => 'sara@example.com', 'phone' => '+971 50 000 0000',
-            'company' => 'Example Trading LLC', 'message' => 'Please quote with our logo printed on both items.', 'subtotal' => 10500, 'tax' => 525, 'total' => 11025, 'created_at' => now()];
+            'company' => 'Example Trading LLC', 'message' => 'Please quote with our logo printed on both items.', 'subtotal' => 10500, 'discount' => 0, 'shipping' => 0, 'delivery_emirate' => 'Dubai', 'tax' => 525, 'total' => 11025, 'created_at' => now(),
+            'address' => 'Office 12, Example Tower', 'country_city' => 'Dubai, UAE', 'vat_no' => null, 'event_name' => null, 'event_date' => null, 'delivery_date' => '2027-02-01', 'attn' => null, 'logo_path' => null];
         $company = config('company.name');
 
         return [

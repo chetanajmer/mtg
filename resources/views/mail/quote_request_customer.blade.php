@@ -6,6 +6,7 @@
   'icon' => '&#10004;',
 ]])
 
+@php $mono = true; @endphp {{-- black, white and light grey --}}
 @section('title', 'Thank you, ' . $enquiry->name)
 @section('preheader', 'We have received your quote request #' . $enquiry->orderid . '.')
 @section('closing', 'Thank you for choosing ' . config('company.name') . '! We\'ll get back to you with a confirmed quote.')
@@ -19,7 +20,7 @@
   ])
 
   <p style="margin:0 0 4px;">Our team will review your request and send you a confirmed quote.</p>
-  <p style="margin:0 0 4px;font-size:13px;color:#6a6e75;">Prices below are estimates; the final quote may change with branding options and delivery.</p>
+  <p style="margin:0 0 4px;font-size:13px;color:#6e6e6e;">Prices below are estimates; the final quote may change with branding options and delivery.</p>
 
   @include('mail.partials.quote_items')
 
