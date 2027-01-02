@@ -541,10 +541,14 @@ class CartController extends Controller
         $staff = staff_email();
         $data = ['enquiry' => $enquiry, 'items' => $items];
 
-        $send = function ($to, $view, $subject) use ($data) {
+        // Replies go to the other side: staff answer the customer, the customer answers the orders inbox
+        $send = function ($to, $view, $subject, $replyTo) use ($data) {
             try {
-                Mail::send($view, $data, function ($message) use ($to, $subject) {
+                Mail::send($view, $data, function ($message) use ($to, $subject, $replyTo) {
                     $message->to($to)->subject($subject);
+                    if (filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+                        $message->replyTo($replyTo);
+                    }
                 });
             } catch (\Throwable $e) {
                 Log::error('Quote request email to ' . $to . ' failed: ' . $e->getMessage());
@@ -552,12 +556,12 @@ class CartController extends Controller
         };
 
         if (!empty($staff)) {
-            $send($staff, 'mail.quote_request_staff', 'New quote request #' . $enquiry->orderid . ' from ' . $enquiry->name);
+            $send($staff, 'mail.quote_request_staff', 'New quote request #' . $enquiry->orderid . ' from ' . $enquiry->name, $enquiry->email);
         } else {
-            Log::warning('No QUOTE_REQUEST_EMAIL or header email set; staff were not emailed about quote #' . $enquiry->orderid);
+            Log::warning('No QUOTE_REQUEST_EMAIL or COMPANY_EMAIL set; staff were not emailed about quote #' . $enquiry->orderid);
         }
         if (!empty($enquiry->email)) {
-            $send($enquiry->email, 'mail.quote_request_customer', 'We received your quote request #' . $enquiry->orderid);
+            $send($enquiry->email, 'mail.quote_request_customer', 'We received your quote request #' . $enquiry->orderid, $staff);
         }
     }
 

@@ -1514,3 +1514,6 @@
 }
 
 
+
+/* "Message sent" box (Contact Us): the grey of the rest of the website */
+.alert.alert-success { background: #eeeeee; border: 1px solid #d7d9dc; color: #15171a; }

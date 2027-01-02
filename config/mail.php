@@ -84,17 +84,18 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        'address' => env('MAIL_FROM_ADDRESS', env('COMPANY_EMAIL', 'orders@morethangiftz.com')),
+        'name' => env('MAIL_FROM_NAME', 'More Than Giftz'),
     ],
 
     /*
-    | Staff inbox for new quote requests, contact-form messages and customer
-    | responses on orders. Read through config() so it still works after
-    | `php artisan config:cache`. Empty = the email in admin Header Settings.
+    | Staff inboxes, read by staff_email() and contact_staff_email() in helpers.php.
+    | staff_address: new orders, quote requests and customer answers on orders (empty = COMPANY_EMAIL).
+    | contact_address: the Contact Us form (empty = COMPANY_CONTACT_EMAIL).
     */
 
     'staff_address' => env('QUOTE_REQUEST_EMAIL'),
+    'contact_address' => env('CONTACT_FORM_EMAIL'),
 
     /*
     |--------------------------------------------------------------------------

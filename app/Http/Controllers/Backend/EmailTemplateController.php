@@ -23,6 +23,7 @@ class EmailTemplateController extends Controller
                 'fromName' => config('mail.from.name'),
                 'host' => config('mail.mailers.smtp.host'),
                 'staff' => staff_email(),
+                'contact' => contact_staff_email(),
                 'queue' => config('queue.default'),
             ],
             'adminEmail' => session('admin_email'),

@@ -837,10 +837,10 @@ class HomepageController extends Controller
 			'msg' => trim($data['message']),
 		];
 
-		$staff = staff_email();
+		$staff = contact_staff_email();
 		try {
 			if (empty($staff)) {
-				throw new \RuntimeException('no staff email set (QUOTE_REQUEST_EMAIL or Header Settings email)');
+				throw new \RuntimeException('no staff email set (CONTACT_FORM_EMAIL or COMPANY_CONTACT_EMAIL)');
 			}
 			Mail::send('mail.contact_staff', $contact, function ($message) use ($staff, $contact) {
 				$message->to($staff)->replyTo($contact['email'], $contact['name'])
@@ -853,7 +853,7 @@ class HomepageController extends Controller
 
 		try {
 			Mail::send('mail.contact_customer', ['name' => $contact['name']], function ($message) use ($contact) {
-				$message->to($contact['email'], $contact['name'])->subject('We received your message - More Than Giftz');
+				$message->to($contact['email'], $contact['name'])->replyTo(contact_staff_email())->subject('We received your message - More Than Giftz');
 			});
 		} catch (\Throwable $e) {
 			\Log::error('Contact form confirmation to ' . $contact['email'] . ' failed: ' . $e->getMessage());

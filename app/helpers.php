@@ -81,13 +81,18 @@ function paytabs_valid_callback($raw_body,$signature)
 }
 
 /**
- * Staff inbox for quotes, contact messages and order responses:
- * QUOTE_REQUEST_EMAIL (config mail.staff_address), else the admin Header Settings email.
+ * Staff inbox for new orders, quote requests and customer answers on orders:
+ * QUOTE_REQUEST_EMAIL (config mail.staff_address), else the company's orders address.
  */
 function staff_email()
 {
-		return config('mail.staff_address')
-			?: optional(\Illuminate\Support\Facades\DB::table('header_settings')->where('id', 1)->first())->headeremail;
+		return config('mail.staff_address') ?: config('company.email');
+}
+
+/** Staff inbox for the Contact Us form: CONTACT_FORM_EMAIL, else the address shown on the Contact Us page. */
+function contact_staff_email()
+{
+		return config('mail.contact_address') ?: config('company.contact_email');
 }
 
 /**

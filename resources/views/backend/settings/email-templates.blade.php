@@ -32,7 +32,8 @@
             @else<strong>{{ $mail['mailer'] }}</strong>@endif
           </td></tr>
           <tr><td>From</td><td>{{ $mail['fromName'] }} &lt;{{ $mail['from'] ?: 'not set' }}&gt;</td></tr>
-          <tr><td>Staff inbox</td><td>{{ $mail['staff'] ?: 'not set' }} <small class="text-muted">(quotes, contact messages and customer responses; QUOTE_REQUEST_EMAIL)</small></td></tr>
+          <tr><td>Orders inbox</td><td>{{ $mail['staff'] ?: 'not set' }} <small class="text-muted">(new orders, quotes and customer responses; QUOTE_REQUEST_EMAIL)</small></td></tr>
+          <tr><td>Contact inbox</td><td>{{ $mail['contact'] ?: 'not set' }} <small class="text-muted">(Contact Us form; CONTACT_FORM_EMAIL)</small></td></tr>
           <tr><td>Queue</td><td>{{ $mail['queue'] === 'sync' ? 'Sent straight away' : 'Queued (' . $mail['queue'] . '): needs the queue worker running' }}</td></tr>
         </table>
       </div>
