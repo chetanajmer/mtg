@@ -74,14 +74,14 @@
 .compare-body #productList{max-height:229px;overflow-y:auto;padding-right:4px}
 .compare-body #productList::-webkit-scrollbar{width:6px}
 .compare-body #productList::-webkit-scrollbar-thumb{background:#c9ccd0;border-radius:3px}
-.compare-body .opt{display:flex;align-items:center;gap:14px;height:41px;margin-bottom:6px;padding:0 6px;border-radius:5px;font-size:var(--fs-text);cursor:pointer}
+.compare-body .opt{display:flex;align-items:center;gap:14px;min-height:41px;margin-bottom:6px;padding:4px 6px;line-height:1.3;border-radius:5px;font-size:var(--fs-text);cursor:pointer}
 .compare-body .opt:hover{background:var(--panel)}
 .compare-body .opt.on{background:var(--gold-soft)}
 .compare-body .cb{display:grid;place-items:center;flex:none;width:17px;height:17px;background:#fff;border:1.5px solid #9a9ea4;border-radius:3px}
 .compare-body .on .cb{background:var(--ink);border-color:var(--ink);color:#fff}
 .compare-body .cb svg{display:none;width:12px;height:12px;stroke-width:3}
 .compare-body .on .cb svg{display:block}
-.compare-body .thumb{display:grid;place-items:center;width:36px;height:36px}
+.compare-body .thumb{display:grid;place-items:center;flex:none;width:36px;height:36px}
 .compare-body .t-b{width:13px;height:32px;background:var(--ink);border-radius:3px}
 .compare-body .t-s{width:36px;height:22px;background:#222;border-radius:50%/60%}
 .compare-body .t-n{width:25px;height:34px;background:#1c1c1c;border-radius:2px}
