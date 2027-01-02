@@ -22,7 +22,7 @@
 @section('content')
 <main id="homePage" class="cp-page">
   <section class="cp-hero{{ $mobileBanner ? ' has-mobile' : '' }}">
-    {{-- 1920 x 300 on computers, 900 x 450 on phones (admin: Categories > edit > Category Banner) --}}
+    {{-- 1920 x 300 on computers, 900 x 300 on phones (admin: Categories > edit > Category Banner) --}}
     @if($banner || $mobileBanner)
       <picture class="cp-hero-picture">
         @if($mobileBanner)<source media="(max-width: 767px)" srcset="{{ resized_image_url($mobileBanner, 1200) }}">@endif

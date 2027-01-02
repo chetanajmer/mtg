@@ -94,7 +94,8 @@
 @media (max-width: 767px) {
   .cp-hero-text { min-height: 170px; padding: 14px 16px; }
   .cp-hero .cp-gold { color: inherit; } /* over the picture grey is hard to read */
-  .cp-hero.has-mobile .cp-hero-text { min-height: 50vw; } /* the phone banner is 900 x 450 */
+  .cp-hero.has-mobile .cp-hero-text { min-height: 33.333vw; padding: 10px 16px; } /* the phone banner is 900 x 300 */
+  .cp-hero.has-mobile .cp-line { display: inline; } /* heading on one line where it fits, so the whole banner shows */
   .cp-hero-picture + .cp-hero-text { background: linear-gradient(90deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .84) 60%, rgba(255, 255, 255, .6) 100%); }
   .cp-body { padding: 14px 16px 24px; }
   .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

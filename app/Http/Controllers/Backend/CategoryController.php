@@ -45,7 +45,7 @@ class CategoryController extends Controller
   // Category pictures must be exactly these sizes (the category page banner is a 1920 x 300 strip)
   const THUMB_SIZE = [520, 520];
   const BANNER_SIZE = [1920, 300];
-  const MOBILE_BANNER_SIZE = [900, 450]; // phones
+  const MOBILE_BANNER_SIZE = [900, 300]; // phones
 
   private function validatePictures(Request $request)
   {

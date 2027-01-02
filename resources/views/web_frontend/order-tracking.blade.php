@@ -9,6 +9,18 @@
 <link rel="stylesheet" href="{{ asset('web_frontend/assets/css/order-progress.css') }}">
 @endsection
 
+@php
+  // With a banner (admin: Banners > Page Banners) the title and text are on it; without one they are in the dark box
+  $pageBanner = rescue(function () { return \App\Models\PageBanner::pick(request()); }, null, false);
+@endphp
+
+@if($pageBanner)
+@section('banner_text')
+  <h1>Track your order</h1>
+  <p>See where your corporate gifts are, from design approval to delivery.</p>
+@endsection
+@endif
+
 @section('content')
 <div class="container-fluid px-4 px-xl-5">
   <nav class="breadcrumb-row" aria-label="Breadcrumb">
@@ -20,8 +32,10 @@
 <section class="container-fluid px-4 px-xl-5 ot">
   <div class="ot-card">
     <div class="ot-intro">
+      @if(!$pageBanner)
       <h1>Track your order</h1>
       <p>See where your corporate gifts are, from design approval to delivery.</p>
+      @endif
       <ul>
         <li><i class="bi bi-list-check"></i><span>All 10 steps of your order, with dates</span></li>
         <li><i class="bi bi-images"></i><span>Your design mockups and sample photos</span></li>
